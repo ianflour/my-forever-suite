@@ -1,0 +1,21 @@
+local _, ns = ...
+ns.TableData = ns.TableData or {}
+ns.TableData.comprehendScrolls = {
+[211780] = true,
+[211784] = true,
+[211785] = true,
+[211786] = true,
+[211787] = true,
+[211853] = true,
+[211854] = true,
+[211855] = true,
+[213543] = true,
+[213544] = true,
+[213545] = true,
+[213546] = true,
+[213547] = true,
+[281015] = true,
+[281016] = true,
+[281017] = true,
+[281018] = true,
+}

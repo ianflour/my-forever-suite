@@ -1,0 +1,110 @@
+## Interface: 16001
+## Title: My Forever Suite
+## Notes: Small additions and changes to the default UI for WoW Forever.
+## Author: iemon
+## Version: 1.13.0
+## SavedVariables: MyForeverSuiteDB, MyForeverSuitePlayersDB, MyForeverSuiteESDB
+## SavedVariablesPerCharacter: MyForeverSuiteCharDB, MyForeverSuiteESCharDB
+## LoadSavedVariablesFirst: 1
+## OptionalDeps: Auctionator, QuestieDB
+## X-License: GPL-3.0
+## X-Curse-Project-ID: 1882064
+## X-Website: https://github.com/ianflour/my-forever-suite
+## X-Credits: Parts from ExtraSausage, Forever Loot Sparkles and Voyager: Forever (GPL-3.0) and Auxy Loot (MIT); data from ForeverDB, Questie (GPL-3.0), What's Training, Crate-O-Matic, CommerceAuthority (MIT) and ForeverTwink. See CREDITS.md.
+
+Core.lua
+Commands.lua
+Locales\enUS\Core.lua
+Locales\enUS\Units.lua
+Locales\enUS\Automation.lua
+Locales\enUS\Items.lua
+Locales\enUS\Interface.lua
+Locales\enUS\Quests.lua
+Locales\enUS\System.lua
+Locales\enUS\Character.lua
+Locales\enUS\Chat.lua
+Locales\enUS\Map.lua
+Locales\enUS\Tools.lua
+Locales\enUS\Suite.lua
+Locales\Game.lua
+Data\Instances.lua
+Data\Professions.lua
+Data\Spells.lua
+Data\Transports.lua
+Data\Items.lua
+Data\Buffs.lua
+Data\Townsfolk.lua
+Lib\Presets.lua
+Lib\Store.lua
+Lib\Profiles.lua
+Lib\ProfileShare.lua
+Lib\Profiler.lua
+Lib\Secret.lua
+Lib\Colors.lua
+Lib\Text.lua
+Lib\GameData.lua
+Lib\Frames.lua
+Lib\Dock.lua
+Lib\Gamepad.lua
+Lib\Menus.lua
+Lib\Money.lua
+Lib\Fonts.lua
+Lib\Keys.lua
+Lib\Sounds.lua
+Lib\Confirm.lua
+Lib\CVars.lua
+Lib\FishingSound.lua
+Lib\GameToggles.lua
+Lib\Nameplates.lua
+Lib\Units.lua
+Lib\Players.lua
+Lib\ItemTooltip.lua
+Lib\Bags.lua
+Lib\BagAddons.lua
+Lib\ItemButtons.lua
+Lib\Prices.lua
+Lib\Providers.lua
+Lib\Generated\DisenchantBrackets.lua
+Lib\Disenchant.lua
+Lib\Professions.lua
+Lib\Generated\LockboxSkills.lua
+Lib\Generated\ComprehendScrolls.lua
+Lib\Generated\WeaponBuffs.lua
+Lib\Generated\Restores.lua
+Lib\Generated\ExplorableMaps.lua
+Lib\PlateLabel.lua
+Lib\AddOns.lua
+Lib\Rivals.lua
+Lib\Errors.lua
+Lib\WorldMap.lua
+Lib\MapTooltip.lua
+Lib\Generated\InstanceLevels.lua
+Lib\Instances.lua
+Lib\MapPins.lua
+Lib\DungeonMaps.lua
+Lib\MinimapPins.lua
+Lib\Gathering.lua
+Lib\EditMode.lua
+Lib\Chat.lua
+Lib\Slash.lua
+Lib\SettingsKit.lua
+Lib\Equipment.lua
+Lib\Durability.lua
+Lib\Talents.lua
+Lib\ActionButtons.lua
+Lib\Spellbook.lua
+Lib\Quests.lua
+Lib\QuestieDB.lua
+Lib\Plugins.lua
+Lib\Taxi.lua
+Lib\Generated\TaxiRoutes.lua
+Lib\Generated\QuestHidden.lua
+Lib\ESF.lua
+Packs.lua
+Manifest.lua
+API.lua
+Settings\Groups.lua
+Settings\Settings.lua
+Settings\Profiles.lua
+Settings\About.lua
+Init.lua

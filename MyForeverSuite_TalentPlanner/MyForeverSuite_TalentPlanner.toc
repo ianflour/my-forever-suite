@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: My Forever Suite |cff999999(TalentPlanner)|r
+## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
+## Author: iemon
+## Version: 1.13.0
+## LoadOnDemand: 1
+## Dependencies: MyForeverSuite
+## Group: MyForeverSuite
+
+Pack.lua
+Strings.lua
+TalentPlan.lua
+TalentPlanner.lua
+Tree.lua
+Draw.lua
+Bar.lua
+Reminder.lua

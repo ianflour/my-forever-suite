@@ -1,0 +1,33 @@
+local _, ns = ...
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.AUTOACCEPT_SECTION_INVITES = "Party Invites"
+L.AUTOACCEPT_SUMMONS = "Summons"
+L.AUTOACCEPT_SUMMONS_DESC = "Accept summons from warlocks and meeting stones. In combat, it waits until "
+.. "the fight ends."
+L.AUTOACCEPT_RESURRECTIONS = "Resurrections"
+L.AUTOACCEPT_RESURRECTIONS_DESC = "Accept resurrections from other players."
+L.AUTOACCEPT_SKIP_COMBAT_RES = "Not From Players in Combat"
+L.AUTOACCEPT_SKIP_COMBAT_RES_DESC = "Leave the choice to you when the player resurrecting you is still "
+.. "fighting, so you don't stand up in the middle of the fight."
+L.AUTOACCEPT_FRIEND_INVITES = "From Friends"
+L.AUTOACCEPT_FRIEND_INVITES_DESC = "Join groups your friends and Battle.net friends invite you to. Never if "
+.. "joining would take you out of a queue."
+L.AUTOACCEPT_GUILD_INVITES = "From Guild"
+L.AUTOACCEPT_GUILD_INVITES_DESC = "Join groups your guildmates invite you to. Never if joining would take "
+.. "you out of a queue."
+L.AUTOACCEPT_WHISPER_INVITES = "Invite on Whisper"
+L.AUTOACCEPT_WHISPER_INVITES_DESC = "Invite friends and guildmates who whisper you just \"inv\" or "
+.. "\"invite\", if you can invite and the group isn't full."
+L.AUTOACCEPT_WHISPER_ANYONE = "Anyone Who Whispers"
+L.AUTOACCEPT_WHISPER_ANYONE_DESC = "Invite anyone who whispers it, not just friends and guildmates."
+L.AUTOACCEPT_CHAT_DESC = "Say in chat what was accepted, and whom you invited."
+L.AUTOACCEPT_KEYWORDS = "inv, invite"
+L.AUTOACCEPT_SOMEONE = "someone"
+L.AUTOACCEPT_SUMMONED = "Accepted a summon from %s."
+L.AUTOACCEPT_SUMMONED_TO = "Accepted a summon from %s to %s."
+L.AUTOACCEPT_RESURRECTED = "Accepted a resurrection from %s."
+L.AUTOACCEPT_JOINED = "Joined the group of %s."
+L.AUTOACCEPT_INVITED = "Invited %s, who asked by whisper."

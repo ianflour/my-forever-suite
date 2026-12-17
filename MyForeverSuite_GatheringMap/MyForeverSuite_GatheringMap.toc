@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: My Forever Suite |cff999999(GatheringMap)|r
+## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
+## Author: iemon
+## Version: 1.13.0
+## LoadOnDemand: 1
+## Dependencies: MyForeverSuite
+## Group: MyForeverSuite
+
+Pack.lua
+Strings.lua
+GatheringMap.lua
+Map.lua
+Minimap.lua
+Page.lua
+Filter.lua

@@ -1,0 +1,35 @@
+local _, ns = ...
+-- English texts only this module uses: they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.BATTLEGROUNDREP_WINDOW = "Window After a Match"
+L.BATTLEGROUNDREP_WINDOW_DESC = "Open the reputation window when a battleground ends."
+L.BATTLEGROUNDREP_CHAT = "Chat Summary"
+L.BATTLEGROUNDREP_CHAT_DESC = "Print one line with the match result and the reputation it gave."
+L.BATTLEGROUNDREP_KEEP = "Matches Kept"
+L.BATTLEGROUNDREP_KEEP_DESC = "How many matches each character remembers. The oldest are dropped first."
+L.BATTLEGROUNDREP_RECENT = "Recent Matches"
+L.BATTLEGROUNDREP_WIN = "Victory"
+L.BATTLEGROUNDREP_LOSS = "Defeat"
+L.BATTLEGROUNDREP_DRAW = "Draw"
+L.BATTLEGROUNDREP_PLAYING = "In Progress"
+L.BATTLEGROUNDREP_SUMMARY = "Took %s, gained %s rep.  Today: %d matches, %s rep."
+L.BATTLEGROUNDREP_TODAY = "Today: %d matches, %s rep."
+L.BATTLEGROUNDREP_TODAY_GAIN = "%s today"
+L.BATTLEGROUNDREP_LEFT = "%s to go"
+L.BATTLEGROUNDREP_MATCHES = "~%d matches"
+L.BATTLEGROUNDREP_HOURS = "~%.1f h at today's pace"
+L.BATTLEGROUNDREP_MARKS = "Marks of Honor:"
+L.BATTLEGROUNDREP_CHAT_LINE = "%s: %s. %s"
+L.BATTLEGROUNDREP_NO_REP = "No reputation gained."
+L.BATTLEGROUNDREP_CLEARED = "Match history cleared."
+L.BATTLEGROUNDREP_OPEN = "Reputation Window"
+L.BATTLEGROUNDREP_OPEN_BUTTON = "Open"
+L.BATTLEGROUNDREP_OPEN_DESC = "Show your battleground standings and the last match. Also /bgrep."
+L.BATTLEGROUNDREP_MACRO_WHAT = "the battleground reputation window"
+L.BATTLEGROUNDREP_RESET = "Match History"
+L.BATTLEGROUNDREP_RESET_BUTTON = "Clear"
+L.BATTLEGROUNDREP_RESET_DESC = "Forget this character's recorded matches. Also /bgrep reset."
+L.BATTLEGROUNDREP_RESET_CONFIRM = "Clear this character's battleground match history?"

@@ -1,0 +1,38 @@
+local _, ns = ...
+-- English texts only this module uses: they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.SECRETS_OPEN = "Secrets Window"
+L.SECRETS_OPEN_BUTTON = "Open"
+L.SECRETS_OPEN_DESC = "Open or close the Secrets window. You can also type /secrets."
+L.SECRETS_MACRO_WHAT = "Secrets window"
+L.SECRETS_SLASH_HELP = "open the Secrets window"
+L.SECRETS_ONLY_MINE = "Only for this character"
+L.SECRETS_ONLY_MINE_DESC = "Leave out the secrets for the other faction or for other classes."
+L.SECRETS_SHOW_BETA = "Beta findings"
+L.SECRETS_SHOW_BETA_DESC = "Also list the secrets only seen on the beta servers, which may have changed."
+L.SECRETS_STATUS_SOLVED = "Solved"
+L.SECRETS_STATUS_PARTIAL = "Not solved to the end yet"
+L.SECRETS_STATUS_BETA = "Beta finding"
+L.SECRETS_LEVEL = "Level %d+"
+L.SECRETS_REWARD = "Reward: %s"
+L.SECRETS_STEP = "Step %d"
+L.SECRETS_AUTO = "Done: you've handed in its quest, have its item or the reward, or done a later step."
+L.SECRETS_CLICK_WAYPOINT = "Click: set a waypoint."
+L.SECRETS_CLICK_TICK = "Right-click or Shift-click: tick it off."
+L.SECRETS_CLICK_UNTICK = "Right-click or Shift-click: untick it."
+L.SECRETS_NONE = "No secrets to show with these settings."
+L.SECRETS_SOURCE = "From the community guides: wowclassicforever.info, warcraftmaps.com, wowhandbook.com, wofwforever.com, wowforever.be, warcrafttavern.com, loreforeverwow.com, azeroth.wiki. Library books: see Library Books."
+L.SECRETS_STATUS_EVENT = "World event"
+L.SECRETS_VIEW_EVENTS = "World Events"
+L.SECRETS_VIEW_SECRETS = "Secrets"
+L.SECRETS_EVENTS_SLASH_HELP = "open the World Events guides"
+L.SECRETS_FROM_ITEM = "the item %s"
+L.SECRETS_QUEST = "Quest: %s"
+L.SECRETS_GIVER = "From: %s"
+L.SECRETS_TURN_IN = "Hand in to: %s"
+L.SECRETS_ROW_GIVER = "Quest from %s"
+L.SECRETS_ROW_TURN_IN = "In your log: hand in to %s"
+L.SECRETS_IN_LOG = "The quest is in your log."

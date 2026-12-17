@@ -1,0 +1,40 @@
+local _, ns = ...
+-- English texts only this module uses, moved out of the core by split_strings.py
+-- (tools/ in the repository), so they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.REPBARTEXT_ALWAYS = "Always Show Text"
+L.REPBARTEXT_ALWAYS_DESC = "Show the text all the time. Turn it off to see it only while the "
+.. "mouse is over the bar."
+L.REPBARTEXT_PERCENT = "Show Percent"
+L.REPBARTEXT_PERCENT_DESC = "Show how far through the standing you are."
+L.REPBARTEXT_STANDING = "Show Standing"
+L.REPBARTEXT_STANDING_DESC = "Show your standing, such as Friendly, after the faction's name."
+L.REPBARTEXT_RATE = "Show Reputation per Hour"
+L.REPBARTEXT_RATE_DESC = "Show your reputation per hour since you logged in and the time to the "
+.. "next standing at that pace."
+L.REPBARTEXT_TOOLTIP = "Tooltip"
+L.REPBARTEXT_TOOLTIP_DESC = "Give the bar a tooltip with your standing, the reputation left to the "
+.. "next one, and what you've gained since you logged in and at what pace."
+L.REPBARTEXT_AUTO_WATCH = "Watch Faction You Gain With"
+L.REPBARTEXT_AUTO_WATCH_DESC = "Move the bar to a faction when you gain reputation with it. A "
+.. "faction under a collapsed header in the Reputation window isn't seen."
+L.REPBARTEXT_NAME_STANDING = "%s (%s)"
+L.REPBARTEXT_REP = "%s: %s / %s"
+L.REPBARTEXT_WITH_PERCENT = "%s (%d%%)"
+L.REPBARTEXT_AMOUNT = "%s (%d%%)"
+L.REPBARTEXT_RATE_TEXT = "%s/hr (%s to %s)"
+L.REPBARTEXT_TIP_STANDING = "Standing:"
+L.REPBARTEXT_TIP_LEFT = "To %s:"
+L.REPBARTEXT_TIP_SESSION = "This Session:"
+L.REPBARTEXT_TIP_RATE = "Reputation per Hour:"
+L.REPBARTEXT_TIP_TIME = "Time to %s:"
+L.REPBARTEXT_REP_NOMAX = "%s: %s"
+L.REPBARTEXT_TWINK = "ForeverTwink Reputation Goals"
+L.REPBARTEXT_TWINK_DESC = "With ForeverTwink loaded: when the bar shows a faction your twink build needs, such as "
+.. "Silverwing Sentinels or Warsong Outriders, show the standing it needs on the bar, and in the tooltip "
+.. "the items it unlocks. Open ForeverTwink's Gear tab once to fill in every faction of your build."
+L.REPBARTEXT_TWINK_TEXT = "(goal: %s)"
+L.REPBARTEXT_TIP_TWINK = "Twink Goal:"

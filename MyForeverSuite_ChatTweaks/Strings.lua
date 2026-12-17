@@ -1,0 +1,30 @@
+local _, ns = ...
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.CHATTWEAKS_SECTION_LOOK = "Look"
+L.CHATTWEAKS_SECTION_USE = "Use"
+L.CHATTWEAKS_HIDE_BUTTONS = "Hide Chat Buttons"
+L.CHATTWEAKS_HIDE_BUTTONS_DESC = "Hide the buttons beside the chat: the chat menu, channels, voice, and the "
+.. "scroll arrows. Scroll with the mouse wheel instead."
+L.CHATTWEAKS_HIDE_SOCIAL = "Hide Social Button"
+L.CHATTWEAKS_HIDE_SOCIAL_DESC = "Hide the friends button above the chat, and its pop-ups about friends "
+.. "joining groups."
+L.CHATTWEAKS_HIDE_COMBAT_LOG = "Hide Combat Log Tab"
+L.CHATTWEAKS_HIDE_COMBAT_LOG_DESC = "Hide the Combat Log tab. The log still records."
+L.CHATTWEAKS_EDITBOX_TOP = "Type Box at the Top"
+L.CHATTWEAKS_EDITBOX_TOP_DESC = "Put the box you type in above the chat tabs instead of under the chat."
+L.CHATTWEAKS_UNCLAMP = "Move to the Screen Edge"
+L.CHATTWEAKS_UNCLAMP_DESC = "Let chat windows go all the way to the edge of the screen."
+L.CHATTWEAKS_NO_FADE = "Keep Messages"
+L.CHATTWEAKS_NO_FADE_DESC = "Never fade old messages out of the chat."
+L.CHATTWEAKS_COPY = "Ctrl-Click Tab to Copy"
+L.CHATTWEAKS_COPY_DESC = "Ctrl-click a chat tab to open its messages in a window you can copy from."
+L.CHATTWEAKS_COPY_TITLE = "Copy Chat"
+L.CHATTWEAKS_HISTORY = "Keep Chat After Reload"
+L.CHATTWEAKS_HISTORY_DESC = "Put the chat back after you reload the interface or log in again, for each "
+.. "character. Messages from instances that the game hides from addons aren't kept."
+L.CHATTWEAKS_HISTORY_LINES = "Lines to Keep"
+L.CHATTWEAKS_HISTORY_LINES_DESC = "How many of the latest messages of each chat window to keep."
+L.CHATTWEAKS_HISTORY_END = "— Messages above are from before the reload —"

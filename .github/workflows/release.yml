@@ -1,0 +1,41 @@
+# Pushing a version tag runs the tests, then the BigWigs packager builds one zip with the core and
+# every pack folder and uploads it to CurseForge (project ID from the core TOC) and to a GitHub release.
+#   v1.13.0        -> CurseForge "Release"
+#   v1.13.0-beta1  -> CurseForge "Beta"   (a tag containing "alpha" -> "Alpha")
+# Needs the repository secret CF_API_KEY (a CurseForge API token).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tests
+        run: |
+          sudo apt-get install -y -qq luajit
+          LUA=luajit sh tools/run_tests.sh
+
+      - name: Version in every TOC matches the tag
+        run: |
+          tag=${GITHUB_REF_NAME#v}
+          bad=0
+          for toc in MyForeverSuite*/MyForeverSuite*.toc; do
+            v=$(sed -n 's/^## Version: *//p' "$toc" | tr -d '\r')
+            case "$tag" in "$v"|"$v"-*) ;; *) echo "$toc has version $v, tag is $GITHUB_REF_NAME"; bad=1;; esac
+          done
+          exit $bad
+
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2

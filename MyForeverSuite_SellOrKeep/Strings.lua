@@ -1,0 +1,35 @@
+local _, ns = ...
+-- English texts only this module uses: they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.SELLORKEEP_MARGIN = "Auction Must Beat Vendor By"
+L.SELLORKEEP_MARGIN_DESC = "Only say Sell when the auction price, after the house's 5% cut, beats the vendor price by this much; otherwise Vendor."
+L.SELLORKEEP_QUESTS = "Keep Quest Items"
+L.SELLORKEEP_QUESTS_DESC = "Keep what a quest in your log needs (from QuestieDB)."
+L.SELLORKEEP_RECIPES = "Keep Your Recipes' Materials"
+L.SELLORKEEP_RECIPES_DESC = "Keep what a recipe you know uses."
+L.SELLORKEEP_WAYLAID = "Keep Crate and Writ Goods"
+L.SELLORKEEP_WAYLAID_DESC = "Keep what fills a Waylaid Crate or a Craftsman's Writ in your bags."
+L.SELLORKEEP_REPUTATION = "Keep Reputation Turn-ins"
+L.SELLORKEEP_REPUTATION_DESC = "Keep what a faction you aren't Exalted with takes for reputation."
+L.SELLORKEEP_SELL = "Sell"
+L.SELLORKEEP_VENDOR = "Vendor"
+L.SELLORKEEP_KEEP = "Keep"
+L.SELLORKEEP_WHY_QUEST = "needed for %s"
+L.SELLORKEEP_WHY_CRATE = "fills your %s"
+L.SELLORKEEP_WHY_WRIT = "wanted by your %s"
+L.SELLORKEEP_WHY_RECIPE = "%s: %d recipes you know use it"
+L.SELLORKEEP_WHY_REP = "reputation turn-in for %s"
+L.SELLORKEEP_WHY_SELL = "auction pays %sx the vendor"
+L.SELLORKEEP_WHY_SELL_ONLY = "only sells at auction"
+L.SELLORKEEP_WHY_VENDOR = "the vendor pays about as much"
+L.SELLORKEEP_WHY_NO_PRICE = "no auction price"
+L.SELLORKEEP_WHY_NO_VALUE = "no price anywhere"
+L.SELLORKEEP_AUCTION = "Auction, after the cut"
+L.SELLORKEEP_VENDOR_PRICE = "Vendor"
+L.SELLORKEEP_HINT = "Click: pick it up to sell. Shift-click: link it."
+L.SELLORKEEP_SUMMARY = "Sell %d (%s)   Vendor %d (%s)   Keep %d"
+L.SELLORKEEP_EMPTY = "Nothing tradeable in your bags."
+L.SELLORKEEP_NOTE = "Prices per stack. Soulbound items aren't listed."

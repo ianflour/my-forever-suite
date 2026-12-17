@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: My Forever Suite |cff999999(library: ItemStats)|r
+## Notes: Part of My Forever Suite. Loads by itself with the modules that use it: keep it enabled.
+## Author: iemon
+## Version: 1.13.0
+## LoadOnDemand: 1
+## Dependencies: MyForeverSuite
+## Group: MyForeverSuite
+
+Pack.lua
+ItemStats.lua

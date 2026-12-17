@@ -1,0 +1,43 @@
+local _, ns = ...
+-- English texts only this module uses, moved out of the core by split_strings.py
+-- (tools/ in the repository), so they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.LOOTLOG_SECTION_SHOW = "What to Show"
+L.LOOTLOG_SECTION_LINES = "Lines"
+L.LOOTLOG_SECTION_CHAT = "Chat"
+L.LOOTLOG_ITEMS = "Items"
+L.LOOTLOG_ITEMS_DESC = "Show the items you loot, and the ones you're given, buy, or make."
+L.LOOTLOG_QUALITY = "Lowest Quality"
+L.LOOTLOG_QUALITY_DESC = "Leave out items below this quality."
+L.LOOTLOG_GROUP = "Group Loot"
+L.LOOTLOG_GROUP_DESC = "Show the items your party or raid members loot too, after their names."
+L.LOOTLOG_CURRENCY = "Currencies"
+L.LOOTLOG_CURRENCY_DESC = "Show the currencies you receive."
+L.LOOTLOG_MONEY = "Money"
+L.LOOTLOG_MONEY_DESC = "Show the gold, silver, and copper you loot, and your share of a group's."
+L.LOOTLOG_FADE = "Clear Lines"
+L.LOOTLOG_FADE_DESC = "Take each line away on its own after this long. When off, lines stay until "
+.. "newer ones push them out."
+L.LOOTLOG_DURATION = "Show For"
+L.LOOTLOG_LINES = "Lines Shown"
+L.LOOTLOG_LINES_DESC = "The most lines the log shows at once."
+L.LOOTLOG_MOUSE = "Tooltips"
+L.LOOTLOG_MOUSE_DESC = "Point at a line to see its item's or currency's tooltip and keep it from "
+.. "going, and Shift+click it to link it in chat. While on, the log's lines block clicks on "
+.. "the world behind them."
+L.LOOTLOG_HIDE_CHAT = "Hide Loot in Chat"
+L.LOOTLOG_HIDE_CHAT_DESC = "Take the lines the log shows out of the chat windows. Loot the log "
+.. "leaves out still shows there."
+L.LOOTLOG_COUNT = "%s x%d"
+L.LOOTLOG_WHO = "%s: %s"
+L.LOOTLOG_QUEST = "Quest Items Always"
+L.LOOTLOG_QUEST_DESC = "Show quest items whatever the lowest quality is."
+L.LOOTLOG_HONOR_DESC = "Show the honor you gain."
+L.LOOTLOG_SKILL = "Skill-ups"
+L.LOOTLOG_SKILL_DESC = "Show a skill going up, such as Mining 189."
+L.LOOTLOG_TEXT_SIZE = "Text Size"
+L.LOOTLOG_TEXT_SIZE_DESC = "How big the lines' text and icons are."
+L.LOOTLOG_SAMPLE_DESC = "Show a few made-up loot lines in the log, the way real loot shows."

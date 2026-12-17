@@ -1,0 +1,3 @@
+-- My Forever Suite module pack: its files share the suite's namespace.
+local _, own = ...
+setmetatable(own, { __index = MyForeverSuite_Private, __newindex = MyForeverSuite_Private })

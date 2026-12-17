@@ -1,0 +1,563 @@
+local _, ns = ...
+local ipairs, pairs, type, format, floor, max = ipairs, pairs, type, string.format, math.floor, math.max
+local tinsert, tremove, date, time = table.insert, table.remove, date, time
+local CreateFrame, UIParent, GameTooltip = CreateFrame, UIParent, GameTooltip
+local L = ns.L
+-- Battleground reputation: your standing with the battleground factions is noted when you enter
+-- a battleground and compared when the match ends (and again when you leave, for late rep), then
+-- shown with the progress to the next standing, today's totals, how many matches and hours that
+-- still takes, and your recent matches.
+local module = ns.NewModule("BattlegroundRep", L.BATTLEGROUNDREP_DESC, {
+enabled = false,
+window = true,
+chat = true,
+keep = 50,
+history = {},
+learned = {},
+x = 0,
+y = 120,
+moved = false,
+})
+module.title = L.BATTLEGROUNDREP_TITLE
+-- Loaded only in a battleground, or by /bgrep: see Packs.lua.
+module.loadWhen = "battleground"
+module.loadSlash = { "MFSBGREP", "/bgrep", "BATTLEGROUNDREP_SLASH_HELP" }
+module.category = "character"
+module.added = "1.12.0"
+module.perCharacter = { history = true, learned = true }
+module.options = {
+{ key = "window", name = L.BATTLEGROUNDREP_WINDOW, description = L.BATTLEGROUNDREP_WINDOW_DESC },
+{ key = "chat", name = L.BATTLEGROUNDREP_CHAT, description = L.BATTLEGROUNDREP_CHAT_DESC },
+{ key = "keep", name = L.BATTLEGROUNDREP_KEEP, description = L.BATTLEGROUNDREP_KEEP_DESC,
+min = 10, max = 200, step = 10, format = "%d" },
+}
+
+-- The battleground factions, by side, with each one's Mark of Honor (its icon). Forever's own
+-- battleground factions have no known id: they're found by name in your reputation list, and any
+-- faction a match gives rep to is learned from the chat line.
+local FACTIONS = {
+Alliance = { { 890, 20558 }, { 509, 20559 }, { 730, 20560 } },
+Horde = { { 889, 20558 }, { 510, 20559 }, { 729, 20560 } },
+}
+local BY_NAME = {
+Alliance = { "Theramore Expeditionary" },
+Horde = { "Darkspear Raiders" },
+}
+local MARKS = { 20558, 20559, 20560 }
+local MARK_OF = {}
+for _, list in pairs(FACTIONS) do
+for _, entry in ipairs(list) do
+MARK_OF[entry[1]] = entry[2]
+end
+end
+
+-- 12345 → "12,345"; seconds → "m:ss" or "h:mm:ss".
+local function number(n)
+local text = tostring(floor(math.abs(n) + 0.5))
+local grouped = text:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
+return (n < 0 and "-" or "") .. grouped
+end
+local function clock(seconds)
+seconds = max(0, floor(seconds))
+local h, m, s = floor(seconds / 3600), floor(seconds / 60) % 60, seconds % 60
+if h > 0 then
+return format("%d:%02d:%02d", h, m, s)
+end
+return format("%d:%02d", m, s)
+end
+module.number, module.clock = number, clock
+local function api(name)
+return _G[name]
+end
+local function side()
+local faction = UnitFactionGroup("player")
+return FACTIONS[faction] and faction or "Alliance"
+end
+
+-- A faction's standing: name, standing (1 Hated .. 8 Exalted), and the bar: value, from, to.
+local function info(id)
+local R = _G.C_Reputation
+if R and R.GetFactionDataByID then
+local ok, data = pcall(R.GetFactionDataByID, id)
+if ok and type(data) == "table" and ns.IsText(data.name) then
+return { id = id, name = data.name, standing = data.reaction, value = data.currentStanding,
+from = data.currentReactionThreshold, to = data.nextReactionThreshold }
+end
+end
+local GetFactionInfoByID = api("GetFactionInfoByID")
+if GetFactionInfoByID then
+local ok, name, _, standing, from, to, value = pcall(GetFactionInfoByID, id)
+if ok and ns.IsText(name) and ns.IsNumber(value) then
+return { id = id, name = name, standing = standing, value = value, from = from, to = to }
+end
+end
+end
+module.info = info
+-- A faction's id from its name, in your reputation list as it's open.
+local function findByName(name)
+local lower = name:lower()
+local R = _G.C_Reputation
+local count = R and R.GetNumFactions and R.GetNumFactions() or (api("GetNumFactions") and api("GetNumFactions")())
+for i = 1, ns.IsNumber(count) and count or 0 do
+local id, label
+if R and R.GetFactionDataByIndex then
+local data = R.GetFactionDataByIndex(i)
+if type(data) == "table" then
+id, label = data.factionID, data.name
+end
+elseif api("GetFactionInfo") then
+local values = { api("GetFactionInfo")(i) }
+id, label = values[14], values[1]
+end
+if ns.IsText(label) and label:lower() == lower and ns.IsNumber(id) then
+return id
+end
+end
+end
+-- Every faction a match is counted for: your side's, Forever's by name, and those learned.
+local function tracked()
+local ids, seen = {}, {}
+local function add(id)
+if ns.IsNumber(id) and not seen[id] then
+seen[id] = true
+ids[#ids + 1] = id
+end
+end
+for _, entry in ipairs(FACTIONS[side()]) do
+add(entry[1])
+end
+for _, name in ipairs(BY_NAME[side()]) do
+add(findByName(name))
+end
+for id in pairs(module.db.learned) do
+add(id)
+end
+return ids
+end
+local function snapshot(ids)
+local values = {}
+for _, id in ipairs(ids) do
+local now = info(id)
+if now then
+values[id] = now.value
+end
+end
+return values
+end
+-- Reputation gained between two snapshots, by faction (only the ones that changed).
+function module.Gains(before, after)
+local gains = {}
+for id, value in pairs(after) do
+local was = before[id]
+if was and value ~= was then
+gains[id] = value - was
+end
+end
+return gains
+end
+local function total(gains)
+local sum = 0
+for _, amount in pairs(gains or {}) do
+sum = sum + amount
+end
+return sum
+end
+module.Total = total
+
+-- Today's matches: how many, the time spent, and the rep gained per faction.
+function module.Today(history, now)
+local day = date("%Y-%m-%d", now or time())
+local today = { matches = 0, seconds = 0, gains = {} }
+for _, match in ipairs(history) do
+if match.start and date("%Y-%m-%d", match.start) == day then
+today.matches = today.matches + 1
+today.seconds = today.seconds + (match.seconds or 0)
+for id, amount in pairs(match.gains or {}) do
+today.gains[id] = (today.gains[id] or 0) + amount
+end
+end
+end
+return today
+end
+-- What a faction still needs to its next standing, and roughly how many matches (from the
+-- average gain of the last matches that gave it rep) and hours (from today's rate) that is.
+function module.Outlook(id, value, to, history, today)
+if not (value and to) or value >= to then
+return nil
+end
+local left = to - value
+local sum, count = 0, 0
+for i = #history, max(1, #history - 9), -1 do
+local amount = history[i].gains and history[i].gains[id]
+if amount and amount > 0 then
+sum, count = sum + amount, count + 1
+end
+end
+local matches = count > 0 and sum > 0 and math.ceil(left / (sum / count)) or nil
+local hours
+local gained = today and today.gains[id]
+if gained and gained > 0 and today.seconds > 0 then
+hours = left / (gained / (today.seconds / 3600))
+end
+return left, matches, hours
+end
+
+-- The window.
+local window, rows, recentRows
+local ROW, WIDTH = 46, 340
+local function savePosition()
+local x, y = window:GetCenter()
+local ux, uy = UIParent:GetCenter()
+if ns.IsNumber(x) and ns.IsNumber(ux) then
+module.db.x, module.db.y, module.db.moved = floor(x - ux + 0.5), floor(y - uy + 0.5), true
+end
+end
+local function standingName(standing)
+return _G["FACTION_STANDING_LABEL" .. tostring(standing)] or tostring(standing or "?")
+end
+local function newFactionRow(parent)
+local row = CreateFrame("Frame", nil, parent)
+row:SetSize(WIDTH - 24, ROW)
+row.icon = row:CreateTexture(nil, "ARTWORK")
+row.icon:SetSize(32, 32)
+row.icon:SetPoint("TOPLEFT", 0, -2)
+row.name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 6, 0)
+row.gain = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+row.gain:SetPoint("TOPRIGHT", 0, -2)
+row.bar = CreateFrame("StatusBar", nil, row)
+row.bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+row.bar:SetStatusBarColor(0, 0.6, 0.1)
+row.bar:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -3)
+row.bar:SetPoint("RIGHT", row, "RIGHT", 0, 0)
+row.bar:SetHeight(12)
+row.bar.back = row.bar:CreateTexture(nil, "BACKGROUND")
+row.bar.back:SetAllPoints()
+row.bar.back:SetColorTexture(0, 0, 0, 0.5)
+row.bar.text = row.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+row.bar.text:SetPoint("CENTER")
+row.note = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+row.note:SetPoint("TOPLEFT", row.bar, "BOTTOMLEFT", 0, -2)
+row.note:SetPoint("RIGHT", row, "RIGHT", 0, 0)
+row.note:SetJustifyH("LEFT")
+return row
+end
+local function makeWindow()
+local f = CreateFrame("Frame", "MyForeverSuiteBattlegroundRep", UIParent)
+f:SetSize(WIDTH, 200)
+f:SetFrameStrata("HIGH")
+f:SetClampedToScreen(true)
+f:SetMovable(true)
+f:EnableMouse(true)
+f:RegisterForDrag("LeftButton")
+f:SetScript("OnDragStart", f.StartMoving)
+f:SetScript("OnDragStop", function(self)
+self:StopMovingOrSizing()
+savePosition()
+end)
+f.box = ns.Frames.StyledBox(f)
+f.box:SetAllPoints()
+ns.Frames.StyleBox(f.box, true, 92)
+f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+f.title:SetPoint("TOPLEFT", 12, -10)
+f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+f.close:SetPoint("TOPRIGHT", 2, 2)
+f.summary = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+f.summary:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
+f.summary:SetPoint("RIGHT", -12, 0)
+f.summary:SetJustifyH("LEFT")
+f.recentTitle = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+f.recentTitle:SetText(L.BATTLEGROUNDREP_RECENT)
+f.marks = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+f.marks:SetJustifyH("LEFT")
+f:Hide()
+table.insert(_G.UISpecialFrames, "MyForeverSuiteBattlegroundRep")
+rows, recentRows = {}, {}
+return f
+end
+local function resultText(result)
+if result == "win" then
+return "|cff40ff40" .. L.BATTLEGROUNDREP_WIN .. "|r"
+elseif result == "loss" then
+return "|cffff4040" .. L.BATTLEGROUNDREP_LOSS .. "|r"
+elseif result == "draw" then
+return L.BATTLEGROUNDREP_DRAW
+elseif result == "playing" then
+return "|cffffd200" .. L.BATTLEGROUNDREP_PLAYING .. "|r"
+end
+return ""
+end
+local function itemIcon(item)
+local C = _G.C_Item
+local icon = C and C.GetItemIconByID and C.GetItemIconByID(item)
+return icon or "Interface\\Icons\\INV_BannerPVP_0" .. (side() == "Horde" and "1" or "2")
+end
+local function signed(n)
+return (n > 0 and "+" or "") .. number(n)
+end
+-- Shows a match (or, with none, just your standings).
+local function show(match)
+window = window or makeWindow()
+local history = module.db.history
+local today = module.Today(history)
+if match then
+window.title:SetText(format("%s  %s", match.zone or "", resultText(match.result)))
+window.summary:SetText(format(L.BATTLEGROUNDREP_SUMMARY, clock(match.seconds or 0),
+signed(total(match.gains)), today.matches, signed(total(today.gains))))
+else
+window.title:SetText(L.BATTLEGROUNDREP_TITLE)
+window.summary:SetText(format(L.BATTLEGROUNDREP_TODAY, today.matches, signed(total(today.gains))))
+end
+local y = -48
+local shown = 0
+for _, id in ipairs(tracked()) do
+local now = info(id)
+local gain = match and match.gains and match.gains[id]
+if now and (gain or not match or MARK_OF[id]) then
+shown = shown + 1
+local row = rows[shown] or newFactionRow(window)
+rows[shown] = row
+row:ClearAllPoints()
+row:SetPoint("TOPLEFT", 12, y)
+row.icon:SetTexture(itemIcon(MARK_OF[id] or MARKS[1]))
+row.name:SetText(format("%s  |cffffffff%s|r", now.name, standingName(now.standing)))
+row.gain:SetText(gain and signed(gain) or "")
+local from, to = now.from or 0, now.to or (now.value + 1)
+row.bar:SetMinMaxValues(0, max(1, to - from))
+row.bar:SetValue(max(0, now.value - from))
+row.bar.text:SetText(format("%s / %s", number(now.value - from), number(to - from)))
+local left, matches, hours = module.Outlook(id, now.value, now.to, history, today)
+local parts = {}
+if today.gains[id] then
+parts[#parts + 1] = format(L.BATTLEGROUNDREP_TODAY_GAIN, signed(today.gains[id]))
+end
+if left then
+parts[#parts + 1] = format(L.BATTLEGROUNDREP_LEFT, number(left))
+if matches then
+parts[#parts + 1] = format(L.BATTLEGROUNDREP_MATCHES, matches)
+end
+if hours then
+parts[#parts + 1] = format(L.BATTLEGROUNDREP_HOURS, hours)
+end
+end
+row.note:SetText(table.concat(parts, "  ·  "))
+row:Show()
+y = y - ROW - 4
+end
+end
+for i = shown + 1, #rows do
+rows[i]:Hide()
+end
+-- Marks of Honor.
+local counts = {}
+local GetItemCount = _G.C_Item and _G.C_Item.GetItemCount or api("GetItemCount")
+for _, item in ipairs(MARKS) do
+local count = GetItemCount and GetItemCount(item, true) or 0
+counts[#counts + 1] = format("|T%s:14|t %d", itemIcon(item), ns.IsNumber(count) and count or 0)
+end
+window.marks:ClearAllPoints()
+window.marks:SetPoint("TOPLEFT", 12, y - 2)
+window.marks:SetText(L.BATTLEGROUNDREP_MARKS .. "  " .. table.concat(counts, "   "))
+y = y - 22
+-- Recent matches.
+window.recentTitle:ClearAllPoints()
+window.recentTitle:SetPoint("TOPLEFT", 12, y)
+y = y - 16
+local recent = 0
+for i = #history, max(1, #history - 7), -1 do
+local m = history[i]
+recent = recent + 1
+local line = recentRows[recent] or window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+recentRows[recent] = line
+line:ClearAllPoints()
+line:SetPoint("TOPLEFT", 16, y)
+line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), m.zone or "?",
+resultText(m.result), clock(m.seconds or 0), signed(total(m.gains))))
+line:Show()
+y = y - 14
+end
+for i = recent + 1, #recentRows do
+recentRows[i]:Hide()
+end
+window.recentTitle:SetShown(recent > 0)
+window:SetHeight(-y + 12)
+window:ClearAllPoints()
+window:SetPoint("CENTER", UIParent, "CENTER", module.db.x or 0, module.db.y or 120)
+window:Show()
+end
+module.show = show
+
+-- Matches.
+local match
+local function inBattleground()
+local inside, kind = IsInInstance()
+return ns.IsTrue(inside) and kind == "pvp"
+end
+local function winner()
+local GetBattlefieldWinner = api("GetBattlefieldWinner")
+if not GetBattlefieldWinner then
+return nil
+end
+local ok, side = pcall(GetBattlefieldWinner)
+if not ok or side == nil then
+return nil
+end
+if side == 255 then
+return "draw"
+end
+local mine = UnitFactionGroup("player") == "Horde" and 0 or 1
+return side == mine and "win" or "loss"
+end
+local function say(record)
+if not module.db.chat then
+return
+end
+local parts = {}
+for id, amount in pairs(record.gains) do
+local now = info(id)
+if now then
+parts[#parts + 1] = format("%s %s (%s)", signed(amount), now.name, standingName(now.standing))
+end
+end
+module:Print(format(L.BATTLEGROUNDREP_CHAT_LINE, record.zone or "?", resultText(record.result),
+#parts > 0 and table.concat(parts, ", ") or L.BATTLEGROUNDREP_NO_REP))
+end
+-- Saves the match (once: a later call brings the same entry up to date) and shows it.
+local function finish(leaving)
+if not match then
+return
+end
+local history = module.db.history
+local record = match.record
+if not record then
+record = { zone = match.zone, start = match.start }
+match.record = record
+tinsert(history, record)
+while #history > module.db.keep do
+tremove(history, 1)
+end
+end
+record.result = match.result or winner() or record.result
+record.seconds = (match.finish or time()) - (match.start or time())
+record.gains = module.Gains(match.before, snapshot(tracked()))
+local sum = total(record.gains)
+local changed = not match.shown or sum ~= match.total
+match.total = sum
+if leaving and not changed then
+return
+end
+if not match.shown then
+say(record)
+end
+if module.db.window then
+show(record)
+end
+match.shown = true
+end
+module.finish = finish
+local function ended()
+if not match or match.ended then
+return
+end
+match.ended = true
+match.result = winner()
+match.finish = time()
+-- The win bonus can come a moment after the match ends.
+C_Timer.After(4, function() finish(false) end)
+end
+local function onWorld()
+if inBattleground() then
+if not match then
+match = { zone = GetRealZoneText(), start = time(), before = snapshot(tracked()) }
+end
+elseif match then
+finish(true)
+match = nil
+end
+end
+-- "Reputation with X increased by N.": a faction not tracked yet is learned, with where it
+-- stood before this gain.
+local GAIN
+local function gainPattern()
+if not GAIN then
+local text = _G.FACTION_STANDING_INCREASED
+if not ns.IsText(text) then
+text = "Reputation with %s increased by %d."
+end
+text = text:gsub("([%%%(%)%.%+%-%*%?%[%]%^%$])", "%%%1")
+GAIN = "^" .. text:gsub("%%%%s", "(.+)"):gsub("%%%%d", "(%%d+)") .. "$"
+end
+return GAIN
+end
+module.gainPattern = gainPattern
+local function onFactionChange(_, message)
+if not (match and ns.IsText(message)) then
+return
+end
+local name, amount = message:match(gainPattern())
+amount = tonumber(amount)
+if name and amount then
+local id = findByName(name)
+if id and match.before[id] == nil then
+local now = info(id)
+if now then
+match.before[id] = now.value - amount
+module.db.learned[id] = true
+end
+end
+end
+if match.shown and window and window:IsShown() then
+finish(false)
+end
+end
+function module.Toggle()
+if not module.enabled then
+return
+end
+if window and window:IsShown() then
+window:Hide()
+return
+end
+if match then
+local gains = module.Gains(match.before, snapshot(tracked()))
+show({ zone = match.zone, result = "playing", seconds = time() - match.start, gains = gains })
+else
+show(module.db.history[#module.db.history])
+end
+end
+local function slash(text)
+if ns.IsText(text) and text:lower():match("^%s*reset") then
+wipe(module.db.history)
+module:Print(L.BATTLEGROUNDREP_CLEARED)
+return
+end
+module.Toggle()
+end
+
+module.actions = {
+{ name = L.BATTLEGROUNDREP_OPEN, button = L.BATTLEGROUNDREP_OPEN_BUTTON, description = L.BATTLEGROUNDREP_OPEN_DESC,
+fn = function() module.Toggle() end },
+ns.Slash.MacroAction(L.BATTLEGROUNDREP_MACRO_WHAT, "BG Rep - MFS", "INV_BannerPVP_02", "/bgrep"),
+{ name = L.BATTLEGROUNDREP_RESET, button = L.BATTLEGROUNDREP_RESET_BUTTON, description = L.BATTLEGROUNDREP_RESET_DESC,
+confirm = L.BATTLEGROUNDREP_RESET_CONFIRM, fn = function() slash("reset") end },
+}
+function module:OnEnable()
+self:On("PLAYER_ENTERING_WORLD", onWorld)
+if ns.HasEvent("PVP_MATCH_COMPLETE") then
+self:On("PVP_MATCH_COMPLETE", ended)
+end
+self:On("UPDATE_BATTLEFIELD_STATUS", function()
+if match and winner() then
+ended()
+end
+end)
+self:On("CHAT_MSG_COMBAT_FACTION_CHANGE", onFactionChange)
+ns.Slash.Add("MFSBGREP", "/bgrep", slash, L.BATTLEGROUNDREP_SLASH_HELP)
+onWorld()
+end
+function module:OnDisable()
+ns.Slash.Remove("MFSBGREP", "/bgrep")
+if window then
+window:Hide()
+end
+end

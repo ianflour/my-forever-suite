@@ -1,0 +1,30 @@
+local _, ns = ...
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.HIDECLUTTER_SECTION_SCREEN = "Screen"
+L.HIDECLUTTER_SECTION_FRAMES = "Frames and Bars"
+L.HIDECLUTTER_ERRORS = "Error Messages"
+L.HIDECLUTTER_ERRORS_DESC = "Hide the red error text in the middle of the screen, such as \"Not enough "
+.. "rage\" or \"Out of range\". Yellow messages, such as quest progress, still show."
+L.HIDECLUTTER_BOSS_BANNER = "Boss Banner"
+L.HIDECLUTTER_BOSS_BANNER_DESC = "Hide the banner that shows when you defeat a boss and what it dropped."
+L.HIDECLUTTER_EVENT_TOASTS = "Event Toasts"
+L.HIDECLUTTER_EVENT_TOASTS_DESC = "Hide the large toasts in the middle of the screen, such as level-up and "
+.. "new-zone notices."
+L.HIDECLUTTER_ALERTS = "Alerts"
+L.HIDECLUTTER_ALERTS_DESC = "Hide the pop-ups at the bottom of the screen for achievements, loot, and "
+.. "new mounts or pets."
+L.HIDECLUTTER_TALKING_HEAD = "Talking Heads"
+L.HIDECLUTTER_TALKING_HEAD_DESC = "Close the talking head window as soon as it opens. Its voice line stops too."
+L.HIDECLUTTER_HIT_INDICATORS = "Portrait Damage Numbers"
+L.HIDECLUTTER_HIT_INDICATORS_DESC = "Hide the damage and healing numbers on your and your pet's portrait."
+L.HIDECLUTTER_REST = "Resting Animation"
+L.HIDECLUTTER_REST_DESC = "Hide the sleeping animation on your portrait while you're resting."
+L.HIDECLUTTER_MACRO_TEXT = "Macro Names"
+L.HIDECLUTTER_MACRO_TEXT_DESC = "Hide the names of macros on the action bars."
+L.HIDECLUTTER_KEYBIND_TEXT = "Key Bindings"
+L.HIDECLUTTER_KEYBIND_TEXT_DESC = "Hide the bound keys on the action bars."
+L.HIDECLUTTER_BAG_CLEANUP = "Bag Clean Up Button"
+L.HIDECLUTTER_BAG_CLEANUP_DESC = "Hide the broom button on the bags, so you can't sort them by accident."

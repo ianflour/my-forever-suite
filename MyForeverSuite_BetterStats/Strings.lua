@@ -1,0 +1,43 @@
+local _, ns = ...
+-- English texts only this module uses, moved out of the core by split_strings.py
+-- (tools/ in the repository), so they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.BETTERSTATS_EQUIPMENT = "Equipment"
+L.BETTERSTATS_REGEN = "Regeneration"
+L.BETTERSTATS_MITIGATION = "Mitigation"
+L.BETTERSTATS_BONUS = "Bonus Stats"
+L.BETTERSTATS_SECTION_LOOK = "Look"
+L.BETTERSTATS_SECTION_SECTIONS = "Sections"
+L.BETTERSTATS_SHOW_DESC = "Show this section in the list."
+L.BETTERSTATS_ROWSIZE = "Row Size"
+L.BETTERSTATS_ROWSIZE_DESC = "How tall each row is: Blizzard's, or smaller to fit more."
+L.BETTERSTATS_NORMAL = "Normal"
+L.BETTERSTATS_MEDIUM = "Medium"
+L.BETTERSTATS_COMPACT = "Compact"
+L.BETTERSTATS_SMALL = "Small"
+L.BETTERSTATS_TEXTSIZE = "Text Size"
+L.BETTERSTATS_TEXTSIZE_DESC = "The rows' and headers' text: Blizzard's, or smaller."
+L.BETTERSTATS_STRIPES = "Row Stripes"
+L.BETTERSTATS_STRIPES_DESC = "Which rows have a background stripe."
+L.BETTERSTATS_STRIPES_ALTERNATE = "Every Other Row"
+L.BETTERSTATS_STRIPES_ALL = "Every Row"
+L.BETTERSTATS_MARKER = "Fold Marker"
+L.BETTERSTATS_MARKER_DESC = "The mark on each header that says whether it's folded. Headers fold on a click either way."
+L.BETTERSTATS_MARKER_PLUS = "Plus and Minus"
+L.BETTERSTATS_MARKER_ARROW = "Arrow"
+L.BETTERSTATS_DECIMALS = "Decimals"
+L.BETTERSTATS_DECIMALS_DESC = "Decimals in the added percentages. Blizzard's own rows keep theirs."
+L.BETTERSTATS_CAPCOLOR = "Highlight the Hit Cap"
+L.BETTERSTATS_CAPCOLOR_DESC = "Show hit in green once it's enough never to miss a raid boss."
+L.BETTERSTATS_MARKADDED = "Mark Added Rows"
+L.BETTERSTATS_MARKADDED_DESC = "Show the names of the rows this adds in light blue."
+L.BETTERSTATS_FOLDEDCOUNT = "Count Folded Rows"
+L.BETTERSTATS_FOLDEDCOUNT_DESC = "A folded header says how many rows it hides."
+L.BETTERSTATS_COMBATNOTE = "Combat Note"
+L.BETTERSTATS_COMBATNOTE_DESC = "While the game hides stats from addons (in combat), say so under Blizzard's own list."
+L.BETTERSTATS_UNFOLD_NAME = "Folded Sections"
+L.BETTERSTATS_UNFOLD = "Unfold All"
+L.BETTERSTATS_UNFOLD_DESC = "Open every folded section again."

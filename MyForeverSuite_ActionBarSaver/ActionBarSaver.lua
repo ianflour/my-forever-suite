@@ -1,0 +1,293 @@
+local _, ns = ...
+-- Action Bar Saver: keeps one action bar layout per spec. Whatever you put on your bars is saved
+-- for the spec you're in; when you change spec, that spec's layout goes back on the bars (after
+-- combat, and only the slots that differ). Spells, items, macros (by name), mounts, pets and
+-- equipment sets. Anything you no longer have is left out and named in chat.
+local _G, pairs, type, format, tostring, wipe = _G, pairs, type, string.format, tostring, wipe
+local L = ns.L
+local module = ns.NewModule("ActionBarSaver", L.ACTIONBARSAVER_DESC, {
+enabled = false,
+autoRestore = true,
+clearEmpty = true,
+announce = true,
+layouts = {},
+spec = nil,
+})
+module.title = L.ACTIONBARSAVER_TITLE
+module.category = "interface"
+module.added = "1.12.0"
+module.perCharacter = { layouts = true, spec = true }
+module.options = {
+{ key = "autoRestore", name = L.ACTIONBARSAVER_AUTO, description = L.ACTIONBARSAVER_AUTO_DESC },
+{ key = "clearEmpty", name = L.ACTIONBARSAVER_CLEAR, description = L.ACTIONBARSAVER_CLEAR_DESC },
+{ key = "announce", name = L.ACTIONBARSAVER_ANNOUNCE, description = L.ACTIONBARSAVER_ANNOUNCE_DESC },
+}
+module.internal = {}
+local internal = module.internal
+local SLOTS = 120 -- the main bar with its pages, the side and bottom bars, and the stance bars
+internal.SLOTS = SLOTS
+
+function internal.ActiveSpec()
+local get = _G.GetActiveTalentGroup or (_G.C_SpecializationInfo and _G.C_SpecializationInfo.GetActiveSpecGroup)
+local spec = get and get()
+return ns.IsNumber(spec) and spec or 1
+end
+
+-- What one slot holds, as something that can be put back later: { kind, id, name }.
+function internal.Describe(slot)
+if not _G.HasAction(slot) then
+return nil
+end
+local kind, id, subType = _G.GetActionInfo(slot)
+if kind == "spell" and ns.IsNumber(id) then
+local name = _G.GetSpellInfo and _G.GetSpellInfo(id)
+return { "spell", id, ns.IsText(name) and name or nil }
+elseif kind == "item" and ns.IsNumber(id) then
+return { "item", id }
+elseif kind == "macro" and id then
+local name, _, body = _G.GetMacroInfo(id)
+if ns.IsText(name) then
+return { "macro", id, name, body }
+end
+elseif (kind == "summonmount" or kind == "companion" or kind == "summonpet") and id then
+return { kind, id, subType }
+elseif kind == "equipmentset" and id then
+return { "equipmentset", id }
+end
+return nil
+end
+local function same(a, b)
+if a == nil or b == nil then
+return a == b
+end
+if a[1] ~= b[1] then
+return false
+end
+if a[1] == "macro" then
+return a[3] == b[3]
+elseif a[1] == "spell" and a[3] and a[3] == b[3] then
+return true -- another rank of the same spell: leave it
+end
+return a[2] == b[2]
+end
+internal.Same = same
+
+function internal.Snapshot()
+local layout = {}
+for slot = 1, SLOTS do
+layout[slot] = internal.Describe(slot)
+end
+return layout
+end
+function internal.Save(spec)
+spec = spec or internal.ActiveSpec()
+module.db.layouts[spec] = internal.Snapshot()
+module.db.spec = spec
+end
+function internal.Count(layout)
+local n = 0
+for _ in pairs(layout or {}) do
+n = n + 1
+end
+return n
+end
+
+-- Put one saved entry on the cursor. Returns true when the cursor holds it.
+local function pickup(entry)
+local kind, id = entry[1], entry[2]
+if kind == "spell" then
+_G.PickupSpell(id)
+if not _G.GetCursorInfo() and entry[3] then
+_G.PickupSpell(entry[3]) -- another rank of the same spell
+end
+elseif kind == "item" then
+local fn = (_G.C_Item and _G.C_Item.PickupItem) or _G.PickupItem
+fn(id)
+elseif kind == "macro" then
+local index = _G.GetMacroIndexByName(entry[3])
+if ns.IsNumber(index) and index > 0 then
+_G.PickupMacro(index)
+end
+elseif kind == "summonmount" then
+local journal = _G.C_MountJournal
+if journal and journal.GetMountInfoByID then
+local _, spellID = journal.GetMountInfoByID(id)
+if ns.IsNumber(spellID) then
+_G.PickupSpell(spellID)
+end
+end
+elseif kind == "companion" then
+if _G.PickupCompanion and entry[3] then
+_G.PickupCompanion(entry[3], id)
+end
+elseif kind == "summonpet" then
+if _G.C_PetJournal and _G.C_PetJournal.PickupPet then
+_G.C_PetJournal.PickupPet(id)
+end
+elseif kind == "equipmentset" then
+local sets = _G.C_EquipmentSet
+if sets then
+local setID = type(id) == "number" and id or (sets.GetEquipmentSetID and sets.GetEquipmentSetID(id))
+if setID then
+sets.PickupEquipmentSet(setID)
+end
+end
+end
+return _G.GetCursorInfo() ~= nil
+end
+local function label(entry)
+if entry[1] == "macro" then
+return entry[3]
+elseif entry[1] == "spell" then
+return entry[3] or ("spell " .. tostring(entry[2]))
+elseif entry[1] == "item" then
+local name = _G.C_Item and _G.C_Item.GetItemNameByID and _G.C_Item.GetItemNameByID(entry[2])
+return ns.IsText(name) and name or ("item " .. tostring(entry[2]))
+end
+return entry[1] .. " " .. tostring(entry[2])
+end
+
+-- Put a layout on the bars: only the slots that differ. Returns placed, cleared and the names of
+-- what couldn't be placed (spells you don't know in this spec, items you don't have).
+local restoring = false
+function internal.Restoring()
+return restoring
+end
+function internal.Restore(layout)
+local placed, cleared, missing = 0, 0, {}
+restoring = true
+for slot = 1, SLOTS do
+local want, have = layout[slot], internal.Describe(slot)
+if not same(want, have) then
+if want then
+if pickup(want) then
+_G.PlaceAction(slot)
+placed = placed + 1
+else
+missing[#missing + 1] = label(want)
+end
+_G.ClearCursor()
+elseif module.db.clearEmpty then
+_G.PickupAction(slot)
+_G.ClearCursor()
+cleared = cleared + 1
+end
+end
+end
+_G.C_Timer.After(1, function()
+restoring = false
+end)
+return placed, cleared, missing
+end
+
+-- Changing spec: put the new spec's layout back (or save the bars as it if it has none yet).
+local tries = 0
+function internal.Apply(spec, force)
+spec = spec or internal.ActiveSpec()
+local layout = module.db.layouts[spec]
+if not layout then
+internal.Save(spec)
+return
+end
+if not force and not module.db.autoRestore then
+module.db.spec = spec
+return
+end
+if _G.GetCursorInfo() then -- you're holding something: wait until you drop it
+tries = tries + 1
+if tries <= 20 then
+_G.C_Timer.After(1, function() internal.Apply(spec, force) end)
+end
+return
+end
+tries = 0
+ns.AfterCombat(function()
+if internal.ActiveSpec() ~= spec then
+return -- changed again meanwhile
+end
+local placed, cleared, missing = internal.Restore(layout)
+module.db.spec = spec
+if module.db.announce and (placed > 0 or cleared > 0 or #missing > 0 or force) then
+ns.Print(format(L.ACTIONBARSAVER_RESTORED, spec, placed + cleared))
+if #missing > 0 then
+ns.Print(format(L.ACTIONBARSAVER_MISSING, table.concat(missing, ", ")))
+end
+end
+end)
+end
+
+-- Saves follow your changes, a moment after the last one, and only while the spec the bars were
+-- saved for is still active (so the game's own changes during a spec change aren't saved).
+local pending = false
+function internal.Changed()
+if pending or restoring then
+return
+end
+pending = true
+_G.C_Timer.After(0.5, function()
+pending = false
+if restoring or not module.enabled then
+return
+end
+local spec = internal.ActiveSpec()
+if module.db.spec == spec then
+internal.Save(spec)
+end
+end)
+end
+function internal.OnSpec()
+local spec = internal.ActiveSpec()
+if module.db.spec ~= spec then
+_G.C_Timer.After(0.5, function() internal.Apply(spec) end)
+end
+end
+
+function internal.Status()
+local lines, active = {}, internal.ActiveSpec()
+for spec = 1, 2 do
+local layout = module.db.layouts[spec]
+lines[#lines + 1] = format(L.ACTIONBARSAVER_STATUS, spec, layout and internal.Count(layout) or 0,
+spec == active and L.ACTIONBARSAVER_ACTIVE or "")
+end
+return lines
+end
+local function slash(arg)
+arg = (arg or ""):lower():match("^%s*(%S*)")
+if arg == "save" then
+internal.Save()
+ns.Print(format(L.ACTIONBARSAVER_SAVED, internal.ActiveSpec()))
+elseif arg == "restore" then
+internal.Apply(nil, true)
+else
+for _, line in ipairs(internal.Status()) do
+ns.Print(line)
+end
+end
+end
+module.actions = {
+{ name = L.ACTIONBARSAVER_SAVE, button = L.ACTIONBARSAVER_SAVE_BUTTON, description = L.ACTIONBARSAVER_SAVE_DESC,
+fn = function() slash("save") end },
+{ name = L.ACTIONBARSAVER_RESTORE, button = L.ACTIONBARSAVER_RESTORE_BUTTON, description = L.ACTIONBARSAVER_RESTORE_DESC,
+fn = function() slash("restore") end },
+}
+
+function module:OnEnable()
+self:On("ACTIONBAR_SLOT_CHANGED", internal.Changed)
+for _, event in ipairs({ "ACTIVE_TALENT_GROUP_CHANGED", "ACTIVE_COMBAT_CONFIG_CHANGED", "PLAYER_TALENT_UPDATE" }) do
+if ns.HasEvent(event) then
+self:On(event, internal.OnSpec)
+end
+end
+self:On("PLAYER_ENTERING_WORLD", function()
+local spec = internal.ActiveSpec()
+if not module.db.layouts[spec] then
+_G.C_Timer.After(2, function() internal.Save(spec) end)
+elseif module.db.spec ~= spec then
+_G.C_Timer.After(2, function() internal.Apply(spec) end)
+end
+end)
+ns.Slash.Add("MFSBARSAVER", "/barsaver", slash, L.ACTIONBARSAVER_SLASH_HELP)
+end
+function module:OnDisable()
+ns.Slash.Remove("MFSBARSAVER", "/barsaver")
+end

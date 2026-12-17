@@ -1,0 +1,451 @@
+local _, ns = ...
+local ipairs, floor, format, min = ipairs, math.floor, string.format, math.min
+local CreateFrame, GetTime, UnitLevel = CreateFrame, GetTime, UnitLevel
+local UnitXP, UnitXPMax, GetXPExhaustion = UnitXP, UnitXPMax, GetXPExhaustion
+local C_QuestLog = C_QuestLog
+local L = ns.L
+local readable = ns.IsReadable
+local module = ns.NewModule("XPBarText", L.XPBARTEXT_DESC, {
+enabled = false,
+always = true,
+percent = true,
+rested = true,
+quests = "complete",
+questColor = true,
+rate = false,
+questBar = true,
+tooltip = true,
+solid = false,
+showMax = true,
+short = false,
+textSize = 100,
+hide = "off",
+twink = true,
+twinkColor = true,
+})
+module.title = L.XPBARTEXT_TITLE
+module.category = "character"
+module.presets = { developer = { options = { rate = true, solid = true } } }
+module.added = "0.8.0"
+module.options = {
+{
+key = "always", name = L.XPBARTEXT_ALWAYS, description = L.XPBARTEXT_ALWAYS_DESC,
+section = L.XPBARTEXT_SECTION_TEXT,
+},
+{
+key = "percent", name = L.XPBARTEXT_PERCENT, description = L.XPBARTEXT_PERCENT_DESC,
+section = L.XPBARTEXT_SECTION_TEXT,
+},
+{
+key = "rested", name = L.XPBARTEXT_RESTED, description = L.XPBARTEXT_RESTED_DESC,
+section = L.XPBARTEXT_SECTION_TEXT,
+},
+{
+key = "quests", name = L.XPBARTEXT_QUESTS, description = L.XPBARTEXT_QUESTS_DESC,
+choices = {
+{ "complete", L.XPBARTEXT_QUESTS_COMPLETE },
+{ "all", L.XPBARTEXT_QUESTS_ALL },
+{ "off", L.XPBARTEXT_QUESTS_OFF },
+},
+section = L.XPBARTEXT_SECTION_TEXT,
+},
+{
+key = "questColor", name = L.XPBARTEXT_QUEST_COLOR, description = L.XPBARTEXT_QUEST_COLOR_DESC,
+added = "0.9.0", section = L.XPBARTEXT_SECTION_TEXT, requires = "quests",
+},
+{
+key = "rate", name = L.XPBARTEXT_RATE, description = L.XPBARTEXT_RATE_DESC,
+added = "1.1.0", section = L.XPBARTEXT_SECTION_TEXT,
+},
+{
+key = "questBar", name = L.XPBARTEXT_QUEST_BAR, description = L.XPBARTEXT_QUEST_BAR_DESC,
+added = "0.9.0", section = L.XPBARTEXT_SECTION_BAR,
+},
+{
+key = "tooltip", name = L.XPBARTEXT_TOOLTIP, description = L.XPBARTEXT_TOOLTIP_DESC,
+added = "0.9.0", section = L.XPBARTEXT_SECTION_BAR,
+},
+{
+key = "showMax", name = L.STATUSBARS_SHOW_MAX, description = L.STATUSBARS_SHOW_MAX_DESC,
+section = L.XPBARTEXT_SECTION_TEXT,
+},
+ns.StatusBars.ShortOption({ section = L.XPBARTEXT_SECTION_TEXT }),
+ns.StatusBars.SizeOption({ section = L.XPBARTEXT_SECTION_TEXT }),
+ns.StatusBars.SolidOption({ section = L.XPBARTEXT_SECTION_BAR, added = "1.8.0" }),
+ns.StatusBars.HideOption({ section = L.XPBARTEXT_SECTION_BAR }),
+{
+key = "twink", name = L.XPBARTEXT_TWINK, description = L.XPBARTEXT_TWINK_DESC,
+section = L.XPBARTEXT_SECTION_TWINK,
+},
+{
+key = "twinkColor", name = L.XPBARTEXT_TWINK_COLOR, description = L.XPBARTEXT_TWINK_COLOR_DESC,
+section = L.XPBARTEXT_SECTION_TWINK, requires = "twink",
+},
+}
+ns.StatusBars.Solid(module, "Experience")
+ns.StatusBars.Hider(module, "Experience")
+local function number(n)
+return ns.StatusBars.Number(module.db, n)
+end
+-- ForeverTwink's cap state when that addon is loaded and its XP guard is on.
+local function twinkState()
+local ft = _G.ForeverTwink
+if not (module.db.twink and type(ft) == "table" and ft.char and ft.char.guard
+and type(ft.XPState) == "function") then
+return nil
+end
+local ok, s = pcall(ft.XPState)
+if ok and type(s) == "table" and ns.IsNumber(s.cap) then
+return s
+end
+end
+local TWINK_WARN = { 1, 0.55, 0.1 }
+local TWINK_DANGER = { 1, 0.15, 0.15 }
+local function twinkColor(s)
+if not (s and s.state == "CAP") then
+return nil
+end
+if s.fill > 0.85 then
+return TWINK_DANGER
+elseif s.fill > 0.5 then
+return TWINK_WARN
+end
+end
+local ADDON = "Blizzard_StatusTrackingBar"
+local QUEST_FILL = "UI-HUD-ExperienceBar-Fill-Reputation-Faction-Green"
+local RESTED_COLOR = { 0.25, 0.6, 1 }
+local READY_COLOR = { 0.25, 0.85, 0.25 }
+local bars, texts = {}, {}
+local fills = setmetatable({}, { __mode = "k" })
+local questXP = 0
+local readyXP = 0
+local allXP = 0
+local function readXP()
+local current, max = UnitXP("player"), UnitXPMax("player")
+if readable(current) and readable(max) and type(current) == "number"
+and type(max) == "number" and max > 0 then
+return current, max
+end
+end
+local function readRested()
+local rested = GetXPExhaustion and GetXPExhaustion()
+if ns.IsNumber(rested) and rested > 0 then
+return rested
+end
+end
+local function amount(n, max)
+if module.db.percent and max > 0 then
+return format(L.XPBARTEXT_AMOUNT, number(n), floor(n / max * 100))
+end
+return number(n)
+end
+local function countQuestXP()
+questXP, readyXP, allXP = 0, 0, 0
+local which = module.db.quests
+if not (GetQuestLogRewardXP and C_QuestLog and C_QuestLog.GetNumQuestLogEntries
+and C_QuestLog.GetInfo) then
+return
+end
+local isComplete = C_QuestLog.ReadyForTurnIn or C_QuestLog.IsComplete
+local idFor = C_QuestLog.GetQuestIDForLogIndex
+for index = 1, (C_QuestLog.GetNumQuestLogEntries()) do
+local id
+if idFor then
+id = idFor(index)
+else
+local info = C_QuestLog.GetInfo(index)
+id = info and not info.isHeader and info.questID
+end
+if ns.IsNumber(id) and id > 0 then
+local xp = GetQuestLogRewardXP(id)
+if ns.IsNumber(xp) then
+allXP = allXP + xp
+if isComplete and isComplete(id) then
+readyXP = readyXP + xp
+end
+end
+end
+end
+questXP = (which == "all" and allXP) or (which == "complete" and readyXP) or 0
+end
+local session = {}
+local function trackXP()
+local xp, max, level = UnitXP("player"), UnitXPMax("player"), UnitLevel("player")
+if not (readable(xp) and readable(max) and readable(level) and type(xp) == "number"
+and type(max) == "number" and type(level) == "number") then
+return
+end
+if not session.xp then
+session.start, session.gained = GetTime(), 0
+elseif level > session.level then
+session.gained = session.gained + (session.max - session.xp) + xp
+elseif xp > session.xp then
+session.gained = session.gained + (xp - session.xp)
+end
+session.xp, session.max, session.level = xp, max, level
+end
+local function xpPerHour()
+local elapsed = session.start and GetTime() - session.start or 0
+if elapsed < 60 or session.gained <= 0 then
+return nil
+end
+return session.gained / elapsed * 3600
+end
+local function addTooltip()
+if not module.db.tooltip then
+return
+end
+local tooltip = GetAppropriateTooltip and GetAppropriateTooltip() or GameTooltip
+local current, max = readXP()
+if not (tooltip:IsShown() and tooltip:GetOwner() == UIParent and current) then
+return
+end
+local function line(label, value, color)
+local r, g, b = 1, 1, 1
+if color then
+r, g, b = color[1], color[2], color[3]
+end
+tooltip:AddDoubleLine(label, value, 1, 1, 1, r, g, b)
+end
+GameTooltip_AddBlankLineToTooltip(tooltip)
+line(L.XPBARTEXT_TIP_LEFT, amount(max - current, max))
+local rested = readRested()
+if rested then
+line(L.XPBARTEXT_TIP_RESTED, amount(rested, max), RESTED_COLOR)
+end
+if readyXP > 0 then
+line(L.XPBARTEXT_TIP_READY, amount(readyXP, max), READY_COLOR)
+end
+if allXP > readyXP then
+line(L.XPBARTEXT_TIP_ALL, amount(allXP, max))
+end
+local rate = xpPerHour()
+if rate then
+line(L.XPBARTEXT_TIP_RATE, number(floor(rate)))
+line(L.XPBARTEXT_TIP_TIME, ns.Text.Clock((max - current) / rate * 3600))
+end
+local twink = twinkState()
+if twink then
+line(L.XPBARTEXT_TIP_TWINK_CAP, tostring(twink.cap))
+if twink.state == "CAP" then
+line(L.XPBARTEXT_TIP_TWINK_BUFFER, number(twink.remaining), twinkColor(twink))
+if readyXP > 0 then
+line(L.XPBARTEXT_TIP_TWINK_QUESTS, number(readyXP),
+readyXP >= twink.remaining and TWINK_DANGER or TWINK_WARN)
+end
+elseif twink.state == "OVER" then
+line(L.XPBARTEXT_TIP_TWINK_CAP, format(L.XPBARTEXT_TWINK_OVER, twink.cap), TWINK_DANGER)
+end
+end
+tooltip:Show()
+end
+local function barText(current, max)
+if not current then
+return nil
+end
+local text = module.db.showMax and format(L.XPBARTEXT_XP, number(current), number(max))
+or format(L.XPBARTEXT_XP_NOMAX, number(current))
+if module.db.percent then
+text = format(L.XPBARTEXT_WITH_PERCENT, text, floor(current / max * 100))
+end
+local rested = module.db.rested and readRested()
+if rested then
+text = text .. "    " .. format(L.XPBARTEXT_RESTED_TEXT, amount(rested, max))
+end
+if module.db.quests ~= "off" and questXP > 0 then
+local quests = format(L.XPBARTEXT_QUESTS_TEXT, amount(questXP, max))
+if module.db.questColor and current + questXP >= max then
+quests = ns.Colors.Text(GREEN_FONT_COLOR, quests)
+end
+text = text .. "    " .. quests
+end
+local rate = module.db.rate and xpPerHour()
+if rate then
+text = text .. "    " .. format(L.XPBARTEXT_RATE_TEXT, number(floor(rate)),
+ns.Text.Clock((max - current) / rate * 3600))
+end
+local twink = twinkState()
+if twink then
+local part
+if twink.state == "CAP" then
+part = format(L.XPBARTEXT_TWINK_BUFFER, twink.cap, number(twink.remaining))
+local color = twinkColor(twink)
+if color then
+part = ns.Colors.Text(CreateColor(color[1], color[2], color[3]), part)
+end
+elseif twink.state == "OVER" then
+part = ns.Colors.Text(RED_FONT_COLOR, format(L.XPBARTEXT_TWINK_OVER, twink.cap))
+else
+part = format(L.XPBARTEXT_TWINK_CAP, twink.cap)
+end
+text = text .. "    " .. part
+end
+return text
+end
+local tinted = setmetatable({}, { __mode = "k" })
+local function tint(bar)
+local texture = bar.StatusBar and bar.StatusBar:GetStatusBarTexture()
+if not texture then
+return
+end
+local color = module.enabled and module.db.twinkColor and twinkColor(twinkState())
+if color then
+texture:SetDesaturated(true)
+texture:SetVertexColor(color[1], color[2], color[3])
+tinted[bar] = true
+elseif tinted[bar] then
+texture:SetDesaturated(false)
+texture:SetVertexColor(1, 1, 1)
+tinted[bar] = nil
+end
+end
+local function updateFill(bar, current, max)
+local fill = fills[bar]
+local xpFill = bar.StatusBar:GetStatusBarTexture()
+local separate = ns.modules.QuestXPBar
+if separate and separate.enabled then
+fill:Hide()
+return
+end
+if not (module.enabled and module.db.questBar and readyXP > 0 and xpFill and current
+and current < max and not (IsXPUserDisabled and IsXPUserDisabled())) then
+fill:Hide()
+return
+end
+local width = bar.StatusBar:GetWidth()
+local gain = min(readyXP, max - current)
+fill:ClearAllPoints()
+fill:SetPoint("TOPLEFT", xpFill, "TOPRIGHT")
+fill:SetPoint("BOTTOMLEFT", xpFill, "BOTTOMRIGHT")
+fill:SetWidth(gain / max * width)
+fill:SetTexCoord(current / max, (current + gain) / max, 0, 1)
+fill:Show()
+end
+local function update(bar)
+local ours = texts[bar]
+if not ours then
+return
+end
+local current, max = readXP()
+updateFill(bar, current, max)
+tint(bar)
+local text = module.enabled and barText(current, max)
+if not text then
+ours:Hide()
+bar.OverlayFrame:Show()
+return
+end
+bar.OverlayFrame:Hide()
+ns.StatusBars.Style(ours, module.db)
+ours:SetText(text)
+ours:SetShown(module.db.always or (bar.ShouldBarTextBeDisplayed
+and bar:ShouldBarTextBeDisplayed()) or false)
+end
+local function updateAll()
+for _, bar in ipairs(bars) do
+update(bar)
+end
+end
+local function refreshQuests()
+countQuestXP()
+updateAll()
+end
+local refreshSoon = ns.Frames.Coalesce(refreshQuests, nil, module)
+local rateTimer = ns.Frames.Timer(module)
+local function tickRate()
+if module.db.rate then
+updateAll()
+rateTimer:Start(60, tickRate)
+else
+rateTimer:Cancel()
+end
+end
+local function onResized(statusBar)
+update(statusBar:GetParent())
+end
+local function newFill(bar)
+local frame = CreateFrame("Frame", nil, bar)
+frame:SetAllPoints(bar.StatusBar)
+frame:SetFrameLevel(bar.StatusBar:GetFrameLevel() + 1)
+local fill = frame:CreateTexture(nil, "ARTWORK")
+if ns.Frames.HasAtlas(QUEST_FILL) then
+fill:SetAtlas(QUEST_FILL)
+else
+fill:SetColorTexture(0.1, 0.6, 0.1)
+end
+fill:SetVertexColor(0.55, 0.55, 0.55)
+fill:Hide()
+return fill
+end
+local function hasStatusBar(bar)
+return bar.StatusBar
+end
+local function addFill(bar)
+fills[bar] = newFill(bar)
+end
+local function setUp()
+if not module.enabled then
+return
+end
+local found, made = ns.StatusBars.Texts("Experience", hasStatusBar, addFill)
+if not found then
+return
+end
+bars, texts = found, made
+for _, bar in ipairs(bars) do
+module:Hook(bar, "UpdateCurrentText", update)
+module:Hook(bar, "UpdateTextVisibility", update)
+module:HookScript(bar.StatusBar, "OnSizeChanged", onResized)
+module:Hook(bar.ExhaustionTick, "ExhaustionToolTipText", addTooltip)
+end
+refreshQuests()
+ns.StatusBars.Refresh()
+end
+local twinkHooked
+local function hookTwink()
+local ft = _G.ForeverTwink
+if twinkHooked or not (type(ft) == "table" and type(ft.On) == "function") then
+return
+end
+twinkHooked = true
+ft.On("XP_CHANGED", function()
+if module.enabled then
+updateAll()
+end
+end)
+end
+function module:OnEnable()
+ns.AddOns.WhenLoaded(ADDON, setUp)
+hookTwink()
+session = {}
+trackXP()
+self:On("PLAYER_XP_UPDATE", function()
+trackXP()
+updateAll()
+end)
+self:On("UPDATE_EXHAUSTION", updateAll)
+self:On("PLAYER_LEVEL_UP", updateAll)
+self:On("PLAYER_ENTERING_WORLD", function()
+hookTwink()
+refreshQuests()
+end)
+self:On("QUEST_LOG_UPDATE", refreshSoon)
+tickRate()
+end
+function module:OnDisable()
+ns.AddOns.Cancel(ADDON, setUp)
+for _, bar in ipairs(bars) do
+texts[bar]:Hide()
+fills[bar]:Hide()
+tint(bar)
+bar.OverlayFrame:Show()
+end
+ns.StatusBars.Refresh()
+end
+function module:OnOptionChanged(key)
+if key == "rate" then
+tickRate()
+end
+ns.StatusBars.Refresh()
+refreshQuests()
+end
