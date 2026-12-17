@@ -971,7 +971,10 @@ local bg = f:CreateTexture(nil, "BACKGROUND")
 bg:SetAllPoints()
 bg:SetColorTexture(0, 0, 0, 0.8)
 end
-f:SetFrameStrata("DIALOG")
+-- The game windows' layer, not above them: a new roll brings it to the front (addRow), and
+-- clicking your bags or any other window brings that one forward, as with the game's windows.
+f:SetFrameStrata("MEDIUM")
+f:SetToplevel(true)
 f:SetClampedToScreen(true)
 f:SetScale(anchor:GetScale())
 f.more = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -994,6 +997,9 @@ end
 if not window then
 window = newWindow()
 window:SetScript("OnUpdate", onWindowUpdate)
+end
+if not info.preview then
+window:Raise()
 end
 local r = table.remove(pool) or newRow()
 r.rollID, r.link, r.itemName, r.preview = rollID, info.link, info.name, info.preview
@@ -1263,9 +1269,6 @@ removeRow(id)
 end
 end
 if not on then
-if window then
-window:SetFrameStrata("DIALOG")
-end
 return
 end
 for k = 1, module.db.preview do
@@ -1286,9 +1289,6 @@ end
 end
 fillLines(r)
 fillButtons(r)
-end
-if window then
-window:SetFrameStrata("MEDIUM")
 end
 layout()
 end

@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.14.1
+
+- **Loot Rolls:** the roll window sits on the game windows' layer instead of above all of them.
+  A new roll brings it to the front, and clicking your bags or another window brings that one
+  forward, so it no longer covers your bags.
+
 ## 1.14.0
 
 - **ElvUI and EllesmereUI:** modules step aside only for the parts of ElvUI or EllesmereUI that
