@@ -1,5 +1,23 @@
 # My Forever Suite
 
+## 1.14.0
+
+- **ElvUI and EllesmereUI:** modules step aside only for the parts of ElvUI or EllesmereUI that
+  are on, read from their own settings: action bars, unit frames, party frames, nameplates, chat,
+  minimap, tooltips, buffs, data bars, quest tracker, and EllesmereUI's Forever Essentials and
+  Quality of Life features (flight timer, map reveal, threat meter, loot rolls, /way and more).
+  Item marks, tooltips and quest help keep working alongside them.
+- **Bags:** ElvUI, EllesmereUI and AdiBags bags are supported like Baganator and Bagnon: item
+  levels, marks, tints and every other bag module find their slots.
+- **Disenchant Button:** with a bag addon it sits just above the bag window's corner, clear of
+  the addon's own buttons.
+- **Action bars:** Action Bar Glow, Spell Ranks, Auto Weapon Buff, Macros and Short Keybinds find
+  the buttons of ElvUI, EllesmereUI, Bartender4 and Dominos.
+- **Nameplates:** with ElvUI, EllesmereUI, Plater or another nameplate addon, Quest Nameplates'
+  icons go on that addon's plates.
+- **Quest Nameplates:** switches for NPC and enemy nameplates, with a notice when one is off:
+  quest givers only get their icon when the game shows NPC nameplates.
+- Shadowed Unit Frames, PitBull4 and Kaliel's Tracker are recognized too.
 ## 1.13.2
 
 - **Quest Tracker:** the game's quest tracker no longer gets blocked in combat. "At Login" now

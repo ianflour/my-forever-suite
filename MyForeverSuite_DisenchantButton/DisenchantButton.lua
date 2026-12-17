@@ -59,7 +59,8 @@ found = frame
 end
 end)
 if found then
-return "TOPRIGHT", found, "TOPRIGHT", -30, -4
+-- Above the window, not inside it: every bag addon keeps its own buttons in its header.
+return "BOTTOMRIGHT", found, "TOPRIGHT", 0, 4
 end
 end
 local function park()

@@ -3,7 +3,7 @@ local _, ns = ...
 -- your quests care about: a ? on who takes in a finished quest, a skull or a bag (with your
 -- progress, like 3/8) on what you still have to kill or loot, and a ! on who has a quest for you.
 local pairs, ipairs, type, min, wipe = pairs, ipairs, type, math.min, wipe
-local CreateFrame, C_QuestLog, UnitGUID = CreateFrame, C_QuestLog, UnitGUID
+local CreateFrame, C_QuestLog, UnitGUID, C_CVar = CreateFrame, C_QuestLog, UnitGUID, C_CVar
 local L = ns.L
 local QuestieDB = ns.QuestieDB
 local module = ns.NewModule("QuestPlates", L.QUESTPLATES_DESC, {
@@ -38,6 +38,31 @@ format = L.ICONMARK_PIXELS },
 for _, option in ipairs(module.options) do
 option.added = "1.12.0"
 end
+-- The icons sit on nameplates, so they need the game's NPC and enemy nameplates shown. Both are
+-- the game's own settings (Options > Nameplates), switched here too.
+local function cvarNamed(names)
+for _, name in ipairs(names) do
+if C_CVar and C_CVar.GetCVar(name) ~= nil then
+return name
+end
+end
+end
+local SHOW_NPCS = { "nameplateShowFriendlyNPCs", "nameplateShowFriendlyNpcs" }
+local SHOW_ENEMIES = { "nameplateShowEnemies" }
+local npcCVar, enemyCVar = cvarNamed(SHOW_NPCS), cvarNamed(SHOW_ENEMIES)
+local SECTION_PLATES = L.QUESTPLATES_SECTION_PLATES
+if npcCVar then
+module.options[#module.options + 1] = { key = "npcPlates", name = L.QUESTPLATES_NPC_PLATES,
+description = L.QUESTPLATES_NPC_PLATES_DESC, section = SECTION_PLATES, cvar = npcCVar, added = "1.14.0" }
+end
+if enemyCVar then
+module.options[#module.options + 1] = { key = "enemyPlates", name = L.QUESTPLATES_ENEMY_PLATES,
+description = L.QUESTPLATES_ENEMY_PLATES_DESC, section = SECTION_PLATES, cvar = enemyCVar, added = "1.14.0" }
+end
+module.notice = {
+ns.CVars.OffNotice(module, SHOW_NPCS, L.QUESTPLATES_NPCS_OFF, L.QUESTPLATES_NPCS_OFF_DESC),
+ns.CVars.OffNotice(module, SHOW_ENEMIES, L.QUESTPLATES_ENEMIES_OFF, L.QUESTPLATES_ENEMIES_OFF_DESC),
+}
 
 -- What a plate shows, most important first.
 local RANK = { turnin = 6, slay = 5, loot = 4, available = 3, repeatable = 2, low = 1 }

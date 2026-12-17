@@ -25,9 +25,23 @@ end
 end
 end
 end
+-- With a nameplate addon running (ElvUI, EllesmereUI, Plater, Kui...), the game's own plate
+-- is hidden: marks go on that addon's plate, or on the base plate, which is always placed.
+-- Nameplate Colors stands for "the game's plates are replaced": every such addon locks it.
+local function replaced()
+local rivals = ns.Rivals
+return rivals and rivals.Of and rivals.Of("NameplateColors") ~= nil or false
+end
 local function frameFor(unit)
 local plate = C_NamePlate.GetNamePlateForUnit(unit)
-return plate and plate.UnitFrame
+if not plate then
+return nil
+end
+if replaced() then
+local own = plate.unitFrame or plate.kui
+return type(own) == "table" and own.GetObjectType and own or plate
+end
+return plate.UnitFrame
 end
 local function onBarChanged(bar)
 local unit = barUnits[bar]
@@ -90,9 +104,10 @@ local EVENTS = { "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED" }
 local function scan()
 for _, plate in pairs(C_NamePlate.GetNamePlates()) do
 local unit = plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit)
-if unit and plate.UnitFrame then
-frames[unit] = plate.UnitFrame
-watchCastBars(unit, plate.UnitFrame)
+local frame = unit and frameFor(unit)
+if frame then
+frames[unit] = frame
+watchCastBars(unit, frame)
 end
 end
 end

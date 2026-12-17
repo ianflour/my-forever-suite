@@ -1,5 +1,6 @@
 local _, ns = ...
 local _G, ipairs, pairs, type, setmetatable, rawget, pcall = _G, ipairs, pairs, type, setmetatable, rawget, pcall
+local hooksecurefunc = hooksecurefunc
 local max = math.max
 local BagAddons = {}
 ns.BagAddons = BagAddons
@@ -214,8 +215,128 @@ _G.hooksecurefunc(ark.API, "ItemFrameUpdated", notify)
 end
 end,
 }
-local function eachAddon(fn)
-for _, adapter in ipairs(ADAPTERS) do
+-- Bag addons that build their slots from the game's own bag button template: walk a window's
+-- children down to its item buttons. Only bag item buttons answer GetBagID.
+local function scan(frame, visit, depth)
+if type(frame) ~= "table" or type(frame.GetChildren) ~= "function" then
+return
+end
+for _, child in ipairs({ frame:GetChildren() }) do
+if type(child.GetBagID) == "function" and child.IsObjectType and child:IsObjectType("Button") then
+visit(child)
+elseif depth > 0 then
+scan(child, visit, depth - 1)
+end
+end
+end
+local SCAN_DEPTH = 7
+ADAPTERS[#ADAPTERS + 1] = {
+name = "ElvUI",
+itemLevels = function()
+local E = _G.ElvUI[1]
+local bags = type(E.db) == "table" and E.db.bags
+return type(bags) == "table" and bags.itemLevel == true
+end,
+get = function()
+local elv = loaded("ElvUI") and global("ElvUI")
+local E = type(elv) == "table" and elv[1]
+local private = type(E) == "table" and type(E.private) == "table" and E.private.bags
+if not (type(private) == "table" and private.enable) or type(E.GetModule) ~= "function" then
+return nil
+end
+local ok, B = pcall(E.GetModule, E, "Bags", true)
+if ok and type(B) == "table" and type(B.BagFrames) == "table" then
+return B
+end
+end,
+each = function(B, visit)
+for _, f in ipairs(B.BagFrames) do
+if type(f) == "table" and type(f.Bags) == "table" then
+for _, holder in pairs(f.Bags) do
+if type(holder) == "table" then
+for _, slot in ipairs(holder) do
+if type(slot) == "table" and slot.BagID then
+visit(slot)
+end
+end
+end
+end
+end
+end
+end,
+windows = function(B, fn)
+fn(B.BagFrame, false)
+fn(B.BankFrame, true)
+end,
+listen = function(B, notify)
+if type(B.UpdateAllSlots) == "function" then
+hooksecurefunc(B, "UpdateAllSlots", notify)
+end
+if type(B.Layout) == "function" then
+hooksecurefunc(B, "Layout", notify)
+end
+end,
+}
+ADAPTERS[#ADAPTERS + 1] = {
+name = "EllesmereUIBags",
+get = function()
+local bags = loaded("EllesmereUIBags") and global("EUI_Bags")
+if type(bags) == "table" and type(bags.GetChildren) == "function" then
+return bags
+end
+end,
+each = function(bags, visit)
+scan(bags, visit, SCAN_DEPTH)
+scan(global("EUI_BankFrame"), visit, SCAN_DEPTH)
+scan(global("EUI_BagsReagent"), visit, SCAN_DEPTH)
+end,
+windows = function(bags, fn)
+fn(bags, false)
+fn(global("EUI_BankFrame"), true)
+end,
+listen = function(bags, notify)
+if type(bags.RefreshInventory) == "function" then
+hooksecurefunc(bags, "RefreshInventory", notify)
+end
+end,
+}
+ADAPTERS[#ADAPTERS + 1] = {
+name = "AdiBags",
+itemLevels = function(adi)
+local level = adi.GetModule and adi:GetModule("ItemLevel", true)
+return type(level) == "table" and level.IsEnabled and level:IsEnabled() and true or false
+end,
+get = function()
+local ace = loaded("AdiBags") and _G.LibStub and _G.LibStub("AceAddon-3.0", true)
+local adi = ace and ace:GetAddon("AdiBags", true)
+if type(adi) == "table" and type(adi.IterateDefinedBags) == "function" then
+return adi
+end
+end,
+each = function(adi, visit, self)
+self.windows(adi, function(frame)
+scan(frame, visit, SCAN_DEPTH)
+end)
+end,
+windows = function(adi, fn)
+for _, bag in adi:IterateDefinedBags() do
+if type(bag) == "table" and bag.HasFrame and bag:HasFrame() then
+fn(bag:GetFrame(), bag.isBank and true or false)
+end
+end
+end,
+listen = function(adi, notify)
+if type(adi.SendMessage) == "function" then
+hooksecurefunc(adi, "SendMessage", function(_, message)
+if message == "AdiBags_BagUpdated" or message == "AdiBags_LayoutChanged"
+or message == "AdiBags_BagOpened" or message == "AdiBags_UpdateAllButtons" then
+notify()
+end
+end)
+end
+end,
+}
+local function eachAddon(fn)for _, adapter in ipairs(ADAPTERS) do
 local h = adapter.get()
 if h then
 fn(adapter, h)
@@ -232,7 +353,8 @@ return false
 end
 function BagAddons.ShowsItemLevels()
 for _, adapter in ipairs(ADAPTERS) do
-if adapter.itemLevels and adapter.get() then
+local h = adapter.itemLevels and adapter.get()
+if h and (adapter.itemLevels == true or adapter.itemLevels(h)) then
 return true
 end
 end
@@ -246,7 +368,10 @@ if type(button) ~= "table" or type(button.GetBagID) ~= "function" or not button:
 or button:GetEffectiveAlpha() <= 0 then
 return nil
 end
-local bag, slot = button:GetBagID(), button:GetID()
+local bag, slot = rawget(button, "BagID"), rawget(button, "SlotID")
+if type(bag) ~= "number" or type(slot) ~= "number" then
+bag, slot = button:GetBagID(), button:GetID()
+end
 if type(bag) == "number" and type(slot) == "number" and slot > 0 then
 return bag, slot
 end

@@ -39,8 +39,84 @@ end
 local LEATRIX_PLUS = { "AutoAccept", "AutoGossip", "QuestAutomation", "AutoVendor", "ChatTweaks", "HideClutter",
 "GameTweaks", "FlightTimes", "TooltipTweaks", "WindowExtras", "CompactMinimap" }
 local LEATRIX_MAPS = { "MapPoints", "MapReveal", "MapWindow" }
-local ELVUI = { "MovableMenuBars", "HideMenuBars", "CompactMinimap", "ChatTweaks", "TooltipTweaks" }
-local NAMEPLATES = { "NameplateColors", "NpcNameplates", "PlayerNameplates", "DungeonNameplates",
+-- ElvUI: each part (bags, action bars, unit frames...) has its own switch in its per-character
+-- "private" settings; a part that's off leaves the game's own frames to the suite.
+local function elvuiSet(private, path)
+local node = private
+for key in path:gmatch("[^.]+") do
+if type(node) ~= "table" then
+return false
+end
+node = node[key]
+end
+return node == true
+end
+-- Every path given must be on.
+local function elvui(...)
+local paths = { ... }
+return function()
+local elv = _G.ElvUI
+local private = type(elv) == "table" and type(elv[1]) == "table" and elv[1].private
+if type(private) ~= "table" then
+return false
+end
+for _, path in ipairs(paths) do
+if not elvuiSet(private, path) then
+return false
+end
+end
+return true
+end
+end-- EllesmereUI: every part is its own addon. Forever Essentials keeps each feature's switch in
+-- EllesmereUIDB[key].enabled; the other packs keep theirs in the active profile.
+local function euiFeature(key, default)
+return function()
+local db = _G.EllesmereUIDB
+local feature = type(db) == "table" and db[key]
+local on = nil
+if type(feature) == "table" then
+on = feature.enabled
+end
+if on == nil then
+return default and true or false
+end
+return on == true
+end
+end
+local function euiProfile(pack)
+local db = _G.EllesmereUIDB
+local profiles = type(db) == "table" and type(db.profiles) == "table" and db.profiles
+local profile = profiles and profiles[db.activeProfile or "Default"]
+local addons = type(profile) == "table" and profile.addons
+return type(addons) == "table" and type(addons[pack]) == "table" and addons[pack] or nil
+end
+local function euiQoL(key)
+return function()
+local profile = euiProfile("EllesmereUIQoL")
+local feature = profile and profile[key]
+return type(feature) == "table" and feature.enabled == true or false
+end
+end
+local function euiFlag(key)
+return function()
+local db = _G.EllesmereUIDB
+return type(db) == "table" and type(db[key]) == "table" and db[key].enabled == true or false
+end
+end
+local function euiQuestRewards()
+local db = _G.EllesmereUIDB
+local feature = type(db) == "table" and db.questRewards
+if type(feature) ~= "table" then
+return false
+end
+if feature.mode ~= nil then
+return feature.mode ~= "none"
+end
+return feature.enabled == true
+end
+local MENU_BARS = { "MovableMenuBars", "HideMenuBars", "ShortKeybinds" }
+local PLAYER_FRAMES = { "HideEliteBorder", "DruidManaBar", "MinimalStatusText" }
+local STATUS_BARS = { "XPBarText", "RepBarText", "QuestXPBar" }local NAMEPLATES = { "NameplateColors", "NpcNameplates", "PlayerNameplates", "DungeonNameplates",
 "NameplateComboPoints" }
 -- addon folder, the name to show, the modules it stands in for, and optionally when.
 local LIST = {
@@ -66,13 +142,55 @@ local LIST = {
 { addon = "AutoCombatLogger", title = "AutoCombatLogger", modules = { "CombatLogging" } },
 { addon = "AutoLogger", title = "AutoLogger", modules = { "CombatLogging" } },
 -- Popular addons that replace a whole feature. Each locks only the modules it fully covers.
-{ addon = "ElvUI", title = "ElvUI", modules = ELVUI },
-{ addon = "Bartender4", title = "Bartender4", modules = { "MovableMenuBars", "HideMenuBars" } },
+-- ElvUI and EllesmereUI replace whole parts of the interface. Each locks only the modules that
+-- act on the game frames that part takes over, and only while that part is on.
+{ addon = "ElvUI", title = "ElvUI", modules = MENU_BARS, on = elvui("actionbar.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = PLAYER_FRAMES,
+on = elvui("unitframe.enable", "unitframe.disabledBlizzardFrames.player") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "PartyFrames" }, on = elvui("unitframe.enable", "unitframe.disabledBlizzardFrames.party") },
+{ addon = "ElvUI", title = "ElvUI", modules = NAMEPLATES, on = elvui("nameplates.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "ChatTweaks", "HideChat" }, on = elvui("chat.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "CompactMinimap" }, on = elvui("general.minimap.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "TooltipTweaks" }, on = elvui("tooltip.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "BuffTimers" }, on = elvui("auras.enable", "auras.disableBlizzard") },
+{ addon = "EllesmereUIActionBars", title = "EllesmereUI Action Bars", modules = MENU_BARS },
+{ addon = "EllesmereUIUnitFrames", title = "EllesmereUI Unit Frames", modules = { "HideEliteBorder", "DruidManaBar",
+"MinimalStatusText", "BuffTimers" } },
+{ addon = "EllesmereUIRaidFrames", title = "EllesmereUI Raid & Party Frames", modules = { "PartyFrames" } },
+{ addon = "EllesmereUINameplates", title = "EllesmereUI Nameplates", modules = NAMEPLATES },
+{ addon = "EllesmereUIMinimap", title = "EllesmereUI Minimap", modules = { "CompactMinimap" } },
+{ addon = "EllesmereUIChat", title = "EllesmereUI Chat", modules = { "ChatTweaks", "HideChat" } },
+{ addon = "EllesmereUIDataBars", title = "EllesmereUI DataBars", modules = STATUS_BARS },
+{ addon = "EllesmereUIQuestTracker", title = "EllesmereUI Quest Tracker", modules = { "QuestTracker" } },
+{ addon = "EllesmereUIAuraBuffReminders", title = "EllesmereUI AuraBuff Reminders", modules = { "BuffReminders" } },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "FlightTimes" },
+on = euiFeature("flightTimer", true) },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "MapReveal" },
+on = euiFeature("worldMapReveal") },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "ThreatMeter" },
+on = euiFeature("threatMeter") },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "ActionBarSaver" },
+on = euiFeature("syncActionBars") },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "GroupFinderZone" },
+on = euiFeature("lfgZones") },
+{ addon = "EllesmereUIForeverEssentials", title = "EllesmereUI Forever Essentials", modules = { "BestQuestReward" },
+on = euiQuestRewards },
+{ addon = "EllesmereUIQoL", title = "EllesmereUI Quality of Life", modules = { "LootRolls" }, on = euiQoL("lootRolls") },
+{ addon = "EllesmereUIQoL", title = "EllesmereUI Quality of Life", modules = { "CombatLogging" },
+on = euiFlag("autoLogging") },
+{ addon = "EllesmereUIQoL", title = "EllesmereUI Quality of Life", modules = { "Waypoints" }, on = euiFlag("waypointCmd") },
+{ addon = "EllesmereUIQoL", title = "EllesmereUI Quality of Life", modules = { "AlreadyKnown" },
+on = function() return type(_G.EllesmereUIDB) == "table" and _G.EllesmereUIDB.tintKnownItems == true end },{ addon = "Bartender4", title = "Bartender4", modules = { "MovableMenuBars", "HideMenuBars" } },
 { addon = "Dominos", title = "Dominos", modules = { "MovableMenuBars", "HideMenuBars" } },
 { addon = "Plater", title = "Plater", modules = NAMEPLATES },
 { addon = "TidyPlates_ThreatPlates", title = "Threat Plates", modules = NAMEPLATES },
 { addon = "Kui_Nameplates", title = "KuiNameplates", modules = NAMEPLATES },
 { addon = "Platynator", title = "Platynator", modules = NAMEPLATES },
+{ addon = "ShadowedUnitFrames", title = "Shadowed Unit Frames", modules = { "HideEliteBorder", "DruidManaBar",
+"MinimalStatusText", "PartyFrames" } },
+{ addon = "PitBull4", title = "PitBull Unit Frames 4.0", modules = { "HideEliteBorder", "DruidManaBar", "MinimalStatusText",
+"PartyFrames" } },
+{ addon = "!KalielsTracker", title = "Kaliel's Tracker", modules = { "QuestTracker" } },
 { addon = "MinimapButtonButton", title = "MinimapButtonButton", modules = { "CompactMinimap" } },
 { addon = "HidingBar", title = "HidingBar", modules = { "CompactMinimap" } },
 { addon = "MBB", title = "MinimapButtonBag", modules = { "CompactMinimap" } },

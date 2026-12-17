@@ -30,6 +30,42 @@ end
 end
 end
 end
+-- Action bar addons that build their own buttons. Each name pattern takes the button's number;
+-- every one keeps the button's action slot in button.action, as the game's buttons do.
+-- ElvUI: ElvUI_Bar<bar>Button<index>. Bartender4, Dominos, EllesmereUI: one running number.
+local ADDON_BARS = {
+{ addon = "ElvUI", bars = 15, name = function(bar, index) return "ElvUI_Bar" .. bar .. "Button" .. index end },
+{ addon = "Bartender4", total = 180, prefix = "BT4Button" },
+{ addon = "Dominos", total = 168, prefix = "DominosActionButton" },
+{ addon = "EllesmereUIActionBars", total = 180, prefix = "EABButton" },
+}
+local function addonLoaded(name)
+local C = _G.C_AddOns
+return C and C.IsAddOnLoaded and C.IsAddOnLoaded(name) and true or false
+end
+local function eachAddonButton(fn)
+for _, source in ipairs(ADDON_BARS) do
+if addonLoaded(source.addon) then
+if source.bars then
+for bar = 1, source.bars do
+for index = 1, BUTTONS do
+local button = _G[source.name(bar, index)]
+if button then
+fn(button, bar, index)
+end
+end
+end
+else
+for n = 1, source.total do
+local button = _G[source.prefix .. n]
+if button then
+fn(button, (n - 1 - (n - 1) % BUTTONS) / BUTTONS + 1, (n - 1) % BUTTONS + 1)
+end
+end
+end
+end
+end
+end
 function ActionButtons.EachBar(fn)
 for bar, prefix in ipairs(BARS) do
 for index = 1, BUTTONS do
@@ -39,6 +75,7 @@ fn(button, bar, index)
 end
 end
 end
+eachAddonButton(fn)
 end
 function ActionButtons.Each(fn, all)
 local pad = ns.Gamepad.On()
