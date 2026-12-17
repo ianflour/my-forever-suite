@@ -1333,45 +1333,9 @@ else
 restoreDone(module.db.zone and true or false)
 end
 end
-local function startCollapsed()
-local db = module.db
-if db.login == "collapse" then
-return true
-end
-return db.login == "remember" and db.state.collapsed == true
-end
-local function collapseAtLogin(_, isLogin, isReload)
-if not (isLogin or isReload) or ns.Gamepad.On() or not startCollapsed() then
-return
-end
-ns.AfterCombat(function()
-local frame = tracker()
-if module.enabled and startCollapsed() and frame.SetCollapsed and frame.IsCollapsed
-and not frame:IsCollapsed() then
-frame:SetCollapsed(true)
-end
-end)
-end
-module:OnWhile(function(db) return db.login ~= "off" end, { PLAYER_ENTERING_WORLD = collapseAtLogin })
-local function minimizeButton()
-local header = tracker().Header
-local button = type(header) == "table" and header.MinimizeButton
-return type(button) == "table" and button.HookScript and button or nil
-end
-local function onMinimizeClick()
-local frame = tracker()
-if module.db.login == "remember" and frame.IsCollapsed then
-module.db.state.collapsed = frame:IsCollapsed() and true or nil
-end
-end
-local function setRemember()
-local button = minimizeButton()
-if module.db.login ~= "remember" or not button then
-return
-end
-module:HookScript(button, "OnClick", onMinimizeClick)
-onMinimizeClick()
-end
+-- No collapsing of the game's own tracker at login: SetCollapsed from addon code taints its
+-- collapsed flag for the whole session, and every tracker update in combat is then blocked.
+-- The list (QuestList.lua) applies At Login to itself.
 local faint = setmetatable({}, { __mode = "k" })
 local buttonOnly = false
 function internal.buttonOnly()
@@ -1463,7 +1427,6 @@ setZoneFilter(self.db.zone)
 setDoneFilter(self.db.completed)
 internal.updateHeader()
 setTooltip()
-setRemember()
 setButtonOnly()
 onUpdate()
 if internal.list then
@@ -1511,7 +1474,6 @@ internal.updateHeader()
 elseif key == "tooltip" then
 setTooltip()
 elseif key == "login" then
-setRemember()
 elseif key == "buttonOnly" then
 setButtonOnly()
 elseif key == "font" or key == "outline" or key == "smooth" or key == "textScale" then

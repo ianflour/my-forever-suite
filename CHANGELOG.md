@@ -1,5 +1,15 @@
 # My Forever Suite
 
+## 1.13.2
+
+- **Quest Tracker:** the game's quest tracker no longer gets blocked in combat. "At Login" now
+  folds the suite's quest list only; collapsing the game's own tracker from an addon tainted it
+  for the whole session.
+- **Map Window:** opening the map in combat no longer gets its pins blocked. "Follow Zone
+  Changes" is gone: switching the open map from an addon tainted it, and the map already opens
+  on your zone.
+- **Map pins:** refreshing the suite's map pins redraws only the suite's own pins, not the
+  game's.
 ## 1.13.1
 
 - **Rotation:** no more errors in combat when the game hides your Rage, Energy or combo points.

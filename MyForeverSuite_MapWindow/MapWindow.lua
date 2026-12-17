@@ -1,13 +1,12 @@
 local _, ns = ...
 local pcall, type = pcall, type
-local C_Map, C_CVar, InCombatLockdown = C_Map, C_CVar, InCombatLockdown
+local C_CVar, InCombatLockdown = C_CVar, InCombatLockdown
 local L = ns.L
 local WorldMap = ns.WorldMap
 local module = ns.NewModule("MapWindow", L.MAPWINDOW_DESC, {
 enabled = false,
 scale = 100,
 noBlackout = true,
-followZone = true,
 arrow = 100,
 group = 100,
 battleScale = 100,
@@ -33,7 +32,6 @@ percent("scale", L.MAPWINDOW_SCALE, L.MAPWINDOW_SCALE_DESC, WORLD, 50, 150),
 { key = "mapFade", name = L.MAPWINDOW_FADE, description = L.MAPWINDOW_FADE_DESC, section = WORLD,
 cvar = "mapFade", available = hasCVar("mapFade") },
 { key = "noBlackout", name = L.MAPWINDOW_BLACKOUT, description = L.MAPWINDOW_BLACKOUT_DESC, section = WORLD },
-{ key = "followZone", name = L.MAPWINDOW_FOLLOW, description = L.MAPWINDOW_FOLLOW_DESC, section = WORLD },
 percent("arrow", L.MAPWINDOW_ARROW, L.MAPWINDOW_ARROW_DESC, WORLD),
 percent("group", L.MAPWINDOW_GROUP, L.MAPWINDOW_GROUP_DESC, WORLD),
 { key = "playerCoords", name = L.MAPWINDOW_PLAYER_COORDS, description = L.MAPWINDOW_PLAYER_COORDS_DESC,
@@ -115,21 +113,8 @@ local function apply()
 applyWorld()
 applyBattle()
 end
-local function followZone()
-local map = WorldMap.Get()
-if not (module.db.followZone and map and map:IsShown()) or InCombatLockdown() then
-return
-end
-local here = C_Map.GetBestMapForUnit("player")
-if here and map:GetMapID() ~= here then
-map:SetMapID(here)
-end
-end
-module:OnWhile("followZone", {
-ZONE_CHANGED_NEW_AREA = followZone,
-ZONE_CHANGED = followZone,
-ZONE_CHANGED_INDOORS = followZone,
-})
+-- No "follow zone while open": SetMapID from addon code taints the map's stored map ID, and
+-- the game then blocks its pins when you open the map in combat. It opens on your zone anyway.
 local function onAcquire(map, template)
 if template == GROUP_TEMPLATE and module.enabled then
 sizePins(map, SIZES.world, module.db.arrow, module.db.group)

@@ -265,21 +265,12 @@ end
 acquireHooks[#acquireHooks + 1] = fn
 WorldMap.WhenLoaded(hookAcquire)
 end
-local refreshWaiting = false
+-- Redraws only the suite's own layers. Refreshing every provider on the map from addon code would
+-- run the game's own pins in tainted code, and the map would then block them in combat.
+local layers = {}
 function MapPins.RefreshMap()
-if InCombatLockdown() then
-if not refreshWaiting then
-refreshWaiting = true
-ns.AfterCombat(function()
-refreshWaiting = false
-MapPins.RefreshMap()
-end)
-end
-return
-end
-local map = worldMap()
-if map and map:IsShown() and map.RefreshAllDataProviders then
-map:RefreshAllDataProviders()
+for _, layer in ipairs(layers) do
+layer:Refresh()
 end
 end
 local Layer = {}
@@ -433,7 +424,6 @@ OnCanvasScaleChanged = function() layer:Place() end,
 OnCanvasSizeChanged = function() layer:Place() end,
 })
 end
-local layers = {}
 local PAD_INTERVAL = 0.05
 local PAD_REACH = 6
 local padWatcher, padElapsed = nil, 0
