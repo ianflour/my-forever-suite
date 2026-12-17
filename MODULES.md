@@ -66,7 +66,6 @@ Every module of My Forever Suite (155), by the category it has in the settings w
 
 ## Units (16)
 
-- **CONSOLEVARIABLES_POP_STATUS_PARTY**: Options for Blizzard's own party frames, the regular ones with portraits: the size of the text on their health and mana bars.
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
 - **Danger Alerts**: A sound when you stand in something bad: fire, lava or slime, a ground effect ticking on you, or damage from your own group. Works on any fight without a spell list; ignore a false alarm with one click.
 - **Druid Mana Bar**: Show your mana under the energy or rage bar on the player frame while in Cat or Bear Form, in the frame's own slot for a third bar. Its text follows the game's Status Text setting, like the other bars.
@@ -76,6 +75,7 @@ Every module of My Forever Suite (155), by the category it has in the settings w
 - **Mob Type Nameplate Colors**: Color the health bar of an enemy NPC's nameplate by what it is: a boss, a rare, an elite, or a caster, each in a color you pick.
 - **NPC Nameplates**: Always show friendly NPCs' names, with their title. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
 - **Nameplate Combo Points**: Show your combo points on your target's nameplate, one dot for each point and nothing with none. For Rogues, and Druids in Cat Form.
+- **Party Frames**: Options for Blizzard's own party frames, the regular ones with portraits: the size of the text on their health and mana bars.
 - **Player Nameplates**: Always show friendly players' names, with their guild. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
 - **Range Finder**: A movable dot that indicates when the target is out of range
 - **Simplified Dungeon Nameplates**: Turn on the game's Simplified nameplates only inside dungeons and raids, for the kinds you pick, so a crowded fight is easier to read. Everywhere else your own nameplate settings apply.

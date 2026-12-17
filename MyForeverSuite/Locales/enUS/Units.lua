@@ -15,6 +15,7 @@ L.DRUIDMANABAR_DESC ="Show your mana under the energy or rage bar on the player 
 .. "Cat or Bear Form, in the frame's own slot for a third bar. Its text follows the game's "
 .. "Status Text setting, like the other bars."
 L.PARTYFRAMES_TITLE = "Party Frames"
+L.PARTYFRAMES_TITLE = "Party Frames"
 L.PARTYFRAMES_DESC = "Options for Blizzard's own party frames, the regular ones with portraits: "
 .. "the size of the text on their health and mana bars."
 L.HIDEUNITFRAMES_TITLE = "Hide Player and Target Frames"

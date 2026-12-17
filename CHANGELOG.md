@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.13.1
+
+- **Rotation:** no more errors in combat when the game hides your Rage, Energy or combo points.
+  Steps that need them wait until they can be read.
+- **Party Frames** and **Professions** show their own names in the settings again.
+
 ## 1.13.0
 
 First public release, on CurseForge and GitHub.

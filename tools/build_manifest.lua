@@ -40,9 +40,22 @@ do
   end
 end
 assert(enUS, "no enUS table")
-local keyOf = {}
+local keyOf, keysOf = {}, {}
 for key, text in pairs(enUS) do
-  if type(text) == "string" and (not keyOf[text] or key < keyOf[text]) then keyOf[text] = key end
+  if type(text) == "string" then
+    if not keyOf[text] or key < keyOf[text] then keyOf[text] = key end
+    keysOf[text] = keysOf[text] or {}
+    table.insert(keysOf[text], key)
+  end
+end
+-- A text two modules share ("Party Frames") gets the module's own key, MODULENAME_..., when it has
+-- one: another module's key may live in a pack that isn't loaded.
+local function ownKey(s, name)
+  local prefix = name:upper() .. "_"
+  table.sort(keysOf[s] or {})
+  for _, key in ipairs(keysOf[s] or {}) do
+    if key:sub(1, #prefix) == prefix then return key end
+  end
 end
 local function serialize(value, indent)
   local t = type(value)
@@ -68,9 +81,9 @@ local lines = {
   "-- (texts are locale keys). See Packs.lua.",
   "ns.Packs.Define({",
 }
-local text = function(s) return s and (keyOf[s] or s) or nil end
 for _, name in ipairs(ns.order) do
   local m = ns.modules[name]
+  local text = function(s) return s and (ownKey(s, name) or keyOf[s] or s) or nil end
   local e = { title = text(m.title), description = text(m.description), pageTitle = text(m.pageTitle),
     category = m.category, added = m.added, quickToggle = m.quickToggle, page = m.BuildPage and true or nil,
     presets = m.presets, perProfile = m.perProfile, perCharacter = m.perCharacter,

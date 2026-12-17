@@ -6,7 +6,9 @@ io.stdout:setvbuf("no")
 local addons = arg[1]
 local here = (arg[0]:gsub("[^/\\]+$", ""))
 dofile(here .. "harness.lua")
-issecretvalue = function() return false end
+-- Stands in for a number the game hides from addons in combat: comparing it raises an error, as in game.
+SECRET = setmetatable({}, { __lt = function() error("compared a secret value") end, __le = function() error("compared a secret value") end })
+issecretvalue = function(value) return value == SECRET end
 securecallfunction = function(fn, ...) return fn(...) end
 MyForeverSuiteDB, MyForeverSuiteCharDB = {}, { known = true }
 local now = 100
@@ -159,6 +161,11 @@ check(nextName(b) == "none", "Fury at level 40, 55 Rage: no Rend, no Heroic Stri
 power = 61
 b = I.Evaluate(now)
 check(nextName(b) == "Heroic Strike", "Fury above 60 Rage: Heroic Strike")
+power = SECRET
+local ok, err = pcall(I.Evaluate, now)
+check(ok, "hidden Rage doesn't raise an error: " .. tostring(err))
+check(ok and nextName(err) ~= "Heroic Strike", "hidden Rage: no Heroic Strike")
+power = 61
 level = 30
 db.spec = "auto"
 -- Druid: what shows depends on the form.
@@ -184,6 +191,10 @@ check(nextName(b) == "Claw", "Rake on: Claw")
 combo = 5
 b = I.Evaluate(now)
 check(nextName(b) == "Ferocious Bite", "5 combo points: Ferocious Bite")
+combo = SECRET
+local okCombo, bc = pcall(I.Evaluate, now)
+check(okCombo and nextName(bc) ~= "Ferocious Bite", "hidden combo points: no error, no finisher")
+combo = 5
 formID = 5
 I.Invalidate()
 b = I.Evaluate(now)

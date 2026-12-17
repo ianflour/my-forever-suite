@@ -495,11 +495,15 @@ return _G.UnitExists("target") and ns.IsTrue(_G.UnitCanAttack("player", "target"
 and not ns.IsTrue(_G.UnitIsDeadOrGhost("target")) or false
 end
 internal.HostileTarget = hostileTarget
+-- A number the game lets addons read, or nil: in combat it can hide power and combo points.
+local function readable(value)
+return ns.IsNumber(value) and value or nil
+end
 local function comboPoints()
 if _G.GetComboPoints then
-return _G.GetComboPoints("player", "target") or 0
+return readable(_G.GetComboPoints("player", "target") or 0)
 end
-return _G.UnitPower("player", 14) or 0
+return readable(_G.UnitPower("player", 14) or 0)
 end
 local function selfCast(e)
 return e.self or e.buff or e.pet or e.imbue or e.totem or false
@@ -508,7 +512,7 @@ end
 -- Whether a step's condition holds now (not whether the spell is ready).
 function internal.Met(e, now)
 local id = e[1]
-if e.below and (_G.UnitLevel("player") or 1) >= e.below then
+if e.below and (readable(_G.UnitLevel("player")) or 1) >= e.below then
 return false
 end
 local inCombat = ns.IsTrue(_G.UnitAffectingCombat("player"))
@@ -535,7 +539,7 @@ local filter = e.any and "HARMFUL" or "HARMFUL|PLAYER"
 if e.stacks then
 local name = spellName(id)
 local found, ends, count = aura("target", name or "", filter)
-if found and (count or 0) >= e.stacks and not (ns.IsNumber(ends) and ends > 0 and ends - now < 3) then
+if found and (readable(count) or 0) >= e.stacks and not (ns.IsNumber(ends) and ends > 0 and ends - now < 3) then
 return false
 end
 elseif not missing("target", e.debuff == true and { id } or e.debuff, filter, now) then
@@ -545,10 +549,11 @@ end
 if e.exec and percent("target") >= e.exec then
 return false
 end
-if e.combo and comboPoints() < e.combo then
+-- A hidden number can't show the step is due, so the step waits.
+if e.combo and (comboPoints() or 0) < e.combo then
 return false
 end
-if e.power and (_G.UnitPower("player") or 0) < e.power then
+if e.power and (readable(_G.UnitPower("player")) or 0) < e.power then
 return false
 end
 if e.pet and not (_G.UnitExists("pet") and not ns.IsTrue(_G.UnitIsDeadOrGhost("pet")) and percent("pet") < e.pet) then
@@ -581,7 +586,7 @@ end
 if e.close and not (hostileTarget() and ns.IsTrue(_G.CheckInteractDistance and _G.CheckInteractDistance("target", 3))) then
 return false
 end
-if e.moving and not ((_G.GetUnitSpeed and _G.GetUnitSpeed("player") or 0) > 0) then
+if e.moving and not ((readable(_G.GetUnitSpeed and _G.GetUnitSpeed("player")) or 0) > 0) then
 return false
 end
 return true
@@ -616,7 +621,7 @@ if r == nil and _G.IsSpellInRange then
 local name = spellName(id)
 r = name and _G.IsSpellInRange(name, "target")
 end
-inRange = not (r == false or r == 0)
+inRange = not ns.IsReadable(r) or not (r == false or r == 0)
 end
 return ns.IsTrue(usable), ns.IsTrue(noPower), left, inRange, start, duration
 end

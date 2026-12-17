@@ -65,3 +65,19 @@ local f = assert(io.open(root .. "/MODULES.md", "wb"))
 f:write(table.concat(head, "\n"), "\n", table.concat(out, "\n"))
 f:close()
 print("MODULES.md: " .. total .. " modules in " .. #cats .. " categories")
+
+-- CURSEFORGE.md, the project page: tools/curseforge_head.md (written by hand; %d stands for the
+-- number of modules) followed by the same module list, one heading level down.
+local h = io.open(root .. "/tools/curseforge_head.md", "rb")
+if h then
+	local page = h:read("*a"):gsub("%%d", tostring(total))
+	h:close()
+	local list = {}
+	for _, line in ipairs(out) do
+		list[#list + 1] = line:gsub("^## ", "### ")
+	end
+	local c = assert(io.open(root .. "/CURSEFORGE.md", "wb"))
+	c:write(page, "\n", table.concat(list, "\n"))
+	c:close()
+	print("CURSEFORGE.md written")
+end
