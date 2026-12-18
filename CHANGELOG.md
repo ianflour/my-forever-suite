@@ -1,5 +1,13 @@
 # My Forever Suite
 
+## 1.14.3
+
+- **Profession Cooldowns:**
+  - Recipes that share one cooldown (on WoW Forever there can be hundreds) are saved and announced once, not once per recipe.
+  - Only your own professions and recipes you've learned count; another player's linked profession and recipes you haven't learned are skipped.
+  - Cooldowns shorter than 3 hours aren't saved from the profession window.
+  - Ended cooldowns are dropped a few days after they were announced. Existing saves shrink the next time the module checks.
+
 ## 1.14.2
 
 - **Less memory:** Recipe Sources and Item Uses keep each repeated list once instead of thousands of copies, about 1 MB less with both on.

@@ -56,10 +56,52 @@ return 0
 end
 return math.max(0, start + duration - GetTime())
 end
+-- On WoW Forever hundreds of recipes can share one cooldown (they all end at the same moment):
+-- such a group is kept as one entry, so it's saved and announced once.
+local SAME = 5
+-- A cooldown that ended and was announced is dropped after this long.
+local KEEP = 3 * 86400
+local function sameGroup(a, b)
+return math.abs(a - b) <= SAME
+end
+local function tidy(entry, now)
+local spells = entry.spells
+local seen = {}
+for id, spell in pairs(spells) do
+if type(spell) ~= "table" or not ns.IsNumber(spell.ready) or (spell.said and now - spell.ready > KEEP) then
+spells[id] = nil
+end
+end
+for id, spell in pairs(spells) do
+for _, kept in ipairs(seen) do
+if sameGroup(kept.ready, spell.ready) then
+spells[id] = nil
+break
+end
+end
+if spells[id] then
+seen[#seen + 1] = spell
+end
+end
+end
 local function track(spellID, left)
 local entry = mine()
 if not entry or not left or left <= 0 then
 return
+end
+local now = time()
+local ready = now + floor(left)
+for id, spell in pairs(entry.spells) do
+if id ~= spellID then
+if sameGroup(spell.ready, ready) then
+-- another recipe of the same shared cooldown already stands for it
+spell.ready = math.max(spell.ready, ready)
+return
+elseif spell.said and spell.ready <= now then
+-- ended and announced: a new cooldown has started since
+entry.spells[id] = nil
+end
+end
 end
 entry.spells[spellID] = {
 name = getSpellName(spellID) or entry.spells[spellID] and entry.spells[spellID].name or tostring(spellID),
@@ -72,9 +114,18 @@ local T = C_TradeSkillUI
 if not (T and T.GetAllRecipeIDs and T.GetRecipeCooldown) then
 return
 end
+-- Only your own professions: not another player's linked or guild list, or an NPC's.
+for _, name in ipairs({ "IsTradeSkillLinked", "IsTradeSkillGuild", "IsNPCCrafting" }) do
+if T[name] and ns.IsTrue(T[name]()) then
+return
+end
+end
 for _, recipeID in ipairs(T.GetAllRecipeIDs() or {}) do
-local left = T.GetRecipeCooldown(recipeID)
-if left and left > 0 then
+-- only recipes you've learned (the window lists the ones you haven't, too)
+local info = T.GetRecipeInfo and T.GetRecipeInfo(recipeID)
+local learned = not info or info.learned ~= false
+local left = learned and T.GetRecipeCooldown(recipeID)
+if left and left >= MIN_COOLDOWN then
 track(recipeID, left)
 end
 end
@@ -110,6 +161,7 @@ local function check()
 local now = time()
 local me = UnitGUID("player")
 for guid, entry in pairs(module.db.characters) do
+tidy(entry, now)
 local own = guid == me
 if own or module.db.alts then
 for _, spell in pairs(entry.spells or {}) do
