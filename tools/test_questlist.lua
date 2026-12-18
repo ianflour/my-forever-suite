@@ -299,5 +299,55 @@ rawset(M, "enabled", false)
 list.ApplyBlizzard()
 check(ObjectiveTrackerFrame.shown and not list.BlizzardHidden(), "after combat: Blizzard's tracker shown")
 
+-- Item buttons beside the quests: Murlocs (quest 4) has a quest item.
+Frame.GetLeft = function(self) return self.left end
+Frame.GetBottom = function(self) return self.bottom end
+Frame.SetAttribute = function(self, k, v) self.attrs = self.attrs or {}; self.attrs[k] = v end
+Frame.RegisterForClicks = function() end
+Frame.CreateFontString = function(self, _, _, template) local fs = newObject("FontString", nil, self); fs.fontObject = template; return fs end
+GetQuestLogSpecialItemInfo = function(i) if log[i] and log[i].questID == 4 then return "|Hitem:5000|h[Net]|h", nil, nil, false end end
+C_Item = C_Item or {}
+C_Item.GetItemInfoInstant = function(link) return tonumber(tostring(link):match("item:(%d+)")) end
+C_Item.GetItemIconByID = function() return 1 end
+C_Item.GetItemCount = function() return 1 end
+C_Item.GetItemSpell = function() return nil end
+C_Container = C_Container or {}
+C_Container.GetItemCooldown = function() return 0, 0, 1 end
+ns.Bags.Each = function() end
+rawset(M, "enabled", true)
+db.list, db.itemButtons = true, true
+list.Update()
+frame = list.Frame()
+frame.shown, frame.left, frame.right = true, 1550, 1800
+local view = list.View()
+view.shown, view.top, view.bottom = true, 700, 300
+local function placeRows(top)
+  local rows, used = list.Rows()
+  local y = top
+  for i = 1, used do
+    rows[i].top, rows[i].h = y, 14
+    y = y - 30
+  end
+end
+placeRows(690)
+M.internal.SyncItemButtons()
+local item = rawget(_G, "MyForeverSuiteQuestListItem1")
+check(item and item.shown and item.attrs and item.attrs.item == "item:5000" and item.attrs.type == "item", "item button for the quest with an item")
+check(item and item.questID == 4, "the button belongs to Murlocs")
+check(item and item.points[1][1] == "TOPRIGHT" and item.points[1][4] < 1550, "list on the right: button on its left side")
+check(rawget(_G, "MyForeverSuiteQuestListItem2") == nil, "no button for quests without an item")
+placeRows(100)
+M.internal.SyncItemButtons()
+check(not item.shown, "quest scrolled out of view: button hidden")
+placeRows(690)
+combat = true
+M.internal.SyncItemButtons()
+check(not item.shown, "in combat: buttons not moved or shown")
+combat = false
+M.internal.SyncItemButtons()
+check(item.shown, "after combat: lined up again")
+db.itemButtons = false
+M.internal.SyncItemButtons()
+check(not item.shown, "option off: buttons hidden")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

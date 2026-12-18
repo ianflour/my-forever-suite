@@ -214,6 +214,9 @@ right, top = trackerRect()
 end
 frame:ClearAllPoints()
 frame:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", right / scale, top / scale)
+if list.SyncItems then
+list.SyncItems()
+end
 end
 list.Place = place
 local function onMoved()
@@ -236,6 +239,9 @@ local size = max(16, track * viewHeight / contentHeight)
 thumb:SetHeight(size)
 thumb:ClearAllPoints()
 thumb:SetPoint("TOP", bar, "TOP", 0, -(track - size) * scrollOffset / range)
+end
+if list.SyncItems then
+list.SyncItems()
 end
 end
 list.SetScroll = setScroll
@@ -642,6 +648,11 @@ list.Prune(groups)
 end
 local function build()
 frame = CreateFrame("Frame", "MyForeverSuiteQuestList", UIParent)
+frame:HookScript("OnHide", function()
+if list.SyncItems then
+list.SyncItems()
+end
+end)
 frame:SetFrameStrata("LOW")
 frame:SetClampedToScreen(true)
 frame:SetSize(250, 100)
@@ -870,3 +881,16 @@ list.OnEnteringWorld = onEnteringWorld
 function list.Frame()
 return frame
 end
+function list.Rows()
+return rows, used
+end
+function list.View()
+return scroll
+end
+-- the item buttons beside the quests follow the list
+local function syncItems()
+if internal.SyncItemButtonsSoon then
+internal.SyncItemButtonsSoon()
+end
+end
+list.SyncItems = syncItems

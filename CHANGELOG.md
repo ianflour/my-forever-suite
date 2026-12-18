@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.15.0
+
+- **Quest Tracker: quest item buttons.** Each quest in the list with an item you use for it gets a button beside its title, on the side of the list facing the middle of the screen. It shows the item's count and cooldown, and its tooltip names the quest.
+  - **Items:** the quest log's own quest item, an item a quest objective has you use, or a usable quest item in your bags for that quest.
+  - **In combat:** the buttons keep working but can't move (the game doesn't allow it), so they line up again when combat ends.
+  - **On by default;** turn it off with the new Quest Item Buttons option. The game needs a full restart once for this version.
+
 ## 1.14.4
 
 - **Profession Cooldowns:** every recipe cooldown longer than 5 minutes counts now (it was 3 hours), from your casts and from the profession window.

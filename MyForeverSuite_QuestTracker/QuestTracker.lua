@@ -41,6 +41,7 @@ hideBlizzard = true,
 listWidth = 250,
 listHeight = 450,
 listScale = 100,
+itemButtons = true,
 hidden = {},
 done = {},
 state = {},
@@ -104,6 +105,14 @@ description = L.QUESTTRACKER_HIDE_BLIZZARD_DESC,
 section = LIST,
 requires = "list",
 added = "1.12.0",
+},
+{
+key = "itemButtons",
+name = L.QUESTTRACKER_ITEMS,
+description = L.QUESTTRACKER_ITEMS_DESC,
+section = LIST,
+requires = "list",
+added = "1.15.0",
 },
 {
 key = "listWidth",
@@ -1436,6 +1445,9 @@ end
 function module:OnDisable()
 if internal.list then
 internal.list.Stop()
+end
+if internal.ItemButtonsOff then
+internal.ItemButtonsOff()
 end
 internal.updateHeader()
 updateButtonOnly()

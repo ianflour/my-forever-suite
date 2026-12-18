@@ -2,7 +2,7 @@
 ## Title: My Forever Suite |cff999999(LocalTime)|r
 ## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
 ## Author: iemon
-## Version: 1.14.4
+## Version: 1.15.0
 ## LoadOnDemand: 1
 ## Dependencies: MyForeverSuite
 ## Group: MyForeverSuite
