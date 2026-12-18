@@ -371,6 +371,8 @@ local path = dir .. "/MyForeverSuite_RecipeSources/Data.lua"
 local fh = assert(io.open(path, "wb"))
 fh:write(table.concat(out, "\n"), "\n")
 fh:close()
+-- repeated lists become one shared table each (saves about 800 KB in game)
+dofile((arg[0]:gsub("[^/\\]+$", "")) .. "share_lists.lua")(path)
 local n = function(t) local c = 0 for _ in pairs(t) do c = c + 1 end return c end
 print(string.format("spells %d, recipe items %d, npcs %d, objects %d, quests %d -> %s", n(spellsOut), n(itemsOut),
 	npcCount, n(objectsUsed), n(questsUsed), path))

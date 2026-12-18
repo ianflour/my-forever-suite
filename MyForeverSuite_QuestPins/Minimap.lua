@@ -62,18 +62,25 @@ end
 return a.entity < b.entity
 end
 local placed = {}
+-- The zone's pin list is cached and replaced by a new table when it changes, so it is only
+-- copied and sorted again then, not on every frame the player moves.
+local sortedFrom
 local function draw(v)
 local db = module.db
 local size = db.minimapSize
 local inset = size / 2
 local gap = size * OVERLAP
+local pins = internal.Pins(v.mapID)
+if pins ~= sortedFrom then
+sortedFrom = pins
 for i = #order, 1, -1 do
 order[i] = nil
 end
-for _, pin in ipairs(internal.Pins(v.mapID)) do
+for _, pin in ipairs(pins) do
 order[#order + 1] = pin
 end
 sort(order, byRank)
+end
 local count, used = 0, 0
 for _, pin in ipairs(order) do
 local right, up = ToMinimap(v, pin.x, pin.y)

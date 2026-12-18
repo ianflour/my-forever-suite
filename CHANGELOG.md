@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.14.2
+
+- **Less memory:** Recipe Sources and Item Uses keep each repeated list once instead of thousands of copies, about 1 MB less with both on.
+- **Minimap quest pins:** the zone's pins are only sorted again when they change, not on every frame while you move.
+
 ## 1.14.1
 
 - **Loot Rolls:** the roll window sits on the game windows' layer instead of above all of them.
