@@ -46,7 +46,7 @@ L.BUFFTIMERS_DESC = "Show the time left on your buffs and debuffs as a clock, li
 .. "buffs off the bar."
 L.QUESTXPBAR_TITLE = "Quest XP Bar"
 L.QUESTXPBAR_DESC = "Fill the experience bar in order, to scale: your XP in blue, then your rested XP in yellow, "
-.. "then in purple what your finished quests will give when you turn them in, and fainter your unfinished ones. "
+.. "then in purple what your finished quests will give when you turn them in. "
 .. "The amount shows on the bar, and thin marks show where your XP and your finished quests end."
 L.XPBARTEXT_TITLE = "XP Bar Text"
 L.XPBARTEXT_DESC = "Show your experience on the experience bar all the time, with the percent, your rested "

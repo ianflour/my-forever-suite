@@ -5,13 +5,12 @@ local C_QuestLog = C_QuestLog
 local L = ns.L
 
 -- Quest XP Bar: carries the experience bar on past your XP by what your finished quests
--- will give when you turn them in, and (fainter) what your other quests will give. Three colors
+-- will give when you turn them in. Three colors
 -- tell the parts apart: your XP blue, rested XP yellow, quest XP purple. They fill the bar one after
 -- the other at full height, to scale: your XP, then your rested XP, then the quests (cut off at the
 -- end of the bar). Thin marks show where your XP and your finished quests end.
 local module = ns.NewModule("QuestXPBar", L.QUESTXPBAR_DESC, {
 enabled = false,
-inProgress = true,
 label = true,
 tooltip = true,
 marks = true,
@@ -21,7 +20,6 @@ module.title = L.QUESTXPBAR_TITLE
 module.category = "character"
 module.added = "1.12.0"
 module.options = {
-{ key = "inProgress", name = L.QUESTXPBAR_IN_PROGRESS, description = L.QUESTXPBAR_IN_PROGRESS_DESC },
 { key = "label", name = L.QUESTXPBAR_LABEL, description = L.QUESTXPBAR_LABEL_DESC },
 { key = "tooltip", name = L.QUESTXPBAR_TOOLTIP, description = L.QUESTXPBAR_TOOLTIP_DESC },
 { key = "marks", name = L.QUESTXPBAR_MARKS, description = L.QUESTXPBAR_MARKS_DESC, added = "1.16.0" },
@@ -38,7 +36,6 @@ local READY_COLOR = { 0.72, 0.3, 1 }
 local LEVEL_COLOR = { 0.3, 1, 0.3 }
 module.colors = { xp = XP_COLOR, rested = RESTED_COLOR, quests = READY_COLOR }
 local MARK_COLOR = { 1, 1, 1 }
-local PROGRESS_ALPHA = 0.45
 local MARK_WIDTH = 2
 
 local bars = {}
@@ -92,13 +89,13 @@ local rested = GetXPExhaustion and GetXPExhaustion()
 return ns.IsNumber(rested) and rested > 0 and rested or 0
 end
 
--- Where the segments go, as fractions of the bar: ready from..to, open to..beyond. The quests start
--- after your rested XP (Blizzard's yellow fill from your XP on), so the three never overlap.
+-- Where the quest segment goes, as fractions of the bar: from..to. It starts after your rested XP
+-- (Blizzard's yellow fill from your XP on), so the three never overlap. Only finished quests count:
+-- that XP is yours as soon as you turn them in.
 local function spans(current, most, rested)
 local start = min(current + (rested or 0), most)
 local readyEnd = min(start + quests.ready, most)
-local openEnd = module.db.inProgress and min(readyEnd + quests.open, most) or readyEnd
-return start / most, readyEnd / most, openEnd / most, current + quests.ready >= most
+return start / most, readyEnd / most, current + quests.ready >= most
 end
 module.spans = spans
 
@@ -107,17 +104,13 @@ local frame = CreateFrame("Frame", nil, bar)
 frame:SetAllPoints(bar.StatusBar)
 frame:SetFrameLevel(bar.StatusBar:GetFrameLevel() + 1)
 local ready = frame:CreateTexture(nil, "ARTWORK")
-local open = frame:CreateTexture(nil, "ARTWORK")
-for _, texture in ipairs({ ready, open }) do
 if ns.Frames.HasAtlas(READY_ATLAS) then
-texture:SetAtlas(READY_ATLAS)
-texture:SetDesaturated(true)
+ready:SetAtlas(READY_ATLAS)
+ready:SetDesaturated(true)
 else
-texture:SetColorTexture(1, 1, 1)
+ready:SetColorTexture(1, 1, 1)
 end
-texture:Hide()
-end
-open:SetAlpha(PROGRESS_ALPHA)
+ready:Hide()
 -- Thin marks: where your XP ends, and where your finished quests would take you.
 local nowMark = frame:CreateTexture(nil, "OVERLAY")
 local readyMark = frame:CreateTexture(nil, "OVERLAY")
@@ -133,7 +126,7 @@ local label = holder:CreateFontString(nil, "OVERLAY", "TextStatusBarText")
 label:SetPoint("RIGHT", holder, "RIGHT", -6, 0)
 label:SetJustifyH("RIGHT")
 label:Hide()
-return { frame = frame, ready = ready, open = open, label = label, nowMark = nowMark, readyMark = readyMark }
+return { frame = frame, ready = ready, label = label, nowMark = nowMark, readyMark = readyMark }
 end
 
 local function place(texture, statusBar, from, to)
@@ -164,7 +157,6 @@ end
 
 local function hideParts(p)
 p.ready:Hide()
-p.open:Hide()
 p.label:Hide()
 p.nowMark:Hide()
 p.readyMark:Hide()
@@ -181,13 +173,10 @@ if off then
 hideParts(p)
 return
 end
-local from, readyTo, openTo, levels = spans(current, most, readRested())
+local from, readyTo, levels = spans(current, most, readRested())
 local color = READY_COLOR
-for _, texture in ipairs({ p.ready, p.open }) do
-texture:SetVertexColor(color[1], color[2], color[3])
-end
+p.ready:SetVertexColor(color[1], color[2], color[3])
 place(p.ready, bar.StatusBar, from, readyTo)
-place(p.open, bar.StatusBar, readyTo, openTo)
 mark(p.nowMark, bar.StatusBar, current / most, MARK_COLOR)
 if quests.ready > 0 then
 mark(p.readyMark, bar.StatusBar, readyTo, color)
@@ -227,7 +216,7 @@ return
 end
 local tooltip = GetAppropriateTooltip and GetAppropriateTooltip() or GameTooltip
 local current, most = readXP()
-if not (current and tooltip:IsShown()) or (quests.ready == 0 and quests.open == 0) then
+if not (current and tooltip:IsShown()) or quests.ready == 0 then
 return
 end
 GameTooltip_AddBlankLineToTooltip(tooltip)
@@ -235,10 +224,6 @@ if quests.ready > 0 then
 tooltip:AddDoubleLine(format(L.QUESTXPBAR_TIP_READY, quests.readyCount),
 format("%s (%d%%)", number(quests.ready), floor(quests.ready / most * 100)),
 1, 1, 1, READY_COLOR[1], READY_COLOR[2], READY_COLOR[3])
-end
-if quests.open > 0 then
-tooltip:AddDoubleLine(format(L.QUESTXPBAR_TIP_OPEN, quests.openCount),
-format("%s (%d%%)", number(quests.open), floor(quests.open / most * 100)), 1, 1, 1, 0.7, 0.7, 0.7)
 end
 local left = most - current
 if quests.ready >= left then

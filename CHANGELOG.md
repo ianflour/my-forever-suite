@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.16.2
+
+- **Quest XP Bar, finished quests only:** the bar and its tooltip now show only the XP of quests you can turn in right now. The faint segment for unfinished quests and its option (Show Unfinished Quests) are gone.
+
 ## 1.16.1
 
 - **Quest XP Bar, filled in order:** the bar now fills one part after the other, each at full height and to scale: your XP (blue), then your rested XP (yellow), then your quest XP (purple, fainter for unfinished quests). What doesn't fit before the end of the bar is cut off; the label and tooltip still give the full amount.
