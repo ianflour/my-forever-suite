@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.15.1
+
+- **Profession Cooldowns:** back to counting only cooldowns of 3 hours or more.
+
 ## 1.15.0
 
 - **Quest Tracker: quest item buttons.** Each quest in the list with an item you use for it gets a button beside its title, on the side of the list facing the middle of the screen. It shows the item's count and cooldown, and its tooltip names the quest.

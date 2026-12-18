@@ -1,5 +1,5 @@
 -- Checks of Profession Cooldowns: recipes that share one cooldown are one saved entry (on WoW
--- Forever hundreds of recipes can share one), cooldowns of 5 minutes or less aren't saved from the profession
+-- Forever hundreds of recipes can share one), cooldowns under 3 hours aren't saved from the profession
 -- window, old saves collapse, and ended, announced cooldowns are dropped.
 -- Usage: luajit test_professioncooldowns.lua <AddOns dir>
 local addons = arg[1]
@@ -73,16 +73,16 @@ check(spells[18560] == nil, "ended, announced cooldown dropped")
 check(spells[11479] ~= nil, "separate cooldown kept")
 -- the profession window: 200 recipes share a 4-day cooldown, one has a 10-minute cooldown
 for id = 1258000, 1258199 do cooldowns[id] = 4 * 86400 end
-cooldowns[555] = 300
-cooldowns[556] = 600
+cooldowns[555] = 600
+cooldowns[556] = 4 * 3600
 cooldowns[777] = 2 * 86400
 handlers.TRADE_SKILL_SHOW()
 check(spells[777] == nil, "recipe you haven't learned not saved")
 local window = 0
 for id in pairs(spells) do if id >= 1258000 and id <= 1258199 then window = window + 1 end end
 check(window == 1, "a shared cooldown from the window is one entry (" .. window .. ")")
-check(spells[555] == nil, "cooldown of 5 minutes or less not saved")
-check(spells[556] ~= nil, "10-minute cooldown saved")
+check(spells[555] == nil, "cooldown under 3 hours not saved")
+check(spells[556] ~= nil, "4-hour cooldown saved")
 -- opening the window again doesn't add more
 handlers.TRADE_SKILL_SHOW()
 local again = 0

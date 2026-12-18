@@ -2,7 +2,7 @@
 ## Title: My Forever Suite
 ## Notes: Small additions and changes to the default UI for WoW Forever.
 ## Author: iemon
-## Version: 1.15.0
+## Version: 1.15.1
 ## SavedVariables: MyForeverSuiteDB, MyForeverSuitePlayersDB, MyForeverSuiteESDB
 ## SavedVariablesPerCharacter: MyForeverSuiteCharDB, MyForeverSuiteESCharDB
 ## LoadSavedVariablesFirst: 1

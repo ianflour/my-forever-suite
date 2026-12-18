@@ -19,8 +19,7 @@ module.options = {
 ns.Sounds.Option("sound", L.PROFESSIONCOOLDOWNS_SOUND_DESC),
 ns.ChatOption(L.PROFESSIONCOOLDOWNS_CHAT_DESC),
 }
--- Only cooldowns longer than this count (not the short ones of everyday recipes).
-local MIN_COOLDOWN = 5 * 60
+local MIN_COOLDOWN = 3 * 3600
 local CHECK = 60
 local FIRST_CHECK = 8
 local CAST_LOOK = 1
@@ -126,7 +125,7 @@ for _, recipeID in ipairs(T.GetAllRecipeIDs() or {}) do
 local info = T.GetRecipeInfo and T.GetRecipeInfo(recipeID)
 local learned = not info or info.learned ~= false
 local left = learned and T.GetRecipeCooldown(recipeID)
-if left and left > MIN_COOLDOWN then
+if left and left >= MIN_COOLDOWN then
 track(recipeID, left)
 end
 end
@@ -141,10 +140,10 @@ if not module.enabled then
 return
 end
 local left = spellLeft(spellID)
-if left <= MIN_COOLDOWN and C_TradeSkillUI and C_TradeSkillUI.GetRecipeCooldown then
+if left < MIN_COOLDOWN and C_TradeSkillUI and C_TradeSkillUI.GetRecipeCooldown then
 left = math.max(left, C_TradeSkillUI.GetRecipeCooldown(spellID) or 0)
 end
-if left > MIN_COOLDOWN then
+if left >= MIN_COOLDOWN then
 track(spellID, left)
 end
 end)
