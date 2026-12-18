@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.16.1
+
+- **Quest XP Bar, filled in order:** the bar now fills one part after the other, each at full height and to scale: your XP (blue), then your rested XP (yellow), then your quest XP (purple, fainter for unfinished quests). What doesn't fit before the end of the bar is cut off; the label and tooltip still give the full amount.
+  - Rested XP is now a solid yellow instead of see-through.
+  - The Quest XP Below Rested XP option is gone: the quest XP no longer shares space with the rested XP.
+- **XP Bar Text:** its own purple quest fill (used when Quest XP Bar is off) also starts after the rested XP, at full height.
+
 ## 1.16.0
 
 - **Quest XP Bar, easier to read:** each part of the experience bar has its own color: your XP **blue**, rested XP **yellow**, quest XP **purple** (fainter for quests you haven't finished).

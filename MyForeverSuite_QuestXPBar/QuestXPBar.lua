@@ -1,20 +1,19 @@
 local _, ns = ...
 local ipairs, format, min, floor, setmetatable = ipairs, string.format, math.min, math.floor, setmetatable
-local CreateFrame, UnitXP, UnitXPMax = CreateFrame, UnitXP, UnitXPMax
+local CreateFrame, UnitXP, UnitXPMax, GetXPExhaustion = CreateFrame, UnitXP, UnitXPMax, GetXPExhaustion
 local C_QuestLog = C_QuestLog
 local L = ns.L
 
 -- Quest XP Bar: carries the experience bar on past your XP by what your finished quests
 -- will give when you turn them in, and (fainter) what your other quests will give. Three colors
--- tell the parts apart: your XP blue, rested XP yellow, quest XP purple. Quest XP sits in the lower
--- half of the bar so the rested XP stays visible above it, and thin marks show where your XP and
--- your finished quests end.
+-- tell the parts apart: your XP blue, rested XP yellow, quest XP purple. They fill the bar one after
+-- the other at full height, to scale: your XP, then your rested XP, then the quests (cut off at the
+-- end of the bar). Thin marks show where your XP and your finished quests end.
 local module = ns.NewModule("QuestXPBar", L.QUESTXPBAR_DESC, {
 enabled = false,
 inProgress = true,
 label = true,
 tooltip = true,
-lower = true,
 marks = true,
 colors = true,
 })
@@ -25,7 +24,6 @@ module.options = {
 { key = "inProgress", name = L.QUESTXPBAR_IN_PROGRESS, description = L.QUESTXPBAR_IN_PROGRESS_DESC },
 { key = "label", name = L.QUESTXPBAR_LABEL, description = L.QUESTXPBAR_LABEL_DESC },
 { key = "tooltip", name = L.QUESTXPBAR_TOOLTIP, description = L.QUESTXPBAR_TOOLTIP_DESC },
-{ key = "lower", name = L.QUESTXPBAR_LOWER, description = L.QUESTXPBAR_LOWER_DESC, added = "1.16.0" },
 { key = "marks", name = L.QUESTXPBAR_MARKS, description = L.QUESTXPBAR_MARKS_DESC, added = "1.16.0" },
 { key = "colors", name = L.QUESTXPBAR_COLORS, description = L.QUESTXPBAR_COLORS_DESC, added = "1.16.0" },
 }
@@ -35,7 +33,7 @@ local READY_ATLAS = "UI-HUD-ExperienceBar-Fill-Reputation-Faction-Green"
 -- Your XP blue, rested XP yellow, quest XP purple (the label turns green once it would level you).
 local XP_COLOR = { 0.2, 0.5, 1 }
 local RESTED_COLOR = { 1, 0.85, 0.1 }
-local RESTED_ALPHA = 0.6
+local RESTED_ALPHA = 1
 local READY_COLOR = { 0.72, 0.3, 1 }
 local LEVEL_COLOR = { 0.3, 1, 0.3 }
 module.colors = { xp = XP_COLOR, rested = RESTED_COLOR, quests = READY_COLOR }
@@ -89,11 +87,18 @@ local function number(n)
 return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n)
 end
 
--- Where the segments go, as fractions of the bar: ready from..to, open to..beyond.
-local function spans(current, most)
-local readyEnd = min(current + quests.ready, most)
+local function readRested()
+local rested = GetXPExhaustion and GetXPExhaustion()
+return ns.IsNumber(rested) and rested > 0 and rested or 0
+end
+
+-- Where the segments go, as fractions of the bar: ready from..to, open to..beyond. The quests start
+-- after your rested XP (Blizzard's yellow fill from your XP on), so the three never overlap.
+local function spans(current, most, rested)
+local start = min(current + (rested or 0), most)
+local readyEnd = min(start + quests.ready, most)
 local openEnd = module.db.inProgress and min(readyEnd + quests.open, most) or readyEnd
-return current / most, readyEnd / most, openEnd / most, current + quests.ready >= most
+return start / most, readyEnd / most, openEnd / most, current + quests.ready >= most
 end
 module.spans = spans
 
@@ -131,14 +136,6 @@ label:Hide()
 return { frame = frame, ready = ready, open = open, label = label, nowMark = nowMark, readyMark = readyMark }
 end
 
--- The top of the quest segments: half way down the bar when they go below the rested XP.
-local function topOffset(statusBar)
-if not module.db.lower then
-return 0
-end
-local height = statusBar:GetHeight()
-return ns.IsNumber(height) and -floor(height / 2) or 0
-end
 local function place(texture, statusBar, from, to)
 if to <= from then
 texture:Hide()
@@ -146,10 +143,10 @@ return
 end
 local width = statusBar:GetWidth()
 texture:ClearAllPoints()
-texture:SetPoint("TOPLEFT", statusBar, "TOPLEFT", from * width, topOffset(statusBar))
+texture:SetPoint("TOPLEFT", statusBar, "TOPLEFT", from * width, 0)
 texture:SetPoint("BOTTOMLEFT", statusBar, "BOTTOMLEFT", from * width, 0)
 texture:SetWidth(math.max((to - from) * width, 1))
-texture:SetTexCoord(from, to, module.db.lower and 0.5 or 0, 1)
+texture:SetTexCoord(from, to, 0, 1)
 texture:Show()
 end
 local function mark(texture, statusBar, at, color)
@@ -184,14 +181,14 @@ if off then
 hideParts(p)
 return
 end
-local from, readyTo, openTo, levels = spans(current, most)
+local from, readyTo, openTo, levels = spans(current, most, readRested())
 local color = READY_COLOR
 for _, texture in ipairs({ p.ready, p.open }) do
 texture:SetVertexColor(color[1], color[2], color[3])
 end
 place(p.ready, bar.StatusBar, from, readyTo)
 place(p.open, bar.StatusBar, readyTo, openTo)
-mark(p.nowMark, bar.StatusBar, from, MARK_COLOR)
+mark(p.nowMark, bar.StatusBar, current / most, MARK_COLOR)
 if quests.ready > 0 then
 mark(p.readyMark, bar.StatusBar, readyTo, color)
 else

@@ -331,16 +331,19 @@ fill:Hide()
 return
 end
 local width = bar.StatusBar:GetWidth()
-local gain = min(readyXP, max - current)
--- In the lower half of the bar, so the rested XP above it stays visible.
-local height = bar.StatusBar:GetHeight()
-local top = ns.IsNumber(height) and -floor(height / 2) or 0
+-- After the rested XP (Blizzard's fill from your XP on), at full height, cut off at the bar's end.
+local start = min(current + (readRested() or 0), max)
+local gain = min(readyXP, max - start)
+if gain <= 0 or not ns.IsNumber(width) then
+fill:Hide()
+return
+end
 local color = QUEST_FILL_COLOR
 fill:ClearAllPoints()
-fill:SetPoint("TOPLEFT", xpFill, "TOPRIGHT", 0, top)
-fill:SetPoint("BOTTOMLEFT", xpFill, "BOTTOMRIGHT")
+fill:SetPoint("TOPLEFT", bar.StatusBar, "TOPLEFT", start / max * width, 0)
+fill:SetPoint("BOTTOMLEFT", bar.StatusBar, "BOTTOMLEFT", start / max * width, 0)
 fill:SetWidth(gain / max * width)
-fill:SetTexCoord(current / max, (current + gain) / max, 0.5, 1)
+fill:SetTexCoord(start / max, (start + gain) / max, 0, 1)
 fill:SetVertexColor(color[1], color[2], color[3])
 fill:Show()
 end
