@@ -2,7 +2,7 @@
 ## Title: My Forever Suite |cff999999(SellOrKeep)|r
 ## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
 ## Author: iemon
-## Version: 1.14.3
+## Version: 1.14.4
 ## LoadOnDemand: 1
 ## Dependencies: MyForeverSuite, MyForeverSuite_ItemUses
 ## Group: MyForeverSuite

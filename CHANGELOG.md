@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.14.4
+
+- **Profession Cooldowns:** every recipe cooldown longer than 5 minutes counts now (it was 3 hours), from your casts and from the profession window.
+
 ## 1.14.3
 
 - **Profession Cooldowns:**
