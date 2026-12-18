@@ -2,7 +2,7 @@
 -- Copyright (c) 2026 ForeverTwink contributors; the pack carries it as LICENSE-ForeverTwink.txt):
 -- the brackets, each class's gear builds per bracket (ForeverTwink's own list for 19, the
 -- foreverbattlegrounds.com builds it carries for the others), the items' names, level and source,
--- and the enchants.
+-- and the enchants; plus the PvP talent specs and class notes in its tools/src/Specs.lua.
 -- Usage: luajit gen_twink.lua <AddOns dir>
 local addons = arg[1]
 ForeverTwink = { Data = {} }
@@ -75,7 +75,41 @@ for _, id in ipairs(spells) do
   out[#out + 1] = string.format("[%d] = %q,", id, D.Enchants[id])
 end
 out[#out + 1] = "}"
-local f = assert(io.open(addons .. "/MyForeverSuite_TwinkHelper/Data.lua", "w"))
+-- PvP talent specs and class notes per bracket (ForeverTwink's tools/src/Specs.lua; sources in its header).
+local SP = { Data = {} }
+assert(loadfile(addons .. "/ForeverTwink/tools/src/Specs.lua"))("ForeverTwink", SP)
+local function sortedKeys(t)
+  local keys = {}
+  for k in pairs(t) do keys[#keys + 1] = k end
+  table.sort(keys)
+  return keys
+end
+-- [cap][class] = { { source, name, spec, points, talents, summary }, ... }
+out[#out + 1] = "internal.specs = {"
+for _, cap in ipairs(sortedKeys(SP.Data.Specs)) do
+  out[#out + 1] = string.format("[%d] = {", cap)
+  for _, class in ipairs(sortedKeys(SP.Data.Specs[cap])) do
+    out[#out + 1] = class .. " = {"
+    for _, s in ipairs(SP.Data.Specs[cap][class]) do
+      out[#out + 1] = string.format("{ source = %q, name = %q, spec = %q, points = %q, talents = %q, summary = %q },",
+        s.source, s.name, s.spec, s.points, s.talents, s.summary)
+    end
+    out[#out + 1] = "},"
+  end
+  out[#out + 1] = "},"
+end
+out[#out + 1] = "}"
+-- [cap][class] = note
+out[#out + 1] = "internal.notes = {"
+for _, cap in ipairs(sortedKeys(SP.Data.ClassNotes)) do
+  out[#out + 1] = string.format("[%d] = {", cap)
+  for _, class in ipairs(sortedKeys(SP.Data.ClassNotes[cap])) do
+    out[#out + 1] = string.format("%s = %q,", class, SP.Data.ClassNotes[cap][class])
+  end
+  out[#out + 1] = "},"
+end
+out[#out + 1] = "}"
+local f = assert(io.open(addons .. "/MyForeverSuite_TwinkHelper/Data.lua", "wb"))
 f:write(table.concat(out, "\n"), "\n")
 f:close()
 local lic = assert(io.open(addons .. "/ForeverTwink/LICENSE", "rb")):read("*a")

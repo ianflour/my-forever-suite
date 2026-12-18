@@ -113,8 +113,15 @@ end
 end
 local ADDON = "Blizzard_StatusTrackingBar"
 local QUEST_FILL = "UI-HUD-ExperienceBar-Fill-Reputation-Faction-Green"
-local RESTED_COLOR = { 0.25, 0.6, 1 }
-local READY_COLOR = { 0.25, 0.85, 0.25 }
+-- Your XP blue, rested XP yellow, quest XP purple (green once turning it in would level you): the
+-- colors Quest XP Bar gives the bar, a little lighter so the text reads well on it.
+local XP_COLOR = { 0.5, 0.75, 1 }
+local RESTED_COLOR = { 1, 0.88, 0.25 }
+local READY_COLOR = { 0.85, 0.55, 1 }
+local QUEST_FILL_COLOR = { 0.72, 0.3, 1 }
+local function colored(color, text)
+return ns.Colors.Text(CreateColor(color[1], color[2], color[3]), text)
+end
 local bars, texts = {}, {}
 local fills = setmetatable({}, { __mode = "k" })
 local questXP = 0
@@ -248,14 +255,17 @@ or format(L.XPBARTEXT_XP_NOMAX, number(current))
 if module.db.percent then
 text = format(L.XPBARTEXT_WITH_PERCENT, text, floor(current / max * 100))
 end
+text = colored(XP_COLOR, text)
 local rested = module.db.rested and readRested()
 if rested then
-text = text .. "    " .. format(L.XPBARTEXT_RESTED_TEXT, amount(rested, max))
+text = text .. "    " .. colored(RESTED_COLOR, format(L.XPBARTEXT_RESTED_TEXT, amount(rested, max)))
 end
 if module.db.quests ~= "off" and questXP > 0 then
 local quests = format(L.XPBARTEXT_QUESTS_TEXT, amount(questXP, max))
 if module.db.questColor and current + questXP >= max then
 quests = ns.Colors.Text(GREEN_FONT_COLOR, quests)
+else
+quests = colored(READY_COLOR, quests)
 end
 text = text .. "    " .. quests
 end
@@ -283,6 +293,10 @@ end
 return text
 end
 local tinted = setmetatable({}, { __mode = "k" })
+-- Quest XP Bar leaves the XP fill to this tint while it shows.
+function module.TwinkTinted(bar)
+return tinted[bar] or false
+end
 local function tint(bar)
 local texture = bar.StatusBar and bar.StatusBar:GetStatusBarTexture()
 if not texture then
@@ -297,6 +311,10 @@ elseif tinted[bar] then
 texture:SetDesaturated(false)
 texture:SetVertexColor(1, 1, 1)
 tinted[bar] = nil
+local questBar = ns.modules.QuestXPBar
+if questBar and questBar.enabled and questBar.Recolor then
+questBar.Recolor(bar)
+end
 end
 end
 local function updateFill(bar, current, max)
@@ -314,11 +332,16 @@ return
 end
 local width = bar.StatusBar:GetWidth()
 local gain = min(readyXP, max - current)
+-- In the lower half of the bar, so the rested XP above it stays visible.
+local height = bar.StatusBar:GetHeight()
+local top = ns.IsNumber(height) and -floor(height / 2) or 0
+local color = QUEST_FILL_COLOR
 fill:ClearAllPoints()
-fill:SetPoint("TOPLEFT", xpFill, "TOPRIGHT")
+fill:SetPoint("TOPLEFT", xpFill, "TOPRIGHT", 0, top)
 fill:SetPoint("BOTTOMLEFT", xpFill, "BOTTOMRIGHT")
 fill:SetWidth(gain / max * width)
-fill:SetTexCoord(current / max, (current + gain) / max, 0, 1)
+fill:SetTexCoord(current / max, (current + gain) / max, 0.5, 1)
+fill:SetVertexColor(color[1], color[2], color[3])
 fill:Show()
 end
 local function update(bar)
@@ -370,10 +393,10 @@ frame:SetFrameLevel(bar.StatusBar:GetFrameLevel() + 1)
 local fill = frame:CreateTexture(nil, "ARTWORK")
 if ns.Frames.HasAtlas(QUEST_FILL) then
 fill:SetAtlas(QUEST_FILL)
+fill:SetDesaturated(true)
 else
-fill:SetColorTexture(0.1, 0.6, 0.1)
+fill:SetColorTexture(1, 1, 1)
 end
-fill:SetVertexColor(0.55, 0.55, 0.55)
 fill:Hide()
 return fill
 end

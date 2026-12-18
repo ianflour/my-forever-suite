@@ -5,7 +5,8 @@ local L = ns.L
 -- For twinks: Forever has no way to stop experience, so this warns before you level past your
 -- battleground bracket's cap (19, 29, 39, 49 or 59): on a quest whose reward would do it, and as
 -- your experience bar fills at the cap. And the gear: each class's builds for your bracket, from
--- ForeverTwink (MIT, Data.lua), with what you already have marked; /twink opens them.
+-- ForeverTwink (MIT, Data.lua), with what you already have marked, and the PvP talent specs for the bracket;
+-- /twink opens them.
 local module = ns.NewModule("TwinkHelper", L.TWINKHELPER_DESC, {
 enabled = false,
 cap = "auto",
@@ -144,7 +145,9 @@ function internal.Lines(cap, class, index)
 local builds = internal.Builds(cap, class)
 local build = builds[index]
 if not build then
-return { L.TWINKHELPER_NO_BUILDS }
+local lines = { L.TWINKHELPER_NO_BUILDS }
+internal.SpecLines(lines, cap, class)
+return lines
 end
 local lines = {
 format("|cffffd200%s|r  (%d/%d)", build.name, index, #builds),
@@ -161,7 +164,27 @@ if data and data[3] ~= "" then
 lines[#lines + 1] = "   |cff999999" .. data[3] .. (data[2] > 0 and format(L.TWINKHELPER_LEVEL, data[2]) or "") .. "|r"
 end
 end
+internal.SpecLines(lines, cap, class)
 return lines
+end
+-- Under the gear: the PvP talent specs for the class and bracket, then a note on the class.
+function internal.SpecLines(lines, cap, class)
+local specs = internal.specs and internal.specs[cap] and internal.specs[cap][class] or {}
+for i, spec in ipairs(specs) do
+if i == 1 then
+lines[#lines + 1] = " "
+lines[#lines + 1] = "|cffffd200" .. L.TWINKHELPER_SPECS .. "|r"
+end
+lines[#lines + 1] = format("|cffffffff%s|r: %s (%s)  |cff999999%s|r", spec.spec, spec.name, spec.points, spec.source)
+lines[#lines + 1] = "   |cff66ccff" .. spec.talents .. "|r"
+lines[#lines + 1] = "   |cffbbbbbb" .. spec.summary .. "|r"
+end
+local note = internal.notes and internal.notes[cap] and internal.notes[cap][class]
+if note then
+lines[#lines + 1] = " "
+lines[#lines + 1] = "|cffffd200" .. L.TWINKHELPER_NOTE .. "|r"
+lines[#lines + 1] = "|cffbbbbbb" .. note .. "|r"
+end
 end
 local window
 local function current()

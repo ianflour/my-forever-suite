@@ -1,5 +1,17 @@
 # My Forever Suite
 
+## 1.16.0
+
+- **Quest XP Bar, easier to read:** each part of the experience bar has its own color: your XP **blue**, rested XP **yellow**, quest XP **purple** (fainter for quests you haven't finished).
+  - **Quest XP below rested XP:** the quest XP fills the lower half of the bar, so the rested XP stays visible above it instead of being covered.
+  - **Marks:** thin lines show where your XP ends and where your finished quests would take you.
+  - New options: Color the Bar, Quest XP Below Rested XP and Mark Where Your XP Ends, all on by default. Near a twink cap, XP Bar Text's orange or red warning still colors the bar.
+- **XP Bar Text:** the text uses the same colors: XP blue, rested yellow, quests purple (green once turning them in would level you). Its own quest fill, used when Quest XP Bar is off, is purple and in the lower half too.
+- **Twink Helper, levels 29 and 39:**
+  - **More gear builds:** foreverupgrade.com's optimizer outfit for every spec, with Alliance and Horde items and enchants.
+  - **PvP talent specs:** under the gear, a full PvP talent build for your class (damagemeters.com, Dec 17 game data; every talent checked against Forever's own talent trees).
+  - **Class notes for 29:** a short note on how the class does in the bracket, from a pre-launch WoW Forever forum post (theory, not tested yet).
+
 ## 1.15.2
 
 - **Twink Helper, gear builds updated:**
