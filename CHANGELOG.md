@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.15.2
+
+- **Twink Helper, gear builds updated:**
+  - **Level 39:** a new Hunter build, Beast Mastery Utility, from forevertwinking.com's hand-picked list (two Nordic Longshanks, Bow of Searing Arrows, Explosive Arrows). The other level 29 and 39 builds were checked against foreverbattlegrounds.com and are still current; forevertwinking.com has no hand-picked level 29 lists yet.
+  - **Levels 49 and 59:** foreverbattlegrounds.com redid its lists on the newest game client (Dec 17 hotfixes): new level 49 trinkets for most classes, and new Hunter, Paladin, Rogue, Shaman and caster pieces at 59.
+
 ## 1.15.1
 
 - **Profession Cooldowns:** back to counting only cooldowns of 3 hours or more.
