@@ -21,6 +21,7 @@ GetRealmName = function() return "Tester" end
 time = function() return 1000 end
 InCombatLockdown = function() return false end
 LOCALIZED_CLASS_NAMES_MALE = { DRUID = "Druid", MAGE = "Mage" }
+format = string.format
 MyForeverSuiteDB, MyForeverSuiteCharDB = {}, { known = true }
 local core = addons .. "/MyForeverSuite"
 local H = Harness(core)
@@ -143,10 +144,75 @@ check(TH.Cap() == nil, "off")
 th.db.cap = "auto"
 check(TH.WouldPass(500, 19, 1000, 1400, 19) and not TH.WouldPass(300, 19, 1000, 1400, 19), "a quest that would ding")
 check(not TH.WouldPass(5000, 18, 0, 1400, 19), "below the cap, leveling is fine")
-local builds = TH.Builds(19, "WARRIOR")
-check(#builds > 0, "warrior builds for 19")
-local rowsA, rowsH = TH.Rows(builds[1], false), TH.Rows(builds[1], true)
-check(#rowsA > 5 and #rowsA == #rowsH and rowsA[1].item, "build rows for each side")
+check(TH.GrayLevel(19) == 13 and TH.GrayLevel(29) == 22 and TH.GrayLevel(45) == 35, "gray levels")
+check(TH.TargetGivesXP(14, 19, 0) == 14 and TH.TargetGivesXP(13, 19, 0) == nil, "a level 13 mob is gray at 19")
+check(TH.TargetGivesXP(20, 19, 40) == nil, "a much higher helper takes the XP")
+for _, source in ipairs({ "FT", "MOCHA", "FB" }) do
+  local names = TH.BuildsFor(source, "WARRIOR", 19)
+  check(#names > 0, source .. ": warrior builds for 19")
+  local rowsA = TH.Rows("WARRIOR", source, names[1], 19, "Alliance")
+  local rowsH = TH.Rows("WARRIOR", source, names[1], 19, "Horde")
+  check(#rowsA > 5 and #rowsH > 5 and rowsA[1].label, source .. ": build rows for each side")
+end
+for _, bracket in ipairs({ 29, 39 }) do
+  local names = TH.BuildsFor("FB", "HUNTER", bracket)
+  local rows = TH.Rows("HUNTER", "FB", names[1], bracket, "Horde")
+  check(#names > 0 and #rows > 5, "hunter builds for " .. bracket)
+  check(TH.D.Specs[bracket] and TH.D.Specs[bracket].HUNTER, "hunter talent specs for " .. bracket)
+end
+local goals = TH.RepGoals({ { name = "Cloak", source = "Silverwing Sentinels Revered, vendor" } }, "Alliance")
+check(#goals == 1 and goals[1].need == "Revered" and goals[1].faction == "Silverwing Sentinels", "reputation goal")
+check(#TH.RepGoals({}, "Horde") == 1, "Warsong Outriders always")
+-- Consumables: a kit for 19, 29 and 39, every item with how it stacks.
+for _, bracket in ipairs({ 19, 29, 39 }) do
+  for _, class in ipairs({ "WARRIOR", "MAGE", "PRIEST", "HUNTER" }) do
+    local kit = TH.Kit(bracket, class)
+    check(#kit >= 5, format("%s kit at %d: %d", class, bracket, #kit))
+    for _, c in ipairs(kit) do
+      check(TH.D.Stacking[c.id], c.name .. ": how it stacks, from the game data")
+      check(c.stack.kind ~= "elixir" or #(c.stack.groups or {}) > 0, c.name .. ": what an elixir changes")
+    end
+  end
+end
+local function find(kit, name)
+  for _, c in ipairs(kit) do if c.name == name then return c end end
+end
+local kit29 = TH.Kit(29, "WARRIOR")
+check(find(kit29, "Greater Healing Potion").stack.kind == "potion", "potions share the cooldown")
+check(find(kit29, "Solid Sharpening Stone").stack.kind == "weapon", "a sharpening stone is a weapon enhancement")
+local clash = false
+for _, names in ipairs(TH.Clashes(TH.Kit(29, "MAGE"))) do
+  for _, n in ipairs(names) do clash = clash or n == "Elixir of Fire Power" end
+end
+check(not clash, "Fire Power stacks with the mage's other elixirs")
+-- Every tab of the window builds its rows, for this class and another.
+C_Item.GetItemInfo = function(id) return "Item " .. id, nil, 2 end
+C_Item.GetItemIconByID = function() return 134400 end
+UnitXP, UnitXPMax = function() return 700 end, function() return 1400 end
+th.db.view.class = nil
+for _, bracket in ipairs({ 19, 29, 39 }) do
+  th.db.view.bracket = bracket
+  for _, class in ipairs({ "WARRIOR", "PRIEST" }) do
+    th.db.view.class = class ~= "WARRIOR" and class or nil
+    for _, tab in ipairs(TH.TABS) do
+      local ok, rows = pcall(tab[3])
+      check(ok and #rows > 0, format("%s tab, %s %d: %s", tab[1], class, bracket, ok and #rows or tostring(rows)))
+    end
+  end
+end
+th.db.view = {}
+for _, tab in ipairs({ "gear", "consumables", "twink" }) do
+  local ok, err = pcall(TH.Toggle, tab)
+  check(ok, "opens on the " .. tab .. " tab: " .. tostring(err))
+end
+check(pcall(TH.Hide), "closes")
+th.db.twinks = { ["Me-Tester"] = { level = 19 } }
+check(TH.ImportForeverTwink({ roster = { ["Alt-Tester"] = { level = 29, class = "MAGE" }, ["Me-Tester"] = { level = 5 } } },
+  { cap = 29, pvp = { wins = 3, losses = 1 } }), "imports ForeverTwink")
+check(th.db.twinks["Alt-Tester"].level == 29 and th.db.twinks["Me-Tester"].level == 19, "roster: new twinks only")
+check(th.db.cap == "29" and th.db.pvp.wins == 3, "cap and battleground record")
+check(not TH.ImportForeverTwink({ roster = {} }, {}), "only once")
+th.db.cap, th.db.pvp, th.db.twinks = "auto", {}, {}
 level = 19
 
 -- Stance Keybinds.

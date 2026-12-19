@@ -87,14 +87,13 @@ ns.StatusBars.Hider(module, "Experience")
 local function number(n)
 return ns.StatusBars.Number(module.db, n)
 end
--- ForeverTwink's cap state when that addon is loaded and its XP guard is on.
+-- Twink Helper's cap state while it's on and this character has a cap.
 local function twinkState()
-local ft = _G.ForeverTwink
-if not (module.db.twink and type(ft) == "table" and ft.char and ft.char.guard
-and type(ft.XPState) == "function") then
+local twink = ns.modules.TwinkHelper
+if not (module.db.twink and twink and twink.enabled and twink.XPState) then
 return nil
 end
-local ok, s = pcall(ft.XPState)
+local ok, s = pcall(twink.XPState)
 if ok and type(s) == "table" and ns.IsNumber(s.cap) then
 return s
 end
@@ -427,22 +426,8 @@ end
 refreshQuests()
 ns.StatusBars.Refresh()
 end
-local twinkHooked
-local function hookTwink()
-local ft = _G.ForeverTwink
-if twinkHooked or not (type(ft) == "table" and type(ft.On) == "function") then
-return
-end
-twinkHooked = true
-ft.On("XP_CHANGED", function()
-if module.enabled then
-updateAll()
-end
-end)
-end
 function module:OnEnable()
 ns.AddOns.WhenLoaded(ADDON, setUp)
-hookTwink()
 session = {}
 trackXP()
 self:On("PLAYER_XP_UPDATE", function()
@@ -451,10 +436,7 @@ updateAll()
 end)
 self:On("UPDATE_EXHAUSTION", updateAll)
 self:On("PLAYER_LEVEL_UP", updateAll)
-self:On("PLAYER_ENTERING_WORLD", function()
-hookTwink()
-refreshQuests()
-end)
+self:On("PLAYER_ENTERING_WORLD", refreshQuests)
 self:On("QUEST_LOG_UPDATE", refreshSoon)
 tickRate()
 end

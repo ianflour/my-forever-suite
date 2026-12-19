@@ -2,7 +2,7 @@
 ## Title: My Forever Suite |cff999999(library: GroupInvites)|r
 ## Notes: Part of My Forever Suite. Loads by itself with the modules that use it: keep it enabled.
 ## Author: iemon
-## Version: 1.17.0
+## Version: 1.18.0
 ## LoadOnDemand: 1
 ## Dependencies: MyForeverSuite
 ## Group: MyForeverSuite

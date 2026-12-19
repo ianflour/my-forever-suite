@@ -1,5 +1,16 @@
 # My Forever Suite
 
+## 1.18.0
+
+- **Twink Helper now does everything ForeverTwink did:** its data, guide window and logic moved into the suite, so the ForeverTwink addon can be turned off. /twink opens the guide.
+  - **Guide tabs:** Twink (your cap, hit, races, XP rules, hotfixes, recent XP gains), Gear (every build for levels 19 to 59 from forevertwinking.com, Mocha's guide, foreverbattlegrounds.com and foreverupgrade.com, marked with what you have equipped, in your bags or on an alt, plus a shopping list), Talents (PvP specs and the level 19 builds against your own ranks), Enchants, Consumables, Legacy, PvP (rank progress, reputation goals, the Warsong Gulch playbook, macros), Roster and Prep.
+  - **New: Consumables tab** for levels 19, 29 and 39: the kit for your class, how many you carry, and what stacks: potions share one cooldown, one oil or stone per weapon, one bandage a minute, and which elixirs change the same thing and don't stack. Worked out from the game's own spell data.
+  - **XP guard:** asks before a quest turn-in at your cap, alerts on any XP gained there, shows the quest's XP on the quest window, warns on monsters, items and buffs that give XP, and as the bar fills.
+  - **Battlegrounds:** records your wins and losses for the Rank Point estimate.
+  - **Moving from ForeverTwink:** the first time each character logs in with both on, its roster, cap, battleground record and XP log are copied in.
+  - Not carried over: ForeverTwink's floating XP widget and minimap button. XP Bar Text's twink cap and the suite's own button do the same.
+- **XP Bar Text** and **Reputation Bar Text** read the twink cap and reputation goals from Twink Helper instead of ForeverTwink.
+
 ## 1.17.0
 
 - **Waylaid Crates, best buy:** the auction house panel now opens with the cheapest reputation you can buy right now, in green: the best writ, or Forged Delivery Receipts from the best crate.

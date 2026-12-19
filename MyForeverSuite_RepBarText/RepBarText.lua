@@ -46,14 +46,13 @@ local STANDING_INDEX = {
 Hated = 1, Hostile = 2, Unfriendly = 3, Neutral = 4,
 Friendly = 5, Honored = 6, Revered = 7, Exalted = 8,
 }
--- ForeverTwink's reputation goal for a faction: goal, reaction needed.
+-- Twink Helper's reputation goal for a faction: goal, reaction needed.
 local function twinkGoal(name)
-local ft = _G.ForeverTwink
-if not (module.db.twinkGoal and type(ft) == "table" and type(ft.PvP) == "table"
-and type(ft.PvP.RepGoalFor) == "function") then
+local twink = ns.modules.TwinkHelper
+if not (module.db.twinkGoal and twink and twink.enabled and twink.RepGoalFor) then
 return nil
 end
-local ok, goal = pcall(ft.PvP.RepGoalFor, name)
+local ok, goal = pcall(twink.RepGoalFor, name)
 local need = ok and type(goal) == "table" and STANDING_INDEX[goal.need]
 if need then
 return goal, need
