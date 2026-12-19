@@ -213,6 +213,13 @@ check(th.db.twinks["Alt-Tester"].level == 29 and th.db.twinks["Me-Tester"].level
 check(th.db.cap == "29" and th.db.pvp.wins == 3, "cap and battleground record")
 check(not TH.ImportForeverTwink({ roster = {} }, {}), "only once")
 th.db.cap, th.db.pvp, th.db.twinks = "auto", {}, {}
+th.db.importedFT = false
+ForeverTwinkDB, ForeverTwinkCharDB = false, false
+ns.db.foreverTwink = { roster = { ["Alt-Tester"] = { level = 39 } }, chars = { ["Me-Tester"] = { cap = 39 } } }
+TH.ImportFT()
+check(th.db.cap == "39" and th.db.twinks["Alt-Tester"].level == 39, "imports the copy kept while ForeverTwink ran")
+check(ns.db.foreverTwink.chars["Me-Tester"] == nil, "that character's copy is dropped after")
+th.db.cap, th.db.twinks, ns.db.foreverTwink = "auto", {}, nil
 level = 19
 
 -- Stance Keybinds.

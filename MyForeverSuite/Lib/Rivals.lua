@@ -355,3 +355,19 @@ for _, entry in ipairs(list) do
 ns.PrintLine(format(L.RIVALS_LINE, entry[1].title, titles(entry[2])))
 end
 end)
+-- ForeverTwink keeps Twink Helper off while it runs, and its saved data only exists then: keep a
+-- copy (its roster, and each character's own data by Name-Realm) for Twink Helper to take in later.
+ns.On("PLAYER_LOGIN", function()
+local account, char = _G.ForeverTwinkDB, _G.ForeverTwinkCharDB
+if type(account) ~= "table" or type(ns.db) ~= "table" then
+return
+end
+local stash = type(ns.db.foreverTwink) == "table" and ns.db.foreverTwink or { chars = {} }
+ns.db.foreverTwink = stash
+stash.roster = account.roster
+if type(char) == "table" then
+local name, realm = UnitFullName("player")
+realm = realm or (GetRealmName and GetRealmName()) or ""
+stash.chars[(name or "?") .. "-" .. realm:gsub("%s", "")] = char
+end
+end)

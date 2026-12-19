@@ -672,14 +672,21 @@ end
 end
 return true
 end
-local function importFT()
-if internal.ImportForeverTwink(_G.ForeverTwinkDB, _G.ForeverTwinkCharDB) then
+-- ForeverTwink's data: its own while it's loaded, else the copy the core kept while it ran.
+function internal.ImportFT()
+local stash = type(ns.db) == "table" and type(ns.db.foreverTwink) == "table" and ns.db.foreverTwink
+local account = _G.ForeverTwinkDB or (stash and { roster = stash.roster })
+local char = _G.ForeverTwinkCharDB or (stash and stash.chars and stash.chars[internal.Key()])
+if internal.ImportForeverTwink(account, char) then
 module:Print(L.TWINKHELPER_IMPORTED)
+if stash and stash.chars then
+stash.chars[internal.Key()] = nil
+end
 end
 end
 function module:OnEnable()
-importFT()
-self:On("PLAYER_ENTERING_WORLD", importFT)
+internal.ImportFT()
+self:On("PLAYER_ENTERING_WORLD", internal.ImportFT)
 local s = internal.XPState()
 lastXP, lastLevel = s and s.xp, s and s.level
 self:On("PLAYER_XP_UPDATE", internal.OnXP)

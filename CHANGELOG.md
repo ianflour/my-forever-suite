@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.18.1
+
+- **Twink Helper, moving from ForeverTwink:** the copy of ForeverTwink's roster, cap, battleground record and XP log now actually happens. ForeverTwink keeps Twink Helper off while it runs, so the suite saves a copy of its data then, and Twink Helper takes it in once you turn ForeverTwink off.
+
 ## 1.18.0
 
 - **Twink Helper now does everything ForeverTwink did:** its data, guide window and logic moved into the suite, so the ForeverTwink addon can be turned off. /twink opens the guide.
@@ -7,7 +11,7 @@
   - **New: Consumables tab** for levels 19, 29 and 39: the kit for your class, how many you carry, and what stacks: potions share one cooldown, one oil or stone per weapon, one bandage a minute, and which elixirs change the same thing and don't stack. Worked out from the game's own spell data.
   - **XP guard:** asks before a quest turn-in at your cap, alerts on any XP gained there, shows the quest's XP on the quest window, warns on monsters, items and buffs that give XP, and as the bar fills.
   - **Battlegrounds:** records your wins and losses for the Rank Point estimate.
-  - **Moving from ForeverTwink:** the first time each character logs in with both on, its roster, cap, battleground record and XP log are copied in.
+  - **Moving from ForeverTwink:** each character's roster, cap, battleground record and XP log are copied in once.
   - Not carried over: ForeverTwink's floating XP widget and minimap button. XP Bar Text's twink cap and the suite's own button do the same.
 - **XP Bar Text** and **Reputation Bar Text** read the twink cap and reputation goals from Twink Helper instead of ForeverTwink.
 
