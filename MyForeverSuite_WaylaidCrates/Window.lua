@@ -71,11 +71,12 @@ elseif ns.IsNumber(level) and level < tier.level then
 hidden.level = hidden.level + 1
 else
 local count = internal.writCountOf(entry, writ)
-local per, total = internal.WritCost(writ, count)
+local per, total, writPrice, need = internal.WritCost(writ, count)
 local rep, learned = internal.WritRep(writ)
 list[#list + 1] = {
 item = entry[1], writ = writ, count = count, rep = rep, learned = learned, per = per, total = total,
-name = itemName(entry[1]) or ("#" .. entry[1]), search = { entry[1] },
+writPrice = writPrice, need = need,
+name = itemName(entry[1]) or ("#" .. entry[1]), search = { writ, entry[1] },
 }
 end
 end
@@ -179,6 +180,12 @@ if entry.writ then
 if entry.count > 1 then
 GameTooltip:AddDoubleLine(L.WAYLAIDCRATES_WANTS, tostring(entry.count), 1, 0.82, 0, 1, 1, 1)
 end
+local owned = (internal.have(entry.writ) or 0) > 0
+GameTooltip:AddDoubleLine(L.WAYLAIDCRATES_WRIT_PRICE, owned and L.WAYLAIDCRATES_IN_BAGS
+or entry.writPrice and ns.Money(floor(entry.writPrice + 0.5)) or L.WAYLAIDCRATES_NOT_LISTED, 1, 0.82, 0, 1, 1, 1)
+if entry.need then
+GameTooltip:AddDoubleLine(L.WAYLAIDCRATES_BUY, format("%d %s", entry.need, entry.name), 1, 0.82, 0, 1, 1, 1)
+end
 GameTooltip:AddDoubleLine(L.WAYLAIDCRATES_REP, entry.learned and format(L.WAYLAIDCRATES_REP_LEARNED, entry.rep)
 or tostring(entry.rep), 1, 0.82, 0, 1, 1, 1)
 else
@@ -270,19 +277,36 @@ end
 end
 end
 end
+-- The cheapest reputation you can buy right now: a writ, or receipts from the best crate.
+function internal.BestBuy()
+local writs = internal.WritList()
+local writ = writs[1] and writs[1].per and writs[1]
+local perRep, from = receiptLine()
+if writ and (not perRep or writ.per <= perRep) then
+local name = itemName(writ.writ) or writ.name
+return writ.per, name, writ
+end
+if perRep then
+return perRep, format(L.WAYLAIDCRATES_BEST_RECEIPT, from)
+end
+end
 local function summary()
 local tab = module.module.db.windowTab
 local perRep, from = receiptLine()
 local lines = {}
+local bestPer, bestName = internal.BestBuy()
+if bestPer then
+lines[#lines + 1] = "|cff40ff40" .. format(L.WAYLAIDCRATES_BEST_BUY, bestName, coins(bestPer)) .. "|r"
+end
 if perRep then
-lines[1] = format(L.WAYLAIDCRATES_WINDOW_RECEIPT, coins(perRep), from)
+lines[#lines + 1] = format(L.WAYLAIDCRATES_WINDOW_RECEIPT, coins(perRep), from)
 else
-lines[1] = gray(L.WAYLAIDCRATES_WINDOW_NO_RECEIPT)
+lines[#lines + 1] = gray(L.WAYLAIDCRATES_WINDOW_NO_RECEIPT)
 end
 if tab == "writs" then
 local best = entries[1] and entries[1].per
 if best and perRep then
-lines[2] = best <= perRep and format(L.WAYLAIDCRATES_WINDOW_WRIT_WINS, coins(best))
+lines[#lines + 1] = best <= perRep and format(L.WAYLAIDCRATES_WINDOW_WRIT_WINS, coins(best))
 or format(L.WAYLAIDCRATES_WINDOW_RECEIPT_WINS, coins(best))
 end
 local skipped = {}
@@ -297,12 +321,12 @@ lines[#lines + 1] = gray(table.concat(skipped, ", "))
 end
 else
 local empty = internal.price(EMPTY_CRATE)
-lines[2] = format(L.WAYLAIDCRATES_RECEIPT_RULE, internal.receipt.favor, internal.ReceiptRep())
+lines[#lines + 1] = format(L.WAYLAIDCRATES_RECEIPT_RULE, internal.receipt.favor, internal.ReceiptRep())
 .. (empty and format(L.WAYLAIDCRATES_WINDOW_EMPTY, coins(empty)) or "")
 local C = _G.C_CurrencyInfo
 local info = C and C.GetCurrencyInfo and C.GetCurrencyInfo(FAVOR)
 if type(info) == "table" and ns.IsNumber(info.quantity) then
-lines[3] = format(L.WAYLAIDCRATES_WINDOW_FAVOR, info.quantity, floor(info.quantity / internal.receipt.favor))
+lines[#lines + 1] = format(L.WAYLAIDCRATES_WINDOW_FAVOR, info.quantity, floor(info.quantity / internal.receipt.favor))
 end
 end
 return table.concat(lines, "\n")
@@ -403,7 +427,7 @@ panel.summary:SetPoint("RIGHT", -12, 0)
 panel.summary:SetJustifyH("LEFT")
 panel.summary:SetSpacing(2)
 panel.list = CreateFrame("Frame", nil, panel)
-panel.list:SetPoint("TOPLEFT", 10, -120)
+panel.list:SetPoint("TOPLEFT", 10, -134)
 panel.list:SetPoint("BOTTOMRIGHT", -10, 26)
 panel.list:EnableMouseWheel(true)
 panel.list:SetScript("OnMouseWheel", function(_, delta)

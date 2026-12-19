@@ -2,7 +2,7 @@
 ## Title: My Forever Suite |cff999999(AutoWeaponBuff)|r
 ## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
 ## Author: iemon
-## Version: 1.16.2
+## Version: 1.17.0
 ## LoadOnDemand: 1
 ## Dependencies: MyForeverSuite, MyForeverSuite_LibBagClicks
 ## Group: MyForeverSuite

@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.17.0
+
+- **Waylaid Crates, best buy:** the auction house panel now opens with the cheapest reputation you can buy right now, in green: the best writ, or Forged Delivery Receipts from the best crate.
+  - **Writs are priced with the writ itself:** a Craftsman's Writ costs its own auction price plus the goods it wants. A writ that isn't listed (and isn't in your bags) has no price and drops to the bottom, so the top of the list is always something you can buy. The Scan button now prices the writs too.
+  - **What you have is free:** a writ or crate in your bags, and goods in your bags and bank, aren't counted again; only what you'd still have to buy is. A crate's cheapest fill is picked the same way.
+  - Writ rows and tooltips show the writ's price (or "in your bags" / "not listed") and how many of the goods you'd buy. Clicking a writ row searches for the writ and its goods.
+
 ## 1.16.2
 
 - **Quest XP Bar, finished quests only:** the bar and its tooltip now show only the XP of quests you can turn in right now. The faint segment for unfinished quests and its option (Show Unfinished Quests) are gone.

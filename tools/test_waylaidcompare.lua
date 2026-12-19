@@ -88,7 +88,17 @@ local perRep, total = I.ReceiptCost(200)
 check(total == 15 * 200 + 1000 and math.abs(perRep - 4000 / 55) < 0.001, "receipt cost per rep")
 check(I.ReceiptCost(nil) == nil, "no Favor cost: unknown")
 perRep, total = I.WritCost(264012, 1)
-check(total == 9600 and perRep == 50, "writ cost per rep: 96s for 192 rep")
+check(perRep == nil, "a writ that isn't listed: no price")
+prices[264012] = 2400
+perRep, total = I.WritCost(264012, 1)
+check(total == 12000 and perRep == 62.5, "writ cost per rep: writ 24s + item 96s for 192 rep")
+bag[264012] = 1
+perRep, total = I.WritCost(264012, 1)
+check(total == 9600 and perRep == 50, "a writ in your bags costs nothing")
+bag[I.writs[264012][1]] = 1
+perRep, total = I.WritCost(264012, 1)
+check(total == 0, "nothing to buy: the item is in your bags too")
+bag[264012], bag[I.writs[264012][1]] = nil, nil
 ns.Prices.ItemByName = function(name) return ({ Copper = 1, Tin = 2 })[name] end
 prices[1], prices[2] = 10, 25
 local cost, complete = I.FillCost({ { 20, "Copper" }, { 4, "Tin" } })
@@ -119,6 +129,10 @@ prices[248683], prices[2770], prices[2771] = 1000, 50, 30
 local per, total, bundle = I.CrateCost(248683)
 check(total == 1000 + 600 - 250 and per == 1350 / 5 and bundle[1] == 2771, "crate cost: crate + cheapest fill - silver")
 check(I.CrateCost(248682) == nil, "a crate without a price: unknown")
+bag[248682] = 1
+prices[2447] = 5
+check(select(2, I.CrateCost(248682)) == 0, "a crate in your bags: only the fill (1s), less 2s 50c back")
+bag[248682], prices[2447] = nil, nil
 local best, bestId = I.BestMarketFavorCost()
 check(best == 270 and bestId == 248683, "cheapest Favor at auction")
 -- The crate tooltip: every fill option, the cheapest, what you have.
@@ -175,8 +189,13 @@ ns.ItemTooltip.AddInfo, I.IsCrate = realAdd, realIsCrate
 -- Writs that want more than one item.
 check(I.writCount[264037] == 200, "Crafted Solid Shot wants 200")
 prices[I.writs[264037][1]] = 2
+prices[264037] = 100
 perRep, total = I.WritCost(264037)
-check(total == 400, "writ cost counts its 200: " .. tostring(total))
+check(total == 500, "writ cost counts its 200: " .. tostring(total))
+bag[I.writs[264037][1]] = 150
+local _, total2, _, need = I.WritCost(264037)
+check(total2 == 200 and need == 50, "only the 50 you lack: " .. tostring(total2))
+bag[I.writs[264037][1]] = nil
 -- This pack's own prices, when the suite has none.
 ns.Prices.Auction = function() return nil end
 ns.Prices.Available = function() return false end
@@ -206,6 +225,9 @@ check(writList[#writList].per == nil, "unpriced last")
 local crateList = I.CrateList()
 check(#crateList == 30 and crateList[1].item == 248683, "crate list, cheapest Favor first")
 check(#crateList[1].search == 3, "a crate row searches the crate and its bundles")
+local bestPer, bestName, bestWrit = I.BestBuy()
+check(bestPer and bestPer <= writList[1].per and (bestWrit or bestName:find("receipts", 1, true))
+  and writList[1].search[1] == writList[1].writ, "best buy: the cheaper of writ and receipt: " .. tostring(bestName))
 -- The scan: the Waylaid items, 50 at a time; lowest listings kept, unlisted ones forgotten.
 local w = I.window
 rawset(w, "enabled", true)

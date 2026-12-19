@@ -134,7 +134,8 @@ relevant[#relevant + 1] = id
 end
 end
 add(EMPTY_CRATE)
-for _, entry in pairs(internal.writs) do
+for writ, entry in pairs(internal.writs) do
+add(writ)
 add(entry[1])
 end
 for id, data in pairs(internal.crateData) do
@@ -159,16 +160,33 @@ return item
 end
 end
 end
+-- How many of an item your bags and bank hold.
+local function have(item)
+return item and (_G.C_Item.GetItemCount(item, true) or 0) or 0
+end
+internal.have = have
+-- What buying `count` of an item costs, less what you already have: nil while you'd need to buy
+-- some and it has no price.
+local function buyCost(item, count)
+local need = math.max(0, count - have(item))
+if need == 0 then
+return 0, 0
+end
+local each = price(item)
+return each and each * need or nil, need
+end
+internal.buyCost = buyCost
 -- What filling a crate costs at auction. Its tooltip lists the bundles that fill it, any one of
--- them: the cheapest with a price, and whether any had one (by name, or by item id).
+-- them: the cheapest to buy (what you already have costs nothing), and whether any could be
+-- priced (by name, or by item id).
 local function cheapest(bundles, byId)
 local best, which
 for _, bundle in ipairs(bundles) do
 local count = byId and bundle[2] or bundle[1]
 local item = byId and bundle[1] or internal.ItemByName(bundle[2])
-local each = price(item)
-if each and (not best or each * count < best) then
-best, which = each * count, bundle
+local cost = item and buyCost(item, count)
+if cost and (not best or cost < best) then
+best, which = cost, bundle
 end
 end
 return best or 0, best ~= nil, which
@@ -176,11 +194,12 @@ end
 function internal.FillCost(bundles)
 return cheapest(bundles, false)
 end
--- A crate bought at auction and filled with its cheapest bundle, less the silver it pays: copper
--- per Favor, the total, and the bundle; nil while a price is missing.
+-- A crate bought at auction (free when one is in your bags) and filled with its cheapest bundle
+-- (less what you have), less the silver it pays: copper per Favor, the total, and the bundle; nil
+-- while a price is missing.
 function internal.CrateCost(id)
 local data = internal.crateData[id]
-local crate = data and price(id)
+local crate = data and (have(id) > 0 and 0 or price(id))
 if not crate then
 return nil
 end
@@ -255,16 +274,23 @@ end
 local cost = favorCost * RECEIPT_FAVOR + empty
 return cost / internal.ReceiptRep(), cost
 end
--- A writ's reputation cost: copper per reputation at the auction price of what it wants.
+-- A writ's reputation cost: what doing it now costs at auction prices, per reputation. That's the
+-- writ itself (free when one is in your bags) and the items it wants that you don't have yet;
+-- nil while something you'd have to buy has no listing. Also the total, the writ's price (0: you
+-- have one) and how many of the items you'd buy.
 function internal.WritCost(writ, count)
 local entry = internal.writs[writ]
-local each = entry and price(entry[1])
-if not each then
+if not entry then
 return nil
 end
-local rep = internal.WritRep(writ)
 count = count or internal.writCount[writ] or 1
-return each * count / rep, each * count
+local writPrice = have(writ) > 0 and 0 or price(writ)
+local items, need = buyCost(entry[1], count)
+if not (writPrice and items) then
+return nil, nil, writPrice, need
+end
+local total = writPrice + items
+return total / internal.WritRep(writ), total, writPrice, need
 end
 
 -- Tooltip lines.
@@ -313,13 +339,16 @@ ns.ItemTooltip.AddInfo(tooltip, L.WAYLAIDCRATES_NEEDS_LABEL, format(L.WAYLAIDCRA
 end
 local count = writCount(entry, writ)
 local wanted = _G.C_Item.GetItemNameByID(entry[1])
-local have = _G.C_Item.GetItemCount(entry[1], true) or 0
+local got = have(entry[1])
 local each = price(entry[1])
 ns.ItemTooltip.AddInfo(tooltip, L.WAYLAIDCRATES_WANTS, format(L.WAYLAIDCRATES_OPTION, count,
 ns.IsText(wanted) and wanted or ("item:" .. entry[1])), align(), "white")
-ns.ItemTooltip.AddInfo(tooltip, "   ", format(L.WAYLAIDCRATES_HAVE, have, count)
-.. (each and ("  " .. format(L.WAYLAIDCRATES_EACH, coins(each))) or ""), align(), have >= count and GREEN or GRAY)
-local perRep = internal.WritCost(writ, count)
+ns.ItemTooltip.AddInfo(tooltip, "   ", format(L.WAYLAIDCRATES_HAVE, got, count)
+.. (each and ("  " .. format(L.WAYLAIDCRATES_EACH, coins(each))) or ""), align(), got >= count and GREEN or GRAY)
+local perRep, _, writPrice = internal.WritCost(writ, count)
+local writText = have(writ) > 0 and L.WAYLAIDCRATES_IN_BAGS or writPrice and coins(writPrice)
+or L.WAYLAIDCRATES_NOT_LISTED
+ns.ItemTooltip.AddInfo(tooltip, L.WAYLAIDCRATES_WRIT_PRICE, writText, align(), writPrice and "white" or GRAY)
 if not perRep then
 ns.ItemTooltip.AddInfo(tooltip, L.WAYLAIDCRATES_PER_REP, L.WAYLAIDCRATES_NO_PRICE, align(), GRAY)
 return
@@ -377,8 +406,9 @@ for _, option in ipairs(list) do
 local each = price(option.item)
 option.each = each
 option.price = each and each * option.count or nil
-option.have = option.item and (_G.C_Item.GetItemCount(option.item, true) or 0) or 0
-if option.price and (not best or option.price < best.price) then
+option.have = option.item and have(option.item) or 0
+option.buy = option.item and buyCost(option.item, option.count) or nil
+if option.buy and (not best or option.buy < best.buy) then
 best = option
 end
 end
@@ -406,16 +436,16 @@ label = "|cff1eff00" .. label .. "|r"
 end
 add(tooltip, label, option.price and coins(option.price) or L.WAYLAIDCRATES_NO_PRICE_SHORT, side,
 option.price and "white" or GRAY)
-local have = format(L.WAYLAIDCRATES_HAVE, option.have, option.count)
+local haveText = format(L.WAYLAIDCRATES_HAVE, option.have, option.count)
 if option.each then
-have = have .. "  " .. format(L.WAYLAIDCRATES_EACH, coins(option.each))
+haveText = haveText .. "  " .. format(L.WAYLAIDCRATES_EACH, coins(option.each))
 end
-add(tooltip, "   ", have, side, option.have >= option.count and GREEN or GRAY)
+add(tooltip, "   ", haveText, side, option.have >= option.count and GREEN or GRAY)
 end
 if not (favor and favor > 0 and best) then
 return
 end
-local net = math.max(0, best.price - (silver or 0))
+local net = math.max(0, best.buy - (silver or 0))
 local perFavor = net / favor
 add(tooltip, L.WAYLAIDCRATES_FILL_NET, coins(net), side, "white")
 add(tooltip, L.WAYLAIDCRATES_FAVOR_COST, coins(perFavor), side, "white")
