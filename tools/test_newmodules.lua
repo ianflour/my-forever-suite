@@ -132,6 +132,25 @@ check(#holders == 1 and holders[1].key == "Alt-Tester" and holders[1].total == 2
 check(AI.Where(holders[1]) == "bags 5, bank 20", "where: " .. AI.Where(holders[1]))
 check(#AI.Holders(2589) == 2, "with this character")
 check(AI.KindOf(2589) == "trade", "Linen Cloth is a trade good")
+-- The public API over Alt Items and the Wishlist (atlas1000 reads these).
+local API = MyForeverSuiteAPI.v1
+rawset(ai, "enabled", true)
+local holders = API.GetItemHolders(2589, true)
+check(holders and #holders == 1 and holders[1].name == "Alt" and holders[1].total == 25, "API: who else carries Linen Cloth")
+rawset(ai, "enabled", false)
+check(API.GetItemHolders(2589) == nil, "API: nothing while Alt Items is off")
+UnitGUID = function() return "Player-1-0001" end
+UnitName = function() return "Me" end
+local wl = load("Wishlist")
+wl.db.characters["Player-1-0001"] = { name = "Me", items = {} }
+rawset(wl, "enabled", true)
+local fired = 0
+API.RegisterCallback("WISHLIST_CHANGED", function() fired = fired + 1 end, "test")
+check(API.IsOnWishlist(2589) == false and API.AddToWishlist(2589) and API.IsOnWishlist(2589), "API: add to the Wishlist")
+check(API.RemoveFromWishlist(2589) and API.IsOnWishlist(2589) == false, "API: take off the Wishlist")
+check(fired == 2, "API: WISHLIST_CHANGED fired: " .. fired)
+rawset(wl, "enabled", false)
+check(API.IsOnWishlist(2589) == nil, "API: no Wishlist while it's off")
 
 -- Twink Helper.
 local th, TH = load("TwinkHelper")

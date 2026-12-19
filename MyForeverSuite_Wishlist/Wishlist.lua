@@ -81,6 +81,12 @@ if id and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(id) then
 return id
 end
 end
+-- Tells other addons (the API's WISHLIST_CHANGED) that a list changed.
+local function changed()
+if ns.API and ns.API.Fire then
+ns.API.Fire("WISHLIST_CHANGED")
+end
+end
 local function has(entry, id)
 for i, item in ipairs(entry.items) do
 if item.id == id then
@@ -104,6 +110,7 @@ entry.items[#entry.items + 1] = { id = id, added = time() }
 if refresh then
 refresh()
 end
+changed()
 return true
 end
 module.Add = add
@@ -113,7 +120,15 @@ local i = entry and has(entry, id)
 if i then
 tremove(entry.items, i)
 refresh()
+changed()
+return true
 end
+end
+module.Remove = remove
+-- Whether a character's list has an item.
+function module.Has(guid, id)
+local entry = module.db.characters[guid]
+return entry and type(entry.items) == "table" and has(entry, id) ~= nil or false
 end
 local function move(guid, id, to)
 local entry, target = module.db.characters[guid], module.db.characters[to]
@@ -126,6 +141,7 @@ if not has(target, id) then
 target.items[#target.items + 1] = item
 end
 refresh()
+changed()
 end
 local function shift(guid, id, step)
 local entry = module.db.characters[guid]

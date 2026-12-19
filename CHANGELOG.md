@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.19.0
+
+- **Works with atlas1000:** the loot browser now shows what the suite knows on its item rows: a mark on items on your Wishlist (Ctrl-right-click adds or removes them), which of your other characters carries an item (Alt Items), and the green arrow on upgrades (Upgrade Arrows). Its minimap button goes into the suite's minimap drawer like any other.
+- **For addon authors:** the public API (`MyForeverSuiteAPI.v1`) gained `GetItemHolders` (Alt Items), `IsOnWishlist`, `AddToWishlist` and `RemoveFromWishlist`, and the `WISHLIST_CHANGED` event.
+
 ## 1.18.1
 
 - **Twink Helper, moving from ForeverTwink:** the copy of ForeverTwink's roster, cap, battleground record and XP log now actually happens. ForeverTwink keeps Twink Helper off while it runs, so the suite saves a copy of its data then, and Twink Helper takes it in once you turn ForeverTwink off.

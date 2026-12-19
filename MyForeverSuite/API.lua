@@ -695,7 +695,7 @@ end, true)
 end
 local EVENTS = { READY = true, PRICES_UPDATED = true, UPGRADES_UPDATED = true, MODULE_TOGGLED = true,
 OPTION_CHANGED = true, WAYPOINT_CHANGED = true, GATHERING_NODES_UPDATED = true, GATHERED = true,
-FLIGHT_STARTED = true, FLIGHT_ENDED = true, PROFILE_CHANGED = true }
+FLIGHT_STARTED = true, FLIGHT_ENDED = true, PROFILE_CHANGED = true, WISHLIST_CHANGED = true }
 local callbacks = {}
 local profileName
 function API.Fire(event, ...)
@@ -775,6 +775,48 @@ API.Fire("MODULE_TOGGLED", name, module.enabled and true or false)
 elseif findOption(module, key) then
 API.Fire("OPTION_CHANGED", name, key, module.db[key])
 end
+end)
+-- Alt Items: who on this account carries an item, most first: { { character, name, class, bags, bank,
+-- mail, worn, total } }. With skipCurrent, not this character. nil while Alt Items is off.
+export("GetItemHolders", function(item, skipCurrent)
+local id = itemID(item)
+local module = ns.modules.AltItems
+local internal = module and module.enabled and module.internal
+if not (id and internal and internal.Holders) then
+return nil
+end
+local list = {}
+for i, e in ipairs(internal.Holders(id, skipCurrent)) do
+list[i] = { character = e.key, name = match(e.key, "^([^%-]+)") or e.key, class = e.class, bags = e.bags,
+bank = e.bank, mail = e.mail, worn = e.worn, total = e.total }
+end
+return list
+end)
+-- Wishlist: this character's list. nil while the Wishlist module is off.
+local function wishlist()
+local module = ns.modules.Wishlist
+return module and module.enabled and module.Has and module or nil
+end
+export("IsOnWishlist", function(item)
+local id, module = itemID(item), wishlist()
+if not (id and module) then
+return nil
+end
+return module.Has(UnitGUID("player"), id) and true or false
+end)
+export("AddToWishlist", function(item)
+local id, module = itemID(item), wishlist()
+if not (id and module) then
+return nil
+end
+return module.Add(UnitGUID("player"), id) and true or false
+end)
+export("RemoveFromWishlist", function(item)
+local id, module = itemID(item), wishlist()
+if not (id and module) then
+return nil
+end
+return module.Remove(UnitGUID("player"), id) and true or false
 end)
 export("RegisterModule", function(name, description, defaults, addon)
 return ns.Plugins.Register(name, description, defaults, addon)
