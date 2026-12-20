@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.19.5
+
+- **Trinket Menu shows no tooltips at all.** The two buttons with your worn trinkets no longer open one either, and the Tooltips option is gone.
+
 ## 1.19.4
 
 - **Trinket Menu: no tooltips in the menu of bag trinkets.** Pointing at a trinket there no longer opens a tooltip over the menu. The Tooltips option now only covers the two buttons with your worn trinkets.

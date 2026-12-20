@@ -1,6 +1,6 @@
 local _, ns = ...
 local ipairs, pairs, type, format, max = ipairs, pairs, type, string.format, math.max
-local CreateFrame, UIParent, GameTooltip, InCombatLockdown = CreateFrame, UIParent, GameTooltip, InCombatLockdown
+local CreateFrame, UIParent, InCombatLockdown = CreateFrame, UIParent, InCombatLockdown
 local L = ns.L
 -- Two buttons with your trinkets: click to use one, hover to pick another from your bags. A
 -- trinket picked in combat (or while dead or casting) is queued and put on as soon as it can be.
@@ -9,7 +9,6 @@ local module = ns.NewModule("TrinketMenu", L.TRINKETMENU_DESC, {
 enabled = false,
 menu = "hover",
 rotate = false,
-tooltips = true,
 vertical = false,
 x = 0,
 y = -200,
@@ -23,7 +22,6 @@ module.options = {
 { "hover", L.TRINKETMENU_MENU_HOVER }, { "shift", L.TRINKETMENU_MENU_SHIFT }, { "never", L.TRINKETMENU_MENU_NEVER },
 } },
 { key = "rotate", name = L.TRINKETMENU_ROTATE, description = L.TRINKETMENU_ROTATE_DESC },
-{ key = "tooltips", name = L.TRINKETMENU_TOOLTIPS, description = L.TRINKETMENU_TOOLTIPS_DESC },
 { key = "vertical", name = L.TRINKETMENU_VERTICAL, description = L.TRINKETMENU_VERTICAL_DESC },
 }
 local SLOTS = { 13, 14 }
@@ -202,14 +200,6 @@ end
 
 -- The buttons.
 local bar, buttons, menu, menuButtons, menuSlot
-local function showTooltip(owner, slot)
-if not module.db.tooltips then
-return
-end
-GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-GameTooltip:SetInventoryItem("player", slot)
-GameTooltip:Show()
-end
 local function hideMenu()
 if menu then
 menu:Hide()
@@ -279,7 +269,6 @@ menu:Show()
 end
 module.showMenu = showMenu
 local function onEnter(self)
-showTooltip(self, self.slot)
 local mode = module.db.menu
 if mode == "hover" or (mode == "shift" and IsShiftKeyDown()) then
 showMenu(self.index)
@@ -303,9 +292,6 @@ b.queued = b:CreateTexture(nil, "OVERLAY")
 b.queued:SetSize(SIZE / 2, SIZE / 2)
 b.queued:SetPoint("BOTTOMRIGHT", 2, -2)
 b:SetScript("OnEnter", onEnter)
-b:SetScript("OnLeave", function()
-GameTooltip:Hide()
-end)
 return b
 end
 draw = function()
