@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**156 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**157 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (156)
+## Every module (157)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -154,7 +154,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **What's Training**: A list of the class spells you can train now and what they cost (with your reputation discount), the ones coming in the next levels and the ones a talent would unlock; spells quests teach, warlock grimoires and hunter pet skills; and a Professions tab with the recipes your trainers teach for your skill. With a button on your spellbook, beside your trainer and /training. Data from the What's Training addon (MIT License).
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
-### Units (17)
+### Units (18)
 
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
 - **Danger Alerts**: A sound when you stand in something bad: fire, lava or slime, a ground effect ticking on you, or damage from your own group. Works on any fight without a spell list; ignore a false alarm with one click.
@@ -169,6 +169,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Party Frames**: Options for Blizzard's own party frames, the regular ones with portraits: the size of the text on their health and mana bars.
 - **Player Nameplates**: Always show friendly players' names, with their guild. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
 - **Range Finder**: A movable dot that indicates when the target is out of range
+- **Range Text**: Text on your screen that says whether you reach it in melee or with your ranged weapon, and how many yards away it is. The game gives addons no exact distance, so the yards are a band, like 13–23 yd, from the same checks DBM uses (DBM's own when it's loaded). Like DBM's /range, /yards 10 shows whether your target is within 10 yards. Place it in Layout Mode.
 - **Simplified Dungeon Nameplates**: Turn on the game's Simplified nameplates only inside dungeons and raids, for the kinds you pick, so a crowded fight is easier to read. Everywhere else your own nameplate settings apply.
 - **Target Markers**: Hold a key and a ring of the raid icons opens at your mouse. Point toward one and let go to mark your target, or let go in the middle to clear it. Hold Shift as you let go to place a world marker instead. Works in combat.
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.

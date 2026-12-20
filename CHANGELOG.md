@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.21.0
+
+- **New module: Range Text.** A line of text that says whether your target is in melee range, in your ranged weapon's range or too close to shoot, and how far away it is.
+  - **Yards:** the game gives addons no exact distance, so it shows a band such as 13–23 yd. With DBM loaded it asks DBM; without it, it uses the same item checks DBM measured on Forever.
+  - **Range check, like DBM's /range:** `/yards 10` shows in green or red whether your target is within 10 yards; `/yards` alone turns it off. A distance without its own check goes up to the next one (10 becomes 13), as in DBM.
+  - Options: hide the yards, skip friendly targets, show it only in combat. Place it in Layout Mode. It's off by default: turn it on under Combat in the settings.
+
 ## 1.20.0
 
 - **New module: Gear Score.** Other players' Gear Score and average item level, to check people for a raid.

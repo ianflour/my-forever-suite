@@ -130,6 +130,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_QuestTracker: MyForeverSuite_QuestTracker
   MyForeverSuite/MyForeverSuite_QuestXPBar: MyForeverSuite_QuestXPBar
   MyForeverSuite/MyForeverSuite_RangeFinder: MyForeverSuite_RangeFinder
+  MyForeverSuite/MyForeverSuite_RangeText: MyForeverSuite_RangeText
   MyForeverSuite/MyForeverSuite_RecipeSources: MyForeverSuite_RecipeSources
   MyForeverSuite/MyForeverSuite_RepBarText: MyForeverSuite_RepBarText
   MyForeverSuite/MyForeverSuite_RepPlanner: MyForeverSuite_RepPlanner

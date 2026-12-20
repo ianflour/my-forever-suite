@@ -138,6 +138,7 @@ TrinketMenu
 ThreatMeter
 DangerAlerts
 GearScore
+RangeText
 ItemUses
 Attunements
 ActionBarGlow

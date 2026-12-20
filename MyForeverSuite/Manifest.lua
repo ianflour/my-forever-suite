@@ -143,6 +143,7 @@ ns.Packs.Define({
 { "ThreatMeter", "MyForeverSuite_ThreatMeter", added = "1.12.0", category = "units", description = "THREATMETER_DESC", title = "THREATMETER_TITLE" },
 { "DangerAlerts", "MyForeverSuite_DangerAlerts", added = "1.12.0", category = "units", description = "DANGERALERTS_DESC", title = "DANGERALERTS_TITLE" },
 { "GearScore", "MyForeverSuite_GearScore", added = "1.20.0", category = "units", description = "GEARSCORE_DESC", title = "GEARSCORE_TITLE" },
+{ "RangeText", "MyForeverSuite_RangeText", added = "1.21.0", category = "units", description = "RANGETEXT_DESC", title = "RANGETEXT_TITLE" },
 { "ItemUses", "MyForeverSuite_ItemUses", added = "1.12.0", category = "items", description = "ITEMUSES_DESC", title = "ITEMUSES_TITLE" },
 { "Attunements", "MyForeverSuite_Attunements", added = "1.12.0", category = "quests", description = "ATTUNEMENTS_DESC", title = "ATTUNEMENTS_TITLE" },
 { "ActionBarGlow", "MyForeverSuite_ActionBarGlow", added = "1.12.0", category = "interface", description = "ACTIONBARGLOW_DESC", title = "ACTIONBARGLOW_TITLE" },
