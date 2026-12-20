@@ -133,8 +133,33 @@ local refreshAll
 local function canLabel()
 return hasTemplate("NewFeatureLabelTemplate")
 end
+-- The version to compare "new" marks with. A development copy has none, so it takes the newest
+-- version any module or option was added or changed in: nothing counts as unreleased then.
+local devVersion
 local function lastRelease()
+if not ns.dev then
 return ns.version or "0"
+end
+if not devVersion then
+local best, Text = "0", ns.Text
+local function consider(v)
+if type(v) == "string" and v:match("^%d") and Text.NewerVersion(v, best) then
+best = v
+end
+end
+for _, module in pairs(ns.modules) do
+consider(module.added)
+consider(module.changed)
+for _, option in ipairs(type(module.options) == "table" and module.options or {}) do
+if type(option) == "table" then
+consider(option.added)
+consider(option.changed)
+end
+end
+end
+devVersion = best
+end
+return devVersion
 end
 local function unreleased(version)
 return type(version) == "string" and ns.Text.NewerVersion(version, lastRelease()) and true
@@ -153,7 +178,7 @@ local module = ns.db.seenModules[name]
 if type(module) == "string" and Text.NewerVersion(module, seenIn) then
 seenIn = module
 end
-return Text.NewerVersion(version, seenIn) and not Text.NewerVersion(version, ns.version)
+return Text.NewerVersion(version, seenIn) and not Text.NewerVersion(version, lastRelease())
 and true or false
 end
 local TAG_GAP = 6
@@ -218,8 +243,8 @@ end
 end
 end
 if not unseen and newOrder then
-if ns.Text.NewerVersion(ns.version, ns.db.seenVersion) then
-ns.db.seenVersion = ns.version
+if ns.Text.NewerVersion(lastRelease(), ns.db.seenVersion) then
+ns.db.seenVersion = lastRelease()
 end
 wipe(ns.db.seenModules)
 end
@@ -229,7 +254,7 @@ local left = viewing
 viewing = name
 local module = left and left ~= name and ns.modules[left]
 if module and (newRows[left] or newRows[module]) then
-ns.db.seenModules[left] = ns.version
+ns.db.seenModules[left] = lastRelease()
 markNew()
 refreshAll()
 end
@@ -1378,6 +1403,7 @@ frame:HookScript("OnShow", refreshAll)
 followCVars(frame)
 end
 S.buildModules = buildModules
+S.lastRelease = lastRelease
 S.choose = function(name) choose(name) end
 function S.resetSeen()
 ns.db.seenVersion = lastRelease(ns.version)

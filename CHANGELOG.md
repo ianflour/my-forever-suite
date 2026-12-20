@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.19.2
+
+- **No change in game.** Releases no longer rewrite the version in all 161 TOC files: each now says `@project-version@` and the release packager fills in the tag. A copy taken straight from the repository shows its version as "dev".
+
 ## 1.19.1
 
 - **Battleground Reputation, readable again:** the window's title, summary, Marks of Honor and Recent Matches lines were drawn under its own background and looked faded. They're on top now, and the notes under each bar are a lighter grey.

@@ -762,9 +762,13 @@ ns.playersDB = MyForeverSuitePlayersDB
 addCoreSteps()
 local freshCharacter = next(ns.charDB) == nil
 local fresh = Store.Upgrade(ns.db, ns.charDB)
-ns.version = ns.Metadata("Version")
+-- The packager writes the release tag ("v1.19.2") into the TOC. A copy straight from the repository
+-- still says @project-version@: that's a development copy, shown as "dev".
+local version = (ns.Metadata("Version") or ""):gsub("^v(%d)", "%1")
+ns.dev = version == "" or version:find("^@") ~= nil
+ns.version = ns.dev and "dev" or version
 if type(ns.db.seenVersion) ~= "string" then
-ns.db.seenVersion = fresh and ns.version or "0"
+ns.db.seenVersion = fresh and not ns.dev and ns.version or "0"
 end
 if type(ns.db.seenModules) ~= "table" then
 ns.db.seenModules = {}
