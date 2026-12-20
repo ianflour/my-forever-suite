@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.19.1
+
+- **Battleground Reputation, readable again:** the window's title, summary, Marks of Honor and Recent Matches lines were drawn under its own background and looked faded. They're on top now, and the notes under each bar are a lighter grey.
+- **The same fix for other windows** with that background: Combat Logging, Performance, Sell or Keep, Waylaid Crates and What's Training had the same faded text.
+
 ## 1.19.0
 
 - **Works with atlas1000:** the loot browser now shows what the suite knows on its item rows: a mark on items on your Wishlist (Ctrl-right-click adds or removes them), which of your other characters carries an item (Alt Items), and the green arrow on upgrades (Upgrade Arrows). Its minimap button goes into the suite's minimap drawer like any other.

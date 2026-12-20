@@ -236,7 +236,8 @@ row.bar.back:SetAllPoints()
 row.bar.back:SetColorTexture(0, 0, 0, 0.5)
 row.bar.text = row.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 row.bar.text:SetPoint("CENTER")
-row.note = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+row.note = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+row.note:SetTextColor(0.8, 0.8, 0.8)
 row.note:SetPoint("TOPLEFT", row.bar, "BOTTOMLEFT", 0, -2)
 row.note:SetPoint("RIGHT", row, "RIGHT", 0, 0)
 row.note:SetJustifyH("LEFT")
@@ -258,17 +259,22 @@ end)
 f.box = ns.Frames.StyledBox(f)
 f.box:SetAllPoints()
 ns.Frames.StyleBox(f.box, true, 92)
-f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+-- Everything shown goes on a layer above the box: the box is a child frame, so it would draw over
+-- the window's own texts and dim them.
+f.content = CreateFrame("Frame", nil, f)
+f.content:SetAllPoints()
+f.content:SetFrameLevel(f.box:GetFrameLevel() + 1)
+f.title = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 f.title:SetPoint("TOPLEFT", 12, -10)
-f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+f.close = CreateFrame("Button", nil, f.content, "UIPanelCloseButton")
 f.close:SetPoint("TOPRIGHT", 2, 2)
-f.summary = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+f.summary = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.summary:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
 f.summary:SetPoint("RIGHT", -12, 0)
 f.summary:SetJustifyH("LEFT")
-f.recentTitle = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+f.recentTitle = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 f.recentTitle:SetText(L.BATTLEGROUNDREP_RECENT)
-f.marks = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+f.marks = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.marks:SetJustifyH("LEFT")
 f:Hide()
 table.insert(_G.UISpecialFrames, "MyForeverSuiteBattlegroundRep")
@@ -315,7 +321,7 @@ local now = info(id)
 local gain = match and match.gains and match.gains[id]
 if now and (gain or not match or MARK_OF[id]) then
 shown = shown + 1
-local row = rows[shown] or newFactionRow(window)
+local row = rows[shown] or newFactionRow(window.content)
 rows[shown] = row
 row:ClearAllPoints()
 row:SetPoint("TOPLEFT", 12, y)
@@ -367,7 +373,7 @@ local recent = 0
 for i = #history, max(1, #history - 7), -1 do
 local m = history[i]
 recent = recent + 1
-local line = recentRows[recent] or window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+local line = recentRows[recent] or window.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 recentRows[recent] = line
 line:ClearAllPoints()
 line:SetPoint("TOPLEFT", 16, y)

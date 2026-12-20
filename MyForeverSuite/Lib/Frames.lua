@@ -37,6 +37,11 @@ end
 local boxColors = setmetatable({}, { __mode = "k" })
 function Frames.StyledBox(parent)
 local box = Frames.TemplateBox(parent, "TooltipBorderedFrameTemplate")
+-- A child frame draws over its parent's own textures and texts: put the box a level below its
+-- parent, so a window's title and lines made on the window itself stay on top, not dimmed.
+if parent and parent ~= UIParent and parent.GetFrameLevel then
+box:SetFrameLevel(math.max(0, parent:GetFrameLevel() - 1))
+end
 local r, g, b, br, bg, bb = 0, 0, 0, 1, 1, 1
 if box.GetBackdropColor then
 r, g, b = box:GetBackdropColor()
