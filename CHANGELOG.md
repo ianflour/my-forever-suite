@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.19.3
+
+- **Trinket Menu puts trinkets on again:** picking a trinket from the menu, a queued trinket after combat and the automatic rotation did nothing, because this game client has no equip-by-name function for addons. The trinket is now moved with the cursor, as ForeverTrinketMenu does: from your bags, or from the other trinket slot. The trinket it replaces goes into the bag slot the new one came from.
+
 ## 1.19.2
 
 - **No change in game.** Releases no longer rewrite the version in all 161 TOC files: each now says `@project-version@` and the release packager fills in the tag. A copy taken straight from the repository shows its version as "dev".

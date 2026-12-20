@@ -90,8 +90,56 @@ end
 local queued = {}
 module.queued = queued
 local function canEquip()
-return not InCombatLockdown() and not UnitIsDeadOrGhost("player") and not UnitCastingInfo("player")
-and not UnitChannelInfo("player")
+return not InCombatLockdown() and not ns.IsTrueOrSecret(UnitIsDeadOrGhost("player"))
+and not ns.Units.PlayerCasting()
+end
+-- Where a trinket is: "worn" and its slot, or "bag" with bag and slot.
+local function find(id)
+for _, slot in ipairs(SLOTS) do
+if GetInventoryItemID("player", slot) == id then
+return "worn", slot
+end
+end
+for _, t in ipairs(module.BagTrinkets()) do
+if t.id == id then
+return "bag", t.bag, t.slot
+end
+end
+end
+local function pickupBag(bag, slot)
+local C = _G.C_Container
+local pickup = (C and C.PickupContainerItem) or api("PickupContainerItem")
+if pickup then
+pickup(bag, slot)
+return true
+end
+end
+-- Puts a trinket on by moving it with the cursor, as the game client has no equip-by-name
+-- function for addons. Whatever is still on the cursor afterwards goes back where it came from.
+local function swap(id, slot)
+local PickupInventoryItem, CursorHasItem = api("PickupInventoryItem"), api("CursorHasItem")
+if not (PickupInventoryItem and CursorHasItem) or CursorHasItem() then
+return false
+end
+local where, a, b = find(id)
+if where == "worn" then
+PickupInventoryItem(a)
+PickupInventoryItem(slot)
+if CursorHasItem() then
+PickupInventoryItem(a)
+end
+elseif where == "bag" then
+if not pickupBag(a, b) then
+return false
+end
+PickupInventoryItem(slot)
+if CursorHasItem() then
+pickupBag(a, b)
+end
+else
+return false
+end
+return true
 end
 local draw
 local function equip(id, slot)
@@ -104,9 +152,11 @@ queued[slot] = id
 return false
 end
 queued[slot] = nil
-local equipByName = type(EquipItemByName) == "function" and EquipItemByName or C_Item and C_Item.EquipItemByName
+if not swap(id, slot) then
+local equipByName = (_G.C_Item and _G.C_Item.EquipItemByName) or api("EquipItemByName")
 if equipByName then
 equipByName(id, slot)
+end
 end
 return true
 end
