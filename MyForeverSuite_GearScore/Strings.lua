@@ -1,0 +1,35 @@
+local _, ns = ...
+-- English texts only this module uses: they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.GEARSCORE_TOOLTIP = "In Player Tooltips"
+L.GEARSCORE_TOOLTIP_DESC = "Add a player's Gear Score and item level to their tooltip. Pointing at a player close by inspects them."
+L.GEARSCORE_GROUPFINDER = "In the Group Finder"
+L.GEARSCORE_GROUPFINDER_DESC = "Show the remembered Gear Score of the player or leader of each Group Finder listing. Only players you've inspected before have one."
+L.GEARSCORE_INSPECT_GROUP = "Inspect Your Group"
+L.GEARSCORE_INSPECT_GROUP_DESC = "Out of combat, inspect your party or raid's members one by one as they come close, so their scores are ready when you open /gs."
+L.GEARSCORE_LINE = "Gear Score %s  ·  Item Level %s"
+L.GEARSCORE_LISTING = "GS %s"
+L.GEARSCORE_NOW = "just now"
+L.GEARSCORE_MINUTES = "%d min ago"
+L.GEARSCORE_HOURS = "%d h ago"
+L.GEARSCORE_DAYS = "%d days ago"
+L.GEARSCORE_WAITING = "inspecting…"
+L.GEARSCORE_OUT_OF_RANGE = "too far to inspect"
+L.GEARSCORE_COL_NAME = "Name"
+L.GEARSCORE_COL_GS = "Score"
+L.GEARSCORE_COL_ILVL = "Item Level"
+L.GEARSCORE_COL_SEEN = "Checked"
+L.GEARSCORE_SUMMARY = "%d of %d checked · average Gear Score %d"
+L.GEARSCORE_REFRESH = "Inspect Again"
+L.GEARSCORE_OPEN = "Group Gear Scores"
+L.GEARSCORE_OPEN_BUTTON = "Open"
+L.GEARSCORE_OPEN_DESC = "The Gear Score and item level of everyone in your party or raid."
+L.GEARSCORE_MACRO_WHAT = "the group's Gear Scores"
+L.GEARSCORE_SLASH_HELP = "show your group's Gear Scores"
+L.GEARSCORE_FORGET = "Forget Remembered Scores"
+L.GEARSCORE_FORGET_BUTTON = "Forget"
+L.GEARSCORE_FORGET_DESC = "Clear every player's remembered score. Scores older than 60 days are cleared by themselves."
+L.GEARSCORE_FORGET_CONFIRM = "Forget every remembered Gear Score?"

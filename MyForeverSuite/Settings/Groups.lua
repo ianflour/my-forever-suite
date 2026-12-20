@@ -57,7 +57,7 @@ units = {
 "NameplateComboPoints", "TargetMarkers" } },
 { "unitframes", { "HideUnitFrames", "PartyFrames", "ClassColors", "HideEliteBorder", "MinimalStatusText",
 "DruidManaBar", "TotemTimers", "RangeFinder" } },
-{ "combat", { "ThreatMeter", "DangerAlerts" } },
+{ "combat", { "ThreatMeter", "DangerAlerts", "GearScore" } },
 },
 }
 
@@ -89,6 +89,7 @@ BattlegroundRep = "bgrep pvp battleground reputation rep warsong arathi alterac 
 GroupFinderZone = "gps tracker lfg group finder zone location leader where",
 TrinketMenu = "trinket swap equip queue rotation",
 ThreatMeter = "threat aggro tank pull omen",
+GearScore = "gearscore gs item level ilvl inspect raid check lfg group finder",
 ItemUses = "whatsthatfor uses reagent recipe crafting what for writ crate reputation turn in",
 ActionBarGlow = "glowingbars glow action bar buff reagent rank cooldown ready highlight",
 GroupFinderFilters = "lfgforever lfg group finder filter role class tank healer whisper invite",

@@ -1,5 +1,14 @@
 # My Forever Suite
 
+## 1.20.0
+
+- **New module: Gear Score.** Other players' Gear Score and average item level, to check people for a raid.
+  - **In player tooltips:** pointing at a player close by inspects them, and the score appears in their tooltip.
+  - **For your whole group:** `/gs` opens a list of your party or raid, best score first, with each player's item level and when they were checked. Out of combat, members are inspected one by one as they come close; Inspect Again checks everyone again.
+  - **In the Group Finder:** each listing shows the remembered score of its player or leader.
+  - Scores are remembered by name, so a player you checked once still shows later; scores older than 60 days are forgotten. The game only lets an addon inspect a player within about 28 yards, so someone who was never close by has no score.
+  - The score uses GearScoreLite's formula, the one most Gear Score addons use. It's off by default: turn it on under Combat in the settings.
+
 ## 1.19.5
 
 - **Trinket Menu shows no tooltips at all.** The two buttons with your worn trinkets no longer open one either, and the Tooltips option is gone.

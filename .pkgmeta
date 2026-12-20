@@ -69,6 +69,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_GameTweaks: MyForeverSuite_GameTweaks
   MyForeverSuite/MyForeverSuite_GatheringMap: MyForeverSuite_GatheringMap
   MyForeverSuite/MyForeverSuite_GatheringTracking: MyForeverSuite_GatheringTracking
+  MyForeverSuite/MyForeverSuite_GearScore: MyForeverSuite_GearScore
   MyForeverSuite/MyForeverSuite_GroupBuffs: MyForeverSuite_GroupBuffs
   MyForeverSuite/MyForeverSuite_GroupFinderFilters: MyForeverSuite_GroupFinderFilters
   MyForeverSuite/MyForeverSuite_GroupFinderZone: MyForeverSuite_GroupFinderZone

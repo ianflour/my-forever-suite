@@ -61,7 +61,7 @@ print("enable Townsfolk -> loaded:", not ns.Packs.IsStub(ns.modules.Townsfolk), 
 -- (securecallfunction), so the handlers are called directly to really run them.
 for _, name in ipairs({ "MapPoints", "MapReveal", "MapWindow", "CompactMinimap", "BugTracker",
     "AutoAccept", "AutoGossip", "AutoDecline", "AutoVendor", "QuestAutomation", "ChatTweaks", "HideClutter", "GameTweaks",
-    "FlightTimes", "TooltipTweaks", "WindowExtras", "RecipeSources", "QuestXPBar", "XPBarText", "CombatLogging", "MovableMenuBars", "Performance", "WhatsTraining", "BattlegroundRep", "GroupFinderZone", "TrinketMenu", "ThreatMeter", "DangerAlerts", "ItemUses", "Attunements", "ActionBarGlow", "GroupFinderFilters", "FishingLog", "AltItems", "TwinkHelper", "StanceKeybinds", "TransportTimers" }) do
+    "FlightTimes", "TooltipTweaks", "WindowExtras", "RecipeSources", "QuestXPBar", "XPBarText", "CombatLogging", "MovableMenuBars", "Performance", "WhatsTraining", "BattlegroundRep", "GroupFinderZone", "TrinketMenu", "ThreatMeter", "DangerAlerts", "GearScore", "ItemUses", "Attunements", "ActionBarGlow", "GroupFinderFilters", "FishingLog", "AltItems", "TwinkHelper", "StanceKeybinds", "TransportTimers" }) do
   local ok2, err2 = pcall(function()
     ns.SetEnabled(name, true)
     local m = ns.modules[name]

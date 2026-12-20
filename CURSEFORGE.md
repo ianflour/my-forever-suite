@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**155 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**156 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (155)
+## Every module (156)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -154,11 +154,12 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **What's Training**: A list of the class spells you can train now and what they cost (with your reputation discount), the ones coming in the next levels and the ones a talent would unlock; spells quests teach, warlock grimoires and hunter pet skills; and a Professions tab with the recipes your trainers teach for your skill. With a button on your spellbook, beside your trainer and /training. Data from the What's Training addon (MIT License).
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
-### Units (16)
+### Units (17)
 
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
 - **Danger Alerts**: A sound when you stand in something bad: fire, lava or slime, a ground effect ticking on you, or damage from your own group. Works on any fight without a spell list; ignore a false alarm with one click.
 - **Druid Mana Bar**: Show your mana under the energy or rage bar on the player frame while in Cat or Bear Form, in the frame's own slot for a third bar. Its text follows the game's Status Text setting, like the other bars.
+- **Gear Score**: Other players' Gear Score and average item level, to check people for a raid: in their tooltip, next to Group Finder listings, and for your whole group with /gs. The game only lets an addon inspect a player within about 28 yards, so players are inspected as you point at them and as your group's members come close, and every score is remembered.
 - **Hide Elite Border**: Take the gold elite or silver rare dragon off the portraits of the unit frames you pick.
 - **Hide Player and Target Frames**: Hide Blizzard's player and target frames until the mouse is over them. A hidden frame can still be clicked, and both show in Edit Mode.
 - **Minimal Status Text**: Health and power bars show only the current value

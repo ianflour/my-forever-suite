@@ -137,6 +137,7 @@ GroupFinderZone
 TrinketMenu
 ThreatMeter
 DangerAlerts
+GearScore
 ItemUses
 Attunements
 ActionBarGlow
