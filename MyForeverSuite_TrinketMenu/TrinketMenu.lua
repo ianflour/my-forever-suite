@@ -202,16 +202,12 @@ end
 
 -- The buttons.
 local bar, buttons, menu, menuButtons, menuSlot
-local function showTooltip(owner, slot, id)
+local function showTooltip(owner, slot)
 if not module.db.tooltips then
 return
 end
 GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-if slot then
 GameTooltip:SetInventoryItem("player", slot)
-else
-GameTooltip:SetItemByID(id)
-end
 GameTooltip:Show()
 end
 local function hideMenu()
@@ -242,12 +238,6 @@ module:Print(format(L.TRINKETMENU_QUEUED, self.link or "?"))
 end
 hideMenu()
 draw()
-end)
-b:SetScript("OnEnter", function(self)
-showTooltip(self, nil, self.id)
-end)
-b:SetScript("OnLeave", function()
-GameTooltip:Hide()
 end)
 menuButtons[i] = b
 return b

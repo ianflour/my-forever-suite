@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.19.4
+
+- **Trinket Menu: no tooltips in the menu of bag trinkets.** Pointing at a trinket there no longer opens a tooltip over the menu. The Tooltips option now only covers the two buttons with your worn trinkets.
+
 ## 1.19.3
 
 - **Trinket Menu puts trinkets on again:** picking a trinket from the menu, a queued trinket after combat and the automatic rotation did nothing, because this game client has no equip-by-name function for addons. The trinket is now moved with the cursor, as ForeverTrinketMenu does: from your bags, or from the other trinket slot. The trinket it replaces goes into the bag slot the new one came from.
