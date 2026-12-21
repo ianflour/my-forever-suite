@@ -26,7 +26,15 @@ module.options = {
 }
 module.internal = {}
 local internal = module.internal
-local SLOTS = 120 -- the main bar with its pages, the side and bottom bars, and the stance bars
+-- 1-120: the main bar with its pages, the side and bottom bars, and the stance bars;
+-- 145-180: action bars 6, 7 and 8.
+local SLOTS = {}
+for slot = 1, 120 do
+SLOTS[#SLOTS + 1] = slot
+end
+for slot = 145, 180 do
+SLOTS[#SLOTS + 1] = slot
+end
 internal.SLOTS = SLOTS
 
 function internal.ActiveSpec()
@@ -76,7 +84,7 @@ internal.Same = same
 
 function internal.Snapshot()
 local layout = {}
-for slot = 1, SLOTS do
+for _, slot in ipairs(SLOTS) do
 layout[slot] = internal.Describe(slot)
 end
 return layout
@@ -158,7 +166,7 @@ end
 function internal.Restore(layout)
 local placed, cleared, missing = 0, 0, {}
 restoring = true
-for slot = 1, SLOTS do
+for _, slot in ipairs(SLOTS) do
 local want, have = layout[slot], internal.Describe(slot)
 if not same(want, have) then
 if want then
@@ -204,24 +212,36 @@ main = {
 6673, -- Battle Shout
 2687, -- Bloodrage
 },
+-- The bottom-left bar: the main bar's keys with Shift.
 extraFrom = 61,
 extra = {
-12328, -- Death Wish
-1719, -- Recklessness
-18499, -- Berserker Rage
-2457, -- Battle Stance
-2458, -- Berserker Stance
-100, -- Charge
-20252, -- Intercept
-6552, -- Pummel
-845, -- Cleave
-12292, -- Sweeping Strikes
-12323, -- Piercing Howl
-{ 20572, 20554 }, -- Blood Fury or Berserking
+12328, -- Shift-Q: Death Wish
+{ macro = "RECK", spell = 1719 }, -- Shift-E: your RECK macro, or Recklessness
+{ macro = "CLEAVE", spell = 845 }, -- Shift-R: your CLEAVE macro, or Cleave
+2457, -- Shift-1: Battle Stance
+2458, -- Shift-2: Berserker Stance
+18499, -- Shift-3: Berserker Rage
+12292, -- Shift-4: Sweeping Strikes
+6552, -- Shift-C: Pummel
+12323, -- Shift-X: Piercing Howl
+{ 20572, 20554 }, -- Shift-T: Blood Fury or Berserking
+{ macro = "VRUSH" }, -- Shift-^: your VRUSH macro (Victory Rush)
+{ macro = "CHARGE", spell = 100 }, -- Shift-MMB: your CHARGE macro, or Charge
 },
 },
 }
 local function spellEntry(ids)
+if type(ids) == "table" and ids.macro then
+-- One of your macros, by name; without it, its spell.
+local index = _G.GetMacroIndexByName and _G.GetMacroIndexByName(ids.macro)
+if ns.IsNumber(index) and index > 0 then
+return { "macro", index, ids.macro }
+end
+if not ids.spell then
+return nil
+end
+ids = ids.spell
+end
 if type(ids) ~= "table" then
 ids = { ids }
 end

@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.22.3
+
+- **Action Bar Saver: the Fury Warrior preset uses your keys and macros.** The bottom-left bar (the main bar's keys with Shift) now holds Death Wish, your RECK macro, your CLEAVE macro, Battle Stance, Berserker Stance, Berserker Rage, Sweeping Strikes, Pummel, Piercing Howl, your racial, your VRUSH macro and your CHARGE macro. A macro you don't have falls back to its spell (Recklessness, Cleave, Charge).
+- **Action Bar Saver saves action bars 6, 7 and 8 too.** Before, only the first 120 slots were saved and restored, so those bars were left out. The preset leaves them alone.
+
 ## 1.22.2
 
 - **Rotation, Fury: Death Wish waits for the execute phase.** It now comes up when the target drops under 20%, followed by Recklessness, as Marrow's Fury compendium recommends (+7.7% over using neither). Before, it came up whenever it was ready.

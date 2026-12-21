@@ -157,6 +157,10 @@ runTimers()
 check(bars[1][2] == 200, "manual restore works")
 
 check(#I.Status() == 2, "status lines")
+bars[150] = { "spell", 100 }
+I.Save()
+check(db.layouts[I.ActiveSpec()][150] ~= nil, "action bars 6 to 8 (slots 145-180) are saved too")
+bars[150] = nil
 
 -- The Fury preset: the main bar's 12 buttons on the no-stance, Battle and Berserker Stance pages,
 -- the extras on the bottom-left bar; unknown spells leave their slot; Undo puts the bars back.
@@ -167,12 +171,14 @@ known[23881], known[1680], known[12328], known[20572] = "Bloodthirst", "Whirlwin
 bars[75] = { "spell", 300 } -- the 3rd Battle Stance button: Execute isn't known, so it stays
 bars[50] = { "spell", 100 } -- a slot the preset doesn't use
 db.clearEmpty = true
+macros[#macros + 1] = "CHARGE"
 I.ApplyPreset("fury")
 runTimers()
 check(bars[1][2] == 23881 and bars[73][2] == 23881 and bars[97][2] == 23881, "Bloodthirst on button 1 of all three pages")
 check(bars[2][2] == 1680 and bars[98][2] == 1680, "Whirlwind on button 2")
 check(bars[75][2] == 300, "a spell you don't know leaves its slot as it was")
-check(bars[61][2] == 12328 and bars[72][2] == 20572, "Death Wish and your racial on the bottom-left bar")
+check(bars[61][2] == 12328 and bars[70][2] == 20572, "Death Wish and your racial on the bottom-left bar")
+check(bars[72] and bars[72][1] == "macro" and macros[bars[72][2]] == "CHARGE", "your CHARGE macro on Shift-MMB")
 check(bars[50][2] == 100 and db.clearEmpty == true, "other slots untouched, Empty Slots setting kept")
 I.Undo()
 runTimers()
