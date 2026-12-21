@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.22.4
+
+- **Action Bar Saver places spells again.** It used the game's old spell pickup function, which this client doesn't have, so no spell could be put on a bar: not by the Fury preset, and not when your bars came back after a spec change. It now uses the client's current one, and picks spells up by name, so you get your highest rank.
+- **The Fury preset works with Action Bar Saver off.** It turns the module on first (it needs the module's saved data for Undo) and says so in chat.
+
 ## 1.22.3
 
 - **Action Bar Saver: the Fury Warrior preset uses your keys and macros.** The bottom-left bar (the main bar's keys with Shift) now holds Death Wish, your RECK macro, your CLEAVE macro, Battle Stance, Berserker Stance, Berserker Rage, Sweeping Strikes, Pummel, Piercing Howl, your racial, your VRUSH macro and your CHARGE macro. A macro you don't have falls back to its spell (Recklessness, Cleave, Charge).

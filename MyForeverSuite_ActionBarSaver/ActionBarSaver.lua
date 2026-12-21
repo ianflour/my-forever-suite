@@ -37,6 +37,19 @@ SLOTS[#SLOTS + 1] = slot
 end
 internal.SLOTS = SLOTS
 
+-- This client has C_Spell's versions; older clients the global ones.
+function internal.SpellName(id)
+local C = _G.C_Spell
+local name = (C and C.GetSpellName and C.GetSpellName(id)) or (_G.GetSpellInfo and _G.GetSpellInfo(id))
+return ns.IsText(name, true) and name or nil
+end
+local function pickupSpell(spell)
+local C = _G.C_Spell
+local fn = (C and C.PickupSpell) or _G.PickupSpell
+if fn then
+pcall(fn, spell)
+end
+end
 function internal.ActiveSpec()
 local get = _G.GetActiveTalentGroup or (_G.C_SpecializationInfo and _G.C_SpecializationInfo.GetActiveSpecGroup)
 local spec = get and get()
@@ -50,7 +63,7 @@ return nil
 end
 local kind, id, subType = _G.GetActionInfo(slot)
 if kind == "spell" and ns.IsNumber(id) then
-local name = _G.GetSpellInfo and _G.GetSpellInfo(id)
+local name = internal.SpellName(id)
 return { "spell", id, ns.IsText(name) and name or nil }
 elseif kind == "item" and ns.IsNumber(id) then
 return { "item", id }
@@ -106,9 +119,12 @@ end
 local function pickup(entry)
 local kind, id = entry[1], entry[2]
 if kind == "spell" then
-_G.PickupSpell(id)
-if not _G.GetCursorInfo() and entry[3] then
-_G.PickupSpell(entry[3]) -- another rank of the same spell
+-- By name first: that's the highest rank you know.
+if entry[3] then
+pickupSpell(entry[3])
+end
+if not _G.GetCursorInfo() then
+pickupSpell(id)
 end
 elseif kind == "item" then
 local fn = (_G.C_Item and _G.C_Item.PickupItem) or _G.PickupItem
@@ -123,7 +139,7 @@ local journal = _G.C_MountJournal
 if journal and journal.GetMountInfoByID then
 local _, spellID = journal.GetMountInfoByID(id)
 if ns.IsNumber(spellID) then
-_G.PickupSpell(spellID)
+pickupSpell(spellID)
 end
 end
 elseif kind == "companion" then
@@ -245,10 +261,9 @@ end
 if type(ids) ~= "table" then
 ids = { ids }
 end
-local C = _G.C_Spell
 for _, id in ipairs(ids) do
-local name = (C and C.GetSpellName and C.GetSpellName(id)) or (_G.GetSpellInfo and _G.GetSpellInfo(id))
-if ns.IsText(name, true) and (#ids == 1 or ns.IsTrue(_G.IsPlayerSpell and _G.IsPlayerSpell(id))) then
+local name = internal.SpellName(id)
+if name and (#ids == 1 or ns.IsTrue(_G.IsPlayerSpell and _G.IsPlayerSpell(id))) then
 return { "spell", id, name }
 end
 end
@@ -286,6 +301,11 @@ if preset.class ~= class then
 ns.Print(format(L.ACTIONBARSAVER_PRESET_CLASS, preset.name))
 return
 end
+if not module.enabled then
+-- Undo needs the module's saved data, so the preset turns it on.
+ns.SetEnabled(module.name, true)
+ns.Print(L.ACTIONBARSAVER_TURNED_ON)
+end
 ns.AfterCombat(function()
 module.db.backup = internal.Snapshot()
 local saved = module.db.clearEmpty
@@ -300,7 +320,7 @@ end
 end)
 end
 function internal.Undo()
-local backup = module.db.backup
+local backup = module.db and module.db.backup
 if not backup then
 ns.Print(L.ACTIONBARSAVER_UNDO_NONE)
 return

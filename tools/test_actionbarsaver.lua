@@ -42,6 +42,9 @@ PickupSpell = function(x)
     for id, n in pairs(known) do if n == x then cursor = { "spell", id } return end end
   end
 end
+-- Like this client: C_Spell has the spell functions, there's no global PickupSpell or GetSpellInfo.
+C_Spell = { PickupSpell = PickupSpell, GetSpellName = function(id) return known[id] end }
+PickupSpell, GetSpellInfo = nil, nil
 PickupItem = function(id) if bags[id] then cursor = { "item", id } end end
 C_Item = { PickupItem = PickupItem }
 PickupMacro = function(i) cursor = { "macro", i } end
@@ -164,7 +167,6 @@ bars[150] = nil
 
 -- The Fury preset: the main bar's 12 buttons on the no-stance, Battle and Berserker Stance pages,
 -- the extras on the bottom-left bar; unknown spells leave their slot; Undo puts the bars back.
-C_Spell = false
 UnitClass = function() return "Warrior", "WARRIOR" end
 IsPlayerSpell = function(id) return id == 20572 end
 known[23881], known[1680], known[12328], known[20572] = "Bloodthirst", "Whirlwind", "Death Wish", "Blood Fury"
@@ -183,6 +185,16 @@ check(bars[50][2] == 100 and db.clearEmpty == true, "other slots untouched, Empt
 I.Undo()
 runTimers()
 check(bars[73] == nil and bars[75][2] == 300 and bars[61] == nil and db.backup == nil, "Undo puts the bars back")
+local turnedOn
+local realSetEnabled = ns.SetEnabled
+ns.SetEnabled = function(name, on) turnedOn = name .. tostring(on) rawset(M, "enabled", true) end
+rawset(M, "enabled", false)
+I.ApplyPreset("fury")
+runTimers()
+ns.SetEnabled = realSetEnabled
+check(turnedOn == "ActionBarSaver" .. "true" and db.backup ~= nil, "the preset turns Action Bar Saver on when it was off, for Undo")
+I.Undo()
+runTimers()
 UnitClass = function() return "Mage", "MAGE" end
 I.ApplyPreset("fury")
 runTimers()
