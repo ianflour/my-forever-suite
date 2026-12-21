@@ -10,7 +10,7 @@ ns.Data.Hand = {
 			builds = {
 				{
 					name = "Discipline Battleground Healer (datamined)",
-					summary = "The best item a level 29 can get in each slot, from atlas1000's loot lists and WoWSims Forever's item stats (Dec 21). Scored for battlegrounds: Stamina weighs more than healing, then Intellect, Spirit and armor.",
+					summary = "The best item a level 29 can get in each slot, from atlas1000's loot lists and WoWSims Forever's item stats (Dec 21). Scored for battlegrounds: Stamina weighs more than healing, then Intellect, Spirit and armor. Drops from monsters of any level were checked: the only better one, Glacial Mantle, drops from Grobbulus in Naxxramas, which isn't open.",
 					gear = {
 						{
 							slot = "HEAD",

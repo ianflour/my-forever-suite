@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.25.1
+
+- **Twink Helper, level 29 Discipline list:** checked against drops from monsters of any level. Nothing changes: the only better item, Glacial Mantle, drops from Grobbulus in Naxxramas, which isn't open. The list says so.
+
 ## 1.25.0
 
 - **New module, Profession Leveling** (`/skillup`, Character › Professions): the cheapest way to level Tailoring, Alchemy, Blacksmithing, Leatherworking, Engineering, Enchanting, Cooking or First Aid, from your skill to its cap or from 1 to 300. For each skill point it takes the recipe with the lowest expected cost per skill-up: materials at auction or vendor prices, less what the craft sells back for, divided by the chance of a skill-up. It lists each step with how many to craft, its materials, what the crafts sell for and the cost, and says how much selling the crafts saves. Recipes come with the profession, from trainers, from vendor patterns or, optionally, from patterns at auction; recipes you already know always count. The data covers 2,463 recipes from ForeverDB and the game's own reagent tables.
