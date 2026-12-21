@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.25.4
+
+- **Professions window: fixed "C stack overflow" and the half-built recipe view.** Recipe Sources hooked the recipe form again on every profession list update, each time with a new function, so the game's function got one more layer per update until its stack ran out. It now hooks once.
+- **Hooks in every module are kept to one per line of code:** asking again from the same line only swaps the function that runs, so this can't build up anywhere else.
+
 ## 1.25.3
 
 - **Professions: the recipe header no longer goes blank.** When the game's own list came up empty under a search or filter, it cleared the recipe form while the suite's list still showed recipes; the first one is now picked again.

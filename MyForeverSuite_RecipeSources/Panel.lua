@@ -493,13 +493,15 @@ tab:SetScript("OnLeave", GameTooltip_Hide)
 return true
 end
 
+local function onRecipeInit()
+update()
+end
+
 local function hook()
 if not build() then
 return false
 end
-module:Hook(ns.Professions.RecipeForm(), "Init", function()
-update()
-end)
+module:Hook(ns.Professions.RecipeForm(), "Init", onRecipeInit)
 return true
 end
 

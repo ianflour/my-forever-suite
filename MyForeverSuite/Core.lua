@@ -432,21 +432,51 @@ parent = type(parent.GetParent) == "function" and parent:GetParent()
 end
 return label
 end
+-- A hook is installed once per function, and once per line of code that asks for it: a new inline
+-- function from the same line (asked for again on every refresh, say) only replaces the one called,
+-- instead of wrapping the game's function in one more layer each time until its stack runs out.
+local debugstack = _G.debugstack
+local function siteOf()
+if type(debugstack) ~= "function" then
+return nil
+end
+-- The first line outside this file is the one that asked for the hook.
+local stack = debugstack(2, 8, 0)
+if type(stack) ~= "string" then
+return nil
+end
+for line in stack:gmatch("[^\n]+") do
+if not line:find("Suite/Core.lua", 1, true) then
+-- Shared helpers pass on hooks from many places, so a line in them doesn't tell those apart.
+if not line:find(":%d+") or line:find("/Lib/", 1, true) then
+return nil
+end
+return line
+end
+end
+return nil
+end
 local function hookOnce(module, target, method, fn, install)
-local byFn = child(child(child(module, "hooked"), target), method)
-if not byFn[fn] then
-byFn[fn] = true
+local byKey = child(child(child(module, "hooked"), target), method)
+local key = siteOf() or fn
+local slot = byKey[key]
+if slot then
+slot.fn = fn
+return
+end
+slot = { fn = fn }
+byKey[key] = slot
 local source = hookName(target, method)
 install(function(...)
 if module.enabled then
+local current = slot.fn
 local profiler = ns.Profiler
 if profiler and profiler.recording then
-return profiler.CallFrom(module, source, call, fn, ...)
+return profiler.CallFrom(module, source, call, current, ...)
 end
-return call(fn, ...)
+return call(current, ...)
 end
 end)
-end
 end
 function Module:Hook(target, method, fn)
 if type(target) == "string" then
