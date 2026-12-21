@@ -167,9 +167,11 @@ stance = 2458
 inCombat = true
 target.hp = 100
 power = 30
-cds = { [12328] = 100, [1329555] = 100, [18499] = 100 }
+cds = { [1329555] = 100, [18499] = 100 }
 I.Invalidate()
 b = I.Evaluate(now)
+check(nextName(b) ~= "Death Wish", "above 20%: Death Wish waits for the execute phase")
+cds[12328] = 100
 check(b.name == "Fury" and nextName(b) == "Whirlwind", "Fury: Bloodthirst and Whirlwind ready, Spearing Strike waits: Whirlwind")
 cds[1680], cds[23881] = 5, 5
 b = I.Evaluate(now)
@@ -199,6 +201,11 @@ b = I.Evaluate(now)
 check(not br.offReady, "Bloodrage waits at 90 rage or more")
 target.hp = 15
 power = 30
+b = I.Evaluate(now)
+cds[12328] = nil
+b = I.Evaluate(now)
+check(nextName(b) == "Death Wish", "execute phase starts, Death Wish ready: Death Wish first")
+cds[12328] = 100
 b = I.Evaluate(now)
 check(nextName(b) == "Execute", "execute phase, Whirlwind on cooldown: Execute")
 check(not hs.offReady, "execute phase: no Heroic Strike")

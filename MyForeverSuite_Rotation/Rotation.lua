@@ -79,7 +79,7 @@ default = 1,
 { 100, ooc = true }, -- Charge
 { 6673, buff = true, ooc = true }, -- Battle Shout before the pull
 { 7386, debuff = true, any = true, stacks = 5 }, -- Sunder Armor up to 5
-{ 12328, cd = true, combat = true }, -- Death Wish
+{ 12328, cd = true, exec = 20 }, -- Death Wish when the execute phase starts, then Recklessness (Marrow's compendium)
 { 1719, cd = true, exec = 20 }, -- Recklessness in the execute phase
 { 7384, procAura = 1282733, maxPower = 40, stance = 2457 }, -- Overpower when it procs, 40 rage or less
 { 1310222, stance = 2457, notExec = 20, gate = true }, -- Spearing Strike
