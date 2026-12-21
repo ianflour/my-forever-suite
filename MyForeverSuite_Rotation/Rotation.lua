@@ -57,7 +57,8 @@ local internal = module.internal
 -- has: while that spell's buff is on you; talent: only with that talent; inStance: while in that
 -- stance; stance: cast from that stance (shown as stance, then spell); gate: only while Bloodthirst
 -- and Whirlwind are a global cooldown or more away; offgcd: off the global cooldown, it glows
--- by itself next to the step to press
+-- by itself next to the step to press; execPower: under 20% only with that much rage/energy and
+-- while Bloodthirst and Whirlwind wait
 local SEALS = { 20375, 21084, 21082 } -- Seal of Command, Seal of Righteousness, Seal of the Crusader
 local MAGE_ARMOR = { 6117, 7302, 168 } -- Mage Armor, Ice Armor, Frost Armor
 local LOCK_ARMOR = { 706, 687 } -- Demon Armor, Demon Skin
@@ -91,7 +92,7 @@ default = 1,
 { 1329555 }, -- Reckless Swings
 { 18499, talent = 20500, gate = true, combat = true }, -- Berserker Rage with Improved Berserker Rage
 { 6673, buff = true, refresh = 10, gate = true, combat = true }, -- Battle Shout, 10 s or less left
-{ 78, power = 40, notExec = 20, offgcd = true }, -- Heroic Strike: 40+ rage above 20%
+{ 78, power = 40, execPower = 60, offgcd = true }, -- Heroic Strike: 40+ rage; in execute 60+ while BT and WW wait
 { 2687, maxPower = 89, combat = true, offgcd = true }, -- Bloodrage under 90 rage
 { 20572, cd = true, combat = true, offgcd = true }, -- Blood Fury
 { 20554, cd = true, combat = true, offgcd = true }, -- Berserking
@@ -622,6 +623,13 @@ end
 if e.notExec and percent("target") < e.notExec then
 return false
 end
+-- In the execute phase: at least execPower, and only while Bloodthirst and Whirlwind wait.
+if e.execPower and percent("target") < 20 then
+local power = readable(_G.UnitPower("player"))
+if not power or power < e.execPower or not internal.Gated(now) then
+return false
+end
+end
 if e.procAura and not aura("player", spellName(e.procAura) or "", "HELPFUL") then
 return false
 end
@@ -741,6 +749,7 @@ if e.close then h[#h + 1] = L.ROTATION_IF_CLOSE end
 if e.moving then h[#h + 1] = L.ROTATION_IF_MOVING end
 if e.maxPower then h[#h + 1] = format(L.ROTATION_IF_MAX_POWER, e.maxPower) end
 if e.notExec then h[#h + 1] = format(L.ROTATION_IF_NOT_EXEC, e.notExec) end
+if e.execPower then h[#h + 1] = format(L.ROTATION_IF_EXEC_POWER, e.execPower) end
 if e.procAura then h[#h + 1] = L.ROTATION_IF_PROC end
 if e.has then h[#h + 1] = format(L.ROTATION_IF_HAS, spellName(e.has) or "?") end
 if e.refresh then h[#h + 1] = format(L.ROTATION_IF_REFRESH, e.refresh) end

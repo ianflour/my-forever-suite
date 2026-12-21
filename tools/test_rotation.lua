@@ -202,6 +202,14 @@ power = 30
 b = I.Evaluate(now)
 check(nextName(b) == "Execute", "execute phase, Whirlwind on cooldown: Execute")
 check(not hs.offReady, "execute phase: no Heroic Strike")
+power = 65
+b = I.Evaluate(now)
+check(hs.offReady, "execute phase, 65 rage, Bloodthirst and Whirlwind waiting: Heroic Strike")
+cds[1680] = nil
+b = I.Evaluate(now)
+check(not hs.offReady, "execute phase, Whirlwind ready: no Heroic Strike")
+cds[1680] = 5
+power = 30
 cds[1680] = nil
 b = I.Evaluate(now)
 check(nextName(b) == "Whirlwind", "execute phase, Whirlwind ready: Whirlwind first (since 18 Dec)")

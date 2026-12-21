@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.22.1
+
+- **Rotation, Fury: Heroic Strike in the execute phase.** Under 20% it now comes up at 60+ rage while Bloodthirst and Whirlwind are on cooldown, as both the WoWSims chart and Marrow's Fury compendium say. Before, it never showed under 20%.
+
 ## 1.22.0
 
 - **Rotation: Fury follows WoWSims Forever's Fury preset** (its rotation as of 18 Dec), with Forever's own spells:
