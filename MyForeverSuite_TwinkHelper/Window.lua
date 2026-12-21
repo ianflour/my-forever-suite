@@ -1109,19 +1109,34 @@ tab:SetText(t[2])
 if i == 1 then
 tab:SetPoint("TOPLEFT", window, "BOTTOMLEFT", 12, 2)
 else
-tab:SetPoint("LEFT", window.tabs[i - 1], "RIGHT", -16, 0)
+-- The current tab art sits 3 px apart, as the game's own windows place it; the old art overlapped.
+tab:SetPoint("LEFT", window.tabs[i - 1], "RIGHT", 3, 0)
 end
 tab:SetScript("OnClick", function()
 setView("tab", t[1])
 end)
-if _G.PanelTemplates_TabResize then
-_G.PanelTemplates_TabResize(tab, 0)
-end
 window.tabs[i] = tab
 end
 window.numTabs = #TABS
+-- The tabs fit under the window: narrower than all of them at full width, each gets a share.
+local function fitTabs()
+if not _G.PanelTemplates_TabResize then
+return
+end
+local width = window:GetWidth()
+if not ns.IsNumber(width) then
+return
+end
+local share = math.floor((width - 24 - 3 * (#window.tabs - 1)) / #window.tabs)
+for _, tab in ipairs(window.tabs) do
+_G.PanelTemplates_TabResize(tab, 0, nil, nil, share)
+end
+end
+internal.fitTabs = fitTabs
+fitTabs()
 window:SetScript("OnShow", refresh)
 window:SetScript("OnSizeChanged", function()
+fitTabs()
 if window:IsShown() then
 window.list:SetRows(window.list.lastRows or {})
 end

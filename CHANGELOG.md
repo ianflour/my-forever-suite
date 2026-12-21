@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.22.5
+
+- **Twink Helper: the window's tabs no longer overlap.** They were placed for the old tab art, which overlaps by design; they now sit side by side, and get narrower when the window is too narrow for all nine.
+
 ## 1.22.4
 
 - **Action Bar Saver places spells again.** It used the game's old spell pickup function, which this client doesn't have, so no spell could be put on a bar: not by the Fury preset, and not when your bars came back after a spec change. It now uses the client's current one, and picks spells up by name, so you get your highest rank.
