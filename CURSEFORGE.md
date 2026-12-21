@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**157 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**158 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (157)
+## Every module (158)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -125,7 +125,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Wide Vendor Window**: Show 20 items on each page of a vendor's window instead of 10, in a window about twice as wide.
 - **Window Extras**: Add a Wowhead link to the quest log, an Undress button to the dressing room, a Train All button to trainers, and make quest text larger.
 
-### Character (26)
+### Character (27)
 
 - **Auto Shot Timer**: Hunters: a bar for Auto Shot. Yellow while the bow reloads, when you can move; green for the last half second, the aim, when you must stand still; red if you're moving then and the shot waits. Place it in Edit Mode.
 - **Battleground Reputation**: Tracks the reputation each battleground match gives you: a window after the match with your standings, what is left to the next one and roughly how many matches that takes, today's totals, your Marks of Honor and your recent matches. Open it with /bgrep.
@@ -142,6 +142,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Macros**: Macros My Forever Suite makes in your general macros and keeps up to date, each with its own checkbox, deleted when you turn it off. Drag one from the Macros window (/macro) or use its Pick Up button.
 - **Proc Windows**: Show an icon while Overpower, Revenge, Riposte, Counterattack or Mongoose Bite can be used, for the ones you know. Place it in Edit Mode.
 - **Profession Cooldowns**: Tell you when a crafting cooldown, like a Transmute or Mooncloth, is ready again. It learns them as you craft or open a profession window, and keeps them for every character on your account.
+- **Profession Leveling**: The cheapest way to level a crafting profession, from your skill to its cap or from 1 to 300: which recipe to craft at each skill and how many, what the materials cost at auction or a vendor, and what the crafts sell back for. A recipe that sells well, like a tailor's bags, is used where selling it makes it the cheaper skill-up. Open it with /skillup.
 - **Professions**: Add to the professions window: recipes colored by your chance of a skill-up, how many skill-ups each has left, a bar of the levels a recipe changes color at, what a recipe costs to craft against what it makes, and the recipes you don't know yet. Each has its own checkbox.
 - **Quest XP Bar**: Fill the experience bar in order, to scale: your XP in blue, then your rested XP in yellow, then in purple what your finished quests will give when you turn them in. The amount shows on the bar, and thin marks show where your XP and your finished quests end.
 - **Recipe Sources**: Where every profession recipe comes from: trainers, vendors, drops, containers, quests, reputation and world events, nearest first, with waypoints. Shows which of your characters know a recipe or can learn it, who can craft an item, vendor pins on the world map, and a Recipe Finder (/recipes) for any character's professions.

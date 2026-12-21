@@ -116,6 +116,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_PlayerNameplates: MyForeverSuite_PlayerNameplates
   MyForeverSuite/MyForeverSuite_ProcWindows: MyForeverSuite_ProcWindows
   MyForeverSuite/MyForeverSuite_ProfessionCooldowns: MyForeverSuite_ProfessionCooldowns
+  MyForeverSuite/MyForeverSuite_ProfessionLeveling: MyForeverSuite_ProfessionLeveling
   MyForeverSuite/MyForeverSuite_ProfessionTooltips: MyForeverSuite_ProfessionTooltips
   MyForeverSuite/MyForeverSuite_Professions: MyForeverSuite_Professions
   MyForeverSuite/MyForeverSuite_QuestAutomation: MyForeverSuite_QuestAutomation

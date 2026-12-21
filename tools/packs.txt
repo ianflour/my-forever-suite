@@ -51,6 +51,7 @@ BattlegroundRep
 BuffTimers
 Macros
 Professions
+ProfessionLeveling
 RecipeSources
 CombatAlert
 MovableWindows
