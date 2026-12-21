@@ -44,16 +44,24 @@ local NAMES = {
   [23922] = "Shield Slam", [7386] = "Sunder Armor", [1160] = "Demoralizing Shout", [6343] = "Thunder Clap", [2565] = "Shield Block",
   [1126] = "Mark of the Wild", [467] = "Thorns", [8921] = "Moonfire", [5176] = "Wrath", [5217] = "Tiger's Fury",
   [16857] = "Faerie Fire (Feral)", [22568] = "Ferocious Bite", [1822] = "Rake", [1082] = "Claw", [99] = "Demoralizing Roar",
-  [6807] = "Maul",
+  [6807] = "Maul", [12328] = "Death Wish", [1719] = "Recklessness", [1282733] = "Overpower Proc",
+  [1310222] = "Spearing Strike", [2457] = "Battle Stance", [2458] = "Berserker Stance", [1715] = "Hamstring",
+  [8512] = "Windfury Totem", [1329555] = "Reckless Swings", [18499] = "Berserker Rage", [20500] = "Improved Berserker Rage",
+  [2687] = "Bloodrage", [20572] = "Blood Fury", [20554] = "Berserking",
 }
 local LEARN = { [12294] = 0, [5308] = 24, [1680] = 36, [7384] = 12 }
 local auras = { player = {}, target = {} }
+cds = {}
+local stance = nil
+GetNumShapeshiftForms = function() return 2 end
+GetShapeshiftFormInfo = function(i) local id = i == 1 and 2457 or 2458 return 1, stance == id, true, id end
+IsPlayerSpell = function() return false end
 local usable = {}
 C_Spell = {
   GetSpellName = function(id) return NAMES[id] or (id > 90000 and "Rank Spell") end,
   GetSpellTexture = function() return 1 end,
   IsSpellUsable = function(id) return usable[id] ~= false, false end,
-  GetSpellCooldown = function() return { startTime = 0, duration = 0 } end,
+  GetSpellCooldown = function(id) local left = cds[id] if left then return { startTime = now - 1, duration = left + 1 } end return { startTime = 0, duration = 0 } end,
   IsSpellInRange = function() return true end,
   GetSpellLevelLearned = function(id) return LEARN[id] end,
 }
@@ -147,26 +155,65 @@ I.Invalidate()
 b = I.Evaluate(now)
 check(b.index == 3 and b.name == "Protection", "chosen spec: Protection")
 db.spec = "auto"
--- Fury (Method's WoW Forever order): Rend only while leveling, Heroic Strike above 60 Rage.
+-- Fury (WoWSims Forever's preset, the chart's order).
 db.spec = "2"
+level = 60
+learn("Bloodthirst", "Whirlwind", "Execute", "Sunder Armor", "Death Wish", "Spearing Strike", "Battle Stance",
+  "Berserker Stance", "Hamstring", "Reckless Swings", "Berserker Rage", "Bloodrage")
 auras.target["Rend"] = nil
+auras.target["Sunder Armor"] = { expirationTime = now + 30, applications = 5 }
+auras.player["Battle Shout"] = { expirationTime = now + 100 }
+stance = 2458
+inCombat = true
 target.hp = 100
-power = 55
+power = 30
+cds = { [12328] = 100, [1329555] = 100, [18499] = 100 }
 I.Invalidate()
 b = I.Evaluate(now)
-check(b.name == "Fury" and nextName(b) == "Rend", "Fury at level 30: Rend while leveling")
-level = 40
+check(b.name == "Fury" and nextName(b) == "Whirlwind", "Fury: Bloodthirst and Whirlwind ready, Spearing Strike waits: Whirlwind")
+cds[1680], cds[23881] = 5, 5
 b = I.Evaluate(now)
-check(nextName(b) == "none", "Fury at level 40, 55 Rage: no Rend, no Heroic Strike yet")
-power = 61
+local it = b.items[b.next]
+check(it and it.name == "Spearing Strike" and it.swap == 2457, "both a GCD away: Battle Stance, then Spearing Strike")
+cds[1310222] = 10
 b = I.Evaluate(now)
-check(nextName(b) == "Heroic Strike", "Fury above 60 Rage: Heroic Strike")
+it = b.items[b.next]
+check(it and it.name == "Rend" and it.swap == 2457, "Spearing Strike used: Battle Stance, then Rend")
+auras.player["Overpower Proc"] = { expirationTime = now + 4 }
+b = I.Evaluate(now)
+check(nextName(b) == "Overpower", "Overpower procs at 40 rage or less: Overpower")
+power = 50
+b = I.Evaluate(now)
+check(nextName(b) ~= "Overpower", "50 rage: no Overpower weave")
+auras.player["Overpower Proc"] = nil
+auras.target["Rend"] = { expirationTime = now + 15 }
+stance = 2457
+b = I.Evaluate(now)
+check(nextName(b) == "Berserker Stance", "left in Battle Stance: back to Berserker Stance")
+stance = 2458
+local hs, br
+for _, x in ipairs(b.items) do if x.name == "Heroic Strike" then hs = x elseif x.name == "Bloodrage" then br = x end end
+check(hs and hs.offReady and br and br.offReady and nextName(b) ~= "Heroic Strike", "off the GCD: Heroic Strike and Bloodrage glow beside the main step")
+power = 95
+b = I.Evaluate(now)
+check(not br.offReady, "Bloodrage waits at 90 rage or more")
+target.hp = 15
+power = 30
+b = I.Evaluate(now)
+check(nextName(b) == "Execute", "execute phase, Whirlwind on cooldown: Execute")
+check(not hs.offReady, "execute phase: no Heroic Strike")
+cds[1680] = nil
+b = I.Evaluate(now)
+check(nextName(b) == "Whirlwind", "execute phase, Whirlwind ready: Whirlwind first (since 18 Dec)")
 power = SECRET
 local ok, err = pcall(I.Evaluate, now)
 check(ok, "hidden Rage doesn't raise an error: " .. tostring(err))
 check(ok and nextName(err) ~= "Heroic Strike", "hidden Rage: no Heroic Strike")
 power = 61
 level = 30
+target.hp = 100
+cds = {}
+stance = nil
 db.spec = "auto"
 -- Druid: what shows depends on the form.
 class = "DRUID"

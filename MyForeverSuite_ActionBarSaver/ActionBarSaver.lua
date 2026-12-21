@@ -3,7 +3,7 @@ local _, ns = ...
 -- for the spec you're in; when you change spec, that spec's layout goes back on the bars (after
 -- combat, and only the slots that differ). Spells, items, macros (by name), mounts, pets and
 -- equipment sets. Anything you no longer have is left out and named in chat.
-local _G, pairs, type, format, tostring, wipe = _G, pairs, type, string.format, tostring, wipe
+local _G, pairs, ipairs, type, format, tostring, wipe = _G, pairs, ipairs, type, string.format, tostring, wipe
 local L = ns.L
 local module = ns.NewModule("ActionBarSaver", L.ACTIONBARSAVER_DESC, {
 enabled = false,
@@ -12,11 +12,13 @@ clearEmpty = true,
 announce = true,
 layouts = {},
 spec = nil,
+-- Your bars as they were before the last preset, for Undo.
+backup = nil,
 })
 module.title = L.ACTIONBARSAVER_TITLE
 module.category = "interface"
 module.added = "1.12.0"
-module.perCharacter = { layouts = true, spec = true }
+module.perCharacter = { layouts = true, spec = true, backup = true }
 module.options = {
 { key = "autoRestore", name = L.ACTIONBARSAVER_AUTO, description = L.ACTIONBARSAVER_AUTO_DESC },
 { key = "clearEmpty", name = L.ACTIONBARSAVER_CLEAR, description = L.ACTIONBARSAVER_CLEAR_DESC },
@@ -180,6 +182,116 @@ end)
 return placed, cleared, missing
 end
 
+-- Presets: spells in a ready order. Each bar is a list of 12 buttons; a button is a spell ID or a
+-- list of spell IDs (the first you know is used). pages: the slots the main bar's 12 buttons go
+-- to (warriors: no stance, Battle Stance and Berserker Stance pages, so a stance swap keeps every
+-- button where it was); extra: the bottom-left bar.
+internal.PRESETS = {
+{
+key = "fury", class = "WARRIOR", name = L.ACTIONBARSAVER_PRESET_FURY,
+pages = { 1, 73, 97 },
+main = {
+23881, -- Bloodthirst
+1680, -- Whirlwind
+5308, -- Execute
+78, -- Heroic Strike
+7384, -- Overpower
+1310222, -- Spearing Strike
+772, -- Rend
+1715, -- Hamstring
+1329555, -- Reckless Swings
+7386, -- Sunder Armor
+6673, -- Battle Shout
+2687, -- Bloodrage
+},
+extraFrom = 61,
+extra = {
+12328, -- Death Wish
+1719, -- Recklessness
+18499, -- Berserker Rage
+2457, -- Battle Stance
+2458, -- Berserker Stance
+100, -- Charge
+20252, -- Intercept
+6552, -- Pummel
+845, -- Cleave
+12292, -- Sweeping Strikes
+12323, -- Piercing Howl
+{ 20572, 20554 }, -- Blood Fury or Berserking
+},
+},
+}
+local function spellEntry(ids)
+if type(ids) ~= "table" then
+ids = { ids }
+end
+local C = _G.C_Spell
+for _, id in ipairs(ids) do
+local name = (C and C.GetSpellName and C.GetSpellName(id)) or (_G.GetSpellInfo and _G.GetSpellInfo(id))
+if ns.IsText(name, true) and (#ids == 1 or ns.IsTrue(_G.IsPlayerSpell and _G.IsPlayerSpell(id))) then
+return { "spell", id, name }
+end
+end
+end
+function internal.Preset(key)
+for _, preset in ipairs(internal.PRESETS) do
+if preset.key == key then
+return preset
+end
+end
+end
+-- Your bars with the preset's buttons written in. Only the preset's slots change.
+function internal.PresetLayout(preset)
+local layout = internal.Snapshot()
+for _, first in ipairs(preset.pages) do
+for i, ids in ipairs(preset.main) do
+layout[first + i - 1] = spellEntry(ids)
+end
+end
+if preset.extra then
+for i, ids in ipairs(preset.extra) do
+layout[preset.extraFrom + i - 1] = spellEntry(ids)
+end
+end
+return layout
+end
+function internal.ApplyPreset(key)
+local preset = internal.Preset(key)
+if not preset then
+ns.Print(format(L.ACTIONBARSAVER_PRESET_UNKNOWN, tostring(key)))
+return
+end
+local _, class = _G.UnitClass("player")
+if preset.class ~= class then
+ns.Print(format(L.ACTIONBARSAVER_PRESET_CLASS, preset.name))
+return
+end
+ns.AfterCombat(function()
+module.db.backup = internal.Snapshot()
+local saved = module.db.clearEmpty
+-- A spell you don't know yet leaves its slot as it was.
+module.db.clearEmpty = false
+local placed, _, missing = internal.Restore(internal.PresetLayout(preset))
+module.db.clearEmpty = saved
+ns.Print(format(L.ACTIONBARSAVER_PRESET_DONE, preset.name, placed))
+if #missing > 0 then
+ns.Print(format(L.ACTIONBARSAVER_MISSING, table.concat(missing, ", ")))
+end
+end)
+end
+function internal.Undo()
+local backup = module.db.backup
+if not backup then
+ns.Print(L.ACTIONBARSAVER_UNDO_NONE)
+return
+end
+ns.AfterCombat(function()
+local placed, cleared = internal.Restore(backup)
+module.db.backup = nil
+ns.Print(format(L.ACTIONBARSAVER_UNDONE, placed + cleared))
+end)
+end
+
 -- Changing spec: put the new spec's layout back (or save the bars as it if it has none yet).
 local tries = 0
 function internal.Apply(spec, force)
@@ -258,6 +370,10 @@ internal.Save()
 ns.Print(format(L.ACTIONBARSAVER_SAVED, internal.ActiveSpec()))
 elseif arg == "restore" then
 internal.Apply(nil, true)
+elseif arg == "undo" then
+internal.Undo()
+elseif internal.Preset(arg) then
+internal.ApplyPreset(arg)
 else
 for _, line in ipairs(internal.Status()) do
 ns.Print(line)
@@ -269,6 +385,10 @@ module.actions = {
 fn = function() slash("save") end },
 { name = L.ACTIONBARSAVER_RESTORE, button = L.ACTIONBARSAVER_RESTORE_BUTTON, description = L.ACTIONBARSAVER_RESTORE_DESC,
 fn = function() slash("restore") end },
+{ name = L.ACTIONBARSAVER_PRESET_FURY, button = L.ACTIONBARSAVER_PRESET_BUTTON, description = L.ACTIONBARSAVER_PRESET_FURY_DESC,
+confirm = L.ACTIONBARSAVER_PRESET_CONFIRM, fn = function() internal.ApplyPreset("fury") end },
+{ name = L.ACTIONBARSAVER_UNDO, button = L.ACTIONBARSAVER_UNDO_BUTTON, description = L.ACTIONBARSAVER_UNDO_DESC,
+fn = function() internal.Undo() end },
 }
 
 function module:OnEnable()

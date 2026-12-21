@@ -52,6 +52,12 @@ local internal = module.internal
 -- seal: while a paladin seal is up; targetHas: while that spell of yours is on the target
 -- totem: that totem slot is empty; imbue: the main hand has no imbue; creature: Undead and Demons only
 -- close: the enemy is next to you; moving: while you move; form: "cat", "bear" or "none" (druids)
+-- maxPower: at most that much rage/energy; notExec: target at that % health or more; refresh: a buff
+-- with that many seconds or less left counts as missing; procAura: while that aura is on you;
+-- has: while that spell's buff is on you; talent: only with that talent; inStance: while in that
+-- stance; stance: cast from that stance (shown as stance, then spell); gate: only while Bloodthirst
+-- and Whirlwind are a global cooldown or more away; offgcd: off the global cooldown, it glows
+-- by itself next to the step to press
 local SEALS = { 20375, 21084, 21082 } -- Seal of Command, Seal of Righteousness, Seal of the Crusader
 local MAGE_ARMOR = { 6117, 7302, 168 } -- Mage Armor, Ice Armor, Frost Armor
 local LOCK_ARMOR = { 706, 687 } -- Demon Armor, Demon Skin
@@ -68,15 +74,27 @@ default = 1,
 { 1680 }, -- Whirlwind
 { 78, power = 50 }, -- Heroic Strike
 },
-{ -- Fury: Method's WoW Forever priority (patch 1.60.1, 14 Dec 2026)
+{ -- Fury: WoWSims Forever's Fury preset (fury.apl.json, 18 Dec 2026)
 { 100, ooc = true }, -- Charge
-{ 6673, buff = true }, -- Battle Shout
+{ 6673, buff = true, ooc = true }, -- Battle Shout before the pull
+{ 7386, debuff = true, any = true, stacks = 5 }, -- Sunder Armor up to 5
+{ 12328, cd = true, combat = true }, -- Death Wish
+{ 1719, cd = true, exec = 20 }, -- Recklessness in the execute phase
+{ 7384, procAura = 1282733, maxPower = 40, stance = 2457 }, -- Overpower when it procs, 40 rage or less
+{ 1310222, stance = 2457, notExec = 20, gate = true }, -- Spearing Strike
+{ 1680 }, -- Whirlwind (before Execute since 18 Dec)
 { 5308, exec = 20 }, -- Execute
-{ 23881 }, -- Bloodthirst
-{ 1680 }, -- Whirlwind
-{ 7384, lit = true }, -- Overpower
-{ 772, debuff = true, below = 40 }, -- Rend: only while leveling, before Bloodthirst
-{ 78, power = 60 }, -- Heroic Strike above 60 Rage
+{ 23881, notExec = 20 }, -- Bloodthirst
+{ 772, debuff = true, power = 10, maxPower = 40, notExec = 20, stance = 2457, gate = true }, -- Rend (while leveling too: the gate passes without Bloodthirst)
+{ 2458, inStance = 2457, combat = true }, -- back to Berserker Stance
+{ 1715, has = 8512, notExec = 20, gate = true }, -- Hamstring with Windfury Totem
+{ 1329555 }, -- Reckless Swings
+{ 18499, talent = 20500, gate = true, combat = true }, -- Berserker Rage with Improved Berserker Rage
+{ 6673, buff = true, refresh = 10, gate = true, combat = true }, -- Battle Shout, 10 s or less left
+{ 78, power = 40, notExec = 20, offgcd = true }, -- Heroic Strike: 40+ rage above 20%
+{ 2687, maxPower = 89, combat = true, offgcd = true }, -- Bloodrage under 90 rage
+{ 20572, cd = true, combat = true, offgcd = true }, -- Blood Fury
+{ 20554, cd = true, combat = true, offgcd = true }, -- Berserking
 },
 { -- Protection
 { 100, ooc = true }, -- Charge
@@ -460,6 +478,20 @@ end
 return "none"
 end
 
+-- The spell ID of the stance (or form) you're in, or nil.
+local function activeStance()
+if not (_G.GetNumShapeshiftForms and _G.GetShapeshiftFormInfo) then
+return nil
+end
+local count = _G.GetNumShapeshiftForms()
+for i = 1, ns.IsNumber(count) and count or 0 do
+local _, active, _, id = _G.GetShapeshiftFormInfo(i)
+if ns.IsTrue(active) then
+return id
+end
+end
+end
+internal.activeStance = activeStance
 local function aura(unit, name, filter)
 local U = _G.C_UnitAuras
 if U and U.GetAuraDataBySpellName then
@@ -478,12 +510,12 @@ end
 return false
 end
 -- None of these auras is on the unit, or the one that is runs out within a global cooldown.
-local function missing(unit, ids, filter, now)
+local function missing(unit, ids, filter, now, within)
 for _, id in ipairs(ids) do
 local name = spellName(id)
 if name then
 local found, ends = aura(unit, name, filter)
-if found and not (ns.IsNumber(ends) and ends > 0 and ends - now < 1.5) then
+if found and not (ns.IsNumber(ends) and ends > 0 and ends - now < (within or 1.5)) then
 return false
 end
 end
@@ -509,6 +541,31 @@ local function selfCast(e)
 return e.self or e.buff or e.pet or e.imbue or e.totem or false
 end
 
+-- Bloodthirst and Whirlwind are both a global cooldown or more from ready (or not known), so a
+-- filler never delays them.
+local GATE = { 23881, 1680 }
+function internal.Gated(now)
+for _, id in ipairs(GATE) do
+local castID = known(id)
+if castID then
+local C = _G.C_Spell
+local start, duration
+local cd = C and C.GetSpellCooldown and C.GetSpellCooldown(castID)
+if type(cd) == "table" then
+start, duration = cd.startTime, cd.duration
+elseif _G.GetSpellCooldown then
+start, duration = _G.GetSpellCooldown(castID)
+end
+if not (ns.IsNumber(start) and ns.IsNumber(duration)) then
+return false
+end
+if start == 0 or duration <= 1.5 or start + duration - now < 1.5 then
+return false
+end
+end
+end
+return true
+end
 -- Whether a step's condition holds now (not whether the spell is ready).
 function internal.Met(e, now)
 local id = e[1]
@@ -528,7 +585,7 @@ end
 if not selfCast(e) and not hostileTarget() then
 return false
 end
-if e.buff and not missing("player", e.buff == true and { id } or e.buff, "HELPFUL", now) then
+if e.buff and not missing("player", e.buff == true and { id } or e.buff, "HELPFUL", now, e.refresh) then
 return false
 end
 if e.weakened and not missing("player", { WEAKENED_SOUL }, "HARMFUL", now) then
@@ -554,6 +611,30 @@ if e.combo and (comboPoints() or 0) < e.combo then
 return false
 end
 if e.power and (readable(_G.UnitPower("player")) or 0) < e.power then
+return false
+end
+if e.maxPower then
+local power = readable(_G.UnitPower("player"))
+if not power or power > e.maxPower then
+return false
+end
+end
+if e.notExec and percent("target") < e.notExec then
+return false
+end
+if e.procAura and not aura("player", spellName(e.procAura) or "", "HELPFUL") then
+return false
+end
+if e.has and not aura("player", spellName(e.has) or "", "HELPFUL") then
+return false
+end
+if e.talent and not ns.IsTrue(_G.IsPlayerSpell and _G.IsPlayerSpell(e.talent)) then
+return false
+end
+if e.inStance and activeStance() ~= e.inStance then
+return false
+end
+if e.gate and not internal.Gated(now) then
 return false
 end
 if e.pet and not (_G.UnitExists("pet") and not ns.IsTrue(_G.UnitIsDeadOrGhost("pet")) and percent("pet") < e.pet) then
@@ -658,6 +739,16 @@ if e.imbue then h[#h + 1] = L.ROTATION_IF_IMBUE end
 if e.creature then h[#h + 1] = L.ROTATION_IF_CREATURE end
 if e.close then h[#h + 1] = L.ROTATION_IF_CLOSE end
 if e.moving then h[#h + 1] = L.ROTATION_IF_MOVING end
+if e.maxPower then h[#h + 1] = format(L.ROTATION_IF_MAX_POWER, e.maxPower) end
+if e.notExec then h[#h + 1] = format(L.ROTATION_IF_NOT_EXEC, e.notExec) end
+if e.procAura then h[#h + 1] = L.ROTATION_IF_PROC end
+if e.has then h[#h + 1] = format(L.ROTATION_IF_HAS, spellName(e.has) or "?") end
+if e.refresh then h[#h + 1] = format(L.ROTATION_IF_REFRESH, e.refresh) end
+if e.talent then h[#h + 1] = format(L.ROTATION_IF_TALENT, spellName(e.talent) or "?") end
+if e.inStance then h[#h + 1] = format(L.ROTATION_IF_IN_STANCE, spellName(e.inStance) or "?") end
+if e.stance then h[#h + 1] = format(L.ROTATION_IF_STANCE, spellName(e.stance) or "?") end
+if e.gate then h[#h + 1] = L.ROTATION_IF_GATE end
+if e.offgcd then h[#h + 1] = L.ROTATION_IF_OFFGCD end
 return concat(h, ", ")
 end
 
@@ -715,8 +806,19 @@ b.next = nil
 for i, item in ipairs(b.items) do
 item.met = internal.Met(item.e, now)
 item.usable, item.noPower, item.left, item.inRange, item.start, item.duration = internal.Ready(item.id, item.e, now)
+-- A step cast from another stance: the game calls it unusable until you're in that stance, so
+-- it's ready once the stance can be taken (and you have the rage); the row says stance first.
+item.swap = nil
+local stance = item.e.stance
+if stance and activeStance() ~= stance and known(stance) then
+local _, _, stanceLeft = internal.Ready(stance, { self = true }, now)
+item.swap = stance
+item.usable = not item.noPower and stanceLeft <= 0
+end
 item.ready = item.met and item.usable and item.left <= 0 and item.inRange
-if item.ready and not b.next then
+if item.e.offgcd then
+item.offReady = item.ready
+elseif item.ready and not b.next then
 b.next = i
 end
 end
@@ -805,9 +907,15 @@ end
 end
 local function paint(r, item, isNext, isLater)
 r.item = item
-r.icon:SetTexture(item.icon)
-r.name:SetText(item.name)
-r.glow:SetShown(isNext)
+r.icon:SetTexture(item.swap and spellIcon(item.swap) or item.icon)
+r.name:SetText(item.swap and format(L.ROTATION_STANCE_THEN, spellName(item.swap) or "?", item.name) or item.name)
+local offReady = not isLater and item.offReady
+r.glow:SetShown(isNext or offReady or false)
+if offReady and not isNext then
+r.glow:SetVertexColor(0.3, 0.7, 1)
+else
+r.glow:SetVertexColor(1, 0.85, 0.1)
+end
 if isLater then
 r.icon:SetDesaturated(true)
 r.icon:SetVertexColor(1, 1, 1)
@@ -826,7 +934,7 @@ r.icon:SetVertexColor(0.4, 0.5, 1)
 else
 r.icon:SetVertexColor(1, 1, 1)
 end
-r:SetAlpha(isNext and 1 or item.met and 0.85 or 0.4)
+r:SetAlpha((isNext or item.offReady) and 1 or item.met and 0.85 or 0.4)
 if isNext then
 r.name:SetTextColor(1, 0.82, 0)
 else

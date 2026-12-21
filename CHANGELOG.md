@@ -1,5 +1,14 @@
 # My Forever Suite
 
+## 1.22.0
+
+- **Rotation: Fury follows WoWSims Forever's Fury preset** (its rotation as of 18 Dec), with Forever's own spells:
+  - **Order:** Sunder Armor to 5, Death Wish, Recklessness in the execute phase, Overpower when it procs at 40 rage or less, Spearing Strike, Whirlwind, Execute, Bloodthirst, Rend, back to Berserker Stance, Hamstring with Windfury Totem, Reckless Swings, Berserker Rage with its talent, Battle Shout with 10 s or less left. Whirlwind comes before Execute, as WoWSims changed on 18 Dec.
+  - **Stance swaps:** a step cast from Battle Stance shows as "Battle Stance, then Overpower" while you're in Berserker Stance.
+  - **Fillers wait:** Spearing Strike, Rend, Hamstring, Berserker Rage and Battle Shout only come up while Bloodthirst and Whirlwind are a global cooldown or more away, so they never delay them.
+  - **Off the global cooldown:** Heroic Strike (40+ rage above 20%), Bloodrage (under 90 rage) and Blood Fury or Berserking glow blue beside the step to press.
+- **Action Bar Saver: Fury Warrior preset.** Puts the Fury rotation on your bars: the same 12 buttons on the main bar in no stance, Battle Stance and Berserker Stance, so a swap moves nothing, and cooldowns, stances and utility on the bottom-left bar. Your bars are saved first: Undo puts them back. In the module's settings, or `/barsaver fury` and `/barsaver undo`.
+
 ## 1.21.0
 
 - **New module: Range Text.** A line of text that says whether your target is in melee range, in your ranged weapon's range or too close to shoot, and how far away it is.
