@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.25.2
+
+- **Professions: no more "There are no results" over a list that has recipes.** With a filter or search on, the game set that text from its own list after the suite's list took over; it now follows the list on screen.
+
 ## 1.25.1
 
 - **Twink Helper, level 29 Discipline list:** checked against drops from monsters of any level. Nothing changes: the only better item, Glacial Mantle, drops from Grobbulus in Naxxramas, which isn't open. The list says so.

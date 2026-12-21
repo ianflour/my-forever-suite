@@ -139,13 +139,21 @@ for _, recipe in ipairs(recipes) do
 root:Insert({ recipeInfo = recipe, order = 0 })
 end
 end
+-- "No results" follows the list on screen: the game sets it from its own list after handing it over,
+-- which a filter can leave empty while ours (with recipes it adds) isn't.
+local fixingNoResults
 local function noResults()
 local list = recipeList()
-local provider = ours or theirs
-if provider and list and list.NoResultsText then
+local box = list and list.ScrollBox
+local provider = box and box.GetDataProvider and box:GetDataProvider() or ours or theirs
+if fixingNoResults or not (provider and list and list.NoResultsText) then
+return
+end
+fixingNoResults = true
 list.NoResultsText:SetShown(provider:IsEmpty())
+fixingNoResults = false
 end
-end
+List.NoResults = noResults
 local function give(box, provider, retain)
 swapping = true
 box:SetDataProvider(provider, retain)
@@ -247,5 +255,10 @@ return false
 end
 professions:Hook(box, "SetDataProvider", onSetDataProvider)
 professions:Hook(page, "Init", noResults)
+local text = page.RecipeList.NoResultsText
+if text then
+professions:Hook(text, "SetShown", noResults)
+professions:Hook(text, "Show", noResults)
+end
 return true
 end
