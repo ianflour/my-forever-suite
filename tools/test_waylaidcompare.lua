@@ -150,11 +150,12 @@ ns.PartOn = function() return true end
 rawset(m, "enabled", true)
 I.addLines({}, { id = 248683 })
 local shown = table.concat(lines, "\n")
-check(shown:find("Favor = 5", 1, true) and shown:find("Cashback", 1, true), "tooltip: Favor and cashback")
+check(not shown:find("=    ", 1, true) and #lines <= 6, "tooltip: compact, no empty-label lines:\n" .. shown)
+check(shown:find("Favor = 5, ", 1, true) and shown:find(" back", 1, true), "tooltip: Favor and cashback on one line")
 check(shown:find("20 x Item 2770", 1, true) and shown:find("|cff1eff0020 x Item 2771|r", 1, true),
   "tooltip: both options, the cheapest in green")
-check(shown:find("have 25 of 20", 1, true) ~= nil, "tooltip: what you have")
-check(shown:find("Cost per Favor", 1, true) and shown:find("Best crate per Favor = this one", 1, true),
+check(shown:find("|cff1eff0025/20|r", 1, true) ~= nil, "tooltip: what you have, on the option's line")
+check(shown:find("Cost per Favor", 1, true) and shown:find("the best crate", 1, true),
   "tooltip: per Favor, and it's the best crate:\n" .. shown)
 lines = {}
 I.addLines({}, { id = 2771 })
@@ -165,7 +166,7 @@ C_QuestLog.IsQuestFlaggedCompleted = function() return false end
 lines = {}
 I.addLines({}, { id = 264037 })
 local writText = table.concat(lines, " | ")
-check(writText:find("Wants = 200 x Item", 1, true) and writText:find("have 0 of 200", 1, true),
+check(writText:find("Wants = 200 x Item", 1, true) and writText:find("0/200", 1, true),
   "a writ says what it wants and what you have: " .. writText)
 -- Auctionator's full scan finishing starts this pack's own search of the Waylaid items.
 local busListener
@@ -228,6 +229,13 @@ check(#crateList[1].search == 3, "a crate row searches the crate and its bundles
 local bestPer, bestName, bestWrit = I.BestBuy()
 check(bestPer and bestPer <= writList[1].per and (bestWrit or bestName:find("receipts", 1, true))
   and writList[1].search[1] == writList[1].writ, "best buy: the cheaper of writ and receipt: " .. tostring(bestName))
+-- The best buy in each bracket: every writ tier (above your level too), every crate tier.
+local tiers = I.BestByTier("writs")
+check(#tiers == 3 and tiers[1].tier == "Journeyman" and tiers[3].level == 35, "a line per writ tier, with its level")
+check(tiers[1].per and tiers[1].per <= writList[1].per, "a tier's cheapest writ")
+local crateTiers = I.BestByTier("crates")
+check(#crateTiers == 4 and crateTiers[1].tier == "Apprentice", "a line per crate tier")
+check(crateTiers[1].per and crateTiers[1].per <= crateList[1].per, "a crate tier's cheapest Favor")
 -- The scan: the Waylaid items, 50 at a time; lowest listings kept, unlisted ones forgotten.
 local w = I.window
 rawset(w, "enabled", true)

@@ -1,9 +1,182 @@
 -- Hand-picked BiS lists from forevertwinking.com ("Hand-Picked Best in Slot Lists" on the bracket pages),
 -- for brackets ForeverTwink otherwise fills from foreverbattlegrounds.com. Read Dec 18 2026: level 29 has none yet,
 -- level 39 has one (Hunter, Beast Mastery Utility). Item IDs matched by name in the client's ItemSparse table.
--- Same layout as GearFB.lua; build.lua adds these builds after the foreverbattlegrounds.com ones.
+-- Level 29 Discipline priest: datamined Dec 21 2026 (best per slot among atlas1000's items a level 29 can get,
+-- stats from WoWSims Forever's item database). Same layout as GearFB.lua; build.lua adds these builds after the foreverbattlegrounds.com ones.
 local _, ns = ...
 ns.Data.Hand = {
+	[29] = {
+		PRIEST = {
+			builds = {
+				{
+					name = "Discipline Battleground Healer (datamined)",
+					summary = "The best item a level 29 can get in each slot, from atlas1000's loot lists and WoWSims Forever's item stats (Dec 21). Scored for battlegrounds: Stamina weighs more than healing, then Intellect, Spirit and armor.",
+					gear = {
+						{
+							slot = "HEAD",
+							label = "Head",
+							both = {
+								id = 253975,
+								name = "Filigreed Pristine Circlet",
+							},
+						},
+						{
+							slot = "NECK",
+							label = "Neck",
+							A = {
+								id = 7746,
+								name = "Explorers' League Commendation",
+							},
+							H = {
+								id = 272075,
+								name = "Darkspear Warding Pendant",
+							},
+						},
+						{
+							slot = "SHOULDER",
+							label = "Shoulder",
+							both = {
+								id = 4197,
+								name = "Berylline Pads",
+							},
+						},
+						{
+							slot = "BACK",
+							label = "Back",
+							A = {
+								id = 19533,
+								name = "Caretaker's Cape",
+							},
+							H = {
+								id = 19529,
+								name = "Battle Healer's Cloak",
+							},
+						},
+						{
+							slot = "CHEST",
+							label = "Chest",
+							both = {
+								id = 9623,
+								name = "Civinad Robes",
+							},
+						},
+						{
+							slot = "WRIST",
+							label = "Wrist",
+							both = {
+								id = 9448,
+								name = "Spidertank Oilrag",
+							},
+						},
+						{
+							slot = "HANDS",
+							label = "Hands",
+							both = {
+								id = 253913,
+								name = "Pristine Gloves",
+							},
+						},
+						{
+							slot = "WAIST",
+							label = "Waist",
+							A = {
+								id = 20099,
+								name = "Highlander's Cloth Girdle",
+							},
+							H = {
+								id = 20164,
+								name = "Defiler's Cloth Girdle",
+							},
+						},
+						{
+							slot = "LEGS",
+							label = "Legs",
+							both = {
+								id = 253987,
+								name = "Pristine Leggings",
+							},
+						},
+						{
+							slot = "FEET",
+							label = "Feet",
+							A = {
+								id = 20096,
+								name = "Highlander's Cloth Boots",
+							},
+							H = {
+								id = 279843,
+								name = "Enchanted Sandals",
+							},
+						},
+						{
+							slot = "FINGER",
+							label = "Finger",
+							both = {
+								id = 9447,
+								name = "Electrocutioner Lagnut",
+							},
+						},
+						{
+							slot = "FINGER",
+							label = "Finger",
+							A = {
+								id = 19525,
+								name = "Lorekeeper's Ring",
+							},
+							H = {
+								id = 19521,
+								name = "Advisor's Ring",
+							},
+						},
+						{
+							slot = "TRINKET",
+							label = "Trinket",
+							A = {
+								id = 274445,
+								name = "Greater Insignia of the Alliance",
+							},
+							H = {
+								id = 274444,
+								name = "Greater Insignia of the Horde",
+							},
+						},
+						{
+							slot = "TRINKET",
+							label = "Trinket",
+							A = {
+								id = 21119,
+								name = "Talisman of Arathor",
+							},
+							H = {
+								id = 21120,
+								name = "Defiler's Talisman",
+							},
+						},
+						{
+							slot = "MAINHAND",
+							label = "Main Hand",
+							both = {
+								id = 271767,
+								name = "Healer's Staff",
+							},
+						},
+						{
+							slot = "RANGED",
+							label = "Ranged",
+							A = {
+								id = 7001,
+								name = "Gravestone Scepter",
+							},
+							H = {
+								id = 6806,
+								name = "Dancing Flame",
+							},
+						},
+					},
+				},
+			},
+		},
+	},
 	[39] = {
 		HUNTER = {
 			builds = {

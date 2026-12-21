@@ -871,6 +871,7 @@ D.Items = {
 	[277204] = "Erudite's Amulet\0091\9q\9Quest: Friend of the Library (min level 1)\9Quests\9\9",
 	[277206] = "Brilliant Cloak\00925\9q\9Quest: Strahnbrad Mystery (min level 25)\9Quests\9\9",
 	[277246] = "Ruby-Adorned Blade\00925\9q\9Quest: The Eye of Bhossca (min level 25)\9Quests\9\9",
+	[279843] = "Enchanted Sandals\0091\9\9Quest: Heart of Disruption (min level 24)\9Quests\9\9",
 	[279870] = "Tarnished Locket\00915\9\9Quest: Remember That I Love You (min level 15)\9Quests\9\9",
 	[279875] = "Spare Part Bindings\0091\9\9Quest: Light's Justice (min level 15)\9Quests\9\9",
 	[279879] = "Rune-Etched Epaulets\0091\9\9Quest: The Web of Magic, Hillsbrad Foothills\9Quests\9\9",
@@ -2289,6 +2290,11 @@ D.FB = {
 					name = "Shadow",
 					statPriority = "Stamina > Shadow damage / spell power > Hit > Critical strike > Intellect",
 					summary = "Arathi Basin opens at 20. The weapon to chase is the Death Speaker Scepter from Razorfen Kraul, and the Arathi Basin items need League of Arathor standing: Friendly for the trinket, Honored for the girdle.",
+				},
+				{
+					gear = "HEAD\9\009253975\9=\nNECK\9\0097746\009272075\nSHOULDER\9\0094197\9=\nBACK\9\00919533\00919529\nCHEST\9\0099623\9=\nWRIST\9\0099448\9=\nHANDS\9\009253913\9=\nWAIST\9\00920099\00920164\nLEGS\9\009253987\9=\nFEET\9\00920096\009279843\nFINGER\9\0099447\9=\nFINGER\9\00919525\00919521\nTRINKET\9\009274445\009274444\nTRINKET\9\00921119\00921120\nMAINHAND\9\009271767\9=\nRANGED\9\0097001\0096806",
+					name = "Discipline Battleground Healer (datamined)",
+					summary = "The best item a level 29 can get in each slot, from atlas1000's loot lists and WoWSims Forever's item stats (Dec 21). Scored for battlegrounds: Stamina weighs more than healing, then Intellect, Spirit and armor.",
 				},
 				{
 					gear = "HEAD\9\009284401\9=\nNECK\9\009286995:1249058\9=\nSHOULDER\9\0094197\9=\nBACK\9\00919533:20015\00919529:20015\nCHEST\9\0099623:20026\9=\nWRIST\9\0099448:23802\9=\nHANDS\9\00914211::of Healing\9=\nWAIST\9\009253925\9=\nLEGS\9\009253987\9=\nFEET\9\009271214:20020\9=\nFINGER\9\00919525\00919521\nFINGER\9\0099447\9=\nTRINKET\9\00921119\00921120\nTRINKET\9\00921566\9=\nMAINHAND\9\009271767:1248636\9=\nRANGED\9\009273043\9=",

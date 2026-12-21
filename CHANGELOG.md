@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.24.0
+
+- **Twink Helper, level 29 priest:** a new Discipline Battleground Healer gear list, datamined from atlas1000's loot lists with WoWSims Forever's item stats. It's the best item a level 29 can get in each slot, scored for battlegrounds (Stamina first).
+- **Waylaid Crates, best buy per bracket:** the window names the cheapest writ in each writ tier (with the level it needs) and the cheapest crate in each crate tier.
+- **Waylaid Crates, compact tooltip:** a crate's tooltip puts Favor and cashback on one line, each way to fill it on one line with what you have and its price, and the cost per Favor with the best crate on one line. A writ's tooltip puts what you have next to what it wants.
+
 ## 1.23.0
 
 - **Twink Helper, level 19 priest:** Bloody Apron is now the chest choice for more health, with a note on what it trades against Filigreed Pristine Gown. Enchants are listed by name, and the head and legs enchant is Lesser Arcane Amalgamation.

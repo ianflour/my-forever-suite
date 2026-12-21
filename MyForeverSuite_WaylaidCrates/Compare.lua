@@ -24,6 +24,7 @@ local RECEIPT_FAVOR, RECEIPT_REP = internal.receipt.favor, internal.receipt.rep
 -- Sealed crates, by tier: 248765-248769 Apprentice, Journeyman, Expert, Artisan, Elite; the
 -- same again at 248770 and 248775 (better quality).
 local TIERS = { "Apprentice", "Journeyman", "Expert", "Artisan", "Elite" }
+internal.TIERS = TIERS
 local function sealedTier(id)
 if type(id) ~= "number" or id < 248765 or id > 248779 then
 return nil
@@ -342,9 +343,9 @@ local wanted = _G.C_Item.GetItemNameByID(entry[1])
 local got = have(entry[1])
 local each = price(entry[1])
 ns.ItemTooltip.AddInfo(tooltip, L.WAYLAIDCRATES_WANTS, format(L.WAYLAIDCRATES_OPTION, count,
-ns.IsText(wanted) and wanted or ("item:" .. entry[1])), align(), "white")
-ns.ItemTooltip.AddInfo(tooltip, "   ", format(L.WAYLAIDCRATES_HAVE, got, count)
-.. (each and ("  " .. format(L.WAYLAIDCRATES_EACH, coins(each))) or ""), align(), got >= count and GREEN or GRAY)
+ns.IsText(wanted) and wanted or ("item:" .. entry[1])) .. "  " .. (got >= count and "|cff1eff00" or "|cff999999")
+.. format(L.WAYLAIDCRATES_HAVE_SHORT, got, count) .. (each and ("  " .. format(L.WAYLAIDCRATES_EACH, coins(each))) or "")
+.. "|r", align(), "white")
 local perRep, _, writPrice = internal.WritCost(writ, count)
 local writText = have(writ) > 0 and L.WAYLAIDCRATES_IN_BAGS or writPrice and coins(writPrice)
 or L.WAYLAIDCRATES_NOT_LISTED
@@ -421,42 +422,35 @@ local function onCrate(tooltip, data, name, id)
 local favor, silver = internal.CrateReward(id, name)
 local options, best = internal.FillOptions(id, data)
 local add, side = ns.ItemTooltip.AddInfo, align()
-add(tooltip, L.WAYLAIDCRATES_FAVOR, favor and tostring(favor) or L.WAYLAIDCRATES_FAVOR_UNKNOWN, side,
-favor and GOLD or GRAY)
+local favorText = favor and tostring(favor) or L.WAYLAIDCRATES_FAVOR_UNKNOWN
 if silver and silver > 0 then
-add(tooltip, L.WAYLAIDCRATES_CASHBACK, coins(silver), side, GREEN)
+favorText = format(L.WAYLAIDCRATES_FAVOR_BACK, favorText, coins(silver))
 end
-if #options > 0 then
-add(tooltip, L.WAYLAIDCRATES_FILL_ANY, "", side, GRAY)
-end
+add(tooltip, L.WAYLAIDCRATES_FAVOR, favorText, side, favor and GOLD or GRAY)
+-- One line per way to fill it: the cheapest in green, what you have, and what all of it costs.
 for _, option in ipairs(options) do
 local label = format(L.WAYLAIDCRATES_OPTION, option.count, option.name)
 if option == best then
 label = "|cff1eff00" .. label .. "|r"
 end
-add(tooltip, label, option.price and coins(option.price) or L.WAYLAIDCRATES_NO_PRICE_SHORT, side,
-option.price and "white" or GRAY)
-local haveText = format(L.WAYLAIDCRATES_HAVE, option.have, option.count)
-if option.each then
-haveText = haveText .. "  " .. format(L.WAYLAIDCRATES_EACH, coins(option.each))
-end
-add(tooltip, "   ", haveText, side, option.have >= option.count and GREEN or GRAY)
+local haveText = format(L.WAYLAIDCRATES_HAVE_SHORT, option.have, option.count)
+haveText = (option.have >= option.count and "|cff1eff00" or "|cff999999") .. haveText .. "|r"
+add(tooltip, label, haveText .. "  " .. (option.price and coins(option.price) or L.WAYLAIDCRATES_NO_PRICE_SHORT), side,
+"white")
 end
 if not (favor and favor > 0 and best) then
 return
 end
-local net = math.max(0, best.buy - (silver or 0))
-local perFavor = net / favor
-add(tooltip, L.WAYLAIDCRATES_FILL_NET, coins(net), side, "white")
-add(tooltip, L.WAYLAIDCRATES_FAVOR_COST, coins(perFavor), side, "white")
+local perFavor = math.max(0, best.buy - (silver or 0)) / favor
 local bestCost, bestName = internal.BestMarketFavorCost()
-if bestCost and bestName and bestName ~= id then
-local cheaper = perFavor <= bestCost
-add(tooltip, L.WAYLAIDCRATES_BEST_CRATE, format("%s  %s", coins(bestCost), crateName(bestName) or "?"), side,
-cheaper and GREEN or RED)
-elseif bestName == id then
-add(tooltip, L.WAYLAIDCRATES_BEST_CRATE, L.WAYLAIDCRATES_THIS_ONE, side, GREEN)
+local perText = coins(perFavor)
+if bestName == id then
+perText = perText .. "  |cff1eff00" .. L.WAYLAIDCRATES_THIS_ONE .. "|r"
+elseif bestCost and bestName then
+perText = perText .. format("  |cff%s" .. L.WAYLAIDCRATES_BEST_OTHER .. "|r", perFavor <= bestCost and "1eff00" or "ff4040",
+crateName(bestName) or "?", coins(bestCost))
 end
+add(tooltip, L.WAYLAIDCRATES_FAVOR_COST, perText, side, "white")
 local perRep = internal.ReceiptCost(perFavor)
 if perRep then
 add(tooltip, L.WAYLAIDCRATES_RECEIPT_REP, format(L.WAYLAIDCRATES_RECEIPT_REP_TEXT, coins(perRep), RECEIPT_FAVOR,

@@ -290,6 +290,50 @@ if perRep then
 return perRep, format(L.WAYLAIDCRATES_BEST_RECEIPT, from)
 end
 end
+-- The cheapest buy in each bracket: a writ tier (by the level it needs, writs you've done left out),
+-- or a crate tier. { { tier, level, name, per } } in tier order; per is nil while nothing is priced.
+function internal.BestByTier(tab)
+local best, order = {}, {}
+local function offer(tier, level, name, per)
+local b = best[tier]
+if not b then
+b = { tier = tier, level = level }
+best[tier] = b
+end
+if per and (not b.per or per < b.per) then
+b.per, b.name = per, name
+end
+end
+if tab == "crates" then
+for _, t in ipairs(internal.TIERS) do
+order[#order + 1] = t
+end
+for id, data in pairs(internal.crateData) do
+local tier = internal.CrateTier(data[3])
+if tier then
+offer(tier, nil, internal.crateName(id) or data[3], (internal.CrateCost(id)))
+end
+end
+else
+for _, t in ipairs(internal.writTiers) do
+order[#order + 1] = t.name
+end
+for writ, entry in pairs(internal.writs) do
+if not writDone(entry[2]) then
+local tier = internal.WritTier(writ)
+local per = internal.WritCost(writ, internal.writCountOf(entry, writ))
+offer(tier.name, tier.level, itemName(writ) or itemName(entry[1]) or ("#" .. entry[1]), per)
+end
+end
+end
+local out = {}
+for _, t in ipairs(order) do
+if best[t] then
+out[#out + 1] = best[t]
+end
+end
+return out
+end
 local function summary()
 local tab = module.module.db.windowTab
 local perRep, from = receiptLine()
@@ -297,6 +341,12 @@ local lines = {}
 local bestPer, bestName = internal.BestBuy()
 if bestPer then
 lines[#lines + 1] = "|cff40ff40" .. format(L.WAYLAIDCRATES_BEST_BUY, bestName, coins(bestPer)) .. "|r"
+end
+for _, b in ipairs(internal.BestByTier(tab)) do
+local tier = b.level and format(L.WAYLAIDCRATES_TIER_LEVEL, b.tier, b.level) or b.tier
+lines[#lines + 1] = b.per and format(tab == "crates" and L.WAYLAIDCRATES_TIER_BEST_CRATE or L.WAYLAIDCRATES_TIER_BEST,
+tier, b.name, coins(b.per))
+or gray(format(L.WAYLAIDCRATES_TIER_NONE, tier))
 end
 if perRep then
 lines[#lines + 1] = format(L.WAYLAIDCRATES_WINDOW_RECEIPT, coins(perRep), from)
@@ -427,7 +477,8 @@ panel.summary:SetPoint("RIGHT", -12, 0)
 panel.summary:SetJustifyH("LEFT")
 panel.summary:SetSpacing(2)
 panel.list = CreateFrame("Frame", nil, panel)
-panel.list:SetPoint("TOPLEFT", 10, -134)
+-- Under the summary, however many lines it has, with room for the column headers.
+panel.list:SetPoint("TOPLEFT", panel.summary, "BOTTOMLEFT", -2, -22)
 panel.list:SetPoint("BOTTOMRIGHT", -10, 26)
 panel.list:EnableMouseWheel(true)
 panel.list:SetScript("OnMouseWheel", function(_, delta)
