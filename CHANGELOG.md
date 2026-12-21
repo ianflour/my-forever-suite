@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.25.3
+
+- **Professions: the recipe header no longer goes blank.** When the game's own list came up empty under a search or filter, it cleared the recipe form while the suite's list still showed recipes; the first one is now picked again.
+
 ## 1.25.2
 
 - **Professions: no more "There are no results" over a list that has recipes.** With a filter or search on, the game set that text from its own list after the suite's list took over; it now follows the list on screen.

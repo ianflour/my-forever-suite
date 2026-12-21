@@ -154,6 +154,37 @@ list.NoResultsText:SetShown(provider:IsEmpty())
 fixingNoResults = false
 end
 List.NoResults = noResults
+-- When the game's own list comes up empty it clears the recipe form, header and all, even though ours
+-- shows recipes: pick the first one of ours again so the form isn't left blank.
+local function firstRecipe(node)
+for _, child in ipairs(node:GetNodes()) do
+local data = child:GetData()
+if data and data.recipeInfo then
+return data.recipeInfo
+end
+local found = firstRecipe(child)
+if found then
+return found
+end
+end
+end
+local function afterPageInit()
+noResults()
+local page = craftingPage()
+local form = page and page.SchematicForm
+local list = page and page.RecipeList
+if not (ours and form and list and list.SelectRecipe and form.GetRecipeInfo) or form:GetRecipeInfo() then
+return
+end
+local box = list.ScrollBox
+if not (box and box:GetDataProvider() == ours) then
+return
+end
+local info = firstRecipe(ours:GetRootNode())
+if info then
+list:SelectRecipe(info)
+end
+end
 local function give(box, provider, retain)
 swapping = true
 box:SetDataProvider(provider, retain)
@@ -254,7 +285,7 @@ if not box then
 return false
 end
 professions:Hook(box, "SetDataProvider", onSetDataProvider)
-professions:Hook(page, "Init", noResults)
+professions:Hook(page, "Init", afterPageInit)
 local text = page.RecipeList.NoResultsText
 if text then
 professions:Hook(text, "SetShown", noResults)
