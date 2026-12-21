@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.23.0
+
+- **Twink Helper, level 19 priest:** Bloody Apron is now the chest choice for more health, with a note on what it trades against Filigreed Pristine Gown. Enchants are listed by name, and the head and legs enchant is Lesser Arcane Amalgamation.
+- **Twink Helper, level 19 consumables:** added Frog Leg Stew, Discombobulator Ray, Lesser Frenzy Potion, Shadow Protection Potion, Minor Magic Resistance Potion, Elixir of Minor Fortitude, Magic Dust and, for Horde, Really Sticky Glue. Strong Anti-Venom replaces Anti-Venom. Items used on an enemy no longer count as buffs on you.
+
 ## 1.22.5
 
 - **Twink Helper: the window's tabs no longer overlap.** They were placed for the old tab art, which overlaps by design; they now sit side by side, and get narrower when the window is too narrow for all nine.

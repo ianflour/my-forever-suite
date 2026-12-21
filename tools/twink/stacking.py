@@ -54,6 +54,9 @@ def describe(e):
     aura, misc, n = e["EffectAura"], e["EffectMiscValue"][0], int(round(e["EffectBasePointsF"]))
     if e["Effect"] != 6 or aura == 0:
         return None
+    # Only auras on yourself stay on you: a ray, a sleep or a root lands on the enemy.
+    if (e.get("ImplicitTarget") or [0])[0] not in (0, 1):
+        return None
     if aura == 29:
         return f"stat{misc}", f"+{n} {STAT.get(misc, 'stat')}"
     if aura == 34:

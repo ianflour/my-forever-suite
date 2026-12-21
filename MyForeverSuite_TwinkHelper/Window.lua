@@ -649,12 +649,13 @@ return true
 end
 end
 end
-function internal.Kit(bracket, class)
+function internal.Kit(bracket, class, faction)
+local side = faction == "Horde" and "H" or faction == "Alliance" and "A"
 local list = bracket == 19 and D.Consumables19 or D.ConsumablesBracket[bracket]
 local out = {}
 for _, c in ipairs(list or {}) do
 local id = D.ConsumableIDs[c.name]
-if id and fits(c, class) then
+if id and fits(c, class) and not (c.side and side and c.side ~= side) then
 out[#out + 1] = { name = c.name, id = id, note = c.note, role = c.role, xp = c.xp,
 stack = D.Stacking[id] or { kind = "other" } }
 end
@@ -692,7 +693,7 @@ weapon = L.TWINKHELPER_KIND_WEAPON, bandage = L.TWINKHELPER_KIND_BANDAGE, other 
 local function consumableRows()
 local rows = {}
 local class, bracket = internal.ViewClass(), internal.Bracket()
-local kit = internal.Kit(bracket, class)
+local kit = internal.Kit(bracket, class, internal.ViewFaction())
 text(rows, format(L.TWINKHELPER_KIT_HEAD, className(class), bracket), nil, nil, "GameFontHighlight")
 if #kit == 0 then
 text(rows, L.TWINKHELPER_KIT_NONE, C.orange)

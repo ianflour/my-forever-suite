@@ -506,8 +506,35 @@ D.Consumables19 = {
 		["for"] = {
 			"ALL",
 		},
+		name = "Frog Leg Stew",
+		note = "Restores 1054 health over 27 sec, seated. The best food at 19: buy from the Auction House",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Discombobulator Ray",
+		note = "20 yards: -40 damage and -20% movement for 12 sec, 1-min cooldown, 5 charges. Buy finished rays (Engineering 160 to craft, none to use)",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
 		name = "Healing Potion",
 		note = "Lvl 12 - emergency healing",
+	},
+	{
+		["for"] = {
+			"DRUID",
+			"HUNTER",
+			"MAGE",
+			"PALADIN",
+			"PRIEST",
+			"SHAMAN",
+			"WARLOCK",
+		},
+		name = "Lesser Mana Potion",
+		note = "Lvl 14 - mana",
 	},
 	{
 		["for"] = {
@@ -515,6 +542,40 @@ D.Consumables19 = {
 		},
 		name = "Swiftness Potion",
 		note = "Lvl 5 - movement burst (flag runs, escapes)",
+	},
+	{
+		["for"] = {
+			"WARRIOR",
+			"ROGUE",
+			"PALADIN",
+			"SHAMAN",
+			"HUNTER",
+			"DRUID",
+		},
+		name = "Lesser Frenzy Potion",
+		note = "Lvl 15 - +18 attack power for 30 sec",
+		role = "MELEE",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Shadow Protection Potion",
+		note = "Lvl 17 - absorbs 675-1125 Shadow damage for up to 2 min",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Minor Magic Resistance Potion",
+		note = "Lvl 12 - +25 magic resistances for 3 min",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Elixir of Minor Fortitude",
+		note = "Lvl 2 - +27 maximum health for 1 hour",
 	},
 	{
 		["for"] = {
@@ -535,15 +596,30 @@ D.Consumables19 = {
 		["for"] = {
 			"ALL",
 		},
-		name = "Heavy Runecloth Bandage",
-		note = "First Aid 225 (heals 25% more since Dec 1)",
+		name = "Magic Dust",
+		note = "Lvl 10 - sleep, damage breaks it. Limited drops from Dust Devils in Westfall; can be traded",
 	},
 	{
 		["for"] = {
 			"ALL",
 		},
-		name = "Anti-Venom",
-		note = "Removes poisons up to level 25",
+		name = "Strong Anti-Venom",
+		note = "Removes poisons up to level 35, for higher-rank poisons on twinks",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Really Sticky Glue",
+		note = "Root. 10 charges from the quest A Solvent Spirit (Min 5), Durotar; they don't come back, so save them for important peels and returns",
+		side = "H",
+	},
+	{
+		["for"] = {
+			"ALL",
+		},
+		name = "Heavy Runecloth Bandage",
+		note = "First Aid 225 to use; buy finished bandages",
 	},
 	{
 		["for"] = {
@@ -568,19 +644,6 @@ D.Consumables19 = {
 	},
 	{
 		["for"] = {
-			"DRUID",
-			"HUNTER",
-			"MAGE",
-			"PALADIN",
-			"PRIEST",
-			"SHAMAN",
-			"WARLOCK",
-		},
-		name = "Lesser Mana Potion",
-		note = "Lvl 14 - mana",
-	},
-	{
-		["for"] = {
 			"HUNTER",
 			"ROGUE",
 			"DRUID",
@@ -599,7 +662,7 @@ D.Consumables19 = {
 			"DRUID",
 		},
 		name = "Elixir of Minor Strength",
-		note = "+4 Strength",
+		note = "No req - +4 Strength",
 		role = "MELEE",
 	},
 	{
@@ -625,7 +688,7 @@ D.Consumables19 = {
 			"WARLOCK",
 		},
 		name = "Lesser Spellblasting Potion",
-		note = "Lvl 15 - +11 spell damage for 30s",
+		note = "Lvl 15 - +11 spell damage for 30 sec",
 		role = "CASTER",
 	},
 	{
@@ -3266,47 +3329,47 @@ D.Mocha19 = {
 					{
 						label = "Head",
 						slot = "HEAD",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						label = "Neck",
 						slot = "NECK",
-						text = "+11 Healing, +4 Spell Damage (Healing Power)",
+						text = "Enchant Necklace - Healing Power",
 					},
 					{
 						label = "Back",
 						slot = "BACK",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						label = "Chest",
 						slot = "CHEST",
-						text = "+4 All Stats (Greater Stats)",
+						text = "Enchant Chest - Greater Stats",
 					},
 					{
 						label = "Wrist",
 						slot = "WRIST",
-						text = "+24 Healing, +8 Spell Damage",
+						text = "Enchant Bracer - Healing Power",
 					},
 					{
 						label = "Gloves",
 						slot = "HANDS",
-						text = "+35 Healing, +12 Spell Damage",
+						text = "Enchant Gloves - Healing Power",
 					},
 					{
 						label = "Legs",
 						slot = "LEGS",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						label = "Feet",
 						slot = "FEET",
-						text = "Speed (+8% movement speed)",
+						text = "Enchant Boots - Speed",
 					},
 					{
 						label = "Weapon",
 						slot = "MAINHAND",
-						text = "+100 Healing, +34 Spell Damage (Mighty Healing Power)",
+						text = "Enchant 2H Weapon - Mighty Healing Power",
 					},
 				},
 				spec = "Healing / Support",
@@ -3314,6 +3377,9 @@ D.Mocha19 = {
 		},
 		gear = {
 			{
+				notes = {
+					"Use Filigreed Pristine Gown for mana; Bloody Apron when you want more HP. Bloody Apron keeps the same +13 healing and adds 6 Stamina (90 HP), trading 5 Intellect, 3 Spirit and 1 spell damage.",
+				},
 				slots = {
 					{
 						label = "Head",
@@ -3338,7 +3404,7 @@ D.Mocha19 = {
 					{
 						label = "Chest",
 						slot = "CHEST",
-						text = "[Filigreed Pristine Gown]",
+						text = "[Filigreed Pristine Gown] (mana) / [Bloody Apron] (more HP)",
 					},
 					{
 						label = "Wrist",
@@ -3406,8 +3472,8 @@ D.Mocha19 = {
 			"[Pristine Sash] · Tailoring 85",
 		},
 		quests = {
-			"A / H: [Lucky Fishing Hat] · STV Fishing Extravaganza, Keefer's Angelfish",
-			"A / H: [Nat Pagle's Extreme Anglin' Boots] · STV Fishing Extravaganza, Brownell's Blue Striped Racer",
+			"A / H: [Lucky Fishing Hat] · STV Fishing Extravaganza, Rare Fish - Keefer's Angelfish",
+			"A / H: [Nat Pagle's Extreme Anglin' Boots] · STV Fishing Extravaganza, Rare Fish - Brownell's Blue Striped Racer",
 			"A: [Tarnished Locket] (Min 15) · Reward from: Remember That I Love You · Starts: Remember That I Love You",
 			"A: [Talbar Mantle] (Min 15) · Reward from: In Nightmares · Starts: The Glowing Shard",
 			"A: [Seal of Wrynn] (Min 16) · Reward from: An Audience with the King · Starts: The Unsent Letter",

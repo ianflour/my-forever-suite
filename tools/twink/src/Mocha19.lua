@@ -1938,7 +1938,7 @@ ns.Data.Mocha19 = {
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "[Filigreed Pristine Gown]",
+						text = "[Filigreed Pristine Gown] (mana) / [Bloody Apron] (more HP)",
 					},
 					{
 						slot = "WRIST",
@@ -1996,6 +1996,9 @@ ns.Data.Mocha19 = {
 						text = "[Gravestone Scepter]",
 					},
 				},
+				notes = {
+					"Use Filigreed Pristine Gown for mana; Bloody Apron when you want more HP. Bloody Apron keeps the same +13 healing and adds 6 Stamina (90 HP), trading 5 Intellect, 3 Spirit and 1 spell damage.",
+				},
 			},
 		},
 		enchants = {
@@ -2005,47 +2008,47 @@ ns.Data.Mocha19 = {
 					{
 						slot = "HEAD",
 						label = "Head",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "NECK",
 						label = "Neck",
-						text = "+11 Healing, +4 Spell Damage (Healing Power)",
+						text = "Enchant Necklace - Healing Power",
 					},
 					{
 						slot = "BACK",
 						label = "Back",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "+4 All Stats (Greater Stats)",
+						text = "Enchant Chest - Greater Stats",
 					},
 					{
 						slot = "WRIST",
 						label = "Wrist",
-						text = "+24 Healing, +8 Spell Damage",
+						text = "Enchant Bracer - Healing Power",
 					},
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "+35 Healing, +12 Spell Damage",
+						text = "Enchant Gloves - Healing Power",
 					},
 					{
 						slot = "LEGS",
 						label = "Legs",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "FEET",
 						label = "Feet",
-						text = "Speed (+8% movement speed)",
+						text = "Enchant Boots - Speed",
 					},
 					{
 						slot = "MAINHAND",
 						label = "Weapon",
-						text = "+100 Healing, +34 Spell Damage (Mighty Healing Power)",
+						text = "Enchant 2H Weapon - Mighty Healing Power",
 					},
 				},
 			},
@@ -2172,8 +2175,8 @@ ns.Data.Mocha19 = {
 			},
 		},
 		quests = {
-			"A / H: [Lucky Fishing Hat] · STV Fishing Extravaganza, Keefer's Angelfish",
-			"A / H: [Nat Pagle's Extreme Anglin' Boots] · STV Fishing Extravaganza, Brownell's Blue Striped Racer",
+			"A / H: [Lucky Fishing Hat] · STV Fishing Extravaganza, Rare Fish - Keefer's Angelfish",
+			"A / H: [Nat Pagle's Extreme Anglin' Boots] · STV Fishing Extravaganza, Rare Fish - Brownell's Blue Striped Racer",
 			"A: [Tarnished Locket] (Min 15) · Reward from: Remember That I Love You · Starts: Remember That I Love You",
 			"A: [Talbar Mantle] (Min 15) · Reward from: In Nightmares · Starts: The Glowing Shard",
 			"A: [Seal of Wrynn] (Min 16) · Reward from: An Audience with the King · Starts: The Unsent Letter",

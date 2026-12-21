@@ -204,6 +204,13 @@ for _, names in ipairs(TH.Clashes(TH.Kit(29, "MAGE"))) do
   for _, n in ipairs(names) do clash = clash or n == "Elixir of Fire Power" end
 end
 check(not clash, "Fire Power stacks with the mage's other elixirs")
+check(find(TH.Kit(19, "PRIEST", "Horde"), "Really Sticky Glue"), "Horde carries Really Sticky Glue")
+check(not find(TH.Kit(19, "PRIEST", "Alliance"), "Really Sticky Glue"), "Alliance can't get Really Sticky Glue")
+check(TH.D.Stacking[TH.D.ConsumableIDs["Discombobulator Ray"]].kind == "other", "the ray lands on the enemy: no buff")
+local priest = TH.Rows("PRIEST", "MOCHA", "Healing / Support", 19, "Alliance")
+local chest
+for _, r in ipairs(priest) do if r.slot == "CHEST" then chest = r end end
+check(chest and chest.name == "Filigreed Pristine Gown" and chest.tip[1]:find("Bloody Apron", 1, true), "priest chest names Bloody Apron as the HP choice")
 -- Every tab of the window builds its rows, for this class and another.
 C_Item.GetItemInfo = function(id) return "Item " .. id, nil, 2 end
 C_Item.GetItemIconByID = function() return 134400 end
