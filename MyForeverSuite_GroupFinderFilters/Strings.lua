@@ -5,7 +5,11 @@ if not L then
 return
 end
 L.GROUPFINDERFILTERS_DIM = "Dim Others To"
-L.GROUPFINDERFILTERS_DIM_DESC = "How visible a listing that doesn't match stays (0% hides it from view)."
+L.GROUPFINDERFILTERS_DIM_DESC = "With Show Only Matching off: how visible a listing that doesn't match stays in the game's list (0% hides it from view)."
+L.GROUPFINDERFILTERS_ONLY = "Show Only Matching"
+L.GROUPFINDERFILTERS_ONLY_DESC = "While a filter is on, a list of the suite's own covers the game's list and shows only the matching listings, each with a whisper button and, for players, an invite button. The game's list stays as it is underneath."
+L.GROUPFINDERFILTERS_NONE = "No listings match your filters."
+L.GROUPFINDERFILTERS_RANGE = "%d-%d of %d, scroll for more"
 L.GROUPFINDERFILTERS_CLICKS = "Alt-Click to Whisper, Ctrl-Click to Invite"
 L.GROUPFINDERFILTERS_CLICKS_DESC = "Alt-click a listing to whisper its leader; Ctrl-click a player's listing to invite them."
 L.GROUPFINDERFILTERS_FILTERS = "Filters"

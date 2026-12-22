@@ -110,6 +110,67 @@ gff.db.need.HEALER = true
 check(GF.Matches(3) and not GF.Matches(4), "groups needing a healer")
 results[4].counts = nil
 check(GF.Matches(4), "a listing whose roles can't be read is never hidden")
+gff.db.need.HEALER = nil
+check(not GF.Filtering(), "no filter on: the game's list stays in view")
+results[4].counts = { TANK = 1, HEALER = 1, DAMAGER = 3 }
+results[5] = { info = { numMembers = 3, isDelisted = true, activityIDs = { 9 } }, counts = { TANK = 0, HEALER = 0, DAMAGER = 3 } }
+gff.db.need.HEALER = true
+check(GF.Filtering(), "a filter on")
+local vis = GF.Visible({ 4, 3, 1, 5, 2 })
+check(#vis == 3 and vis[1] == 3 and vis[2] == 1 and vis[3] == 2, "only matching listings, in the game's order, delisted left out")
+gff.db.need.HEALER = nil
+check(GF.RoleText(3, results[3].info):find("0/1", 1, true) ~= nil, "a group's roles against what it wants")
+check(GF.RoleText(1, results[1].info) ~= "", "a player's offered roles")
+local opened
+local savedUtil = ChatFrameUtil
+ChatFrameUtil = { OpenChat = function(text) opened = text end }
+GF.Whisper("Bob")
+check(opened == "/w Bob ", "a whisper goes through the chat box's own text")
+GF.Whisper(nil)
+check(opened == "/w Bob ", "no name, no whisper")
+ChatFrameUtil = savedUtil
+-- The suite's list over the game's: built from the game's sorted results, shown only while filtering.
+-- Frames of its own here: the harness's CreateFrame hands out one shared stand-in.
+local function fakeFrame()
+  return setmetatable({ shown = true }, { __index = function(_, k)
+    if type(k) ~= "string" or not k:match("^[A-Z]") then return nil end
+    if k == "IsShown" then return function(f) return f.shown end end
+    if k == "Show" then return function(f) f.shown = true end end
+    if k == "Hide" then return function(f) f.shown = false end end
+    if k == "SetShown" then return function(f, v) f.shown = not not v end end
+    if k == "GetFrameLevel" then return function() return 5 end end
+    if k == "GetHeight" then return function() return 300 end end
+    if k:match("^Create") then return function() return fakeFrame() end end
+    return function() end
+  end })
+end
+local realCreateFrame = CreateFrame
+CreateFrame = function() return fakeFrame() end
+local browse = fakeFrame()
+browse.ScrollBox = fakeFrame()
+browse.results, browse.totalResults = { 4, 3, 1, 2 }, 4
+browse.searching, browse.searchFailed, browse.ScrollBar = false, false, false
+LFGBrowseFrame = browse
+rawset(gff, "enabled", true)
+GF.refreshList()
+check(GF.list() == nil or not GF.list():IsShown(), "no filter: the suite's list stays hidden")
+gff.db.need.HEALER = true
+GF.refreshList()
+local L1 = GF.list()
+check(L1 and L1:IsShown(), "a filter on: the suite's list shows")
+check(#GF.shown() == 3 and GF.shown()[1] == 3, "it lists only the matching listings")
+browse.searching = true
+GF.refreshList()
+check(not L1:IsShown(), "while the game searches, its spinner stays in view")
+browse.searching = false
+gff.db.only = false
+GF.refreshList()
+check(not L1:IsShown(), "Show Only Matching off: the game's list")
+gff.db.only = true
+gff.db.need.HEALER = nil
+rawset(gff, "enabled", false)
+LFGBrowseFrame = nil
+CreateFrame = realCreateFrame
 
 -- Fishing Log.
 local fl, FL = load("FishingLog")

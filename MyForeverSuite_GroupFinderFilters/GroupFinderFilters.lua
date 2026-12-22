@@ -3,10 +3,12 @@ local _G, ipairs, pairs, type, format, ceil = _G, ipairs, pairs, type, string.fo
 local CreateFrame, GameTooltip = CreateFrame, GameTooltip
 local L = ns.L
 -- Filters for the Group Finder's listings, in a panel beside it: groups that still need a tank,
--- healer or damage dealer; players offering a role; players of the classes you pick. Listings
--- that don't match are dimmed (SetAlpha on the game's row is all that's done to it). Alt-click a
--- listing to whisper its leader, Ctrl-click a player's listing to invite them. Data the game
--- hides (in instances, listings can be unreadable) never hides a listing.
+-- healer or damage dealer; players offering a role; players of the classes you pick. While a
+-- filter is on, the suite's own list covers the game's and shows only the matching listings. The
+-- game's list is never changed (taking rows out of it would taint it, and its Send Message button
+-- would then error): it is only read, and dimmed where it shows. Alt-click a listing to whisper its
+-- leader, Ctrl-click a player's listing to invite them. Data the game hides (in instances,
+-- listings can be unreadable) never hides a listing.
 local module = ns.NewModule("GroupFinderFilters", L.GROUPFINDERFILTERS_DESC, {
 enabled = false,
 need = {},
@@ -14,6 +16,7 @@ offer = {},
 classes = {},
 dim = 30,
 clicks = true,
+only = true,
 })
 module.title = L.GROUPFINDERFILTERS_TITLE
 module.category = "interface"
@@ -23,6 +26,7 @@ module.loadSlash = { "MFSLFGFILTER", "/lfgfilter", "GROUPFINDERFILTERS_SLASH_HEL
 module.options = {
 { key = "dim", name = L.GROUPFINDERFILTERS_DIM, description = L.GROUPFINDERFILTERS_DIM_DESC, min = 0, max = 80,
 step = 5, format = "%d%%" },
+{ key = "only", name = L.GROUPFINDERFILTERS_ONLY, description = L.GROUPFINDERFILTERS_ONLY_DESC, added = "1.28.0" },
 { key = "clicks", name = L.GROUPFINDERFILTERS_CLICKS, description = L.GROUPFINDERFILTERS_CLICKS_DESC },
 }
 module.internal = {}
@@ -128,6 +132,26 @@ local ok, info = pcall(api().GetSearchResultInfo, resultID)
 local name = ok and type(info) == "table" and info.leaderName
 return ns.IsText(name, true) and name or nil
 end
+-- A whisper typed into the chat box as "/w Name ": the chat box reads it itself, so nothing of
+-- ours ends up in its secure whisper state (setting that from an addon breaks later whispers).
+function internal.Whisper(name)
+local util = _G.ChatFrameUtil
+local open = util and util.OpenChat or _G.ChatFrame_OpenChat
+if open and ns.IsText(name, true) then
+open("/w " .. name .. " ")
+end
+end
+function internal.Invite(name)
+if not ns.IsText(name, true) then
+return
+end
+local P = _G.C_PartyInfo
+if P and P.InviteUnit then
+P.InviteUnit(name)
+elseif _G.InviteUnit then
+_G.InviteUnit(name)
+end
+end
 local function onRowClick(row)
 if not (module.enabled and module.db.clicks and row.resultID) then
 return
@@ -137,17 +161,9 @@ if not name then
 return
 end
 if _G.IsAltKeyDown() then
-local tell = _G.ChatFrame_SendTell or (_G.ChatFrameUtil and _G.ChatFrameUtil.SendTell)
-if tell then
-tell(name)
-end
+internal.Whisper(name)
 elseif _G.IsControlKeyDown() then
-local P = _G.C_PartyInfo
-if P and P.InviteUnit then
-P.InviteUnit(name)
-elseif _G.InviteUnit then
-_G.InviteUnit(name)
-end
+internal.Invite(name)
 end
 end
 local function apply(row)
@@ -181,6 +197,7 @@ end
 end
 panel.count:SetText(format(L.GROUPFINDERFILTERS_COUNT, matching, #list))
 end
+local refreshList
 local function reapply()
 for row in pairs(rows) do
 if row:IsShown() then
@@ -188,8 +205,336 @@ apply(row)
 end
 end
 countMatches()
+if refreshList then
+refreshList()
+end
 end
 internal.reapply = reapply
+
+local function newFrame(...)
+return _G.CreateFrame(...)
+end
+-- The suite's own list: over the game's list, only the matching listings, in the game's order.
+function internal.Filtering()
+local db = module.db
+return anyOn(db.need) or anyOn(db.offer) or anyOn(db.classes)
+end
+-- The listings to show, from the game's sorted list. Delisted ones are left out.
+function internal.Visible(ids)
+local C, out = api(), {}
+for _, id in ipairs(type(ids) == "table" and ids or {}) do
+local ok, info = pcall(C.GetSearchResultInfo, id)
+if ok and type(info) == "table" and not ns.IsTrue(info.isDelisted) and internal.Matches(id) then
+out[#out + 1] = id
+end
+end
+return out
+end
+local function gameResults(browse)
+if type(browse.results) == "table" then
+return browse.results
+end
+local C = api()
+if C.GetFilteredSearchResults then
+local ok, a, b = pcall(C.GetFilteredSearchResults)
+return ok and (type(b) == "table" and b or type(a) == "table" and a) or {}
+end
+return {}
+end
+local ROW_H = 34
+local ROLE_ATLAS = { TANK = "roleicon-tiny-tank", HEALER = "roleicon-tiny-healer", DAMAGER = "roleicon-tiny-dps" }
+local ROLE_LETTER = { TANK = "T", HEALER = "H", DAMAGER = "D" }
+local function roleIcon(role)
+local atlas = ROLE_ATLAS[role]
+if ns.Frames.HasAtlas(atlas) then
+return "|A:" .. atlas .. ":14:14|a"
+end
+return ROLE_LETTER[role]
+end
+internal.roleIcon = roleIcon
+local function activityText(info)
+local C = api()
+local ids = type(info.activityIDs) == "table" and info.activityIDs or { info.activityID }
+if ns.IsTrue(info.hasSelf) then
+return _G.LFG_SELF_LISTING or "Your listing"
+end
+if #ids == 1 and readable(ids[1]) and C.GetActivityInfoTable then
+local ok, data = pcall(C.GetActivityInfoTable, ids[1])
+if ok and type(data) == "table" then
+local named = _G.LFGUtil_GetActivityInfoName
+local okN, name = false, nil
+if named then
+okN, name = pcall(named, data)
+end
+name = okN and name or data.fullName or data.shortName
+if ns.IsText(name, true) then
+return name
+end
+end
+end
+return format(_G.LFGBROWSE_ACTIVITY_COUNT or "%d activities", #ids)
+end
+-- One line about who's in it: roles a group has against what it wants, or a player's offered roles.
+function internal.RoleText(id, info)
+local C = api()
+if readable(info.numMembers) and info.numMembers <= 1 then
+local ok, player = pcall(C.GetSearchResultPlayerInfo, id, 1)
+local roles = ok and type(player) == "table" and player.lfgRoles
+local parts = {}
+if type(roles) == "table" then
+for _, role in ipairs(ROLES) do
+if ns.IsTrue(roles[OFFER[role]]) then
+parts[#parts + 1] = roleIcon(role)
+end
+end
+end
+return table.concat(parts, " ")
+end
+local okC, counts = pcall(C.GetSearchResultMemberCounts, id)
+if not (okC and type(counts) == "table") then
+return readable(info.numMembers) and tostring(info.numMembers) or ""
+end
+local slots = internal.Slots(groupSize(info))
+local parts = {}
+for _, role in ipairs(ROLES) do
+local have = readable(counts[role]) and counts[role] or 0
+parts[#parts + 1] = roleIcon(role) .. " " .. have .. "/" .. slots[role]
+end
+return table.concat(parts, "  ")
+end
+local function canInvite(info)
+if not (readable(info.numMembers) and info.numMembers == 1) or ns.IsTrue(info.hasSelf) then
+return false
+end
+return not _G.IsInGroup() or _G.UnitIsGroupLeader("player") or _G.UnitIsGroupAssistant("player")
+end
+local list, offset, shown = nil, 0, {}
+local function showTooltip(row)
+local id = row.resultID
+local tip = _G.LFGBrowseSearchEntryTooltip
+if tip and _G.LFGBrowseSearchEntryTooltip_UpdateAndShow
+and pcall(_G.LFGBrowseSearchEntryTooltip_UpdateAndShow, tip, id) then
+tip:ClearAllPoints()
+tip:SetPoint("TOPLEFT", row, "TOPRIGHT", 8, 38)
+return
+end
+local ok, info = pcall(api().GetSearchResultInfo, id)
+if not (ok and type(info) == "table") then
+return
+end
+GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+GameTooltip:SetText(ns.IsText(info.leaderName, true) and info.leaderName or "?")
+GameTooltip:AddLine(activityText(info), 1, 1, 1)
+if ns.IsText(info.comment, true) and info.comment ~= "" then
+GameTooltip:AddLine(info.comment, 0.8, 0.8, 0.8, true)
+end
+GameTooltip:Show()
+end
+local function hideTooltip()
+if _G.LFGBrowseSearchEntryTooltip then
+_G.LFGBrowseSearchEntryTooltip:Hide()
+end
+GameTooltip:Hide()
+end
+local function smallButton(row, icon, tip, onClick)
+local b = newFrame("Button", nil, row)
+b:SetSize(20, 20)
+b:SetNormalTexture(icon)
+b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+b:SetScript("OnClick", function() onClick(row) end)
+b:SetScript("OnEnter", function(self)
+GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+GameTooltip:SetText(tip)
+GameTooltip:Show()
+end)
+b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+return b
+end
+local function newRow(i)
+local row = newFrame("Button", nil, list.rows)
+row:SetHeight(ROW_H)
+row:SetPoint("TOPLEFT", 0, -(i - 1) * ROW_H)
+row:SetPoint("RIGHT")
+row:RegisterForClicks("LeftButtonUp")
+row.hl = row:CreateTexture(nil, "HIGHLIGHT")
+row.hl:SetAllPoints()
+row.hl:SetColorTexture(1, 1, 1, 0.08)
+row.icon = row:CreateTexture(nil, "ARTWORK")
+row.icon:SetSize(18, 18)
+row.icon:SetPoint("TOPLEFT", 4, -3)
+row.name = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+row.name:SetPoint("LEFT", row.icon, "RIGHT", 4, 0)
+row.name:SetWidth(110)
+row.name:SetJustifyH("LEFT")
+row.name:SetWordWrap(false)
+row.activity = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+row.activity:SetPoint("LEFT", row.name, "RIGHT", 4, 0)
+row.activity:SetPoint("RIGHT", -150, 0)
+row.activity:SetJustifyH("LEFT")
+row.activity:SetWordWrap(false)
+row.roles = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+row.roles:SetPoint("TOPRIGHT", -50, -6)
+row.roles:SetJustifyH("RIGHT")
+row.comment = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+row.comment:SetPoint("TOPLEFT", row.icon, "BOTTOMLEFT", 2, -2)
+row.comment:SetPoint("RIGHT", -50, 0)
+row.comment:SetJustifyH("LEFT")
+row.comment:SetWordWrap(false)
+row.whisper = smallButton(row, "Interface\\ChatFrame\\UI-ChatWhisperIcon", _G.WHISPER or "Whisper", function(r)
+internal.Whisper(leaderOf(r.resultID))
+end)
+row.whisper:SetPoint("RIGHT", -26, 0)
+row.invite = smallButton(row, "Interface\\FriendsFrame\\UI-Toast-FriendRequestIcon", _G.GROUP_INVITE or "Invite",
+function(r)
+internal.Invite(leaderOf(r.resultID))
+end)
+row.invite:SetPoint("RIGHT", -4, 0)
+row:SetScript("OnClick", onRowClick)
+row:SetScript("OnEnter", showTooltip)
+row:SetScript("OnLeave", hideTooltip)
+return row
+end
+local function drawRow(row, id)
+local C = api()
+local ok, info = pcall(C.GetSearchResultInfo, id)
+if not (ok and type(info) == "table") then
+row:Hide()
+return
+end
+row.resultID = id
+local solo = readable(info.numMembers) and info.numMembers <= 1
+local class, level
+if solo then
+local okP, player = pcall(C.GetSearchResultPlayerInfo, id, 1)
+if okP and type(player) == "table" then
+class, level = player.classFilename, player.level
+end
+else
+local okL, leader = pcall(C.GetSearchResultLeaderInfo or function() end, id)
+class = okL and type(leader) == "table" and leader.classFilename or nil
+end
+local atlas = solo and readable(class) and class and _G.GetClassAtlas and _G.GetClassAtlas(class)
+if atlas then
+row.icon:SetAtlas(atlas)
+else
+row.icon:SetTexture(solo and "Interface\\Icons\\INV_Misc_QuestionMark" or "Interface\\FriendsFrame\\UI-Toast-ChatInviteIcon")
+end
+local name = ns.IsText(info.leaderName, true) and info.leaderName or "?"
+if solo and readable(level) and level then
+name = name .. " |cff9d9d9d" .. level .. "|r"
+end
+row.name:SetText(name)
+local color = readable(class) and class and _G.RAID_CLASS_COLORS and _G.RAID_CLASS_COLORS[class]
+if color then
+row.name:SetTextColor(color.r, color.g, color.b)
+else
+row.name:SetTextColor(1, 0.82, 0)
+end
+row.activity:SetText(activityText(info))
+row.roles:SetText(internal.RoleText(id, info))
+local comment = ns.IsText(info.comment, true) and info.comment or ""
+row.comment:SetText(comment)
+row.invite:SetShown(canInvite(info))
+row.whisper:SetShown(not ns.IsTrue(info.hasSelf))
+row:Show()
+end
+local function draw()
+if not list then
+return
+end
+local fit = math.max(1, math.floor(list.rows:GetHeight() / ROW_H))
+offset = math.max(0, math.min(offset, #shown - fit))
+list.rowsShown = list.rowsShown or {}
+for i = 1, fit do
+local row = list.rowsShown[i] or newRow(i)
+list.rowsShown[i] = row
+local id = shown[offset + i]
+if id then
+drawRow(row, id)
+else
+row:Hide()
+end
+end
+for i = fit + 1, #list.rowsShown do
+list.rowsShown[i]:Hide()
+end
+list.empty:SetShown(#shown == 0)
+if #shown > fit then
+list.more:SetText(format(L.GROUPFINDERFILTERS_RANGE, offset + 1, math.min(offset + fit, #shown), #shown))
+list.more:Show()
+else
+list.more:Hide()
+end
+end
+internal.draw = draw
+local function makeList(browse)
+local box = browse.ScrollBox
+if not box then
+return
+end
+list = newFrame("Frame", nil, browse)
+list:SetPoint("TOPLEFT", box, "TOPLEFT", 0, 0)
+list:SetPoint("BOTTOMRIGHT", browse.ScrollBar or box, "BOTTOMRIGHT", 0, 0)
+local function levelOf(frame)
+local ok, level = pcall(frame.GetFrameLevel, frame)
+return ok and ns.IsNumber(level) and level or 0
+end
+local level = levelOf(box)
+if type(browse.ScrollBar) == "table" and browse.ScrollBar.GetFrameLevel then
+level = math.max(level, levelOf(browse.ScrollBar))
+end
+list:SetFrameLevel(level + 10)
+list:EnableMouse(true)
+list:EnableMouseWheel(true)
+list.bg = list:CreateTexture(nil, "BACKGROUND")
+list.bg:SetAllPoints()
+list.bg:SetColorTexture(0.04, 0.04, 0.04, 0.97)
+list.rows = newFrame("Frame", nil, list)
+list.rows:SetPoint("TOPLEFT", 2, -2)
+list.rows:SetPoint("BOTTOMRIGHT", -2, 16)
+list.empty = list:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+list.empty:SetPoint("CENTER")
+list.empty:SetText(L.GROUPFINDERFILTERS_NONE)
+list.more = list:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+list.more:SetPoint("BOTTOMRIGHT", -6, 3)
+list:SetScript("OnMouseWheel", function(_, delta)
+offset = offset - delta * 3
+draw()
+end)
+list:SetScript("OnSizeChanged", draw)
+list:Hide()
+end
+-- Shown while the module is on, Show Only Matching is on, a filter is on and the game has results
+-- (searching or a failed search: the game's own spinner and text stay visible).
+refreshList = function()
+local browse = _G.LFGBrowseFrame
+if not browse then
+return
+end
+if not list then
+makeList(browse)
+if not list then
+return
+end
+end
+local db = module.db
+local hasResults = not browse.searching and not browse.searchFailed and (browse.totalResults or 1) ~= 0
+if not (module.enabled and db.only and internal.Filtering() and hasResults) then
+list:Hide()
+hideTooltip()
+return
+end
+local before = shown[offset + 1]
+shown = internal.Visible(gameResults(browse))
+if before and shown[offset + 1] ~= before then
+offset = 0
+end
+list:Show()
+draw()
+end
+internal.refreshList = function() refreshList() end
+internal.list = function() return list end
+internal.shown = function() return shown end
 
 -- The panel.
 local function check(parent, label, set, key, anchor)
@@ -339,7 +684,8 @@ countMatches()
 end)
 place()
 end
-local hooked = false
+local hooked, listHooked = false, false
+local refreshSoon = ns.Frames.Coalesce(function() refreshList() end, 0.1, module)
 local function setup()
 if not hooked and _G.LFGBrowseSearchEntry_Update then
 hooked = true
@@ -347,6 +693,13 @@ hooked = true
 hooksecurefunc("LFGBrowseSearchEntry_Update", function(row)
 apply(row)
 end)
+end
+local browse = _G.LFGBrowseFrame
+if not listHooked and browse and type(browse.UpdateResults) == "function" then
+listHooked = true
+-- After the game has rebuilt its list (new search, sort, refresh), ours follows.
+hooksecurefunc(browse, "UpdateResults", refreshSoon)
+browse:HookScript("OnShow", refreshSoon)
 end
 if not panel then
 makePanel()
@@ -369,7 +722,10 @@ ns.Slash.MacroAction(L.GROUPFINDERFILTERS_MACRO_WHAT, "LFG Filter - MFS", "INV_M
 function module:OnEnable()
 ns.AddOns.WhenLoaded(ADDON, setup)
 self:On("LFG_LIST_SEARCH_RESULTS_RECEIVED", countMatches)
-self:On("LFG_LIST_SEARCH_RESULT_UPDATED", countMatches)
+self:On("LFG_LIST_SEARCH_RESULT_UPDATED", function()
+countMatches()
+refreshSoon()
+end)
 ns.Slash.Add("MFSLFGFILTER", "/lfgfilter", slash, L.GROUPFINDERFILTERS_SLASH_HELP)
 end
 function module:OnDisable()
@@ -377,6 +733,9 @@ ns.AddOns.Cancel(ADDON, setup)
 ns.Slash.Remove("MFSLFGFILTER", "/lfgfilter")
 if panel then
 panel:Hide()
+end
+if list then
+list:Hide()
 end
 for row in pairs(rows) do
 row:SetAlpha(1)

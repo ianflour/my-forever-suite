@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.28.0
+
+- **Group Finder Filters: only the matching listings.** While a filter is on, the suite's own list covers the Group Finder's list and shows only the listings that match, in the game's order. Each row shows the leader, the activity, the roles (a group's against what it wants, a player's offered roles) and the comment. It has a whisper button and, for players you can invite, an invite button. Pointing at a row shows the game's own listing tooltip. The game's list is never changed, so its buttons keep working. Turn it off with **Show Only Matching** to go back to dimming.
+- **Group Finder Filters: safer whispers.** Alt-click and the whisper button now type "/w Name" into the chat box instead of setting its whisper target, which could break later whispers.
+
 ## 1.27.0
 
 - **New: Quick Fix** (System). `/fix` opens a menu of fixes; `/fix camera`, `graphics`, `windows`, `cursor`, `combatlog` or `chat` runs one: stuck camera, missing or green textures (graphics restart), windows that won't close, an item stuck on the cursor, a frozen combat log, and resetting the chat windows (asks first).
