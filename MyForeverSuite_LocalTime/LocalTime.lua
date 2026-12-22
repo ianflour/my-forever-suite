@@ -158,7 +158,7 @@ or info.calendarType == "RAID_RESET" and CALENDAR_RAID_RESET_DESCRIPTION)
 if not (text and info.time) then
 return
 end
-local name = GetDungeonNameWithDifficulty(info.name, info.difficultyName)
+local name = _G.GetDungeonNameWithDifficulty and _G.GetDungeonNameWithDifficulty(info.name, info.difficultyName) or info.name
 frame.ScrollingFont:SetText(format(text, name, clock(info.time.hour, info.time.minute, true, off)))
 end
 local yourTime

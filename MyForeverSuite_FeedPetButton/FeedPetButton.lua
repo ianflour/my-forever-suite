@@ -122,6 +122,20 @@ local function hasPet()
 return _G.UnitExists("pet") and not _G.UnitIsDead("pet")
 end
 local HAPPY = { { 1, 0.2, 0.2 }, { 1, 0.85, 0.1 }, { 0.2, 1, 0.2 } }
+local function petHappiness()
+local get = _G.C_PetInfo and _G.C_PetInfo.GetPetHappiness or _G.GetPetHappiness
+if get then
+return get()
+end
+end
+local function petDiet()
+local P = _G.C_PetInfo
+if P and P.GetPetFoodTypes then
+local list = P.GetPetFoodTypes()
+return type(list) == "table" and list or nil
+end
+return _G.GetPetFoodTypes and { _G.GetPetFoodTypes() }
+end
 local function draw()
 if not button then
 return
@@ -130,7 +144,7 @@ local food = current
 button.icon:SetTexture(food and food.icon or 132165)
 button.icon:SetDesaturated(food == nil)
 button.Count:SetText(food and food.count > 1 and food.count or "")
-local happiness = _G.GetPetHappiness and _G.GetPetHappiness()
+local happiness = petHappiness()
 local c = ns.IsNumber(happiness) and HAPPY[happiness]
 button.ring:SetShown(c and true or false)
 if c then
@@ -169,11 +183,11 @@ GameTooltip:AddLine(format(L.FEEDPETBUTTON_FOOD, _G.C_Item.GetItemNameByID(curre
 else
 GameTooltip:AddLine(L.FEEDPETBUTTON_NO_FOOD, 1, 0.4, 0.4, true)
 end
-local happiness, damage, loyalty = _G.GetPetHappiness and _G.GetPetHappiness()
+local happiness, damage, loyalty = petHappiness()
 if ns.IsNumber(happiness) then
 GameTooltip:AddLine(format(L.FEEDPETBUTTON_HAPPY, _G["PET_HAPPINESS" .. happiness] or happiness, damage or 100), 1, 0.82, 0)
 end
-local diet = _G.GetPetFoodTypes and { _G.GetPetFoodTypes() }
+local diet = petDiet()
 if diet and #diet > 0 then
 GameTooltip:AddLine(format(L.FEEDPETBUTTON_DIET, table.concat(diet, ", ")), 0.8, 0.8, 0.8, true)
 end

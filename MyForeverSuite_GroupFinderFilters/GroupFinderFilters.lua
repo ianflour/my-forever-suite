@@ -359,6 +359,8 @@ local function slash()
 local toggle = _G.ToggleLFGParentFrame or _G.PVEFrame_ToggleFrame
 if toggle then
 toggle()
+elseif _G.LFGParentFrame and _G.ToggleFrame then
+_G.ToggleFrame(_G.LFGParentFrame)
 end
 end
 module.actions = {

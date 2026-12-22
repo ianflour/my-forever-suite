@@ -49,6 +49,52 @@ tab.index = i
 end
 return tabs
 end
+local function activeTree()
+if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_Traits and C_Traits.GetConfigInfo) then
+return nil
+end
+local configID = C_ClassTalents.GetActiveConfigID()
+local info = configID and C_Traits.GetConfigInfo(configID)
+local trees = info and readable(info.treeIDs) and info.treeIDs
+local treeID = type(trees) == "table" and trees[1]
+return treeID and configID, treeID
+end
+-- Talent points not spent yet, or nil when the game doesn't say.
+function Talents.Unspent()
+local configID, treeID = activeTree()
+if not (configID and C_Traits.GetTreeCurrencyInfo) then
+return nil
+end
+local ok, list = pcall(C_Traits.GetTreeCurrencyInfo, configID, treeID, false)
+local entry = ok and type(list) == "table" and list[1]
+local quantity = type(entry) == "table" and entry.quantity
+return ns.IsNumber(quantity) and quantity or nil
+end
+-- Your rank in each talent: [talent name] = rank.
+function Talents.Ranks()
+local ranks = {}
+local configID, treeID = activeTree()
+if not (configID and C_Traits.GetTreeNodes and C_Traits.GetNodeInfo and C_Traits.GetEntryInfo
+and C_Traits.GetDefinitionInfo) then
+return ranks
+end
+local spellName = _G.C_Spell and _G.C_Spell.GetSpellName
+pcall(function()
+for _, nodeID in ipairs(C_Traits.GetTreeNodes(treeID) or {}) do
+local node = C_Traits.GetNodeInfo(configID, nodeID)
+local entryID = type(node) == "table" and (node.activeEntry and node.activeEntry.entryID
+or (type(node.entryIDs) == "table" and node.entryIDs[1]))
+local entry = entryID and C_Traits.GetEntryInfo(configID, entryID)
+local def = type(entry) == "table" and entry.definitionID and C_Traits.GetDefinitionInfo(entry.definitionID)
+local spell = type(def) == "table" and def.spellID
+local name = spell and spellName and spellName(spell)
+if ns.IsText(name) and ns.IsNumber(node.activeRank) then
+ranks[name] = node.activeRank
+end
+end
+end)
+return ranks
+end
 function Talents.Dominant(configID, tabs)
 tabs = tabs or Talents.Tabs(configID)
 if not tabs then

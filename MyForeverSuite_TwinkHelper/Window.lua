@@ -522,8 +522,8 @@ end
 
 -- Talents tab.
 local function talentRanks()
-local ranks = {}
-if not (_G.GetNumTalentTabs and _G.GetTalentInfo) then
+local ranks = ns.Talents and ns.Talents.Ranks and ns.Talents.Ranks() or {}
+if next(ranks) or not (_G.GetNumTalentTabs and _G.GetTalentInfo) then
 return ranks
 end
 pcall(function()

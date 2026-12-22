@@ -294,9 +294,10 @@ repairCost = repairCost + data.repairCost
 end
 end
 end
-if repairCost > 0 and GetCoinTextureString then
+local coins = _G.C_CurrencyInfo and _G.C_CurrencyInfo.GetCoinTextureString or GetCoinTextureString
+if repairCost > 0 and coins then
 table.insert(lines, " ")
-table.insert(lines, { Text("REPAIR_COST", "Repair cost:"), GetCoinTextureString(repairCost) })
+table.insert(lines, { Text("REPAIR_COST", "Repair cost:"), coins(repairCost) })
 end
 end
 local label = Text("DURABILITY", "Durability")

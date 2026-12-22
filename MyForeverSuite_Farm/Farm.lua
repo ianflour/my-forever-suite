@@ -194,10 +194,11 @@ end
 return false
 end
 function internal.OnCombatLog()
-if not internal.Running() then
+local get = _G.CombatLogGetCurrentEventInfo
+if not (get and internal.Running()) then
 return
 end
-local _, sub, _, source = _G.CombatLogGetCurrentEventInfo()
+local _, sub, _, source = get()
 if sub == "PARTY_KILL" and mine(source) then
 local s = session()
 s.kills = (s.kills or 0) + 1

@@ -142,9 +142,19 @@ end
 -- reader (GetProfessions), and the old skill list where the game still has it.
 function internal.Skills()
 local list = {}
-local count = type(_G.GetNumSkillLines) == "function" and _G.GetNumSkillLines() or 0
+local SK = _G.C_SkillInfo
+local modern = SK and SK.GetNumSkillLines and SK.GetSkillLineInfo
+local count = modern and SK.GetNumSkillLines() or type(_G.GetNumSkillLines) == "function" and _G.GetNumSkillLines() or 0
 for i = 1, ns.IsNumber(count) and count or 0 do
-local name, header, _, rank = _G.GetSkillLineInfo(i)
+local name, header, rank
+if modern then
+local info = SK.GetSkillLineInfo(i)
+if type(info) == "table" then
+name, header, rank = info.skillName or info.name, info.isHeader, info.skillRank or info.rank
+end
+else
+name, header, _, rank = _G.GetSkillLineInfo(i)
+end
 if not header and ns.IsText(name) and ns.IsNumber(rank) and BY_NAME[name] then
 list[name] = { rank, name }
 end

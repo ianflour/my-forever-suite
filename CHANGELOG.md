@@ -1,5 +1,19 @@
 # My Forever Suite
 
+## 1.26.2
+
+Checked every game function the suite calls against a dump of the Forever client's functions. Where a module only used an old function the client no longer has, it now uses the current one first and keeps the old one as a fallback:
+
+- **Twink Helper:** the Talents tab shows your own talent ranks again (read from the talent tree).
+- **Buff Reminders:** the pet happiness and unspent talent point reminders work again.
+- **Feed Pet Button:** the happiness ring and the tooltip's happiness and diet lines work again.
+- **Better Stats:** the repair cost line shows again.
+- **Threat Meter:** reads your spec's role again.
+- **Attunements:** reads profession ranks from the skill list again.
+- **Local Time:** raid lockout tooltips in the calendar can't error when the dungeon name function is missing.
+- **Group Finder Filters:** `/lfgfilter` opens the Group Finder even without the old toggle function.
+- **Farm:** can't error if the combat log function is missing.
+
 ## 1.26.1
 
 - **Twink Helper, level 19 paladin:** updated to Mocha's newest guide. A new "Ret Spell Power" set (Crusader's crafted chain, Feyscale Cloak, Dark Ritual Leggings); the old Ret set is now "Ret Strength / AP". Holy lists Gold-plated Buckler and Redbeard Crest as shields and Taskmaster Axe for more healing; flag carriers use Trogg Scepter or Goblin Hammer. Enchants are listed by name, the quest route and professions have the new pieces, and a level 19 class note sums up the paladin.

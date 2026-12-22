@@ -23,6 +23,9 @@ GetStatistic = function(id) return stats[id] or "--" end
 local skillLines = { { "Professions", true }, { "Tailoring", false, nil, 280 }, { "Cooking", false, nil, 150 } }
 GetNumSkillLines = function() return #skillLines end
 GetSkillLineInfo = function(i) local s = skillLines[i] return s[1], s[2], nil, s[4] end
+-- The client's skill list (C_SkillInfo), as Forever has it.
+C_SkillInfo = { GetNumSkillLines = function() return #skillLines end,
+	GetSkillLineInfo = function(i) local s = skillLines[i] return s and { name = s[1], isHeader = s[2], rank = s[4] } end }
 LOCALIZED_CLASS_NAMES_MALE = { WARLOCK = "Warlock" }
 local PROFS = { [1] = { "Mining", 186, 210 }, [2] = { "Blacksmithing", 164, 300 }, [5] = { "Cooking", 185, 80 } }
 GetProfessions = function() return 1, 2, nil, nil, 5 end

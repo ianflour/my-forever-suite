@@ -54,6 +54,7 @@ GetShapeshiftFormID = function() return form end
 IsInGroup = function() return true end
 UnitGroupRolesAssigned = function() return role end
 GetSpecialization = function() return specRole and 1 or nil end
+C_SpecializationInfo = { GetSpecialization = function() return specRole and 1 or nil end }
 GetSpecializationRole = function() return specRole end
 C_UnitAuras = { GetPlayerAuraBySpellID = function() return nil end }
 check(T.IsTank() == false, "damage dealer: not a tank")

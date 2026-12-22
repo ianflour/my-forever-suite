@@ -114,7 +114,9 @@ end
 local TANK_FORMS = { [18] = true, [5] = true, [8] = true }
 local RIGHTEOUS_FURY = 25780
 function module.IsTank()
-local GetSpecialization, GetSpecializationRole = _G.GetSpecialization, _G.GetSpecializationRole
+local S = _G.C_SpecializationInfo
+local GetSpecialization = S and S.GetSpecialization or _G.GetSpecialization
+local GetSpecializationRole = S and S.GetSpecializationRole or _G.GetSpecializationRole
 if GetSpecialization and GetSpecializationRole then
 local ok, spec = pcall(GetSpecialization)
 if ok and ns.IsNumber(spec) and spec > 0 then

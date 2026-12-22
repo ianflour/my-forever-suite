@@ -139,14 +139,16 @@ end
 end
 end
 end
-if db.pet and class == "HUNTER" and GetPetHappiness and UnitExists("pet") then
-local happiness = GetPetHappiness()
+local petHappiness = _G.C_PetInfo and _G.C_PetInfo.GetPetHappiness or _G.GetPetHappiness
+if db.pet and class == "HUNTER" and petHappiness and UnitExists("pet") then
+local happiness = petHappiness()
 if ns.IsNumber(happiness) and happiness < 3 then
 list[#list + 1] = { icon = spellIcon(FEED_PET), tip = L.BUFFREMINDERS_FEED }
 end
 end
 if db.talents then
-local points = UnitCharacterPoints and UnitCharacterPoints("player")
+local points = ns.Talents and ns.Talents.Unspent and ns.Talents.Unspent()
+or UnitCharacterPoints and UnitCharacterPoints("player")
 or GetUnspentTalentPoints and GetUnspentTalentPoints()
 if ns.IsNumber(points) and points > 0 then
 list[#list + 1] = { icon = TALENT_ICON, text = points, tip = format(L.BUFFREMINDERS_TALENT_POINTS, points) }
