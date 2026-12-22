@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.26.0
+
+- **Twink Helper, paladin at levels 29 and 39:** two new battleground lists per level, "Retribution Battleground (datamined)" and "Holy Battleground Healer (datamined)". They pick the best item each faction can get in every slot from atlas1000's loot lists, scored with WoWSims Forever's item stats: Retribution for a slow two-hander with Seal of Command, Holy for Stamina, healing and mana with a one-hander and shield. Drops from monsters of any level count; Naxxramas, which isn't open, doesn't.
+
 ## 1.25.4
 
 - **Professions window: fixed "C stack overflow" and the half-built recipe view.** Recipe Sources hooked the recipe form again on every profession list update, each time with a new function, so the game's function got one more layer per update until its stack ran out. It now hooks once.
