@@ -28,3 +28,5 @@ L.CHATTWEAKS_HISTORY_DESC = "Put the chat back after you reload the interface or
 L.CHATTWEAKS_HISTORY_LINES = "Lines to Keep"
 L.CHATTWEAKS_HISTORY_LINES_DESC = "How many of the latest messages of each chat window to keep."
 L.CHATTWEAKS_HISTORY_END = "— Messages above are from before the reload —"
+L.CHATTWEAKS_NO_LOG = "Never Save Chat"
+L.CHATTWEAKS_NO_LOG_DESC = "Keep no record of your chat anywhere: the game's chat log file (/chatlog, Logs\\WoWChatLog.txt) is kept off, even if it gets turned on, and chat history is not saved for the next login (lines already saved are deleted)."

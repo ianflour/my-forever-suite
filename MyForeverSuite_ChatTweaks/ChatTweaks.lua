@@ -14,6 +14,7 @@ noFade = false,
 copyChat = true,
 history = false,
 historyLines = 100,
+noChatLog = false,
 saved = {},
 layout = {},
 })
@@ -37,6 +38,7 @@ section = LOOK },
 { key = "history", name = L.CHATTWEAKS_HISTORY, description = L.CHATTWEAKS_HISTORY_DESC, section = USE },
 { key = "historyLines", name = L.CHATTWEAKS_HISTORY_LINES, description = L.CHATTWEAKS_HISTORY_LINES_DESC,
 section = USE, requires = "history", min = 20, max = 500, step = 20 },
+{ key = "noChatLog", name = L.CHATTWEAKS_NO_LOG, description = L.CHATTWEAKS_NO_LOG_DESC, section = USE, added = "1.27.0" },
 }
 local hidden = CreateFrame("Frame")
 hidden:Hide()
@@ -131,6 +133,10 @@ end
 for _, frame in ipairs(chatFrames()) do
 applyFrame(frame)
 end
+if on and db.noChatLog then
+module.stopChatLog()
+wipe(db.saved)
+end
 end
 -- Copy window -----------------------------------------------------------------
 local window
@@ -206,7 +212,8 @@ end
 -- History ---------------------------------------------------------------------
 local restored = false
 local function saveHistory()
-if not module.db.history then
+if not module.db.history or module.db.noChatLog then
+wipe(module.db.saved)
 return
 end
 local saved = module.db.saved
@@ -227,7 +234,7 @@ end
 end
 module.saveHistory = saveHistory
 local function restoreHistory()
-if restored or not module.db.history then
+if restored or not module.db.history or module.db.noChatLog then
 return
 end
 restored = true
@@ -244,6 +251,14 @@ end
 end
 end
 module.restoreHistory = restoreHistory
+-- No chat log: the game's /chatlog file (Logs\\WoWChatLog.txt) stays off, even if something turns it on.
+function module.stopChatLog()
+local C = _G.C_ChatInfo
+local logging = C and C.IsLoggingChat and C.IsLoggingChat()
+if ns.IsReadable(logging) and logging and _G.LoggingChat then
+pcall(_G.LoggingChat, false)
+end
+end
 -- Module ----------------------------------------------------------------------
 local function onTemporary(frame)
 if frame then
@@ -262,6 +277,12 @@ end
 end)
 self:Hook("FCF_DockUpdate", apply)
 self:On("PLAYER_LOGOUT", saveHistory)
+self:On("PLAYER_ENTERING_WORLD", apply)
+self:Hook("LoggingChat", function(on)
+if on and module.enabled and module.db.noChatLog then
+module.stopChatLog()
+end
+end)
 apply()
 restoreHistory()
 end

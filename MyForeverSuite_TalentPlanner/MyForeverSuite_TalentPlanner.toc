@@ -12,6 +12,7 @@ Strings.lua
 TalentPlan.lua
 TalentPlanner.lua
 Tree.lua
+Learn.lua
 Draw.lua
 Bar.lua
 Reminder.lua

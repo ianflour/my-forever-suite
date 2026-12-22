@@ -1,5 +1,13 @@
 # My Forever Suite
 
+## 1.27.0
+
+- **New: Quick Fix** (System). `/fix` opens a menu of fixes; `/fix camera`, `graphics`, `windows`, `cursor`, `combatlog` or `chat` runs one: stuck camera, missing or green textures (graphics restart), windows that won't close, an item stuck on the cursor, a frozen combat log, and resetting the chat windows (asks first).
+- **New: Mute Sounds** (System). Pet sounds (the game's setting), mount sounds (466 files from the client's mount data, creature sounds only) and crafting sounds, each on its own. Undone when turned off.
+- **New: Settings Backup** (Interface, next to Action Bar Saver). `/backup` saves key bindings, macros and chat windows (chat types, channels, font size, colour); restore all or one part, on any character. Keeps the newest 10 for the account. Restoring never deletes.
+- **Talent Planner: Learn Plan.** A button on the talent window (and in the plan menu) spends your unspent points on the plan's next talents in order and applies them, e.g. after a respec. Stops and says where if your talents differ from the plan.
+- **Chat Tweaks: Never Save Chat.** Keeps the game's chat log file (/chatlog) off and saves no chat history.
+
 ## 1.26.2
 
 Checked every game function the suite calls against a dump of the Forever client's functions. Where a module only used an old function the client no longer has, it now uses the current one first and keeps the old one as a fallback:

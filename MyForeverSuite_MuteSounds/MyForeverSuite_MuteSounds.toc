@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: My Forever Suite |cff999999(MuteSounds)|r
+## Notes: Part of My Forever Suite. Loads by itself when this module is on: keep it enabled.
+## Author: iemon
+## Version: @project-version@
+## LoadOnDemand: 1
+## Dependencies: MyForeverSuite
+## Group: MyForeverSuite
+## IconTexture: Interface\AddOns\MyForeverSuite\Media\Icon
+
+Pack.lua
+Strings.lua
+MuteSounds.lua
+SoundData.lua

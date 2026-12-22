@@ -161,4 +161,7 @@ ns.Packs.Define({
 { "QuestLines", "MyForeverSuite_QuestLines", added = "1.12.0", category = "quests", description = "QUESTLINES_DESC", title = "QUESTLINES_TITLE" },
 { "SituationGear", "MyForeverSuite_SituationGear", added = "1.12.0", category = "automation", description = "SITUATIONGEAR_DESC", perCharacter = { worn = true }, title = "SITUATIONGEAR_TITLE" },
 { "Rotation", "MyForeverSuite_Rotation", added = "1.12.0", category = "character", description = "ROTATION_DESC", perCharacter = { spec = true }, title = "ROTATION_TITLE" },
+{ "QuickFix", "MyForeverSuite_QuickFix", added = "1.27.0", category = "system", description = "QUICKFIX_DESC", title = "QUICKFIX_TITLE" },
+{ "MuteSounds", "MyForeverSuite_MuteSounds", added = "1.27.0", category = "system", description = "MUTESOUNDS_DESC", title = "MUTESOUNDS_TITLE" },
+{ "SettingsBackup", "MyForeverSuite_SettingsBackup", added = "1.27.0", category = "interface", description = "SETTINGSBACKUP_DESC", title = "SETTINGSBACKUP_TITLE" },
 })

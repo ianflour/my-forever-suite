@@ -106,6 +106,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_MovableFramerate: MyForeverSuite_MovableFramerate
   MyForeverSuite/MyForeverSuite_MovableMenuBars: MyForeverSuite_MovableMenuBars
   MyForeverSuite/MyForeverSuite_MovableWindows: MyForeverSuite_MovableWindows
+  MyForeverSuite/MyForeverSuite_MuteSounds: MyForeverSuite_MuteSounds
   MyForeverSuite/MyForeverSuite_NameplateColors: MyForeverSuite_NameplateColors
   MyForeverSuite/MyForeverSuite_NameplateComboPoints: MyForeverSuite_NameplateComboPoints
   MyForeverSuite/MyForeverSuite_NetWorth: MyForeverSuite_NetWorth
@@ -130,6 +131,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_QuestReputation: MyForeverSuite_QuestReputation
   MyForeverSuite/MyForeverSuite_QuestTracker: MyForeverSuite_QuestTracker
   MyForeverSuite/MyForeverSuite_QuestXPBar: MyForeverSuite_QuestXPBar
+  MyForeverSuite/MyForeverSuite_QuickFix: MyForeverSuite_QuickFix
   MyForeverSuite/MyForeverSuite_RangeFinder: MyForeverSuite_RangeFinder
   MyForeverSuite/MyForeverSuite_RangeText: MyForeverSuite_RangeText
   MyForeverSuite/MyForeverSuite_RecipeSources: MyForeverSuite_RecipeSources
@@ -140,6 +142,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_Secrets: MyForeverSuite_Secrets
   MyForeverSuite/MyForeverSuite_SellOrKeep: MyForeverSuite_SellOrKeep
   MyForeverSuite/MyForeverSuite_SetBags: MyForeverSuite_SetBags
+  MyForeverSuite/MyForeverSuite_SettingsBackup: MyForeverSuite_SettingsBackup
   MyForeverSuite/MyForeverSuite_ShortKeybinds: MyForeverSuite_ShortKeybinds
   MyForeverSuite/MyForeverSuite_SituationGear: MyForeverSuite_SituationGear
   MyForeverSuite/MyForeverSuite_SkipCinematics: MyForeverSuite_SkipCinematics

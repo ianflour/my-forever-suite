@@ -58,6 +58,11 @@ function internal.drawBar(plan)
 local ui, planning = internal.ui, internal.planning
 ui.planButton:SetText(planning and L.TALENTPLANNER_DONE or L.TALENTPLANNER_PLAN)
 ui.controls:SetShown(planning)
+if ui.learn then
+local n = not planning and internal.learnable(plan) or 0
+ui.learn:SetText(format(L.TALENTPLANNER_LEARN_N, n))
+ui.learn:SetShown(n > 0)
+end
 if ui.dropdown then
 ui.dropdown:GenerateMenu()
 end
@@ -214,6 +219,16 @@ internal.refresh()
 end, index)
 end
 root:CreateDivider()
+local learn = root:CreateButton(L.TALENTPLANNER_LEARN, function()
+internal.learnPlan()
+internal.refresh()
+end)
+if learn.SetTooltip then
+learn:SetTooltip(function(tooltip)
+tooltip:SetText(L.TALENTPLANNER_LEARN, 1, 1, 1)
+tooltip:AddLine(L.TALENTPLANNER_LEARN_DESC, nil, nil, nil, true)
+end)
+end
 root:CreateButton(L.TALENTPLANNER_NEW, promptNew)
 root:CreateButton(L.TALENTPLANNER_RENAME, promptRename)
 root:CreateButton(L.TALENTPLANNER_SHARE, share)
@@ -278,6 +293,18 @@ dropdown:SetPoint("BOTTOMRIGHT", anchor, "BOTTOMRIGHT", -48, 8)
 ns.Menus.SetupDropdown(dropdown, setupMenu)
 ui.dropdown = dropdown
 end
+local learn = ns.Frames.Button(bar, L.TALENTPLANNER_LEARN, 130, function()
+internal.learnPlan()
+internal.refresh()
+end)
+if dropdown then
+learn:SetPoint("RIGHT", dropdown, "LEFT", -12, 0)
+else
+learn:SetPoint("BOTTOMRIGHT", anchor, "BOTTOMRIGHT", -48, 8)
+end
+simpleTooltip(learn, L.TALENTPLANNER_LEARN, L.TALENTPLANNER_LEARN_DESC)
+learn:Hide()
+ui.learn = learn
 local controls = CreateFrame("Frame", nil, bar)
 controls:SetAllPoints()
 controls:Hide()

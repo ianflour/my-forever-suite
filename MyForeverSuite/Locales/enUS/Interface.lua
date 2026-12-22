@@ -74,3 +74,5 @@ L.STANCEKEYBINDS_DESC = "Set keys for every stance and form in one window: each 
 L.GROUPFINDERFILTERS_SLASH_HELP = "open the Group Finder with its filters"
 L.ACTIONBARSAVER_TITLE = "Action Bar Saver"
 L.ACTIONBARSAVER_DESC = "Keeps your action bars per spec: whatever you put on them is saved for the spec you're in, and when you change spec that spec's bars come back (after combat). Spells, items, macros, mounts and equipment sets. /barsaver saves or restores by hand."
+L.SETTINGSBACKUP_TITLE = "Settings Backup"
+L.SETTINGSBACKUP_DESC = "Save your key bindings, macros and chat windows, and put them back later, on this character or another (/backup). Up to 10 backups are kept for the whole account. Restoring never deletes anything."

@@ -156,3 +156,6 @@ GroupBuffs
 QuestLines
 SituationGear
 Rotation
+QuickFix
+MuteSounds
+SettingsBackup

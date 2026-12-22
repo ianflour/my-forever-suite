@@ -27,7 +27,7 @@ chat = {
 },
 interface = {
 { "minimap", { "CompactMinimap", "PetAndMinimapTweaks", "LocalTime" } },
-{ "bars", { "HideMenuBars", "MovableMenuBars", "CurrencyBar", "ShortKeybinds", "ActionBarGlow", "StanceKeybinds", "ActionBarSaver", "SuiteBar" } },
+{ "bars", { "HideMenuBars", "MovableMenuBars", "CurrencyBar", "ShortKeybinds", "ActionBarGlow", "StanceKeybinds", "ActionBarSaver", "SettingsBackup", "SuiteBar" } },
 { "windows", { "MovableWindows", "WindowExtras", "WideVendor", "ExpandLFGWindow", "GroupFinderZone", "GroupFinderFilters", "TallLootWindow",
 "LootRolls", "TooltipTweaks" } },
 { "hiding", { "HideClutter", "HideZoneText", "HideDamageMeter", "CombatAlert", "MovableFramerate",
@@ -50,7 +50,7 @@ quests = {
 },
 system = {
 { "suite", { "AddOnsList", "BugTracker", "MinimapButton", "Commands", "StickyNote" } },
-{ "game", { "GameTweaks", "ConsoleVariables", "ControllerMode", "KeepAudioSynced" } },
+{ "game", { "GameTweaks", "ConsoleVariables", "ControllerMode", "KeepAudioSynced", "QuickFix", "MuteSounds" } },
 },
 units = {
 { "nameplates", { "NameplateColors", "NpcNameplates", "PlayerNameplates", "DungeonNameplates",
@@ -90,6 +90,9 @@ GroupFinderZone = "gps tracker lfg group finder zone location leader where",
 TrinketMenu = "trinket swap equip queue rotation",
 ThreatMeter = "threat aggro tank pull omen",
 RangeText = "range distance yards melee ranged dbm text",
+QuickFix = "fix stuck camera graphics textures windows cursor combat log chat reset",
+MuteSounds = "mute sound pet mount crafting quiet audio",
+SettingsBackup = "backup restore keybinds bindings macros chat windows save",
 ProfessionLeveling = "leveling skill up skillup guide 1-300 cheapest tailoring bags profit profession train",
 GearScore = "gearscore gs item level ilvl inspect raid check lfg group finder",
 ItemUses = "whatsthatfor uses reagent recipe crafting what for writ crate reputation turn in",
