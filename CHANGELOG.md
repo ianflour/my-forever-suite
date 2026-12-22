@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.26.1
+
+- **Twink Helper, level 19 paladin:** updated to Mocha's newest guide. A new "Ret Spell Power" set (Crusader's crafted chain, Feyscale Cloak, Dark Ritual Leggings); the old Ret set is now "Ret Strength / AP". Holy lists Gold-plated Buckler and Redbeard Crest as shields and Taskmaster Axe for more healing; flag carriers use Trogg Scepter or Goblin Hammer. Enchants are listed by name, the quest route and professions have the new pieces, and a level 19 class note sums up the paladin.
+
 ## 1.26.0
 
 - **Twink Helper, paladin at levels 29 and 39:** two new battleground lists per level, "Retribution Battleground (datamined)" and "Holy Battleground Healer (datamined)". They pick the best item each faction can get in every slot from atlas1000's loot lists, scored with WoWSims Forever's item stats: Retribution for a slow two-hander with Seal of Command, Holy for Stamina, healing and mana with a one-hander and shield. Drops from monsters of any level count; Naxxramas, which isn't open, doesn't.

@@ -101,6 +101,9 @@ ns.Data.Specs = {
 	},
 }
 ns.Data.ClassNotes = {
+	[19] = {
+		PALADIN = "Top tier: Retribution may be the strongest all-round spec, doing a little of everything. Pursuit of Justice is the best mobility in the bracket, Judgement adds ranged damage, Blessing of Freedom works on offense and defense, and Hammer of Justice wins fights and flag chases. Self-healing, support healing and defensive cooldowns on top. The weakness: being outnumbered.",
+	},
 	[29] = {
 		DRUID = "Good: the best Warsong Gulch flag carrier and a good flag defender (30% speed, shifting clears roots and slows, Bear Form), probably the second best healer. Damage stays low, and full Feral looks like a trap. Cat speed and Nature's Swiftness can't both be taken.",
 		HUNTER = "Top tier: the best ranged damage, a strong bow and ammo, and the bracket's main healing reduction from a pet. Frost and Freezing Trap work in combat; all three specs work, Beast Mastery probably the weakest. A Human hunter is a hard counter to rogues.",

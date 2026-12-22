@@ -1240,7 +1240,91 @@ ns.Data.Mocha19 = {
 	PALADIN = {
 		gear = {
 			{
-				spec = "Ret",
+				spec = "Ret Spell Power",
+				slots = {
+					{
+						slot = "HEAD",
+						label = "Head",
+						text = "[Lucky Fishing Hat] / [Green Tinted Goggles] (Engineering 150)",
+					},
+					{
+						slot = "NECK",
+						label = "Neck",
+						text = "A: [Sentinel's Medallion] (Honored) / H: [Scout's Medallion] (Honored)",
+					},
+					{
+						slot = "SHOULDER",
+						label = "Shoulders",
+						text = "[Double-Stitched Woolen Shoulders]",
+					},
+					{
+						slot = "BACK",
+						label = "Back",
+						text = "[Feyscale Cloak]",
+					},
+					{
+						slot = "CHEST",
+						label = "Chest",
+						text = "[Crusader's Chain Shirt]",
+					},
+					{
+						slot = "WRIST",
+						label = "Wrist",
+						text = "[Witherbite Bracers] (damage) / [Mindthrust Bracers] (mana) / H: [Tabitha's Cuffs] (more HP)",
+					},
+					{
+						slot = "HANDS",
+						label = "Gloves",
+						text = "[Crusader's Gloves]",
+					},
+					{
+						slot = "WAIST",
+						label = "Belt",
+						text = "[Crusader's Chain Belt]",
+					},
+					{
+						slot = "LEGS",
+						label = "Legs",
+						text = "[Dark Ritual Leggings] / [Ogre Loincloth] (if taking Arctic Buckler or Cultist's Armguards)",
+					},
+					{
+						slot = "FEET",
+						label = "Feet",
+						text = "[Crusader's Boots] / [Nat Pagle's Extreme Anglin' Boots] (more HP)",
+					},
+					{
+						slot = "FINGER",
+						label = "Ring 1",
+						text = "A: [Lorekeeper's Ring] / H: [Advisor's Ring] (Honored)",
+					},
+					{
+						slot = "FINGER",
+						label = "Ring 2",
+						text = "A: [Malignant Root] / H: [Seal of Sylvanas]",
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket 1",
+						text = "[Minor Recombobulator]",
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket 2",
+						text = "A: [Greater Insignia of the Alliance] / H: [Greater Insignia of the Horde] (PvP Rank 2)",
+					},
+					{
+						slot = "MAINHAND",
+						label = "Weapon",
+						text = "A: [Glacial Stone] / H: [Runic Darkblade]",
+					},
+				},
+				notes = {
+					"Use Witherbite Bracers for Spell Power damage; Mindthrust Bracers for mana and regeneration.",
+					"Enchant Gloves - Holy Power raises Holy damage only, not healing: take Healing Power instead for more healing.",
+				},
+			},
+			{
+				spec = "Ret Strength / AP",
 				slots = {
 					{
 						slot = "HEAD",
@@ -1400,8 +1484,17 @@ ns.Data.Mocha19 = {
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						text = "[Arctic Buckler]",
+						text = "[Arctic Buckler] / [Gold-plated Buckler] / [Redbeard Crest] (if taking Dark Ritual Leggings or Cultist's Armguards)",
 					},
+					{
+						slot = "MAINHAND",
+						label = "Two-Hand",
+						text = "[Taskmaster Axe] (healing throughput)",
+					},
+				},
+				notes = {
+					"Use Trogg Scepter and a shield under pressure; Taskmaster Axe for more healing. With Ogre Loincloth and the listed weapon enchants, Taskmaster Axe gives +163 healing across those slots against +106 with Trogg Scepter and Arctic Buckler. Keep Arctic Buckler for defensive swaps.",
+					"Offensive shield option: Thorium Shield Spike (20-30 damage on block), applied by a Blacksmith with 250 skill through trade. It replaces Enchant Shield - Excellent Stamina (180 HP), so put it on a separate offensive shield.",
 				},
 			},
 			{
@@ -1440,7 +1533,7 @@ ns.Data.Mocha19 = {
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "[Scouting Gloves of Stamina]",
+						text = "[Scouting Gloves]",
 					},
 					{
 						slot = "WAIST",
@@ -1480,64 +1573,118 @@ ns.Data.Mocha19 = {
 					{
 						slot = "MAINHAND",
 						label = "Main Hand",
-						text = "[Decapitating Sword of Stamina]",
+						text = "[Trogg Scepter] (self-healing) / [Goblin Hammer] (more HP)",
 					},
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						text = "[Arctic Buckler]",
+						text = "[Arctic Buckler] / [Gold-plated Buckler] / [Redbeard Crest] (if taking Dark Ritual Leggings or Cultist's Armguards)",
 					},
+				},
+				notes = {
+					"Use Trogg Scepter with Enchant Weapon - Healing Power for self-healing: +88 healing from the weapon. Goblin Hammer with the same enchant trades 33 healing and 4 Spirit for 4 Stamina (60 HP) and 20 armor.",
+					"Offensive shield option: Thorium Shield Spike (20-30 damage on block), applied by a Blacksmith with 250 skill through trade. Keep Enchant Shield - Excellent Stamina on your flag-carrying shield.",
 				},
 			},
 		},
 		enchants = {
 			{
-				spec = "Ret",
+				spec = "Ret Spell Power",
 				slots = {
 					{
 						slot = "HEAD",
 						label = "Head",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "NECK",
 						label = "Neck",
-						text = "+5 Strength",
+						text = "Enchant Necklace - Spell Power",
 					},
 					{
 						slot = "BACK",
 						label = "Back",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "+4 All Stats (Greater Stats)",
+						text = "Enchant Chest - Greater Stats",
 					},
 					{
 						slot = "WRIST",
 						label = "Wrist",
-						text = "+9 Stamina",
+						text = "Enchant Bracer - Greater Spellpower",
 					},
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "+15 Strength",
+						text = "Enchant Gloves - Holy Power / Enchant Gloves - Healing Power (more healing)",
 					},
 					{
 						slot = "LEGS",
 						label = "Legs",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "FEET",
 						label = "Feet",
-						text = "+7 Stamina with 2/2 Pursuit of Justice; otherwise Speed (+8%)",
+						text = "Enchant Boots - Greater Stamina with 2/2 Pursuit of Justice; otherwise Enchant Boots - Speed",
 					},
 					{
 						slot = "MAINHAND",
 						label = "Weapon",
-						text = "Crusader / Fiery Weapon",
+						text = "Enchant 2H Weapon - Spellblasting",
+					},
+				},
+			},
+			{
+				spec = "Ret Strength / AP",
+				slots = {
+					{
+						slot = "HEAD",
+						label = "Head",
+						text = "Lesser Arcane Amalgamation",
+					},
+					{
+						slot = "NECK",
+						label = "Neck",
+						text = "Enchant Necklace - Strength",
+					},
+					{
+						slot = "BACK",
+						label = "Back",
+						text = "Enchant Cloak - Greater Resistance",
+					},
+					{
+						slot = "CHEST",
+						label = "Chest",
+						text = "Enchant Chest - Greater Stats",
+					},
+					{
+						slot = "WRIST",
+						label = "Wrist",
+						text = "Enchant Bracer - Superior Stamina",
+					},
+					{
+						slot = "HANDS",
+						label = "Gloves",
+						text = "Enchant Gloves - Superior Strength",
+					},
+					{
+						slot = "LEGS",
+						label = "Legs",
+						text = "Lesser Arcane Amalgamation",
+					},
+					{
+						slot = "FEET",
+						label = "Feet",
+						text = "Enchant Boots - Greater Stamina with 2/2 Pursuit of Justice; otherwise Enchant Boots - Speed",
+					},
+					{
+						slot = "MAINHAND",
+						label = "Weapon",
+						text = "Enchant Weapon - Crusader / Enchant Weapon - Fiery Weapon",
 					},
 				},
 			},
@@ -1547,52 +1694,57 @@ ns.Data.Mocha19 = {
 					{
 						slot = "HEAD",
 						label = "Head",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "NECK",
 						label = "Neck",
-						text = "+11 Healing, +4 Spell Damage (Healing Power)",
+						text = "Enchant Necklace - Healing Power",
 					},
 					{
 						slot = "BACK",
 						label = "Back",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "+4 All Stats (Greater Stats)",
+						text = "Enchant Chest - Greater Stats",
 					},
 					{
 						slot = "WRIST",
 						label = "Wrist",
-						text = "+24 Healing, +8 Spell Damage",
+						text = "Enchant Bracer - Healing Power",
 					},
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "+35 Healing, +12 Spell Damage",
+						text = "Enchant Gloves - Healing Power",
 					},
 					{
 						slot = "LEGS",
 						label = "Legs",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "FEET",
 						label = "Feet",
-						text = "Speed (+8% movement speed)",
+						text = "Enchant Boots - Speed",
 					},
 					{
 						slot = "MAINHAND",
 						label = "Main Hand",
-						text = "+55 Healing, +19 Spell Damage",
+						text = "Enchant Weapon - Healing Power",
 					},
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						text = "+12 Stamina",
+						text = "Enchant Shield - Excellent Stamina",
+					},
+					{
+						slot = "MAINHAND",
+						label = "Two-Hand",
+						text = "Enchant 2H Weapon - Mighty Healing Power",
 					},
 				},
 			},
@@ -1602,52 +1754,52 @@ ns.Data.Mocha19 = {
 					{
 						slot = "HEAD",
 						label = "Head",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "NECK",
 						label = "Neck",
-						text = "+5 Agility",
+						text = "Enchant Necklace - Healing Power",
 					},
 					{
 						slot = "BACK",
 						label = "Back",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "+10 Stamina",
+						text = "Enchant Chest - Major Stamina",
 					},
 					{
 						slot = "WRIST",
 						label = "Wrist",
-						text = "+9 Stamina",
+						text = "Enchant Bracer - Superior Stamina",
 					},
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "Heavy Armor Kit (+3 Stamina, +24 Armor), only if application is confirmed; otherwise +15 Agility",
+						text = "Enchant Gloves - Healing Power",
 					},
 					{
 						slot = "LEGS",
 						label = "Legs",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "FEET",
 						label = "Feet",
-						text = "+7 Stamina with 2/2 Pursuit of Justice; otherwise Speed (+8%)",
+						text = "Enchant Boots - Greater Stamina with 2/2 Pursuit of Justice; otherwise Enchant Boots - Speed",
 					},
 					{
 						slot = "MAINHAND",
 						label = "Main Hand",
-						text = "+15 Agility",
+						text = "Enchant Weapon - Healing Power",
 					},
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						text = "+12 Stamina",
+						text = "Enchant Shield - Excellent Stamina",
 					},
 				},
 			},
@@ -1657,59 +1809,59 @@ ns.Data.Mocha19 = {
 					{
 						slot = "HEAD",
 						label = "Head",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "NECK",
 						label = "Neck",
-						text = "+11 Healing, +4 Spell Damage (Healing Power)",
+						text = "Enchant Necklace - Healing Power",
 					},
 					{
 						slot = "BACK",
 						label = "Back",
-						text = "+5 All Resistances",
+						text = "Enchant Cloak - Greater Resistance",
 					},
 					{
 						slot = "CHEST",
 						label = "Chest",
-						text = "+10 Stamina",
+						text = "Enchant Chest - Major Stamina",
 					},
 					{
 						slot = "WRIST",
 						label = "Wrist",
-						text = "+9 Stamina",
+						text = "Enchant Bracer - Superior Stamina",
 					},
 					{
 						slot = "HANDS",
 						label = "Gloves",
-						text = "+35 Healing, +12 Spell Damage",
+						text = "Enchant Gloves - Healing Power",
 					},
 					{
 						slot = "LEGS",
 						label = "Legs",
-						text = "+8 Stamina (Lesser Arcanum of Voracity)",
+						text = "Lesser Arcane Amalgamation",
 					},
 					{
 						slot = "FEET",
 						label = "Feet",
-						text = "Speed (+8% movement speed)",
+						text = "Enchant Boots - Speed",
 					},
 					{
 						slot = "MAINHAND",
 						label = "Main Hand",
-						text = "+55 Healing, +19 Spell Damage",
+						text = "Enchant Weapon - Healing Power",
 					},
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						text = "+12 Stamina",
+						text = "Enchant Shield - Excellent Stamina",
 					},
 				},
 			},
 		},
 		talents = {
 			{
-				build = "Ret combat",
+				build = "Ret combat (Strength/AP or Spell Power)",
 				points = {
 					[10] = {
 						picks = {
@@ -1765,7 +1917,7 @@ ns.Data.Mocha19 = {
 								max = 2,
 							},
 						},
-						note = "",
+						note = "For more melee defense, swap 5/5 Benediction for 5/5 Deflection: same points, parry instead of mana savings on instant spells.",
 						split = "",
 					},
 				},
@@ -1881,33 +2033,42 @@ ns.Data.Mocha19 = {
 			},
 		},
 		quests = {
-			"BFD: Cultist’s for Ret; Arctic + Ogre Loincloth for Holy/FC. Dark Ritual adds Stamina but gives up both quest rewards. Westfall: Take Chausses; this excludes the Tunic and Staff.",
+			"BFD: Dark Ritual Leggings for Spell Power Ret, Arctic Buckler for Holy and flag carriers, Cultist's Armguards for Strength/AP Ret. They are rewards of the same quest, so you get only one: with Arctic or Cultist's, wear Ogre Loincloth in the Spell Power set; with Dark Ritual, use a shield that isn't a quest reward for Holy and flag carrying. Westfall: Take Chausses; this excludes the Tunic and Staff.",
 			"A / H: [Lucky Fishing Hat] · STV Fishing Extravaganza, Keefer's Angelfish",
 			"A / H: [Nat Pagle's Extreme Anglin' Boots] · STV Fishing Extravaganza, Brownell's Blue Striped Racer",
-			"A: [Cultist's Armguards] (Min 18) · Reward from: Blackfathom Villainy · Starts: In Search of Thaelrid",
-			"A: [Chausses of Westfall] (Min 14) · Reward from: The Defias Brotherhood · Starts: The Defias Brotherhood",
-			"A: [Seal of Wrynn] (Min 16) · Reward from: An Audience with the King · Starts: The Unsent Letter",
 			"A: [Malignant Root] (Min 1) · Rotheap Innards exchange with Rethiel the Greenwarden (Wetlands)",
-			"A: [Glacial Stone] (Min 18) · Reward from: Raene's Cleansing · Starts: Raene's Cleansing",
+			"A: [Chausses of Westfall] (Min 14) · Reward from: The Defias Brotherhood · Starts: The Defias Brotherhood",
 			"A: [Tarnished Locket] (Min 15) · Reward from: Remember That I Love You · Starts: Remember That I Love You",
 			"A: [Talbar Mantle] (Min 15) · Reward from: In Nightmares · Starts: The Glowing Shard",
-			"A: [Arctic Buckler] (Min 18) · Reward from: Blackfathom Villainy · Starts: In Search of Thaelrid",
+			"A: [Seal of Wrynn] (Min 16) · Reward from: An Audience with the King · Starts: The Unsent Letter",
 			"A: [Durable Chain Shoulders] (Min 17) · Reward from: WANTED: Chok'sul · Starts: WANTED poster, Thelsamar, Loch Modan",
-			"H: [Cultist's Armguards] (Min 18) · Reward from: Blackfathom Villainy · Starts: Argent Guard Thaelrid, inside Blackfathom Deeps",
-			"H: [Seal of Sylvanas] (Min 18) · Reward from: Arugal Must Die · Starts: Dalar Dawnweaver, The Sepulcher, Silverpine Forest",
-			"H: [Runic Darkblade] (Min 19) · Reward from: Battle of Hillsbrad · Starts: Battle of Hillsbrad",
+			"A: [Dark Ritual Leggings] (Min 18) · Reward from: Blackfathom Villainy · Starts: In Search of Thaelrid",
+			"A: [Glacial Stone] (Min 18) · Reward from: Raene's Cleansing · Starts: Raene's Cleansing",
+			"A: [Arctic Buckler] (Min 18) · Reward from: Blackfathom Villainy · Starts: In Search of Thaelrid",
+			"A: [Cultist's Armguards] (Min 18) · Reward from: Blackfathom Villainy · Starts: In Search of Thaelrid",
 			"H: [Scholarly Pendant] (Min 1) · Reward from: Friend of the Library · Starts: Owen Thadd, Undercity",
 			"H: [Talbar Mantle] (Min 15) · Reward from: In Nightmares · Starts: The Glowing Shard",
+			"H: [Tabitha's Cuffs] (Min 15) · Reward from: A Frightened Request · Starts: A Frightened Request",
+			"H: [Dark Ritual Leggings] (Min 18) · Reward from: Blackfathom Villainy · Starts: Argent Guard Thaelrid, inside Blackfathom Deeps",
+			"H: [Seal of Sylvanas] (Min 18) · Reward from: Arugal Must Die · Starts: Dalar Dawnweaver, The Sepulcher, Silverpine Forest",
 			"H: [Arctic Buckler] (Min 18) · Reward from: Blackfathom Villainy · Starts: Argent Guard Thaelrid, inside Blackfathom Deeps",
+			"H: [Cultist's Armguards] (Min 18) · Reward from: Blackfathom Villainy · Starts: Argent Guard Thaelrid, inside Blackfathom Deeps",
 			"H: [Bronzed Shoulderguards] (Min 18) · Reward from: Deathstalkers in Shadowfang · Starts: High Executor Hadrec, The Sepulcher, Silverpine Forest",
+			"H: [Runic Darkblade] (Min 19) · Reward from: Battle of Hillsbrad · Starts: Battle of Hillsbrad",
 		},
 		professions = {
 			"BoP, craft yourself",
+			"[Crusader's Chain Shirt] · Blacksmithing 80",
+			"[Crusader's Gloves] · Blacksmithing 80",
+			"[Crusader's Chain Belt] · Blacksmithing 45",
+			"[Crusader's Boots] · Blacksmithing 85",
 			"[Acolyte's Chain Belt] · Blacksmithing 45",
 			"[Acolyte's Chain Shirt] · Blacksmithing 80",
 			"[Acolyte's Gloves] · Blacksmithing 80",
-			"[Acolyte's Boots] · Blacksmithing 85 BoE, buy or craft",
-			"[Rough Bronze Shoulders] · Blacksmithing 85",
+			"[Acolyte's Boots] · Blacksmithing 85",
+			"BoE, buy or craft",
+			"[Double-Stitched Woolen Shoulders] · Tailoring 110",
+			"[Rough Bronze Shoulders] · Blacksmithing 110",
 		},
 	},
 	PRIEST = {
