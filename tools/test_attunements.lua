@@ -88,8 +88,8 @@ _, lines = I.StepInfo(warlord, false)
 text = plain(table.concat(lines, "\n"))
 check(text:find("Kill: Highlord Omokk - Blackrock Spire", 1, true), "kill targets with their dungeon")
 check(text:find("Starts from:", 1, true), "starts from an item")
--- Rexxar only has a world position: placed through C_Map.
-local p = I.Place("c10182")
+-- Manaclaw only has a world position: placed through C_Map. (Rexxar had one until ForeverDB 2026.12.23 gave him a zone.)
+local p = I.Place("c10663")
 check(p and p.map == 1443 and p.zone == "Desolace" and math.abs(p.x - 30) < 0.01 and math.abs(p.y - 60) < 0.01,
   "world position placed in its zone")
 

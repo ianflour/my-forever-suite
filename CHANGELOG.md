@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.29.1
+
+- **Data from ForeverDB 2026.12.23 and today's client hotfixes:** Twink Helper's drop chances, Recipe Sources, Item Uses and the Attunements guide's quests. ForeverDB now marks more quests as class-only, so each class has about 13 more class quests in the Attunements guide, such as the warriors' Conqueror's Spaulders.
+
 ## 1.29.0
 
 New battleground modules, under Units › Battlegrounds:
