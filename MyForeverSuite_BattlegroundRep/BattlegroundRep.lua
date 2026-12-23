@@ -6,7 +6,7 @@ local L = ns.L
 -- Battleground reputation: your standing with the battleground factions is noted when you enter
 -- a battleground and compared when the match ends (and again when you leave, for late rep), then
 -- shown with the progress to the next standing, today's totals, how many matches and hours that
--- still takes, and your recent matches.
+-- still takes, your reputation per hour in each battleground, and your recent matches.
 local module = ns.NewModule("BattlegroundRep", L.BATTLEGROUNDREP_DESC, {
 enabled = false,
 window = true,
@@ -42,6 +42,13 @@ Horde = { { 889, 20558 }, { 510, 20559 }, { 729, 20560 } },
 local BY_NAME = {
 Alliance = { "Theramore Expeditionary" },
 Horde = { "Darkspear Raiders" },
+}
+-- Which battleground a faction belongs to: names matches saved before the battleground's own name
+-- was recorded (they saved the zone you queued from).
+local BG_OF = {
+[889] = "Warsong Gulch", [890] = "Warsong Gulch",
+[509] = "Arathi Basin", [510] = "Arathi Basin",
+[729] = "Alterac Valley", [730] = "Alterac Valley",
 }
 local MARKS = { 20558, 20559, 20560 }
 local MARK_OF = {}
@@ -179,6 +186,47 @@ end
 end
 return today
 end
+-- The battleground a saved match was in. Older matches saved the zone you queued from: theirs
+-- is guessed from the battleground faction that gained the most.
+function module.Where(m)
+if m.bg and ns.IsText(m.zone, true) then
+return m.zone
+end
+local best, most
+for id, amount in pairs(m.gains or {}) do
+if BG_OF[id] and (not most or amount > most) then
+best, most = BG_OF[id], amount
+end
+end
+return best or L.BATTLEGROUNDREP_UNKNOWN
+end
+-- Per battleground: matches, wins, time and reputation, the best reputation per hour first.
+function module.ByBattleground(history)
+local by, list = {}, {}
+for _, m in ipairs(history) do
+local name = module.Where(m)
+local entry = by[name]
+if not entry then
+entry = { name = name, matches = 0, wins = 0, seconds = 0, rep = 0 }
+by[name] = entry
+list[#list + 1] = entry
+end
+entry.matches = entry.matches + 1
+entry.wins = entry.wins + (m.result == "win" and 1 or 0)
+entry.seconds = entry.seconds + (m.seconds or 0)
+entry.rep = entry.rep + total(m.gains)
+end
+for _, entry in ipairs(list) do
+entry.perHour = entry.seconds > 0 and entry.rep / (entry.seconds / 3600) or 0
+end
+table.sort(list, function(a, b)
+if a.perHour ~= b.perHour then
+return a.perHour > b.perHour
+end
+return a.name < b.name
+end)
+return list
+end
 -- What a faction still needs to its next standing, and roughly how many matches (from the
 -- average gain of the last matches that gave it rep) and hours (from today's rate) that is.
 function module.Outlook(id, value, to, history, today)
@@ -203,7 +251,7 @@ return left, matches, hours
 end
 
 -- The window.
-local window, rows, recentRows
+local window, rows, recentRows, perRows
 local ROW, WIDTH = 46, 340
 local function savePosition()
 local x, y = window:GetCenter()
@@ -278,7 +326,9 @@ f.marks = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.marks:SetJustifyH("LEFT")
 f:Hide()
 table.insert(_G.UISpecialFrames, "MyForeverSuiteBattlegroundRep")
-rows, recentRows = {}, {}
+f.perTitle = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+f.perTitle:SetText(L.BATTLEGROUNDREP_PER_BG)
+rows, recentRows, perRows = {}, {}, {}
 return f
 end
 local function resultText(result)
@@ -307,7 +357,7 @@ window = window or makeWindow()
 local history = module.db.history
 local today = module.Today(history)
 if match then
-window.title:SetText(format("%s  %s", match.zone or "", resultText(match.result)))
+window.title:SetText(format("%s  %s", module.Where(match), resultText(match.result)))
 window.summary:SetText(format(L.BATTLEGROUNDREP_SUMMARY, clock(match.seconds or 0),
 signed(total(match.gains)), today.matches, signed(total(today.gains))))
 else
@@ -365,6 +415,30 @@ window.marks:ClearAllPoints()
 window.marks:SetPoint("TOPLEFT", 12, y - 2)
 window.marks:SetText(L.BATTLEGROUNDREP_MARKS .. "  " .. table.concat(counts, "   "))
 y = y - 22
+-- Reputation per battleground.
+local per = module.ByBattleground(history)
+window.perTitle:ClearAllPoints()
+window.perTitle:SetPoint("TOPLEFT", 12, y)
+window.perTitle:SetShown(#per > 0)
+if #per > 0 then
+y = y - 16
+end
+for i, entry in ipairs(per) do
+local line = perRows[i] or window.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+perRows[i] = line
+line:ClearAllPoints()
+line:SetPoint("TOPLEFT", 16, y)
+line:SetText(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.matches, entry.wins,
+signed(entry.matches > 0 and entry.rep / entry.matches or 0)))
+line:Show()
+y = y - 14
+end
+for i = #per + 1, #perRows do
+perRows[i]:Hide()
+end
+if #per > 0 then
+y = y - 6
+end
 -- Recent matches.
 window.recentTitle:ClearAllPoints()
 window.recentTitle:SetPoint("TOPLEFT", 12, y)
@@ -377,7 +451,7 @@ local line = recentRows[recent] or window.content:CreateFontString(nil, "OVERLAY
 recentRows[recent] = line
 line:ClearAllPoints()
 line:SetPoint("TOPLEFT", 16, y)
-line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), m.zone or "?",
+line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), module.Where(m),
 resultText(m.result), clock(m.seconds or 0), signed(total(m.gains))))
 line:Show()
 y = y - 14
@@ -393,6 +467,20 @@ window:Show()
 end
 module.show = show
 
+-- The battleground's own name, from the instance (the zone text can still be the one you queued
+-- from while the battleground loads).
+local function battlegroundName()
+local GetInstanceInfo = api("GetInstanceInfo")
+if GetInstanceInfo then
+local ok, name, kind = pcall(GetInstanceInfo)
+if ok and kind == "pvp" and ns.IsText(name, true) then
+return name
+end
+end
+local zone = GetRealZoneText()
+return ns.IsText(zone, true) and zone or nil
+end
+module.battlegroundName = battlegroundName
 -- Matches.
 local match
 local function inBattleground()
@@ -425,7 +513,7 @@ if now then
 parts[#parts + 1] = format("%s %s (%s)", signed(amount), now.name, standingName(now.standing))
 end
 end
-module:Print(format(L.BATTLEGROUNDREP_CHAT_LINE, record.zone or "?", resultText(record.result),
+module:Print(format(L.BATTLEGROUNDREP_CHAT_LINE, module.Where(record), resultText(record.result),
 #parts > 0 and table.concat(parts, ", ") or L.BATTLEGROUNDREP_NO_REP))
 end
 -- Saves the match (once: a later call brings the same entry up to date) and shows it.
@@ -436,13 +524,14 @@ end
 local history = module.db.history
 local record = match.record
 if not record then
-record = { zone = match.zone, start = match.start }
+record = { zone = match.zone, bg = true, start = match.start }
 match.record = record
 tinsert(history, record)
 while #history > module.db.keep do
 tremove(history, 1)
 end
 end
+record.zone = match.zone or record.zone
 record.result = match.result or winner() or record.result
 record.seconds = (match.finish or time()) - (match.start or time())
 record.gains = module.Gains(match.before, snapshot(tracked()))
@@ -466,6 +555,7 @@ if not match or match.ended then
 return
 end
 match.ended = true
+match.zone = battlegroundName() or match.zone
 match.result = winner()
 match.finish = time()
 -- The win bonus can come a moment after the match ends.
@@ -474,7 +564,9 @@ end
 local function onWorld()
 if inBattleground() then
 if not match then
-match = { zone = GetRealZoneText(), start = time(), before = snapshot(tracked()) }
+match = { zone = battlegroundName(), start = time(), before = snapshot(tracked()) }
+else
+match.zone = battlegroundName() or match.zone
 end
 elseif match then
 finish(true)
@@ -526,7 +618,7 @@ return
 end
 if match then
 local gains = module.Gains(match.before, snapshot(tracked()))
-show({ zone = match.zone, result = "playing", seconds = time() - match.start, gains = gains })
+show({ zone = battlegroundName() or match.zone, bg = true, result = "playing", seconds = time() - match.start, gains = gains })
 else
 show(module.db.history[#module.db.history])
 end

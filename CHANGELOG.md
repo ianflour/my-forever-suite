@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.28.1
+
+- **Battleground Reputation: rep per battleground.** The window has a new "Rep per Battleground" section: reputation per hour in each battleground, best first, with matches played, matches won and the average per match.
+- **Battleground Reputation: the right battleground name.** Matches are saved under the battleground's own name. Before, they were saved under the zone you queued from (for example "Orgrimmar"), because the zone text hadn't changed yet while the battleground loaded. Older matches are named by the battleground faction that gained reputation, or "Unknown battleground" if none did.
+
 ## 1.28.0
 
 - **Group Finder Filters: only the matching listings.** While a filter is on, the suite's own list covers the Group Finder's list and shows only the listings that match, in the game's order. Each row shows the leader, the activity, the roles (a group's against what it wants, a player's offered roles) and the comment. It has a whisper button and, for players you can invite, an invite button. Pointing at a row shows the game's own listing tooltip. The game's list is never changed, so its buttons keep working. Turn it off with **Show Only Matching** to go back to dimming.

@@ -60,7 +60,9 @@ end, GetNumFactions = function() return 0 end }
 UnitFactionGroup = function() return "Alliance" end
 local inside = true
 IsInInstance = function() return inside, inside and "pvp" or "none" end
-GetRealZoneText = function() return "Warsong Gulch" end
+-- While loading, the zone text is still the city you queued from; the instance knows better.
+GetRealZoneText = function() return "Orgrimmar" end
+GetInstanceInfo = function() if inside then return "Warsong Gulch", "pvp" end return "Orgrimmar", "none" end
 local winnerSide
 GetBattlefieldWinner = function() return winnerSide end
 local timers = {}
@@ -96,6 +98,21 @@ for i = 1, 12 do
   inside = true; handlers.PLAYER_ENTERING_WORLD(); inside = false; handlers.PLAYER_ENTERING_WORLD()
 end
 check(#db.history == 10, "history trimmed to the kept count: " .. #db.history)
+-- Rep per battleground; older matches, saved with the zone you queued from, are named by faction.
+local old = {
+  { zone = "Orgrimmar", seconds = 900, result = "win", gains = { [729] = 1500, [76] = 100 } },
+  { zone = "Orgrimmar", seconds = 900, result = "loss", gains = { [729] = 600 } },
+  { zone = "Orgrimmar", seconds = 480, result = "loss", gains = {} },
+  { zone = "Warsong Gulch", bg = true, seconds = 1800, result = "win", gains = { [889] = 400 } },
+}
+check(m.Where(old[1]) == "Alterac Valley", "an old match named by its faction")
+check(m.Where(old[4]) == "Warsong Gulch", "a new match keeps its battleground")
+check(m.Where(old[3]) ~= "Orgrimmar", "no rep, no guess: not the city")
+local per = m.ByBattleground(old)
+check(per[1].name == "Alterac Valley" and per[1].matches == 2 and per[1].wins == 1, "Alterac Valley first")
+check(math.floor(per[1].perHour + 0.5) == 4400, "rep per hour: " .. tostring(per[1].perHour))
+check(per[2].name == "Warsong Gulch" and math.floor(per[2].perHour + 0.5) == 800, "then Warsong Gulch")
+check(per[3].perHour == 0, "matches without rep last")
 m:OnDisable()
 
 print(("%d checks, %d failing"):format(checks, fails))
