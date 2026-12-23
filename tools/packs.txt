@@ -140,6 +140,9 @@ ThreatMeter
 DangerAlerts
 GearScore
 RangeText
+BattlegroundTimers
+FlagCarriers
+QueueHelper
 ItemUses
 Attunements
 ActionBarGlow

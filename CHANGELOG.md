@@ -1,5 +1,14 @@
 # My Forever Suite
 
+## 1.29.0
+
+New battleground modules, under Units › Battlegrounds:
+
+- **Battleground Timers:** a small panel in battlegrounds. While you're dead, the time to the spirit healer's next resurrection. The time left on each base, tower or graveyard being captured, in the color of the side taking it: read from the battleground's messages, using the map's own timer when it has one, and learning the real capture time from each capture that goes through. When the Warsong Gulch flags come back after a capture. In Arathi Basin, who wins at the current pace, how soon and with what score, from the bases and resources at the top of the screen; the resource rates are learned as you play.
+- **Flag Carriers:** Warsong Gulch flag carriers in their class color, with their health when the game shows them to you. Click a name to target the carrier. During combat the name updates at once, but the click follows the new carrier only after combat, a rule of the game.
+- **Queue Helper:** your battleground queues on screen with the time waited, the game's estimate and your own usual wait (the median of your last 10 waits there). When one is ready: a sound that plays even with game sounds off, the taskbar icon flashing, and a countdown to enter, with a warning sound shortly before the invite runs out.
+- **Battleground Reputation: honor.** Each match now records the honor and honorable kills it gave. The window shows honor per hour under each battleground's reputation per hour, and the recent matches show their honor.
+
 ## 1.28.1
 
 - **Battleground Reputation: rep per battleground.** The window has a new "Rep per Battleground" section: reputation per hour in each battleground, best first, with matches played, matches won and the average per match.

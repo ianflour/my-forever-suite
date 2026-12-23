@@ -28,6 +28,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_BagOptions: MyForeverSuite_BagOptions
   MyForeverSuite/MyForeverSuite_BagSlotCounter: MyForeverSuite_BagSlotCounter
   MyForeverSuite/MyForeverSuite_BattlegroundRep: MyForeverSuite_BattlegroundRep
+  MyForeverSuite/MyForeverSuite_BattlegroundTimers: MyForeverSuite_BattlegroundTimers
   MyForeverSuite/MyForeverSuite_BestQuestReward: MyForeverSuite_BestQuestReward
   MyForeverSuite/MyForeverSuite_BetterStats: MyForeverSuite_BetterStats
   MyForeverSuite/MyForeverSuite_BuffReminders: MyForeverSuite_BuffReminders
@@ -64,6 +65,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_FishingKey: MyForeverSuite_FishingKey
   MyForeverSuite/MyForeverSuite_FishingLog: MyForeverSuite_FishingLog
   MyForeverSuite/MyForeverSuite_FiveSecondRule: MyForeverSuite_FiveSecondRule
+  MyForeverSuite/MyForeverSuite_FlagCarriers: MyForeverSuite_FlagCarriers
   MyForeverSuite/MyForeverSuite_FlightTimes: MyForeverSuite_FlightTimes
   MyForeverSuite/MyForeverSuite_ForeverQuestIcons: MyForeverSuite_ForeverQuestIcons
   MyForeverSuite/MyForeverSuite_GameTweaks: MyForeverSuite_GameTweaks
@@ -131,6 +133,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_QuestReputation: MyForeverSuite_QuestReputation
   MyForeverSuite/MyForeverSuite_QuestTracker: MyForeverSuite_QuestTracker
   MyForeverSuite/MyForeverSuite_QuestXPBar: MyForeverSuite_QuestXPBar
+  MyForeverSuite/MyForeverSuite_QueueHelper: MyForeverSuite_QueueHelper
   MyForeverSuite/MyForeverSuite_QuickFix: MyForeverSuite_QuickFix
   MyForeverSuite/MyForeverSuite_RangeFinder: MyForeverSuite_RangeFinder
   MyForeverSuite/MyForeverSuite_RangeText: MyForeverSuite_RangeText

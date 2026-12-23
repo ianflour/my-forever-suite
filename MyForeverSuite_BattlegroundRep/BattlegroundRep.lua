@@ -6,7 +6,7 @@ local L = ns.L
 -- Battleground reputation: your standing with the battleground factions is noted when you enter
 -- a battleground and compared when the match ends (and again when you leave, for late rep), then
 -- shown with the progress to the next standing, today's totals, how many matches and hours that
--- still takes, your reputation per hour in each battleground, and your recent matches.
+-- still takes, your reputation and honor per hour in each battleground, and your recent matches.
 local module = ns.NewModule("BattlegroundRep", L.BATTLEGROUNDREP_DESC, {
 enabled = false,
 window = true,
@@ -207,7 +207,7 @@ for _, m in ipairs(history) do
 local name = module.Where(m)
 local entry = by[name]
 if not entry then
-entry = { name = name, matches = 0, wins = 0, seconds = 0, rep = 0 }
+entry = { name = name, matches = 0, wins = 0, seconds = 0, rep = 0, honor = 0, hks = 0, honorSeconds = 0 }
 by[name] = entry
 list[#list + 1] = entry
 end
@@ -215,9 +215,16 @@ entry.matches = entry.matches + 1
 entry.wins = entry.wins + (m.result == "win" and 1 or 0)
 entry.seconds = entry.seconds + (m.seconds or 0)
 entry.rep = entry.rep + total(m.gains)
+-- Matches saved before honor was recorded don't count toward its rate.
+if m.honor then
+entry.honor = entry.honor + m.honor
+entry.hks = entry.hks + (m.hks or 0)
+entry.honorSeconds = entry.honorSeconds + (m.seconds or 0)
+end
 end
 for _, entry in ipairs(list) do
 entry.perHour = entry.seconds > 0 and entry.rep / (entry.seconds / 3600) or 0
+entry.honorPerHour = entry.honorSeconds > 0 and entry.honor / (entry.honorSeconds / 3600) or nil
 end
 table.sort(list, function(a, b)
 if a.perHour ~= b.perHour then
@@ -423,17 +430,25 @@ window.perTitle:SetShown(#per > 0)
 if #per > 0 then
 y = y - 16
 end
-for i, entry in ipairs(per) do
-local line = perRows[i] or window.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-perRows[i] = line
+local used = 0
+local function perLine(text, indent)
+used = used + 1
+local line = perRows[used] or window.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+perRows[used] = line
 line:ClearAllPoints()
-line:SetPoint("TOPLEFT", 16, y)
-line:SetText(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.matches, entry.wins,
-signed(entry.matches > 0 and entry.rep / entry.matches or 0)))
+line:SetPoint("TOPLEFT", indent, y)
+line:SetText(text)
 line:Show()
 y = y - 14
 end
-for i = #per + 1, #perRows do
+for _, entry in ipairs(per) do
+perLine(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.matches, entry.wins,
+signed(entry.matches > 0 and entry.rep / entry.matches or 0)), 16)
+if entry.honorPerHour then
+perLine(format(L.BATTLEGROUNDREP_PER_HONOR, number(entry.honorPerHour), entry.hks), 28)
+end
+end
+for i = used + 1, #perRows do
 perRows[i]:Hide()
 end
 if #per > 0 then
@@ -452,7 +467,8 @@ recentRows[recent] = line
 line:ClearAllPoints()
 line:SetPoint("TOPLEFT", 16, y)
 line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), module.Where(m),
-resultText(m.result), clock(m.seconds or 0), signed(total(m.gains))))
+resultText(m.result), clock(m.seconds or 0), signed(total(m.gains)))
+.. (m.honor and format(L.BATTLEGROUNDREP_RECENT_HONOR, number(m.honor)) or ""))
 line:Show()
 y = y - 14
 end
@@ -481,6 +497,39 @@ local zone = GetRealZoneText()
 return ns.IsText(zone, true) and zone or nil
 end
 module.battlegroundName = battlegroundName
+-- Honor and honorable kills: your line on the scoreboard, else today's totals then against now.
+local function sessionHonor()
+local GetPVPSessionStats = api("GetPVPSessionStats")
+if not GetPVPSessionStats then
+return nil
+end
+local ok, hks, honor = pcall(GetPVPSessionStats)
+if ok and ns.IsNumber(hks) and ns.IsNumber(honor) then
+return { hks = hks, honor = honor }
+end
+end
+local function scoreboardHonor()
+local C = _G.C_PvP
+local guid = _G.UnitGUID and _G.UnitGUID("player")
+if not (C and C.GetScoreInfoByPlayerGuid and ns.IsText(guid, true)) then
+return nil
+end
+local ok, info = pcall(C.GetScoreInfoByPlayerGuid, guid)
+if ok and type(info) == "table" and ns.IsNumber(info.honorGained) then
+return { honor = info.honorGained, hks = ns.IsNumber(info.honorableKills) and info.honorableKills or nil }
+end
+end
+function module.HonorGained(before, after, board)
+local honor, hks
+if before and after and after.honor >= before.honor then
+honor, hks = after.honor - before.honor, after.hks - before.hks
+end
+if board then
+honor = max(honor or 0, board.honor)
+hks = board.hks or hks
+end
+return honor, hks
+end
 -- Matches.
 local match
 local function inBattleground()
@@ -535,6 +584,10 @@ record.zone = match.zone or record.zone
 record.result = match.result or winner() or record.result
 record.seconds = (match.finish or time()) - (match.start or time())
 record.gains = module.Gains(match.before, snapshot(tracked()))
+local honor, hks = module.HonorGained(match.honorBefore, sessionHonor(), scoreboardHonor())
+if honor then
+record.honor, record.hks = honor, hks
+end
 local sum = total(record.gains)
 local changed = not match.shown or sum ~= match.total
 match.total = sum
@@ -564,7 +617,7 @@ end
 local function onWorld()
 if inBattleground() then
 if not match then
-match = { zone = battlegroundName(), start = time(), before = snapshot(tracked()) }
+match = { zone = battlegroundName(), start = time(), before = snapshot(tracked()), honorBefore = sessionHonor() }
 else
 match.zone = battlegroundName() or match.zone
 end

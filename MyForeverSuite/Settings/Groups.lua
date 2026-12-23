@@ -58,6 +58,7 @@ units = {
 { "unitframes", { "HideUnitFrames", "PartyFrames", "ClassColors", "HideEliteBorder", "MinimalStatusText",
 "DruidManaBar", "TotemTimers", "RangeFinder" } },
 { "combat", { "ThreatMeter", "DangerAlerts", "GearScore", "RangeText" } },
+{ "pvp", { "QueueHelper", "BattlegroundTimers", "FlagCarriers" } },
 },
 }
 
@@ -90,6 +91,9 @@ GroupFinderZone = "gps tracker lfg group finder zone location leader where",
 TrinketMenu = "trinket swap equip queue rotation",
 ThreatMeter = "threat aggro tank pull omen",
 RangeText = "range distance yards melee ranged dbm text",
+BattlegroundTimers = "pvp battleground timer capture base tower graveyard spirit healer resurrection arathi alterac warsong flag",
+FlagCarriers = "pvp battleground warsong flag carrier fc efc target",
+QueueHelper = "pvp battleground queue wait ready invite enter sound alert",
 QuickFix = "fix stuck camera graphics textures windows cursor combat log chat reset",
 MuteSounds = "mute sound pet mount crafting quiet audio",
 SettingsBackup = "backup restore keybinds bindings macros chat windows save",
