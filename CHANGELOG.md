@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.30.0
+
+- **New module, Mail Characters (Items › Vendors):** beside the Send Mail tab, a list of your own characters of your faction, in their class colors, highest level first. Click one to address the letter with their full name (on Forever characters share first names, so "Ford-Bronco", not "Ford"). An option also lists your characters of the other faction, marked, though the game doesn't deliver mail between factions.
+- **Your character list now saves each character's full name and faction** when you log in or out. A character shows up in Mail Characters once you've logged into it with this version.
+
 ## 1.29.1
 
 - **Data from ForeverDB 2026.12.23 and today's client hotfixes:** Twink Helper's drop chances, Recipe Sources, Item Uses and the Attunements guide's quests. ForeverDB now marks more quests as class-only, so each class has about 13 more class quests in the Attunements guide, such as the warriors' Conqueror's Spaulders.

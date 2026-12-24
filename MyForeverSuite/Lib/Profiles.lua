@@ -222,7 +222,7 @@ profile = nil
 end
 list[#list + 1] = {
 key = key, name = tostring(record.name or "?"), realm = record.realm,
-class = record.class, level = record.level,
+class = record.class, level = record.level, full = record.full, faction = record.faction,
 profile = publicID(profile), current = key == me,
 }
 end
@@ -266,6 +266,16 @@ entry.class = ns.IsText and ns.IsText(class) and class or entry.class
 end
 local level = UnitLevel and UnitLevel("player")
 entry.level = type(level) == "number" and level or entry.level
+-- The name mail and whispers need: on Forever, characters share first names and the part after
+-- the dash (UnitFullName's realm) tells them apart.
+if UnitFullName then
+local ok, short, suffix = pcall(UnitFullName, "player")
+if ok and ns.IsText and ns.IsText(short, true) and ns.IsText(suffix, true) then
+entry.full = short .. "-" .. suffix
+end
+end
+local faction = UnitFactionGroup and UnitFactionGroup("player")
+entry.faction = ns.IsText and ns.IsText(faction, true) and faction or entry.faction
 entry.profile = Store.profile
 entry.moved = nil
 end

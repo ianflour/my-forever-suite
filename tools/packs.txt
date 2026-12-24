@@ -143,6 +143,7 @@ RangeText
 BattlegroundTimers
 FlagCarriers
 QueueHelper
+MailCharacters
 ItemUses
 Attunements
 ActionBarGlow

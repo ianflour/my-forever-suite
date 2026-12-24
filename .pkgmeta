@@ -99,6 +99,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_LootRolls: MyForeverSuite_LootRolls
   MyForeverSuite/MyForeverSuite_MacroIconSearch: MyForeverSuite_MacroIconSearch
   MyForeverSuite/MyForeverSuite_Macros: MyForeverSuite_Macros
+  MyForeverSuite/MyForeverSuite_MailCharacters: MyForeverSuite_MailCharacters
   MyForeverSuite/MyForeverSuite_MapPoints: MyForeverSuite_MapPoints
   MyForeverSuite/MyForeverSuite_MapReveal: MyForeverSuite_MapReveal
   MyForeverSuite/MyForeverSuite_MapWindow: MyForeverSuite_MapWindow

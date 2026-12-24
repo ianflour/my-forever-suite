@@ -175,5 +175,7 @@ L.AUTOVENDOR_DESC = "Sell your gray items and repair your gear when you open a v
 .. "you like. Hold a key to skip it."
 L.ITEMUSES_TITLE = "Item Uses"
 L.ITEMUSES_DESC = "Show in item tooltips what an item is for: the recipes it goes into (by profession, Shift for each one), class spells it is a reagent for, Craftsman's Writs that want it, Waylaid Crates it fills and factions that take it for reputation. Recipe data from the game client's own tables; reputation turn-ins from ForeverDB (GPL-3.0)."
+L.MAILCHARACTERS_TITLE = "Mail Characters"
+L.MAILCHARACTERS_DESC = "Beside the Send Mail tab, a list of your own characters of your faction, highest level first. Click one to address the letter. A character shows up once you've logged into it with My Forever Suite."
 L.ALTITEMS_TITLE = "Alt Items"
 L.ALTITEMS_DESC = "Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs."

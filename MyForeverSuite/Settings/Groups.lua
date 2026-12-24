@@ -37,7 +37,7 @@ items = {
 { "bags", { "BagOptions", "BagSlotCounter", "SetBags", "ItemLock", "JunkDelete", "ItemLevels",
 "UpgradeArrows", "UnusableItemsTint", "RequiredLevels" } },
 { "tooltips", { "ItemTooltips", "ProfessionTooltips", "AlreadyKnown", "AppearanceIcons", "ItemUses" } },
-{ "vendors", { "AutoVendor", "BulkBuy", "AuctionTotals", "UndercutScan", "NetWorth", "WaylaidCrates", "SellOrKeep", "AltItems" } },
+{ "vendors", { "AutoVendor", "BulkBuy", "AuctionTotals", "UndercutScan", "NetWorth", "WaylaidCrates", "SellOrKeep", "AltItems", "MailCharacters" } },
 { "loot", { "LootLog", "Farm", "Wishlist", "DisenchantButton", "DisenchantIcons" } },
 },
 map = {
@@ -107,6 +107,7 @@ QuestLines = "quest lines chain chains storyline zone btwquest prerequisite prer
 SituationGear = "gear swap equip argent dawn commission trinket scholomance stratholme plaguelands mining herbalism skinning fishing gloves hat profession",
 Attunements = "attune attunement onyxia molten core blackwing naxxramas key ubrs scholomance brooch",
 AltItems = "bankdistro alts alt characters bank inventory banker mail syndicator",
+MailCharacters = "mail mailbox send letter alts alt characters recipient address",
 TwinkHelper = "forevertwink twink bracket xp experience cap gear bis pvp",
 ActionBarSaver = "action bar saver dual spec talent group layout swap profile",
 StanceKeybinds = "keybindswarrior keybinds keys bindings stance form macro spec",

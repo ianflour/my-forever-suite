@@ -148,6 +148,7 @@ ns.Packs.Define({
 { "BattlegroundTimers", "MyForeverSuite_BattlegroundTimers", added = "1.29.0", category = "units", description = "BATTLEGROUNDTIMERS_DESC", loadWhen = "battleground", title = "BATTLEGROUNDTIMERS_TITLE" },
 { "FlagCarriers", "MyForeverSuite_FlagCarriers", added = "1.29.0", category = "units", description = "FLAGCARRIERS_DESC", loadWhen = "battleground", title = "FLAGCARRIERS_TITLE" },
 { "QueueHelper", "MyForeverSuite_QueueHelper", added = "1.29.0", category = "units", description = "QUEUEHELPER_DESC", title = "QUEUEHELPER_TITLE" },
+{ "MailCharacters", "MyForeverSuite_MailCharacters", added = "1.30.0", category = "items", description = "MAILCHARACTERS_DESC", title = "MAILCHARACTERS_TITLE" },
 { "ItemUses", "MyForeverSuite_ItemUses", added = "1.12.0", category = "items", description = "ITEMUSES_DESC", title = "ITEMUSES_TITLE" },
 { "Attunements", "MyForeverSuite_Attunements", added = "1.12.0", category = "quests", description = "ATTUNEMENTS_DESC", title = "ATTUNEMENTS_TITLE" },
 { "ActionBarGlow", "MyForeverSuite_ActionBarGlow", added = "1.12.0", category = "interface", description = "ACTIONBARGLOW_DESC", title = "ACTIONBARGLOW_TITLE" },

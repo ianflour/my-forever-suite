@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**164 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**165 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (164)
+## Every module (165)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -180,7 +180,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.
 - **Totem Timers**: Move and size the totem timers under the player frame in Edit Mode. Hunters' hawks show there too.
 
-### Items (27)
+### Items (28)
 
 - **Already Known**: Mark recipes, mounts, pets, toys, and other items you already know or have with a green check on their icon.
 - **Alt Items**: Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs.
@@ -201,6 +201,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Item Uses**: Show in item tooltips what an item is for: the recipes it goes into (by profession, Shift for each one), class spells it is a reagent for, Craftsman's Writs that want it, Waylaid Crates it fills and factions that take it for reputation. Recipe data from the game client's own tables; reputation turn-ins from ForeverDB (GPL-3.0).
 - **Junk Delete Button**: While your bags are full, show a button on the loot window that destroys your gray stack worth least to a vendor, to make room for the loot. Its tooltip names the stack and its value.
 - **Loot Log**: Show what you loot in a few lines on screen, each with its icon, that go one at a time, like a small chat window of loot alone. Move it in Edit Mode.
+- **Mail Characters**: Beside the Send Mail tab, a list of your own characters of your faction, highest level first. Click one to address the letter. A character shows up once you've logged into it with My Forever Suite.
 - **Net Worth**: Your gold plus what a vendor pays for everything in your bags, on the backpack button's tooltip, with your whole account's if you like.
 - **Required Levels**: Show on an item's icon the level a character needs to use it, in red while yours is too low.
 - **Sell or Keep**: Beside the auction house, every tradeable item in your bags marked Sell, Vendor or Keep, with why and what it's worth. Keep: a quest in your log needs it, a recipe you know uses it, a Waylaid crate or writ you hold takes it, or a faction you aren't Exalted with takes it. Sell: the auction pays more than a vendor. Uses Item Uses' data and your auction prices (Auctionator or Item Tooltips').
