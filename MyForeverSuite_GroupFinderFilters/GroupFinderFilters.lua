@@ -17,6 +17,8 @@ classes = {},
 dim = 30,
 clicks = true,
 only = true,
+sections = true,
+collapsed = {},
 })
 module.title = L.GROUPFINDERFILTERS_TITLE
 module.category = "interface"
@@ -27,6 +29,7 @@ module.options = {
 { key = "dim", name = L.GROUPFINDERFILTERS_DIM, description = L.GROUPFINDERFILTERS_DIM_DESC, min = 0, max = 80,
 step = 5, format = "%d%%" },
 { key = "only", name = L.GROUPFINDERFILTERS_ONLY, description = L.GROUPFINDERFILTERS_ONLY_DESC, added = "1.28.0" },
+{ key = "sections", name = L.GROUPFINDERFILTERS_SECTIONS, description = L.GROUPFINDERFILTERS_SECTIONS_DESC, added = "1.30.1" },
 { key = "clicks", name = L.GROUPFINDERFILTERS_CLICKS, description = L.GROUPFINDERFILTERS_CLICKS_DESC },
 }
 module.internal = {}
@@ -230,6 +233,48 @@ end
 end
 return out
 end
+-- The rows to draw: your own listing first, then a Groups and a Players section, each with a
+-- header you click to fold it (with sections off, the listings in the game's order).
+local SECTIONS = { "group", "solo" }
+function internal.Items(ids)
+local C, db = api(), module.db
+if not db.sections then
+local items = {}
+for _, id in ipairs(ids) do
+items[#items + 1] = { id = id }
+end
+return items
+end
+local mine, by = {}, { group = {}, solo = {} }
+for _, id in ipairs(ids) do
+local ok, info = pcall(C.GetSearchResultInfo, id)
+info = ok and type(info) == "table" and info or {}
+if ns.IsTrue(info.hasSelf) then
+mine[#mine + 1] = { id = id }
+else
+local solo = readable(info.numMembers) and (info.numMembers or 1) <= 1
+local key = solo and "solo" or "group"
+by[key][#by[key] + 1] = { id = id }
+end
+end
+local items = mine
+for _, key in ipairs(SECTIONS) do
+local list = by[key]
+if #list > 0 then
+local collapsed = db.collapsed[key] and true or false
+items[#items + 1] = { header = key, count = #list, collapsed = collapsed }
+if not collapsed then
+for _, item in ipairs(list) do
+items[#items + 1] = item
+end
+end
+end
+end
+return items
+end
+function internal.Toggle(key)
+module.db.collapsed[key] = not module.db.collapsed[key] or nil
+end
 local function gameResults(browse)
 if type(browse.results) == "table" then
 return browse.results
@@ -308,7 +353,8 @@ return false
 end
 return not _G.IsInGroup() or _G.UnitIsGroupLeader("player") or _G.UnitIsGroupAssistant("player")
 end
-local list, offset, shown = nil, 0, {}
+local list, offset, shown, items = nil, 0, {}, {}
+local HEADER_H = 20
 local function showTooltip(row)
 local id = row.resultID
 local tip = _G.LFGBrowseSearchEntryTooltip
@@ -389,10 +435,47 @@ function(r)
 internal.Invite(leaderOf(r.resultID))
 end)
 row.invite:SetPoint("RIGHT", -4, 0)
-row:SetScript("OnClick", onRowClick)
-row:SetScript("OnEnter", showTooltip)
+row.header = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+row.header:SetPoint("LEFT", 6, 0)
+row.header:SetJustifyH("LEFT")
+row.line = row:CreateTexture(nil, "ARTWORK")
+row.line:SetHeight(1)
+row.line:SetPoint("LEFT", row.header, "RIGHT", 6, 0)
+row.line:SetPoint("RIGHT", -6, 0)
+row.line:SetColorTexture(1, 0.82, 0, 0.3)
+row:SetScript("OnClick", function(self, button)
+if self.section then
+internal.Toggle(self.section)
+offset = 0
+internal.rebuild()
+return
+end
+onRowClick(self, button)
+end)
+row:SetScript("OnEnter", function(self)
+if not self.section then
+showTooltip(self)
+end
+end)
 row:SetScript("OnLeave", hideTooltip)
 return row
+end
+-- A section header in a row: the listing's parts hidden.
+local SECTION_TEXT = {
+group = function() return _G.LFG_LIST_CATEGORY_GROUPS or "Groups" end,
+solo = function() return _G.LFG_LIST_CATEGORY_SOLO_PLAYERS or "Players" end,
+}
+local function drawHeader(row, item)
+row.section, row.resultID = item.header, nil
+row:SetHeight(HEADER_H)
+for _, part in ipairs({ row.icon, row.name, row.activity, row.roles, row.comment, row.whisper, row.invite }) do
+part:Hide()
+end
+row.header:SetText(format("%s %s |cffffffff(%d)|r", item.collapsed and "|cffffd200+|r" or "|cffffd200-|r",
+SECTION_TEXT[item.header](), item.count))
+row.header:Show()
+row.line:Show()
+row:Show()
 end
 local function drawRow(row, id)
 local C = api()
@@ -401,7 +484,13 @@ if not (ok and type(info) == "table") then
 row:Hide()
 return
 end
-row.resultID = id
+row.section, row.resultID = nil, id
+row:SetHeight(ROW_H)
+row.header:Hide()
+row.line:Hide()
+for _, part in ipairs({ row.icon, row.name, row.activity, row.roles, row.comment }) do
+part:Show()
+end
 local solo = readable(info.numMembers) and info.numMembers <= 1
 local class, level
 if solo then
@@ -442,25 +531,36 @@ local function draw()
 if not list then
 return
 end
-local fit = math.max(1, math.floor(list.rows:GetHeight() / ROW_H))
-offset = math.max(0, math.min(offset, #shown - fit))
+local room = list.rows:GetHeight()
+room = ns.IsNumber(room) and room or 0
+offset = math.max(0, math.min(offset, #items - 1))
 list.rowsShown = list.rowsShown or {}
-for i = 1, fit do
-local row = list.rowsShown[i] or newRow(i)
-list.rowsShown[i] = row
-local id = shown[offset + i]
-if id then
-drawRow(row, id)
+local y, used, last = 0, 0, offset
+for index = offset + 1, #items do
+local item = items[index]
+local h = item.header and HEADER_H or ROW_H
+if used > 0 and y + h > room then
+break
+end
+used = used + 1
+local row = list.rowsShown[used] or newRow(used)
+list.rowsShown[used] = row
+row:ClearAllPoints()
+row:SetPoint("TOPLEFT", 0, -y)
+row:SetPoint("RIGHT")
+if item.header then
+drawHeader(row, item)
 else
-row:Hide()
+drawRow(row, item.id)
 end
+y, last = y + h, index
 end
-for i = fit + 1, #list.rowsShown do
+for i = used + 1, #list.rowsShown do
 list.rowsShown[i]:Hide()
 end
 list.empty:SetShown(#shown == 0)
-if #shown > fit then
-list.more:SetText(format(L.GROUPFINDERFILTERS_RANGE, offset + 1, math.min(offset + fit, #shown), #shown))
+if offset > 0 or last < #items then
+list.more:SetText(format(L.GROUPFINDERFILTERS_RANGE, offset + 1, last, #items))
 list.more:Show()
 else
 list.more:Hide()
@@ -519,14 +619,16 @@ end
 end
 local db = module.db
 local hasResults = not browse.searching and not browse.searchFailed and (browse.totalResults or 1) ~= 0
-if not (module.enabled and db.only and internal.Filtering() and hasResults) then
+if not (module.enabled and db.only and (internal.Filtering() or db.sections) and hasResults) then
 list:Hide()
 hideTooltip()
 return
 end
-local before = shown[offset + 1]
+local before = items[offset + 1] and items[offset + 1].id
 shown = internal.Visible(gameResults(browse))
-if before and shown[offset + 1] ~= before then
+items = internal.Items(shown)
+local first = items[offset + 1]
+if before and not (first and first.id == before) then
 offset = 0
 end
 list:Show()
@@ -535,6 +637,11 @@ end
 internal.refreshList = function() refreshList() end
 internal.list = function() return list end
 internal.shown = function() return shown end
+internal.items = function() return items end
+internal.rebuild = function()
+items = internal.Items(shown)
+draw()
+end
 
 -- The panel.
 local function check(parent, label, set, key, anchor)

@@ -152,8 +152,26 @@ browse.results, browse.totalResults = { 4, 3, 1, 2 }, 4
 browse.searching, browse.searchFailed, browse.ScrollBar = false, false, false
 LFGBrowseFrame = browse
 rawset(gff, "enabled", true)
+gff.db.sections = false
 GF.refreshList()
-check(GF.list() == nil or not GF.list():IsShown(), "no filter: the suite's list stays hidden")
+check(GF.list() == nil or not GF.list():IsShown(), "no filter, no sections: the suite's list stays hidden")
+gff.db.sections = true
+GF.refreshList()
+check(GF.list() and GF.list():IsShown() and #GF.shown() == 4, "sections on: the list shows every listing without a filter")
+local its = GF.items()
+check(its[1].header == "group" and its[1].count == 2 and its[4].header == "solo" and its[4].count == 2,
+  "a Groups and a Players section with their counts")
+GF.Toggle("group")
+GF.refreshList()
+its = GF.items()
+check(its[1].header == "group" and its[1].collapsed and its[2].header == "solo" and #its == 4, "a folded section keeps only its header")
+check(gff.db.collapsed.group == true, "the fold is remembered")
+GF.Toggle("group")
+check(gff.db.collapsed.group == nil, "and opens again")
+gff.db.sections = false
+local plainItems = GF.Items({ 3, 1 })
+check(#plainItems == 2 and plainItems[1].id == 3 and not plainItems[1].header, "sections off: plain listings in the game's order")
+gff.db.sections = true
 gff.db.need.HEALER = true
 GF.refreshList()
 local L1 = GF.list()

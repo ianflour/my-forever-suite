@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.30.1
+
+- **Group Finder Filters: collapsible Groups and Players.** The suite's list is split into a Groups and a Players section, your own listing on top. Click a section's header (with its count) to fold it away or open it again; folded sections stay folded. With this on, the suite's list is shown even without a filter. Turn it off with **Collapsible Groups and Players**.
+
 ## 1.30.0
 
 - **New module, Mail Characters (Items › Vendors):** beside the Send Mail tab, a list of your own characters of your faction, in their class colors, highest level first. Click one to address the letter with their full name (on Forever characters share first names, so "Ford-Bronco", not "Ford"). An option also lists your characters of the other faction, marked, though the game doesn't deliver mail between factions.
