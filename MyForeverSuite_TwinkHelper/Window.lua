@@ -251,6 +251,21 @@ end
 local function text(rows, line, color, indent, font)
 rows[#rows + 1] = { type = "text", text = line, color = color, indent = indent, font = font }
 end
+-- "Quest Dungeon AH" for the ways you can get an item, and the tooltip lines that explain them.
+local MARKS = { { "Q", "TWINKHELPER_MARK_QUEST" }, { "D", "TWINKHELPER_MARK_DUNGEON" }, { "A", "TWINKHELPER_MARK_AH" } }
+local function marksText(r, tip)
+if not r.marks then
+return nil
+end
+local out = {}
+for _, m in ipairs(MARKS) do
+if r.marks:find(m[1], 1, true) then
+out[#out + 1] = L[m[2]]
+tip[#tip + 1] = L[m[2] .. "_TIP"]
+end
+end
+return #out > 0 and concat(out, " ") or nil
+end
 local function itemRow(rows, r, extra)
 local name, quality, icon = itemInfo(r.id)
 local tip = {}
@@ -287,6 +302,10 @@ sub = r.source .. (r.req and (" |cff808080(" .. (r.reqKind == "q" and "quest " o
 end
 if r.note then
 sub = "|cffffd100" .. r.note .. "|r" .. (sub and ("  " .. sub) or "")
+end
+local marks = marksText(r, tip)
+if marks then
+sub = marks .. (sub and ("  " .. sub) or "")
 end
 if r.warn then
 sub = "|cffff8020!|r " .. (sub or "")

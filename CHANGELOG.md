@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.31.0
+
+- **Twink Helper: how to get each item.** Every gear row now starts with marks for the ways you can get the item: **Quest** (a quest reward), **Dungeon** (drops in a dungeon) and **AH** (you can buy it on the Auction House). The tooltip explains each mark. AH means the item doesn't bind on pickup, or it has been seen listed on a realm's Auction House.
+- Twink Helper's data build reads every ForeverDB file again. ForeverDB moved its item binding data into a new file, so the "(bind on pickup)" note on crafted gear had stopped appearing.
+
 ## 1.30.4
 
 - **Twink Helper, level 19 hunter:** three new builds from Forever Twinking's guide, each with gear and talents:

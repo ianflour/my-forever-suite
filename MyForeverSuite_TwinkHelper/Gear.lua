@@ -126,7 +126,8 @@ function internal.SetBuild(source, bracket, name)
 module.db.build[source .. ":" .. bracket] = name
 end
 
--- Item facts: "name \t req \t reqKind \t source \t group \t classic \t note".
+-- Item facts: "name \t req \t reqKind \t source \t group \t classic \t note \t marks" (marks: Q quest reward,
+-- D dungeon drop, A can be bought on the Auction House).
 local facts = {}
 function internal.Item(id)
 if facts[id] then
@@ -140,7 +141,7 @@ local f = split(text, "\t")
 local fact = {
 name = f[1], req = tonumber(f[2]), reqKind = f[3] ~= "" and f[3] or nil,
 source = f[4] ~= "" and f[4] or nil, cat = f[5] ~= "" and f[5] or L.TWINKHELPER_UNKNOWN_SOURCE,
-classic = f[6] == "1", warn = f[7] ~= "" and f[7] or nil,
+classic = f[6] == "1", warn = f[7] ~= "" and f[7] or nil, marks = f[8] ~= "" and f[8] or nil,
 }
 facts[id] = fact
 return fact
@@ -179,7 +180,7 @@ return {
 slot = slot, label = label, id = id, name = name,
 enchant = spell and (D.Enchants[spell] or "enchant"), enchantSpell = spell,
 source = f.source, req = f.req, reqKind = f.reqKind, cat = f.cat or L.TWINKHELPER_UNKNOWN_SOURCE,
-classic = f.classic, warn = f.warn, tip = {},
+classic = f.classic, warn = f.warn, marks = f.marks, tip = {},
 }
 end
 internal.MakeRow = makeRow
