@@ -5,7 +5,7 @@ local _, ns = ...
 local D = ns.modules.TwinkHelper.internal.D
 D.Meta = {
 	built = "2026-12-25",
-	foreverDB = "2026.12.24.321",
+	foreverDB = "2026.12.24.322",
 }
 D.Brackets = {
 	{
@@ -921,10 +921,12 @@ D.Items = {
 D.Enchants = {
 	[3975] = "Standard Scope",
 	[3976] = "Accurate Scope",
+	[12460] = "Sniper Scope",
 	[13890] = "Minor Speed",
 	[13898] = "Fiery Weapon",
 	[13948] = "Minor Haste",
 	[15340] = "Lesser Arcane Amalgamation",
+	[15389] = "Lesser Arcane Amalgamation",
 	[15400] = "Lesser Arcane Amalgamation",
 	[15402] = "Lesser Arcane Amalgamation",
 	[15404] = "Lesser Arcane Amalgamation",
@@ -1184,19 +1186,19 @@ D.FT19 = {
 	HUNTER = {
 		builds = {
 			{
-				gear = "HEAD\9\00919972:15400\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0095193:20014\9=\nCHEST\9\00910399:20026\9=\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\9=\nLEGS\9\00910410:15400\9=\nFEET\9\00919969:13890\9=\nFINGER\9\0092933\0096414\nFINGER\9\009282283\009285330\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\0091937:23804\0096505:27837\nOFFHAND\9\00916768:1219577\9=\nRANGED\9\0096469:3976\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
+				gear = "HEAD\9\00919972:15389\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0095193:20014\9=\nCHEST\9\00910399:20026\00910399:20025\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\9=\nLEGS\9\00910410:15389\9=\nFEET\9\00919969:13890\9=\nFINGER\9\0092933\0096414\nFINGER\9\009282283\009285330\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\0091937:23804\0096505:27837\nOFFHAND\9\00916768:1219577\9\nRANGED\9\0096469:12460\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
 				name = "Beast Mastery Utility",
-				summary = "Crescent Staff and Venomstrike, 89.7 damage per second as a Troll",
+				summary = "Crescent Staff and Venomstrike, 135.0 damage per second as a Troll",
 			},
 			{
-				gear = "HEAD\9\00919972:15400\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\00910657\9=\nBACK\9\0095193:20014\9=\nCHEST\9\0092041:1213616\009252491:1213616\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\00916987\nLEGS\9\00910410:15400\9=\nFEET\9\00919969:13890\00910411:13890\nFINGER\9\009282283\0096414\nFINGER\9\0091156\9=\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\0091937:23804\0096505:23804\nOFFHAND\9\00916768:1219577\9=\nRANGED\9\0096469:3976\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
+				gear = "HEAD\9\00919972:15389\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\00910657\9=\nBACK\9\0095193:20014\9=\nCHEST\9\0092041:20025\009252491:20025\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\00916987\nLEGS\9\00910410:15389\9=\nFEET\9\00919969:13890\00910411:13890\nFINGER\9\009282283\0096414\nFINGER\9\0091156\9=\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\0091937:23804\0096505:23804\nOFFHAND\9\00916768:1219577\9\nRANGED\9\0096469:12460\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
 				name = "Marksmanship Utility",
-				summary = "Crescent Staff and Venomstrike, 92.0 damage per second as a Troll",
+				summary = "Crescent Staff and Venomstrike, 135.8 damage per second as a Troll",
 			},
 			{
-				gear = "HEAD\9\00919972:15400\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0095193:20014\9=\nCHEST\9\00910399:20026\9=\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\9=\nLEGS\9\00910410:15400\9=\nFEET\9\00919969:13890\9=\nFINGER\9\009282283\0096414\nFINGER\9\0092933\0091156\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\009890:13898\0093822:13898\nRANGED\9\00920438:3976\00920437:3976\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
+				gear = "HEAD\9\00919972:15389\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0095193:20014\9=\nCHEST\9\00910399:20026\00910399:20025\nWRIST\9\009270032:20011\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910412\9=\nLEGS\9\00910410:15389\9=\nFEET\9\00919969:13890\9=\nFINGER\9\009282283\0096414\nFINGER\9\0092933\0091156\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\009890:13898\0093822:13898\nRANGED\9\00920438:12460\00920437:12460\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0095439",
 				name = "Survival - Utility",
-				summary = "Runic Darkblade and Outrider's Bow, 75.6 damage per second as a Troll",
+				summary = "Runic Darkblade and Outrider's Bow, 101.9 damage per second as a Troll",
 			},
 		},
 		howToGear = "A level 19 Hunter's damage comes from the bow. The Beast Mastery and Marksmanship builds use Venomstrike, which drops from Lord Serpentis in Wailing Caverns, fitted with an Accurate Scope; the Survival build takes Outrunner's Bow (Alliance) or Outrider's Bow (Horde) with the same scope. Fill the quiver with Feathered Arrow, and Alliance Hunters can carry Quiver of the Night Watch from the quest The Night Watch. Wailing Caverns is also where the armor comes from: Gloves of the Fang, Belt of the Fang, Leggings of the Fang and, for most builds, Serpent's Shoulders. Add Cultist's Armguards from Blackfathom Villainy, Nat Pagle's Extreme Anglin' Boots with Minor Speed, Lucky Fishing Hat, and Lookie's Spyglass from Cookie in the Deadmines beside your faction's Greater Insignia. In the melee slot, Beast Mastery and Marksmanship carry Buzz Saw (Alliance) or Crescent Staff (Horde) for their stats, with Furbolg Medicine Pouch beside them. Survival takes Twisted Chanter's Staff (Alliance) or Runic Darkblade (Horde) with Fiery Weapon. Enchant the gloves with Superior Agility and the cloak with Greater Resistance.",
@@ -1204,7 +1206,7 @@ D.FT19 = {
 		talents = {
 			{
 				build = "Beast Mastery Utility",
-				faction = "H",
+				faction = "both",
 				trees = {
 					{
 						picks = {
@@ -1240,6 +1242,93 @@ D.FT19 = {
 							},
 						},
 						tree = "Beast Mastery",
+					},
+				},
+			},
+			{
+				build = "Marksmanship Utility",
+				faction = "both",
+				trees = {
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Deadly Aspects",
+								rank = 3,
+								spell = 19552,
+							},
+						},
+						tree = "Beast Mastery",
+					},
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Improved Concussive Shot",
+								rank = 1,
+								spell = 19407,
+							},
+							{
+								max = 5,
+								name = "Lethal Attacks",
+								rank = 5,
+								spell = 19426,
+							},
+							{
+								max = 5,
+								name = "Careful Aim",
+								rank = 5,
+								spell = 1223984,
+							},
+							{
+								max = 1,
+								name = "Lone Wolf",
+								rank = 1,
+								spell = 415370,
+							},
+						},
+						tree = "Marksmanship",
+					},
+				},
+			},
+			{
+				build = "Survival - Utility",
+				faction = "both",
+				trees = {
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Deflection",
+								rank = 5,
+								spell = 19295,
+							},
+							{
+								max = 5,
+								name = "Survivalist",
+								rank = 5,
+								spell = 19255,
+							},
+							{
+								max = 3,
+								name = "Improved Wing Clip",
+								rank = 1,
+								spell = 19228,
+							},
+							{
+								max = 3,
+								name = "Surefooted",
+								rank = 3,
+								spell = 19290,
+							},
+							{
+								max = 1,
+								name = "Deterrence",
+								rank = 1,
+								spell = 19263,
+							},
+						},
+						tree = "Survival",
 					},
 				},
 			},

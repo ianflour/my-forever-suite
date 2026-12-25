@@ -1,5 +1,14 @@
 # My Forever Suite
 
+## 1.30.3
+
+- **Twink Helper, level 19 hunter:** updated from Forever Twinking's guide.
+  - Beast Mastery, Marksmanship and Survival Utility now all come with their talent builds.
+  - Ranged weapons take Sniper Scope instead of Accurate Scope.
+  - Chests use Greater Stats. Beast Mastery and Survival keep Major Stamina on the Alliance side.
+  - Furbolg Medicine Pouch is listed for Alliance only: the Horde builds use a staff.
+  - New damage numbers: Beast Mastery 135.0, Marksmanship 135.8, Survival 101.9 per second.
+
 ## 1.30.2
 
 - **Twink Helper, level 19 Protection paladin:** updated from Forever Twinking's guide (simulated 24 December 2026).

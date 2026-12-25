@@ -857,7 +857,7 @@ ns.Data.FT19 = {
 		builds = {
 			{
 				name = "Beast Mastery Utility",
-				summary = "Crescent Staff and Venomstrike, 89.7 damage per second as a Troll",
+				summary = "Crescent Staff and Venomstrike, 135.0 damage per second as a Troll",
 				gear = {
 					{
 						slot = "HEAD",
@@ -866,7 +866,7 @@ ns.Data.FT19 = {
 							id = 19972,
 							name = "Lucky Fishing Hat",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -906,11 +906,17 @@ ns.Data.FT19 = {
 					{
 						slot = "CHEST",
 						label = "Chest",
-						both = {
+						A = {
 							id = 10399,
 							name = "Blackened Defias Armor",
 							enchant = "Major Stamina",
 							enchantSpell = 20026,
+						},
+						H = {
+							id = 10399,
+							name = "Blackened Defias Armor",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
 						},
 					},
 					{
@@ -948,7 +954,7 @@ ns.Data.FT19 = {
 							id = 10410,
 							name = "Leggings of the Fang",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -1024,7 +1030,7 @@ ns.Data.FT19 = {
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						both = {
+						A = {
 							id = 16768,
 							name = "Furbolg Medicine Pouch",
 							enchant = "Off-Hand - Superior Intellect",
@@ -1037,8 +1043,8 @@ ns.Data.FT19 = {
 						both = {
 							id = 6469,
 							name = "Venomstrike",
-							enchant = "Accurate Scope",
-							enchantSpell = 3976,
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
 						},
 					},
 					{
@@ -1065,7 +1071,7 @@ ns.Data.FT19 = {
 			},
 			{
 				name = "Marksmanship Utility",
-				summary = "Crescent Staff and Venomstrike, 92.0 damage per second as a Troll",
+				summary = "Crescent Staff and Venomstrike, 135.8 damage per second as a Troll",
 				gear = {
 					{
 						slot = "HEAD",
@@ -1074,7 +1080,7 @@ ns.Data.FT19 = {
 							id = 19972,
 							name = "Lucky Fishing Hat",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -1117,14 +1123,14 @@ ns.Data.FT19 = {
 						A = {
 							id = 2041,
 							name = "Tunic of Westfall",
-							enchant = "Living Stats",
-							enchantSpell = 1213616,
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
 						},
 						H = {
 							id = 252491,
 							name = "Trapper's Leather Armor",
-							enchant = "Living Stats",
-							enchantSpell = 1213616,
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
 						},
 					},
 					{
@@ -1166,7 +1172,7 @@ ns.Data.FT19 = {
 							id = 10410,
 							name = "Leggings of the Fang",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -1244,7 +1250,7 @@ ns.Data.FT19 = {
 					{
 						slot = "OFFHAND",
 						label = "Off Hand",
-						both = {
+						A = {
 							id = 16768,
 							name = "Furbolg Medicine Pouch",
 							enchant = "Off-Hand - Superior Intellect",
@@ -1257,8 +1263,8 @@ ns.Data.FT19 = {
 						both = {
 							id = 6469,
 							name = "Venomstrike",
-							enchant = "Accurate Scope",
-							enchantSpell = 3976,
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
 						},
 					},
 					{
@@ -1285,7 +1291,7 @@ ns.Data.FT19 = {
 			},
 			{
 				name = "Survival - Utility",
-				summary = "Runic Darkblade and Outrider's Bow, 75.6 damage per second as a Troll",
+				summary = "Runic Darkblade and Outrider's Bow, 101.9 damage per second as a Troll",
 				gear = {
 					{
 						slot = "HEAD",
@@ -1294,7 +1300,7 @@ ns.Data.FT19 = {
 							id = 19972,
 							name = "Lucky Fishing Hat",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -1334,11 +1340,17 @@ ns.Data.FT19 = {
 					{
 						slot = "CHEST",
 						label = "Chest",
-						both = {
+						A = {
 							id = 10399,
 							name = "Blackened Defias Armor",
 							enchant = "Major Stamina",
 							enchantSpell = 20026,
+						},
+						H = {
+							id = 10399,
+							name = "Blackened Defias Armor",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
 						},
 					},
 					{
@@ -1376,7 +1388,7 @@ ns.Data.FT19 = {
 							id = 10410,
 							name = "Leggings of the Fang",
 							enchant = "Lesser Arcane Amalgamation",
-							enchantSpell = 15400,
+							enchantSpell = 15389,
 						},
 					},
 					{
@@ -1455,14 +1467,14 @@ ns.Data.FT19 = {
 						A = {
 							id = 20438,
 							name = "Outrunner's Bow",
-							enchant = "Accurate Scope",
-							enchantSpell = 3976,
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
 						},
 						H = {
 							id = 20437,
 							name = "Outrider's Bow",
-							enchant = "Accurate Scope",
-							enchantSpell = 3976,
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
 						},
 					},
 					{
@@ -1493,7 +1505,7 @@ ns.Data.FT19 = {
 		howToGear = "A level 19 Hunter's damage comes from the bow. The Beast Mastery and Marksmanship builds use Venomstrike, which drops from Lord Serpentis in Wailing Caverns, fitted with an Accurate Scope; the Survival build takes Outrunner's Bow (Alliance) or Outrider's Bow (Horde) with the same scope. Fill the quiver with Feathered Arrow, and Alliance Hunters can carry Quiver of the Night Watch from the quest The Night Watch. Wailing Caverns is also where the armor comes from: Gloves of the Fang, Belt of the Fang, Leggings of the Fang and, for most builds, Serpent's Shoulders. Add Cultist's Armguards from Blackfathom Villainy, Nat Pagle's Extreme Anglin' Boots with Minor Speed, Lucky Fishing Hat, and Lookie's Spyglass from Cookie in the Deadmines beside your faction's Greater Insignia. In the melee slot, Beast Mastery and Marksmanship carry Buzz Saw (Alliance) or Crescent Staff (Horde) for their stats, with Furbolg Medicine Pouch beside them. Survival takes Twisted Chanter's Staff (Alliance) or Runic Darkblade (Horde) with Fiery Weapon. Enchant the gloves with Superior Agility and the cloak with Greater Resistance.",
 		talents = {
 			{
-				faction = "H",
+				faction = "both",
 				build = "Beast Mastery Utility",
 				trees = {
 					{
@@ -1528,6 +1540,93 @@ ns.Data.FT19 = {
 								rank = 4,
 								max = 5,
 								spell = 19616,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Marksmanship Utility",
+				trees = {
+					{
+						tree = "Beast Mastery",
+						picks = {
+							{
+								name = "Deadly Aspects",
+								rank = 3,
+								max = 5,
+								spell = 19552,
+							},
+						},
+					},
+					{
+						tree = "Marksmanship",
+						picks = {
+							{
+								name = "Improved Concussive Shot",
+								rank = 1,
+								max = 5,
+								spell = 19407,
+							},
+							{
+								name = "Lethal Attacks",
+								rank = 5,
+								max = 5,
+								spell = 19426,
+							},
+							{
+								name = "Careful Aim",
+								rank = 5,
+								max = 5,
+								spell = 1223984,
+							},
+							{
+								name = "Lone Wolf",
+								rank = 1,
+								max = 1,
+								spell = 415370,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Survival - Utility",
+				trees = {
+					{
+						tree = "Survival",
+						picks = {
+							{
+								name = "Deflection",
+								rank = 5,
+								max = 5,
+								spell = 19295,
+							},
+							{
+								name = "Survivalist",
+								rank = 5,
+								max = 5,
+								spell = 19255,
+							},
+							{
+								name = "Improved Wing Clip",
+								rank = 1,
+								max = 3,
+								spell = 19228,
+							},
+							{
+								name = "Surefooted",
+								rank = 3,
+								max = 3,
+								spell = 19290,
+							},
+							{
+								name = "Deterrence",
+								rank = 1,
+								max = 1,
+								spell = 19263,
 							},
 						},
 					},
