@@ -127,6 +127,49 @@ TAME_HORDE = {
     "Cat": {19: "Savannah Patriarch (14-16) in the Barrens, attacks every 1.3"},
     "Carrion Bird": {19: "Taloned Swoop (8-10) in Mulgore, knows Demoralizing Screech 1, then level it"},
 }
+# Above 19 the best tames are picked from Petopia's Forever attack speeds (pet_speeds.json, every tameable beast
+# with its speed, level and zone): you can tame it by the bracket, the fastest first (more hits, more interrupts),
+# then one that already knows the family ability, then the highest level, open world before a dungeon.
+SPEEDS = json.load(open(os.path.join(HERE, "pet_speeds.json"), encoding="utf8"))
+# Tameable rares Petopia hasn't timed yet (foreverbattlegrounds.com's tables); speed shown as unknown.
+SPEEDS += [
+    {"name": "Carrodin", "family": "Bird of Prey", "min": 25, "max": 25, "rare": True, "elite": False, "zone": "Wetlands", "speed": None},
+]
+ALLIANCE_ONLY = {"Elwynn Forest", "Westfall", "Dun Morogh", "Loch Modan", "Teldrassil", "Darkshore", "Redridge Mountains",
+                 "Duskwood", "Stormwind City", "Ironforge", "Darnassus"}
+HORDE_ONLY = {"Durotar", "Mulgore", "The Barrens", "Tirisfal Glades", "Silverpine Forest", "Orgrimmar", "Thunder Bluff",
+              "Undercity"}
+KNOWS = {}
+for _ab, _ranks in ABIL.items():
+    for _r, _info in _ranks.items():
+        for _b in _info["beasts"]:
+            KNOWS.setdefault(_b["name"], {})[_ab] = max(int(_r), KNOWS.get(_b["name"], {}).get(_ab, 0))
+
+def side_ok(zone, side):
+    zones = [z.strip() for z in zone.split(";")]
+    bad = ALLIANCE_ONLY if side == "Horde" else HORDE_ONLY
+    # Zephras Isle is a starting island: left out, as it's unclear who can go back there.
+    return any(z not in bad and "Raid" not in z and z != "Zephras Isle" for z in zones)
+
+def best_tame(fam, ability, bracket, side, rare):
+    pool = [o for o in SPEEDS if o["family"] == fam and o["min"] <= bracket and o["rare"] == rare
+            and side_ok(o["zone"], side) and (o["speed"] or 2.0) < 2.4]
+    near = [o for o in pool if o["min"] >= bracket - (15 if rare else 12)]
+    if near or rare:
+        pool = near
+    if not pool:
+        return None
+    pool.sort(key=lambda o: (o["speed"] or 2.0, -KNOWS.get(o["name"], {}).get(ability, 0), -min(o["max"], bracket),
+                             "Dungeon" in o["zone"], o["elite"]))
+    o = pool[0]
+    lv = str(o["min"]) if o["min"] == o["max"] else "%d-%d" % (o["min"], o["max"])
+    tags = ", ".join(t for t in ("elite" if o["elite"] else "",) if t)
+    k = KNOWS.get(o["name"], {})
+    known = ", ".join("%s %d" % (a, r) for a, r in sorted(k.items(), key=lambda x: x[0] != ability))
+    speed = ("attacks every %.1f" % o["speed"]) if o["speed"] else "speed not measured yet"
+    return "%s (%s%s) in %s: %s%s" % (o["name"], lv, ", " + tags if tags else "", o["zone"].replace(" (Dungeon)", ""),
+                                       speed, ", knows " + known if known else "")
+
 # Which pet per spec (foreverbattlegrounds.com): the pick, then the alternative.
 SPECS = {
     "Beast Mastery": ("Spider", "Crocolisk", "Web roots a runner and Intimidation stuns him on top, so the pet holds a flag carrier by itself. Crocolisk when their carrier has a healer."),
@@ -209,8 +252,20 @@ for fam, (ability, what, attack, tames) in FAMILIES.items():
         lines, used, budget = plan(fam, ability, attack, br)
         f["train"][br] = lines
         f["tp"][br] = {"used": used, "budget": budget}
-    if fam in BEST19:
-        f["best19"] = {side: {"normal": v[0], "rare": v[1]} for side, v in BEST19[fam].items()}
+    f["best"] = {}
+    for br in BRACKETS:
+        f["best"][br] = {}
+        for side in ("Alliance", "Horde"):
+            if br == 19 and fam in BEST19:
+                normal, rare = BEST19[fam][side]
+            else:
+                other = "Alliance" if side == "Horde" else "Horde"
+                normal = best_tame(fam, ability, br, side, False)
+                if not normal:
+                    across = best_tame(fam, ability, br, other, False)
+                    normal = ("none on the %s side; nearest: %s" % (side, across)) if across else "none found"
+                rare = best_tame(fam, ability, br, side, True) or "none within 15 levels"
+            f["best"][br][side] = {"normal": normal, "rare": rare}
     if fam in TAME_HORDE:
         f["tameHorde"] = TAME_HORDE[fam]
     pets["families"][fam] = f
@@ -224,6 +279,8 @@ local D = ns.Data
 D.HunterPets = '''
 open(os.path.join(HERE, "src", "Pets.lua"), "w", encoding="utf8", newline="\n").write(head + lua(pets) + "\n")
 print("families", len(pets["families"]))
-for fam in ("Spider", "Crocolisk", "Bird of Prey", "Cat"):
-    for br in (19, 29, 39):
-        print(fam, br, pets["families"][fam]["tp"][br], [(l["ability"], l["rank"], l["tp"]) for l in pets["families"][fam]["train"][br]])
+for fam in ("Spider", "Crocolisk", "Bird of Prey", "Bat", "Cat"):
+    for br in (29, 39):
+        for side in ("Alliance", "Horde"):
+            b = pets["families"][fam]["best"][br][side]
+            print(fam, br, side[0], "|", b["normal"], "|", b["rare"])

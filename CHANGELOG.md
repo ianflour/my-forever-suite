@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.34.0
+
+- **Twink Helper, hunter pets: best normal and rare tame at every bracket.** Levels 29, 39, 49 and 59 now show them too, for each faction, like level 19 did. They're picked from Petopia's Forever attack speeds: a beast you can tame by the bracket, the fastest first, then one that already knows the family ability, then the highest level, open world before a dungeon. Rares stay within 15 levels of the bracket. Where your faction has no such beast on its side, the section names the nearest one across the line.
+
 ## 1.33.1
 
 - **Twink Helper, hunter pets: Horde tames.** The pet section follows the faction picker. Horde gets its own best normal and rare pets at level 19, for example Deepmoss Venomspitter in Stonetalon and the rare Sri'Skulk in Tirisfal for a Beast Mastery spider. It also gets Horde-side tames where the usual beast lives deep in Alliance land, like a Wildthorn Lurker in Ashenvale for a level 29 spider. Where the Horde side has no teacher, the section says where to go: Dismember from Loch Modan, Mine! from Darkshore.

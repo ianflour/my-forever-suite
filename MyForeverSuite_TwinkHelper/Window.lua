@@ -508,7 +508,7 @@ shown[fam] = true
 text(rows, format(L.TWINKHELPER_PET_FAMILY, fam, f.ability, f.what), C.white, 4)
 local horde = faction == "Horde"
 text(rows, format(L.TWINKHELPER_PET_TAME, horde and f.tameHorde and f.tameHorde[br] or f.tame[br] or "?"), nil, 8)
-local best = br == 19 and f.best19 and f.best19[horde and "Horde" or "Alliance"]
+local best = f.best and f.best[br] and f.best[br][horde and "Horde" or "Alliance"]
 if best then
 text(rows, format(L.TWINKHELPER_PET_BEST_NORMAL, best.normal), nil, 8)
 text(rows, format(L.TWINKHELPER_PET_BEST_RARE, best.rare), nil, 8)

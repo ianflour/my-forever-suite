@@ -320,7 +320,7 @@ for _, bracket in ipairs({ 19, 29, 39, 49 }) do
   end
   if not (pet and tame and train) then for i = 1, math.min(#rows, 400) do if rows[i].text then print("  ", rows[i].text) end end end
   check(pet and tame and train, format("hunter %d: pet, tame and training rows", bracket))
-  check((bracket == 19) == (best == true), format("hunter %d: best normal and rare tames only at 19", bracket))
+  check(best, format("hunter %d: best normal and rare tames", bracket))
   if bracket == 19 then
     local seen = {}
     for _, side in ipairs({ "Alliance", "Horde" }) do
