@@ -305,6 +305,21 @@ for _, bracket in ipairs({ 19, 29, 39 }) do
     end
   end
 end
+-- A hunter's Gear tab has the pet section: a family, where to tame it and what to train.
+for _, bracket in ipairs({ 19, 29, 39, 49 }) do
+  th.db.view.bracket, th.db.view.class = bracket, "HUNTER"
+  local rows
+  for _, tab in ipairs(TH.TABS) do if tab[1] == "gear" then rows = tab[3]() end end
+  local pet, tame, train
+  for _, r in ipairs(rows) do
+    local t = r.text or ""
+    if t:find("^Pet %(level " .. bracket) then pet = true end
+    if t:find("^Tame: ") and not t:find("?", 1, true) then tame = true end
+    if t:find("rank %d+ %(pet level") then train = true end
+  end
+  if not (pet and tame and train) then for i = 1, math.min(#rows, 400) do if rows[i].text then print("  ", rows[i].text) end end end
+  check(pet and tame and train, format("hunter %d: pet, tame and training rows", bracket))
+end
 th.db.view = {}
 for _, tab in ipairs({ "gear", "consumables", "twink" }) do
   local ok, err = pcall(TH.Toggle, tab)

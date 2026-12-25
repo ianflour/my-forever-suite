@@ -7414,3 +7414,1288 @@ D.WSGPlaybook = {
 		},
 	},
 }
+D.HunterPets = {
+	families = {
+		Bat = {
+			ability = "Sonic Blast",
+			attack = "Bite",
+			tame = {
+				[19] = "Foothills Duskbat (12-13) in Silverpine Forest, then level it",
+				[29] = "Bloodwing Bat (24-26) in Hillsbrad Foothills",
+				[39] = "Roosting Duskbat (37-38) in the Riverglades, or Shrike Bat (38-39, elite) in Uldaman",
+				[49] = "Roosting Duskbat or Shrike Bat, then level it",
+				[59] = "Monstrous Plaguebat (56-58) in Eastern Plaguelands",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Sonic Blast",
+						from = "Foothills Duskbat (12-13, Silverpine Forest / Undercity / Tirisfal Glades); Ressan the Needler (11-12, rare, Tirisfal Glades)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Sonic Blast",
+						from = "Bloodwing Bat (24-26, Hillsbrad Foothills)",
+						pet = 24,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Sonic Blast",
+						from = "Bloodwing Bat (24-26, Hillsbrad Foothills)",
+						pet = 24,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Kraul Bat (30-31, Razorfen Kraul); Young Mesa Buzzard (31-32, Arathi Highlands); Greater Kraul Bat (32, Razorfen Kraul)",
+						pet = 30,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Sonic Blast",
+						from = "Blind Screecher (41-42, Shen'dralas)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Vale Screecher (41-43, Feralas); Roc (42-43, Tanaris); Fire Roc (43-45, Tanaris)",
+						pet = 41,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Sonic Blast",
+						from = "Blind Screecher (41-42, Shen'dralas); Plaguebat (53-55, Eastern Plaguelands)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dive",
+						from = "Dark Screecher (50-52, Blackrock Depths); Carrion Vulture (50-52, Western Plaguelands); Ironbeak Hunter (50-51, Felwood)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Nature damage, and the target casts 30% slower for 20 seconds (1 min cooldown). Put it on a healer.",
+		},
+		["Bird of Prey"] = {
+			ability = "Mine!",
+			attack = "Claw",
+			tame = {
+				[19] = "Jai'vhanel (12) in Darkshore, then level it",
+				[29] = "Carrodin (25, rare) in the Wetlands",
+				[39] = "Marsh Owl (34-36) in Alterac Mountains",
+				[49] = "Ironbeak Owl (48-49) in Felwood",
+				[59] = "Winterspring Screecher (57-59) in Winterspring",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Mine!",
+						from = "Child of Jai'vhanel (10-12, Darkshore); Jai'vhanel (12, Darkshore); Nightscreech (10, rare, Teldrassil)",
+						pet = 10,
+						rank = 1,
+					},
+					{
+						ability = "Claw",
+						from = "Black Bear Patriarch (16-17, Loch Modan); Shore Crawler (17-18, Westfall); Den Mother (18-19, Darkshore)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Mine!",
+						from = "Child of Jai'vhanel (10-12, Darkshore); Jai'vhanel (12, Darkshore); Nightscreech (10, rare, Teldrassil)",
+						pet = 10,
+						rank = 1,
+					},
+					{
+						ability = "Claw",
+						from = "Elder Ashenvale Bear (25-26, Ashenvale); Barbed Crustacean (25-26, Blackfathom Deeps)",
+						pet = 25,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Mine!",
+						from = "Marsh Owl (34-36, Alterac Mountains)",
+						pet = 30,
+						rank = 3,
+					},
+					{
+						ability = "Claw",
+						from = "Scorpashi Lasher (34-35, Desolace); Venomlash Scorpid (39-40, Uldaman); Vile Sting (35, rare, Thousand Needles)",
+						pet = 34,
+						rank = 5,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Kraul Bat (30-31, Razorfen Kraul); Young Mesa Buzzard (31-32, Arathi Highlands); Greater Kraul Bat (32, Razorfen Kraul)",
+						pet = 30,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Mine!",
+						from = "Ironbeak Owl (48-49, Felwood)",
+						pet = 40,
+						rank = 4,
+					},
+					{
+						ability = "Claw",
+						from = "Ironfur Patriarch (48-49, Feralas); Angerclaw Mauler (49-50, Felwood)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Vale Screecher (41-43, Feralas); Roc (42-43, Tanaris); Fire Roc (43-45, Tanaris)",
+						pet = 41,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Mine!",
+						from = "Winterspring Screecher (57-59, Winterspring)",
+						pet = 50,
+						rank = 5,
+					},
+					{
+						ability = "Claw",
+						from = "Winterspring Screecher (57-59, Winterspring); Elder Shardtooth (57-58, Winterspring)",
+						pet = 57,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dive",
+						from = "Dark Screecher (50-52, Blackrock Depths); Carrion Vulture (50-52, Western Plaguelands); Ironbeak Hunter (50-51, Felwood)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Disarms the target for 3 seconds (1.5 min cooldown). Against Warriors, Rogues and Paladins; Druids are immune.",
+		},
+		["Carrion Bird"] = {
+			ability = "Screech",
+			attack = "Bite",
+			tame = {
+				[19] = "Dire Condor (18-19) in Redridge Mountains",
+				[29] = "Vultros (26, rare) in Westfall",
+				[39] = "Buzzard (37-39) in the Badlands",
+				[49] = "Searing Roc (47-49) in Tanaris",
+				[59] = "Spiteflayer (52, rare, attacks every 1.2) in the Blasted Lands",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Screech",
+						from = "Greater Fleshripper (16-17, Westfall)",
+						pet = 16,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Screech",
+						from = "Greater Fleshripper (16-17, Westfall)",
+						pet = 16,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Screech",
+						from = "Salt Flats Vulture (32-34, Thousand Needles); Shrike Bat (38-39, Uldaman); Dread Ripper (39-40, Desolace)",
+						pet = 32,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Kraul Bat (30-31, Razorfen Kraul); Young Mesa Buzzard (31-32, Arathi Highlands); Greater Kraul Bat (32, Razorfen Kraul)",
+						pet = 30,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Screech",
+						from = "Ironbeak Owl (48-49, Felwood)",
+						pet = 48,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dive",
+						from = "Vale Screecher (41-43, Feralas); Roc (42-43, Tanaris); Fire Roc (43-45, Tanaris)",
+						pet = 41,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Screech",
+						from = "Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 56,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dive",
+						from = "Dark Screecher (50-52, Blackrock Depths); Carrion Vulture (50-52, Western Plaguelands); Ironbeak Hunter (50-51, Felwood)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Lowers the melee attack power of every enemy next to the pet for 30 seconds.",
+		},
+		Cat = {
+			ability = "Prowl",
+			attack = "Claw",
+			tame = {
+				[19] = "Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore, attack every 1.3",
+				[29] = "Feral Mountain Lion (27-28) in Hillsbrad or Needles Cougar (27-28), attack every 1.2",
+				[39] = "Broken Tooth (37, rare) in the Badlands, attacks every 1.0",
+				[49] = "Broken Tooth, leveled up, or Ridge Stalker Patriarch (40-41) in the Badlands",
+				[59] = "Ta'shkal (57-58) in Mount Hyjal, attacks every 1.0",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Claw",
+						from = "Black Bear Patriarch (16-17, Loch Modan); Shore Crawler (17-18, Westfall); Den Mother (18-19, Darkshore)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Claw",
+						from = "Elder Ashenvale Bear (25-26, Ashenvale); Barbed Crustacean (25-26, Blackfathom Deeps)",
+						pet = 25,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Prowl",
+						from = "Mountain Lion (32-33, Alterac Mountains); Ridge Stalker (36-37, Badlands); Shadowmaw Panther (37-38, Stranglethorn Vale)",
+						pet = 32,
+						rank = 1,
+					},
+					{
+						ability = "Claw",
+						from = "Scorpashi Lasher (34-35, Desolace); Venomlash Scorpid (39-40, Uldaman); Vile Sting (35, rare, Thousand Needles)",
+						pet = 34,
+						rank = 5,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Prowl",
+						from = "Ridge Stalker Patriarch (40-41, Badlands); Elder Shadowmaw Panther (42-43, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+					{
+						ability = "Claw",
+						from = "Ironfur Patriarch (48-49, Feralas); Angerclaw Mauler (49-50, Felwood)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Prowl",
+						from = "Jaguero Stalker (50, Stranglethorn Vale); Frostsaber Stalker (59-60, Winterspring)",
+						pet = 50,
+						rank = 3,
+					},
+					{
+						ability = "Claw",
+						from = "Winterspring Screecher (57-59, Winterspring); Elder Shardtooth (57-58, Winterspring)",
+						pet = 57,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Stealth from level 30; brings no control, but cats hit hardest (+10%) and the fastest beasts are cats.",
+		},
+		Crab = {
+			ability = "Pinch",
+			attack = "Claw",
+			tame = {
+				[19] = "Encrusted Tide Crawler (18-20) in Darkshore, or Clattering Crawler (19-20) in Ashenvale",
+				[29] = "Barbed Crustacean (25-26, elite) in Blackfathom Deeps",
+				[39] = "Shore Crawler (39-40) in the Riverglades",
+				[49] = "Monstrous Crawler (43-44) in Swamp of Sorrows, then level it",
+				[59] = "Enormous Crustacean (53-54) in Azshara",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Pinch",
+						from = "Tide Crawler (12-14, Darkshore); Sand Crawler (13-14, Westfall); Reef Crawler (15-17, Darkshore)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Claw",
+						from = "Black Bear Patriarch (16-17, Loch Modan); Shore Crawler (17-18, Westfall); Den Mother (18-19, Darkshore)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Pinch",
+						from = "Tide Crawler (12-14, Darkshore); Sand Crawler (13-14, Westfall); Reef Crawler (15-17, Darkshore)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Claw",
+						from = "Elder Ashenvale Bear (25-26, Ashenvale); Barbed Crustacean (25-26, Blackfathom Deeps)",
+						pet = 25,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Pinch",
+						from = "Sand Crawler (36-37, Riverglades)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Claw",
+						from = "Scorpashi Lasher (34-35, Desolace); Venomlash Scorpid (39-40, Uldaman); Vile Sting (35, rare, Thousand Needles)",
+						pet = 34,
+						rank = 5,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Pinch",
+						from = "Shore Crawler (39-40, Riverglades)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Claw",
+						from = "Ironfur Patriarch (48-49, Feralas); Angerclaw Mauler (49-50, Felwood)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Pinch",
+						from = "Shore Crawler (39-40, Riverglades)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Claw",
+						from = "Winterspring Screecher (57-59, Winterspring); Elder Shardtooth (57-58, Winterspring)",
+						pet = 57,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Slows the target by 50% for 9 seconds (30 sec cooldown).",
+		},
+		Crocolisk = {
+			ability = "Dismember",
+			attack = "Bite",
+			tame = {
+				[19] = "Deviate Crocolisk (18-19) in Wailing Caverns",
+				[29] = "Elder Crocolisk (27, elite) in the Excavation Site, Wetlands",
+				[39] = "Sawtooth Crocolisk (38-39) in Swamp of Sorrows",
+				[49] = "Elder Daggermaw (48-49) in Dustwallow Marsh",
+				[59] = "Sewer Beast (50, rare) in Stormwind City, then level it",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Dismember",
+						from = "Loch Crocolisk (14-15, Loch Modan); Daggerfang (15, Loch Modan)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Dismember",
+						from = "Loch Crocolisk (14-15, Loch Modan); Daggerfang (15, Loch Modan); Young Wetlands Crocolisk (21-22, Wetlands)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Dismember",
+						from = "Drywallow Vicejaw (36-37, Dustwallow Marsh); Freshwater Crocolisk (38-39, Riverglades)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Dismember",
+						from = "Drywallow Vicejaw (36-37, Dustwallow Marsh); Freshwater Crocolisk (38-39, Riverglades)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Dismember",
+						from = "Drywallow Vicejaw (36-37, Dustwallow Marsh); Freshwater Crocolisk (38-39, Riverglades)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Cuts the healing the target gets by 25% for 6 seconds (15 sec cooldown). For a target with a healer behind him.",
+		},
+		Hyena = {
+			ability = "Tendon Rip",
+			attack = "Bite",
+			tame = {
+				[19] = "Hecklefang Snarler (18-19) in the Barrens",
+				[29] = "Galak Packhound (24, attacks every 1.5) or Pesterhide Snarler (28-29) in Thousand Needles",
+				[39] = "Rabid Bonepaw (36-38) in Desolace",
+				[49] = "Snickerfang Hyena (49-50) in the Blasted Lands",
+				[59] = "Ravage (51, rare, attacks every 1.3) in the Blasted Lands",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Tendon Rip",
+						from = "Hecklefang Hyena (15-16, The Barrens)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Tendon Rip",
+						from = "Galak Packhound (24, Thousand Needles); Pesterhide Hyena (26-27, Thousand Needles); Pesterhide Snarler (28-29, Thousand Needles / Feralas)",
+						pet = 24,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Tendon Rip",
+						from = "Galak Packhound (24, Thousand Needles); Pesterhide Hyena (26-27, Thousand Needles); Pesterhide Snarler (28-29, Thousand Needles / Feralas)",
+						pet = 24,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Tendon Rip",
+						from = "Blisterpaw Hyena (44-45, Tanaris)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Tendon Rip",
+						from = "Blisterpaw Hyena (44-45, Tanaris)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Slows the target by 50% for 9 seconds and makes them bleed (30 sec cooldown). Good on flag carriers.",
+		},
+		Spider = {
+			ability = "Web",
+			attack = "Bite",
+			tame = {
+				[19] = "Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall",
+				[29] = "Highland Lurker (28-29, elite) in the Wetlands",
+				[39] = "Darkfang Venomspitter (37-38) in Dustwallow Marsh",
+				[49] = "Searing Lava Spider (47-49) in Searing Gorge",
+				[59] = "Rock Stalker (57-58) in Silithus",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Web",
+						from = "Moss Stalker (12-13, Silverpine Forest); Cliff Lurker (13-14, Loch Modan); Deepmoss Venomspitter (17-18, Stonetalon Mountains)",
+						pet = 12,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Web",
+						from = "Black Widow Hatchling (20-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Wildthorn Venomspitter (24-25, Ashenvale)",
+						pet = 24,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Web",
+						from = "Sorrow Spinner (36-37, Swamp of Sorrows / Blasted Lands); Darkfang Venomspitter (37-38, Dustwallow Marsh)",
+						pet = 36,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Web",
+						from = "Searing Lava Spider (47-49, Searing Gorge)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Web",
+						from = "Searing Lava Spider (47-49, Searing Gorge); Venom Mist Lurker (50-51, Western Plaguelands / Tirisfal Glades); Carrion Lurker (52-53, Western Plaguelands)",
+						pet = 48,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Roots an enemy up to 20 yards away for 4 seconds (40 sec cooldown). No pet stops a runner better.",
+		},
+		Wolf = {
+			ability = "Furious Howl",
+			attack = "Bite",
+			tame = {
+				[19] = "Slavering Worg (18-19, elite) in Shadowfang Keep, attacks every 1.2",
+				[29] = "Ghostpaw Alpha (27-28) in Ashenvale, attacks every 1.3",
+				[39] = "Elder Crag Coyote (39-40) in the Badlands",
+				[49] = "Felpaw Scavenger (49-50) in Felwood",
+				[59] = "Ghostfang Alpha (56-57) in Mount Hyjal, attacks every 1.3",
+			},
+			train = {
+				[19] = {
+					{
+						ability = "Furious Howl",
+						from = "Prairie Wolf Alpha (9-10, Mulgore); Worg (10-11, Silverpine Forest); Coyote Packleader (11-12, Westfall)",
+						pet = 10,
+						rank = 1,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodsnout Worg (16-17, Silverpine Forest); Deepmoss Creeper (16-17, Stonetalon Mountains); Wood Lurker (17-18, Loch Modan)",
+						pet = 16,
+						rank = 3,
+					},
+					{
+						ability = "Cower",
+						from = "Savannah Patriarch (15-16, The Barrens); Ornery Plainstrider (16-17, The Barrens); Giant Foreststrider (17-19, Darkshore)",
+						pet = 15,
+						rank = 2,
+					},
+				},
+				[29] = {
+					{
+						ability = "Furious Howl",
+						from = "Black Ravager Mastiff (25-26, Duskwood); Ghostpaw Alpha (27-28, Ashenvale)",
+						pet = 25,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Black Ravager (24-25, Duskwood); Giant Moss Creeper (24-25, Hillsbrad Foothills); Ghamoo-ra (25, Blackfathom Deeps)",
+						pet = 24,
+						rank = 4,
+					},
+					{
+						ability = "Cower",
+						from = "Crag Stalker (25-26, Thousand Needles); Feral Mountain Lion (27-28, Hillsbrad Foothills)",
+						pet = 25,
+						rank = 3,
+					},
+				},
+				[39] = {
+					{
+						ability = "Furious Howl",
+						from = "Black Ravager Mastiff (25-26, Duskwood); Ghostpaw Alpha (27-28, Ashenvale); Elder Crag Coyote (39-40, Badlands)",
+						pet = 25,
+						rank = 2,
+					},
+					{
+						ability = "Bite",
+						from = "Barnabus (38, rare, Badlands); Ripscale (39, rare, Dustwallow Marsh)",
+						pet = 38,
+						rank = 6,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Kurzen War Tiger (32-33, Stranglethorn Vale); Stranglethorn Tiger (32-33, Stranglethorn Vale); Scarlet Tracking Hound (33-34, Scarlet Monastery)",
+						pet = 32,
+						rank = 1,
+					},
+				},
+				[49] = {
+					{
+						ability = "Furious Howl",
+						from = "Longtooth Runner (40-41, Feralas); Silvermane Wolf (43-44, The Hinterlands); Felpaw Wolf (47-48, Felwood)",
+						pet = 40,
+						rank = 3,
+					},
+					{
+						ability = "Bite",
+						from = "Saltwater Snapjaw (49-50, The Hinterlands); Rekk'tilac (48, rare, Searing Gorge)",
+						pet = 48,
+						rank = 7,
+					},
+					{
+						ability = "Cower",
+						from = "Ridge Stalker (36-37, Badlands); Shrike Bat (38-39, Uldaman); Ridge Huntress (38-39, Badlands)",
+						pet = 36,
+						rank = 4,
+					},
+					{
+						ability = "Dash",
+						from = "Longtooth Runner (40-41, Feralas); Ridge Stalker Patriarch (40-41, Badlands); Bhag'thera (40, Stranglethorn Vale)",
+						pet = 40,
+						rank = 2,
+					},
+				},
+				[59] = {
+					{
+						ability = "Furious Howl",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal)",
+						pet = 56,
+						rank = 4,
+					},
+					{
+						ability = "Bite",
+						from = "Bloodaxe Worg (56-57, Blackrock Spire); Ghostfang Alpha (56-57, Mount Hyjal); Rabid Shardtooth (59, Winterspring)",
+						pet = 56,
+						rank = 8,
+					},
+					{
+						ability = "Cower",
+						from = "Frostsaber Cub (55-56, Winterspring); Monstrous Plaguebat (56-58, Eastern Plaguelands)",
+						pet = 55,
+						rank = 6,
+					},
+					{
+						ability = "Dash",
+						from = "Vilebranch Raiding Wolf (50-51, The Hinterlands); Scarshield Worg (53-54, Blackrock Spire); Blackrock Worg (54-55, Burning Steppes)",
+						pet = 50,
+						rank = 3,
+					},
+				},
+			},
+			what = "Raises your group's melee attack power; does nothing to the enemy.",
+		},
+	},
+	specs = {
+		["Beast Mastery"] = {
+			alt = "Crocolisk",
+			pick = "Spider",
+			why = "Web roots a runner and Intimidation stuns him on top, so the pet holds a flag carrier by itself. Crocolisk when their carrier has a healer.",
+		},
+		Marksmanship = {
+			alt = "Bat",
+			pick = "Crocolisk",
+			why = "Dismember cuts healing by 25%: land Aimed Shot in that window. Bat on maps full of healers. With Lone Wolf, keep the pet away for 15% more damage.",
+		},
+		Survival = {
+			alt = "Spider",
+			pick = "Bird of Prey",
+			why = "You trade blows with Warriors, Rogues and Paladins, and Mine! disarms them. Spider roots a runner while you drop a trap in his path.",
+		},
+	},
+	trainer = {
+		[19] = {
+			{
+				ability = "Growl",
+				rank = 2,
+			},
+			{
+				ability = "Great Stamina",
+				rank = 3,
+			},
+			{
+				ability = "Natural Armor",
+				rank = 3,
+			},
+		},
+		[29] = {
+			{
+				ability = "Growl",
+				rank = 3,
+			},
+			{
+				ability = "Great Stamina",
+				rank = 4,
+			},
+			{
+				ability = "Natural Armor",
+				rank = 4,
+			},
+			{
+				ability = "Resistances",
+				rank = 1,
+			},
+		},
+		[39] = {
+			{
+				ability = "Growl",
+				rank = 4,
+			},
+			{
+				ability = "Great Stamina",
+				rank = 6,
+			},
+			{
+				ability = "Natural Armor",
+				rank = 6,
+			},
+			{
+				ability = "Resistances",
+				rank = 2,
+			},
+		},
+		[49] = {
+			{
+				ability = "Growl",
+				rank = 5,
+			},
+			{
+				ability = "Great Stamina",
+				rank = 8,
+			},
+			{
+				ability = "Natural Armor",
+				rank = 8,
+			},
+			{
+				ability = "Resistances",
+				rank = 3,
+			},
+		},
+		[59] = {
+			{
+				ability = "Growl",
+				rank = 6,
+			},
+			{
+				ability = "Great Stamina",
+				rank = 9,
+			},
+			{
+				ability = "Natural Armor",
+				rank = 9,
+			},
+			{
+				ability = "Resistances",
+				rank = 4,
+			},
+		},
+	},
+}

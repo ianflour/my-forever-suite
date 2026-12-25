@@ -472,6 +472,55 @@ text(rows, line, nil, 14)
 end
 end
 end
+-- Hunter pet: the family for the build's spec, where to tame one for the bracket, and what to train.
+local function petRows(rows, build, bracket)
+local P = D.HunterPets
+if not P then
+return
+end
+local br = bracket
+if not P.trainer[br] then
+for _, b in ipairs({ 19, 29, 39, 49, 59 }) do
+if b <= bracket then
+br = b
+end
+end
+end
+local specs = {}
+for spec in pairs(P.specs) do
+if build and build:find(spec:sub(1, 6), 1, true) then
+specs[#specs + 1] = spec
+end
+end
+if #specs == 0 then
+specs = { "Beast Mastery", "Marksmanship", "Survival" }
+end
+header(rows, format(L.TWINKHELPER_PET_HEAD, bracket))
+local shown = {}
+for _, spec in ipairs(specs) do
+local s = P.specs[spec]
+text(rows, format(L.TWINKHELPER_PET_PICK, spec, s.pick, s.alt), C.gold)
+text(rows, s.why, nil, 4)
+for _, fam in ipairs({ s.pick, s.alt }) do
+local f = P.families[fam]
+if f and not shown[fam] then
+shown[fam] = true
+text(rows, format(L.TWINKHELPER_PET_FAMILY, fam, f.ability, f.what), C.white, 4)
+text(rows, format(L.TWINKHELPER_PET_TAME, f.tame[br] or "?"), nil, 8)
+for _, t in ipairs(f.train[br] or {}) do
+text(rows, format(L.TWINKHELPER_PET_TRAIN, t.ability, t.rank, t.pet, t.from), C.grey, 8)
+end
+end
+end
+end
+local trainer = {}
+for _, t in ipairs(P.trainer[br] or {}) do
+trainer[#trainer + 1] = format("%s %d", t.ability, t.rank)
+end
+text(rows, format(L.TWINKHELPER_PET_TRAINER, concat(trainer, ", ")))
+text(rows, L.TWINKHELPER_PET_HOWTO, C.grey)
+text(rows, L.TWINKHELPER_PET_CARE, C.grey)
+end
 local function gearRows()
 local rows = {}
 local class, bracket = internal.ViewClass(), internal.Bracket()
@@ -515,6 +564,9 @@ text(rows, n)
 end
 if source == "FB" then
 text(rows, L.TWINKHELPER_FB_ENCHANTS)
+end
+if class == "HUNTER" then
+petRows(rows, name, bracket)
 end
 for _, g in ipairs(internal.Picks(bracket, faction)) do
 if #g.rows > 0 then

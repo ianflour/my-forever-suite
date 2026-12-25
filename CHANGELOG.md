@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.32.0
+
+- **Twink Helper, hunters: a Pet section on the Gear tab.** It shows the pet family for your build's spec (Spider or Crocolisk for Beast Mastery, Crocolisk or Bat for Marksmanship, Bird of Prey or Spider for Survival) and where to tame one for your bracket. It also lists what to train: the highest rank of the family ability, Bite or Claw, Cower and Dash or Dive your pet can use at the bracket, with the beasts that teach each rank, and the pet trainer's ranks. Pet picks and tames come from Forever Battlegrounds; which beast teaches each rank comes from Talents Forever.
+
 ## 1.31.0
 
 - **Twink Helper: how to get each item.** Every gear row now starts with marks for the ways you can get the item: **Quest** (a quest reward), **Dungeon** (drops in a dungeon) and **AH** (you can buy it on the Auction House). The tooltip explains each mark. AH means the item doesn't bind on pickup, or it has been seen listed on a realm's Auction House.
