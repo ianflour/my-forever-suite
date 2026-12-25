@@ -321,6 +321,17 @@ for _, bracket in ipairs({ 19, 29, 39, 49 }) do
   if not (pet and tame and train) then for i = 1, math.min(#rows, 400) do if rows[i].text then print("  ", rows[i].text) end end end
   check(pet and tame and train, format("hunter %d: pet, tame and training rows", bracket))
   check((bracket == 19) == (best == true), format("hunter %d: best normal and rare tames only at 19", bracket))
+  if bracket == 19 then
+    local seen = {}
+    for _, side in ipairs({ "Alliance", "Horde" }) do
+      th.db.view.faction = side
+      for _, tab in ipairs(TH.TABS) do if tab[1] == "gear" then
+        for _, r in ipairs(tab[3]()) do if (r.text or ""):find("^Best normal tame: ") then seen[side] = (seen[side] or "") .. r.text end end
+      end end
+    end
+    th.db.view.faction = nil
+    check(seen.Alliance and seen.Horde and seen.Alliance ~= seen.Horde, "hunter 19: Horde gets its own tames")
+  end
 end
 th.db.view = {}
 for _, tab in ipairs({ "gear", "consumables", "twink" }) do

@@ -7420,8 +7420,14 @@ D.HunterPets = {
 			ability = "Sonic Blast",
 			attack = "Bite",
 			best19 = {
-				normal = "Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
-				rare = "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1",
+				Alliance = {
+					normal = "Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
+					rare = "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1",
+				},
+				Horde = {
+					normal = "Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
+					rare = "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1",
+				},
 			},
 			tame = {
 				[19] = "Foothills Duskbat (12-13) in Silverpine Forest, then level it",
@@ -7782,8 +7788,14 @@ D.HunterPets = {
 			ability = "Mine!",
 			attack = "Claw",
 			best19 = {
-				normal = "Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
-				rare = "Nightscreech (10) in Teldrassil: knows Mine! 1",
+				Alliance = {
+					normal = "Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
+					rare = "Nightscreech (10) in Teldrassil: knows Mine! 1",
+				},
+				Horde = {
+					normal = "Child of Jai'vhanel (11-12) in Darkshore, through Ashenvale: only Darkshore and Teldrassil birds teach Mine! by 19",
+					rare = "none on the Horde side by 19",
+				},
 			},
 			tame = {
 				[19] = "Jai'vhanel (12) in Darkshore, then level it",
@@ -8150,6 +8162,9 @@ D.HunterPets = {
 				[49] = "Searing Roc (47-49) in Tanaris",
 				[59] = "Spiteflayer (52, rare, attacks every 1.2) in the Blasted Lands",
 			},
+			tameHorde = {
+				[19] = "Taloned Swoop (8-10) in Mulgore, knows Demoralizing Screech 1, then level it",
+			},
 			tp = {
 				[19] = {
 					budget = 95,
@@ -8494,8 +8509,14 @@ D.HunterPets = {
 			ability = "Prowl",
 			attack = "Claw",
 			best19 = {
-				normal = "Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore: attack every 1.3",
-				rare = "The Rake (10) in Mulgore: attacks every 1.2, the fastest you can tame by 19 outside a dungeon",
+				Alliance = {
+					normal = "Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore: attack every 1.3",
+					rare = "Duskstalker (9) in Teldrassil: attacks every 1.4",
+				},
+				Horde = {
+					normal = "Savannah Patriarch (14-16) in the Barrens: attacks every 1.3",
+					rare = "The Rake (10) in Mulgore: attacks every 1.2, the fastest you can tame by 19 outside a dungeon",
+				},
 			},
 			tame = {
 				[19] = "Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore, attack every 1.3",
@@ -8503,6 +8524,9 @@ D.HunterPets = {
 				[39] = "Broken Tooth (37, rare) in the Badlands, attacks every 1.0",
 				[49] = "Broken Tooth, leveled up, or Ridge Stalker Patriarch (40-41) in the Badlands",
 				[59] = "Ta'shkal (57-58) in Mount Hyjal, attacks every 1.0",
+			},
+			tameHorde = {
+				[19] = "Savannah Patriarch (14-16) in the Barrens, attacks every 1.3",
 			},
 			tp = {
 				[19] = {
@@ -8829,6 +8853,9 @@ D.HunterPets = {
 				[39] = "Shore Crawler (39-40) in the Riverglades",
 				[49] = "Monstrous Crawler (43-44) in Swamp of Sorrows, then level it",
 				[59] = "Enormous Crustacean (53-54) in Azshara",
+			},
+			tameHorde = {
+				[19] = "Clattering Crawler (19-20) in Ashenvale",
 			},
 			tp = {
 				[19] = {
@@ -9182,8 +9209,14 @@ D.HunterPets = {
 			ability = "Dismember",
 			attack = "Bite",
 			best19 = {
-				normal = "Daggerfang (15) or Loch Crocolisk (14-15) in Loch Modan: know Dismember 1 and Bite 2",
-				rare = "Kackle (15-16) in Loch Modan: knows Bite 2",
+				Alliance = {
+					normal = "Daggerfang (15) or Loch Crocolisk (14-15) in Loch Modan: know Dismember 1 and Bite 2",
+					rare = "Kackle (15-16) in Loch Modan: knows Bite 2",
+				},
+				Horde = {
+					normal = "Deviate Crocolisk (18-19) in Wailing Caverns. No crocolisk on the Horde side teaches Dismember by 19: learn it from a Loch Crocolisk in Loch Modan, or wait for a Young Wetlands Crocolisk (21) in the Wetlands",
+					rare = "none on the Horde side by 19",
+				},
 			},
 			tame = {
 				[19] = "Deviate Crocolisk (18-19) in Wailing Caverns",
@@ -9544,8 +9577,14 @@ D.HunterPets = {
 			ability = "Tendon Rip",
 			attack = "Bite",
 			best19 = {
-				normal = "Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1",
-				rare = "Snort the Heckler (17) in the Barrens",
+				Alliance = {
+					normal = "Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1",
+					rare = "Snort the Heckler (17) in the Barrens",
+				},
+				Horde = {
+					normal = "Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1",
+					rare = "Snort the Heckler (17) in the Barrens",
+				},
 			},
 			tame = {
 				[19] = "Hecklefang Snarler (18-19) in the Barrens",
@@ -9906,8 +9945,14 @@ D.HunterPets = {
 			ability = "Web",
 			attack = "Bite",
 			best19 = {
-				normal = "Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall: knows Web 1. Horde: Deepmoss Venomspitter (17-18) in Stonetalon Mountains, also Web 1",
-				rare = "Shanda the Spinner (19) in Loch Modan: knows Bite 3, teach it Web. Sri'Skulk (13) in Tirisfal Glades knows Web 1 and Bite 2",
+				Alliance = {
+					normal = "Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall: knows Web 1",
+					rare = "Shanda the Spinner (19) in Loch Modan: knows Bite 3, teach it Web",
+				},
+				Horde = {
+					normal = "Deepmoss Venomspitter (17-18) in Stonetalon Mountains: knows Web 1",
+					rare = "Sri'Skulk (13) in Tirisfal Glades: knows Web 1 and Bite 2",
+				},
 			},
 			tame = {
 				[19] = "Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall",
@@ -9915,6 +9960,10 @@ D.HunterPets = {
 				[39] = "Darkfang Venomspitter (37-38) in Dustwallow Marsh",
 				[49] = "Searing Lava Spider (47-49) in Searing Gorge",
 				[59] = "Rock Stalker (57-58) in Silithus",
+			},
+			tameHorde = {
+				[19] = "Deepmoss Venomspitter (17-18) in Stonetalon Mountains",
+				[29] = "Wildthorn Lurker (28-29) in Ashenvale",
 			},
 			tp = {
 				[19] = {
@@ -10268,8 +10317,14 @@ D.HunterPets = {
 			ability = "Furious Howl",
 			attack = "Bite",
 			best19 = {
-				normal = "Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
-				rare = "Coldrasp (12, elite) in Tirisfal Glades: attacks every 1.5",
+				Alliance = {
+					normal = "Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
+					rare = "Timber (10) in Dun Morogh: knows Bite 2",
+				},
+				Horde = {
+					normal = "Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
+					rare = "Coldrasp (12, elite) in Tirisfal Glades: attacks every 1.5, knows Furious Howl 1",
+				},
 			},
 			tame = {
 				[19] = "Slavering Worg (18-19, elite) in Shadowfang Keep, attacks every 1.2",

@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.33.1
+
+- **Twink Helper, hunter pets: Horde tames.** The pet section follows the faction picker. Horde gets its own best normal and rare pets at level 19, for example Deepmoss Venomspitter in Stonetalon and the rare Sri'Skulk in Tirisfal for a Beast Mastery spider. It also gets Horde-side tames where the usual beast lives deep in Alliance land, like a Wildthorn Lurker in Ashenvale for a level 29 spider. Where the Horde side has no teacher, the section says where to go: Dismember from Loch Modan, Mine! from Darkshore.
+
 ## 1.33.0
 
 - **Twink Helper, hunter pets: training within your pet's points.** Each pet family now has a training plan for your bracket that fits the pet's training points (level x 5 at full loyalty). In order: its family ability, Bite or Claw, Growl, Great Stamina, Natural Armor, Dash or Dive from 30, Cower, then the resistances with what's left. Each rank shows its pet level and its cost in training points, and the abilities new in Forever say "cost not known yet". Ranks, costs and teacher beasts now come from Petopia's Forever pages.

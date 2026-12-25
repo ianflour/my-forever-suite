@@ -73,24 +73,59 @@ FAMILIES = {
         49: "Searing Roc (47-49) in Tanaris",
         59: "Spiteflayer (52, rare, attacks every 1.2) in the Blasted Lands"}),
 }
-# Best beast you can tame by level 19, normal and rare, for the families the specs use (Petopia's Forever
-# attack speeds and ability lists: every one of these attacks every 2.0, so they're ranked by level and by
-# the ranks they already know, which saves a tame).
+# Best beast you can tame by level 19, normal and rare, per faction, for the families the specs use (Petopia's
+# Forever attack speeds and ability lists, zones sorted into each faction's side). Spiders, Crocolisks and Birds of
+# Prey all attack every 2.0 by 19, so they're ranked by level and by the ranks they already know (a tame saved).
 BEST19 = {
-    "Spider": ("Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall: knows Web 1. Horde: Deepmoss Venomspitter (17-18) in Stonetalon Mountains, also Web 1",
-               "Shanda the Spinner (19) in Loch Modan: knows Bite 3, teach it Web. Sri'Skulk (13) in Tirisfal Glades knows Web 1 and Bite 2"),
-    "Crocolisk": ("Daggerfang (15) or Loch Crocolisk (14-15) in Loch Modan: know Dismember 1 and Bite 2",
-                  "Kackle (15-16) in Loch Modan: knows Bite 2"),
-    "Bird of Prey": ("Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
+    "Spider": {
+        "Alliance": ("Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall: knows Web 1",
+                     "Shanda the Spinner (19) in Loch Modan: knows Bite 3, teach it Web"),
+        "Horde": ("Deepmoss Venomspitter (17-18) in Stonetalon Mountains: knows Web 1",
+                  "Sri'Skulk (13) in Tirisfal Glades: knows Web 1 and Bite 2"),
+    },
+    "Crocolisk": {
+        "Alliance": ("Daggerfang (15) or Loch Crocolisk (14-15) in Loch Modan: know Dismember 1 and Bite 2",
+                     "Kackle (15-16) in Loch Modan: knows Bite 2"),
+        "Horde": ("Deviate Crocolisk (18-19) in Wailing Caverns. No crocolisk on the Horde side teaches Dismember by 19: "
+                  "learn it from a Loch Crocolisk in Loch Modan, or wait for a Young Wetlands Crocolisk (21) in the Wetlands",
+                  "none on the Horde side by 19"),
+    },
+    "Bird of Prey": {
+        "Alliance": ("Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
                      "Nightscreech (10) in Teldrassil: knows Mine! 1"),
-    "Bat": ("Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
-            "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1"),
-    "Hyena": ("Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1",
-              "Snort the Heckler (17) in the Barrens"),
-    "Cat": ("Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore: attack every 1.3",
-            "The Rake (10) in Mulgore: attacks every 1.2, the fastest you can tame by 19 outside a dungeon"),
-    "Wolf": ("Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
-             "Coldrasp (12, elite) in Tirisfal Glades: attacks every 1.5"),
+        "Horde": ("Child of Jai'vhanel (11-12) in Darkshore, through Ashenvale: only Darkshore and Teldrassil birds teach Mine! by 19",
+                  "none on the Horde side by 19"),
+    },
+    "Bat": {
+        "Alliance": ("Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
+                     "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1"),
+        "Horde": ("Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
+                  "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1"),
+    },
+    "Hyena": {
+        "Alliance": ("Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1", "Snort the Heckler (17) in the Barrens"),
+        "Horde": ("Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1", "Snort the Heckler (17) in the Barrens"),
+    },
+    "Cat": {
+        "Alliance": ("Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore: attack every 1.3",
+                     "Duskstalker (9) in Teldrassil: attacks every 1.4"),
+        "Horde": ("Savannah Patriarch (14-16) in the Barrens: attacks every 1.3",
+                  "The Rake (10) in Mulgore: attacks every 1.2, the fastest you can tame by 19 outside a dungeon"),
+    },
+    "Wolf": {
+        "Alliance": ("Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
+                     "Timber (10) in Dun Morogh: knows Bite 2"),
+        "Horde": ("Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
+                  "Coldrasp (12, elite) in Tirisfal Glades: attacks every 1.5, knows Furious Howl 1"),
+    },
+}
+# Horde tames where the default beast lives deep in Alliance land.
+TAME_HORDE = {
+    "Spider": {19: "Deepmoss Venomspitter (17-18) in Stonetalon Mountains",
+               29: "Wildthorn Lurker (28-29) in Ashenvale"},
+    "Crab": {19: "Clattering Crawler (19-20) in Ashenvale"},
+    "Cat": {19: "Savannah Patriarch (14-16) in the Barrens, attacks every 1.3"},
+    "Carrion Bird": {19: "Taloned Swoop (8-10) in Mulgore, knows Demoralizing Screech 1, then level it"},
 }
 # Which pet per spec (foreverbattlegrounds.com): the pick, then the alternative.
 SPECS = {
@@ -175,7 +210,9 @@ for fam, (ability, what, attack, tames) in FAMILIES.items():
         f["train"][br] = lines
         f["tp"][br] = {"used": used, "budget": budget}
     if fam in BEST19:
-        f["best19"] = {"normal": BEST19[fam][0], "rare": BEST19[fam][1]}
+        f["best19"] = {side: {"normal": v[0], "rare": v[1]} for side, v in BEST19[fam].items()}
+    if fam in TAME_HORDE:
+        f["tameHorde"] = TAME_HORDE[fam]
     pets["families"][fam] = f
 
 head = '''-- Generated by tools/twink/pets.py: don't edit, change the script.

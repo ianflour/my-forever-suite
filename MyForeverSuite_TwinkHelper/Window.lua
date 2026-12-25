@@ -474,7 +474,7 @@ end
 end
 -- Hunter pet: the family for the build's spec, where to tame one for the bracket, and what to train
 -- within the pet's training points.
-local function petRows(rows, build, bracket)
+local function petRows(rows, build, bracket, faction)
 local P = D.HunterPets
 if not P then
 return
@@ -506,10 +506,12 @@ local f = P.families[fam]
 if f and not shown[fam] then
 shown[fam] = true
 text(rows, format(L.TWINKHELPER_PET_FAMILY, fam, f.ability, f.what), C.white, 4)
-text(rows, format(L.TWINKHELPER_PET_TAME, f.tame[br] or "?"), nil, 8)
-if br == 19 and f.best19 then
-text(rows, format(L.TWINKHELPER_PET_BEST_NORMAL, f.best19.normal), nil, 8)
-text(rows, format(L.TWINKHELPER_PET_BEST_RARE, f.best19.rare), nil, 8)
+local horde = faction == "Horde"
+text(rows, format(L.TWINKHELPER_PET_TAME, horde and f.tameHorde and f.tameHorde[br] or f.tame[br] or "?"), nil, 8)
+local best = br == 19 and f.best19 and f.best19[horde and "Horde" or "Alliance"]
+if best then
+text(rows, format(L.TWINKHELPER_PET_BEST_NORMAL, best.normal), nil, 8)
+text(rows, format(L.TWINKHELPER_PET_BEST_RARE, best.rare), nil, 8)
 end
 local tp = f.tp and f.tp[br]
 if tp then
@@ -578,7 +580,7 @@ if source == "FB" then
 text(rows, L.TWINKHELPER_FB_ENCHANTS)
 end
 if class == "HUNTER" then
-petRows(rows, name, bracket)
+petRows(rows, name, bracket, faction)
 end
 for _, g in ipairs(internal.Picks(bracket, faction)) do
 if #g.rows > 0 then
