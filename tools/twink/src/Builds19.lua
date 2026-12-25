@@ -2526,7 +2526,7 @@ ns.Data.FT19 = {
 			},
 			{
 				name = "Protection Utility",
-				summary = "Shadowfang and Redbeard Crest, 59.6 damage per second as an Undead",
+				summary = "Shadowfang and Redbeard Crest, 57.1 damage per second as an Undead",
 				gear = {
 					{
 						slot = "HEAD",
@@ -2548,6 +2548,8 @@ ns.Data.FT19 = {
 						H = {
 							id = 20442,
 							name = "Scout's Medallion",
+							enchant = "Spell Power",
+							enchantSpell = 1249057,
 						},
 					},
 					{
@@ -2694,7 +2696,7 @@ ns.Data.FT19 = {
 			},
 			{
 				name = "Prot SP",
-				summary = "Scepter of the Abandoned and Arctic Buckler, 69.3 damage per second as an Undead",
+				summary = "Scepter of the Abandoned and Arctic Buckler, 51.8 damage per second as an Undead",
 				gear = {
 					{
 						slot = "HEAD",
@@ -2750,8 +2752,8 @@ ns.Data.FT19 = {
 						both = {
 							id = 250492,
 							name = "Crusader's Chain Shirt",
-							enchant = "Living Stats",
-							enchantSpell = 1213616,
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
 						},
 					},
 					{
@@ -2888,10 +2890,12 @@ ns.Data.FT19 = {
 						A = {
 							id = 279870,
 							name = "Tarnished Locket",
+							enchant = "Deflection",
+							enchantSpell = 1249060,
 						},
 						H = {
-							id = 20442,
-							name = "Scout's Medallion",
+							id = 277204,
+							name = "Erudite's Amulet",
 						},
 					},
 					{
@@ -3316,6 +3320,146 @@ ns.Data.FT19 = {
 								rank = 2,
 								max = 2,
 								spell = 9453,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Protection Utility",
+				trees = {
+					{
+						tree = "Protection",
+						picks = {
+							{
+								name = "Redoubt",
+								rank = 5,
+								max = 5,
+								spell = 20127,
+							},
+							{
+								name = "Precision",
+								rank = 1,
+								max = 3,
+								spell = 20189,
+							},
+							{
+								name = "Guardian's Favor",
+								rank = 2,
+								max = 2,
+								spell = 20174,
+							},
+							{
+								name = "Sacred Duty",
+								rank = 2,
+								max = 2,
+								spell = 1224697,
+							},
+							{
+								name = "Templar's Bulwark",
+								rank = 1,
+								max = 1,
+								spell = 1311015,
+							},
+							{
+								name = "Improved Hammer of Justice",
+								rank = 3,
+								max = 3,
+								spell = 20487,
+							},
+							{
+								name = "Shield Specialization",
+								rank = 1,
+								max = 2,
+								spell = 20150,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Prot SP",
+				trees = {
+					{
+						tree = "Holy",
+						picks = {
+							{
+								name = "Divine Strength",
+								rank = 5,
+								max = 5,
+								spell = 20262,
+							},
+							{
+								name = "Improved Seals",
+								rank = 5,
+								max = 5,
+								spell = 20224,
+							},
+						},
+					},
+					{
+						tree = "Protection",
+						picks = {
+							{
+								name = "Redoubt",
+								rank = 5,
+								max = 5,
+								spell = 20127,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Flag Carrier",
+				trees = {
+					{
+						tree = "Protection",
+						picks = {
+							{
+								name = "Redoubt",
+								rank = 5,
+								max = 5,
+								spell = 20127,
+							},
+							{
+								name = "Precision",
+								rank = 1,
+								max = 3,
+								spell = 20189,
+							},
+							{
+								name = "Guardian's Favor",
+								rank = 2,
+								max = 2,
+								spell = 20174,
+							},
+							{
+								name = "Sacred Duty",
+								rank = 2,
+								max = 2,
+								spell = 1224697,
+							},
+							{
+								name = "Templar's Bulwark",
+								rank = 1,
+								max = 1,
+								spell = 1311015,
+							},
+							{
+								name = "Improved Hammer of Justice",
+								rank = 2,
+								max = 3,
+								spell = 20487,
+							},
+							{
+								name = "Shield Specialization",
+								rank = 2,
+								max = 2,
+								spell = 20150,
 							},
 						},
 					},

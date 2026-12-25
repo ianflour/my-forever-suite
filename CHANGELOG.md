@@ -1,5 +1,13 @@
 # My Forever Suite
 
+## 1.30.2
+
+- **Twink Helper, level 19 Protection paladin:** updated from Forever Twinking's guide (simulated 24 December 2026).
+  - Protection Utility, Prot SP and Flag Carrier now come with their talent builds.
+  - Prot SP's chest enchant is Greater Stats; Protection Utility's Horde neck gets Spell Power.
+  - Flag Carrier's neck is Tarnished Locket with Deflection (Alliance) or Erudite's Amulet (Horde).
+  - New damage numbers: Protection Utility 57.1, Prot SP 51.8 per second.
+
 ## 1.30.1
 
 - **Group Finder Filters: collapsible Groups and Players.** The suite's list is split into a Groups and a Players section, your own listing on top. Click a section's header (with its count) to fold it away or open it again; folded sections stay folded. With this on, the suite's list is shown even without a filter. Turn it off with **Collapsible Groups and Players**.
