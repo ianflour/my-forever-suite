@@ -342,3 +342,30 @@ D.Families = {
 """ + fam + "}\n"
 open(os.path.join(HERE, "..", "..", "MyForeverSuite_PetTooltip", "Data.lua"), "w", encoding="utf8", newline="\n").write(out)
 print("pet tooltip beasts", len(rows))
+
+# Pet Encyclopedia: the same beasts and families, plus every pet ability rank with its pet level, training point
+# cost and the beasts that teach it (npc ids, from each beast's "knows when tamed").
+teachers = {}
+for npc, e in PB["beasts"].items():
+    for k in e["knows"]:
+        m = re.match(r"^(.*) (\d+)$", k)
+        if m:
+            teachers.setdefault((m.group(1), int(m.group(2))), []).append(int(npc))
+abil = []
+for name in sorted(ABIL):
+    ranks = ABIL[name]
+    src = "trainer" if all(r["from"] == "trainers" for r in ranks.values()) else "taming"
+    parts = []
+    for rk in sorted(ranks, key=int):
+        r = ranks[rk]
+        npcs = sorted(teachers.get((name, int(rk)), []), key=lambda n: (PB["beasts"][str(n)]["min"], PB["beasts"][str(n)]["name"]))
+        tp = -1 if (name in NEW and not r["tp"]) else r["tp"]
+        parts.append("{ %d, %d, %d, { %s } }" % (int(rk), r["pet"], tp, ", ".join(map(str, npcs))))
+    abil.append('\t["%s"] = { from = "%s", new = %s, ranks = { %s } },\n' % (name.replace('"', '\\"'), src,
+        "true" if name in NEW else "false", ", ".join(parts)))
+enc = out.replace("ns.modules.PetTooltip.internal.D", "ns.modules.PetEncyclopedia.internal.D").replace(
+    "-- foreverbattlegrounds.com/classes/hunter/pets (the client's data).",
+    "-- foreverbattlegrounds.com/classes/hunter/pets (the client's data); pet abilities from wow-petopia.com/forever/abilities.php.")
+enc += "-- ability = { from = \"taming\" or \"trainer\", ranks = { { rank, pet level, training points (-1 = not known yet), { teacher npc ids } }; new = new in Forever } }\nD.Abilities = {\n" + "".join(abil) + "}\n"
+open(os.path.join(HERE, "..", "..", "MyForeverSuite_PetEncyclopedia", "Data.lua"), "w", encoding="utf8", newline="\n").write(enc)
+print("pet encyclopedia abilities", len(abil), "teacher links", sum(len(v) for v in teachers.values()))

@@ -117,6 +117,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_PartyFrames: MyForeverSuite_PartyFrames
   MyForeverSuite/MyForeverSuite_Performance: MyForeverSuite_Performance
   MyForeverSuite/MyForeverSuite_PetAndMinimapTweaks: MyForeverSuite_PetAndMinimapTweaks
+  MyForeverSuite/MyForeverSuite_PetEncyclopedia: MyForeverSuite_PetEncyclopedia
   MyForeverSuite/MyForeverSuite_PetTooltip: MyForeverSuite_PetTooltip
   MyForeverSuite/MyForeverSuite_PlayerNameplates: MyForeverSuite_PlayerNameplates
   MyForeverSuite/MyForeverSuite_ProcWindows: MyForeverSuite_ProcWindows

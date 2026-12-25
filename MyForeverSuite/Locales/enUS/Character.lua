@@ -30,6 +30,8 @@ L.PROFLEVEL_DESC = "The cheapest way to level a crafting profession, from your s
 .. "which recipe to craft at each skill and how many, what the materials cost at auction or a vendor, and what the "
 .. "crafts sell back for. A recipe that sells well, like a tailor's bags, is used where selling it makes it the "
 .. "cheaper skill-up. Open it with /skillup."
+L.PETENCYCLOPEDIA_TITLE = "Pet Encyclopedia"
+L.PETENCYCLOPEDIA_DESC = "A window of every tameable beast and every pet ability rank (/pets). Pick a family, search for a beast, area or ability, or show only what you can tame at your level. Each beast shows its level, attack speed, area and what it teaches; each ability rank its pet level, training point cost and the beasts that teach it. From Petopia's WoW Forever pages."
 L.RECIPESOURCES_TITLE = "Recipe Sources"
 L.RECIPESOURCES_DESC = "Where every profession recipe comes from: trainers, vendors, drops, containers, "
 .. "quests, reputation and world events, nearest first, with waypoints. Shows which of your characters "

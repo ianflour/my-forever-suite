@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.36.0
+
+- **New module: Pet Encyclopedia** (off by default, Character group). A window of every tameable beast and every pet ability rank, opened with `/pets` (or `/pets <name>` to search). Pick a family to see its ability, damage, armor and health bonuses and diet; search by beast, area, look or ability; show only beasts you can tame at your level, rares, or beasts outside dungeons; sort by level, attack speed or name. The Abilities view lists each rank with its pet level, training point cost (or "not known yet" for the abilities new in Forever) and the beasts that teach it. Hover any row for the details. Data from Petopia's WoW Forever pages: 745 beasts, 18 families, 31 abilities.
+
 ## 1.35.0
 
 - **New module: Hunter Pet Tooltip** (off by default, Units group). Point at a beast to see it as a pet: its family, how fast it attacks, whether it's rare, elite or a dungeon boss, its look, the ability ranks it teaches when tamed, Petopia's note on where to find it, the family ability and its damage, armor and health bonuses, what the family eats, and the level you need to tame it. Covers all 745 tameable beasts Petopia lists for WoW Forever, found by NPC ID. Options: show to every class, not just hunters; show the family details.

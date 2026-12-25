@@ -15,7 +15,7 @@ automation = {
 { "bagitems", { "AutoOpen", "ComprehendScrolls" } },
 },
 character = {
-{ "buffs", { "BuffReminders", "BuffTimers", "ProcWindows", "FiveSecondRule", "GroupBuffs", "AutoShotTimer", "FeedPetButton", "PetTooltip", "Rotation", "DurabilityWarning" } },
+{ "buffs", { "BuffReminders", "BuffTimers", "ProcWindows", "FiveSecondRule", "GroupBuffs", "AutoShotTimer", "FeedPetButton", "PetTooltip", "PetEncyclopedia", "Rotation", "DurabilityWarning" } },
 { "charwindow", { "CharacterWindow", "BetterStats", "TrinketMenu" } },
 { "spells", { "SpellRanks", "WhatsTraining", "TalentPlanner", "Macros", "MacroIconSearch" } },
 { "professions", { "Professions", "ProfessionLeveling", "ProfessionCooldowns", "RecipeSources", "FishingLog" } },
@@ -82,6 +82,7 @@ Rotation = "rotation priority spells spec talents level next spell what to press
 GroupBuffs = "group buffs priest fortitude divine spirit shadow protection mage arcane intellect druid mark of the wild raid party missing",
 AutoShotTimer = "hunter auto shot swing timer bow gun ranged aim move clip",
 FeedPetButton = "hunter feed pet food happiness happy loyalty diet",
+PetEncyclopedia = "hunter pet pets tame taming beast encyclopedia list family ability rank training points teach petopia browse",
 PetTooltip = "hunter pet tame taming beast tooltip attack speed rare family ability rank teach petopia",
 DurabilityWarning = "repair armor broken",
 CharacterWindow = "paperdoll gear equipment",

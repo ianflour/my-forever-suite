@@ -169,4 +169,5 @@ ns.Packs.Define({
 { "MuteSounds", "MyForeverSuite_MuteSounds", added = "1.27.0", category = "system", description = "MUTESOUNDS_DESC", title = "MUTESOUNDS_TITLE" },
 { "SettingsBackup", "MyForeverSuite_SettingsBackup", added = "1.27.0", category = "interface", description = "SETTINGSBACKUP_DESC", title = "SETTINGSBACKUP_TITLE" },
 { "PetTooltip", "MyForeverSuite_PetTooltip", added = "1.35.0", category = "units", description = "PETTOOLTIP_DESC", title = "PETTOOLTIP_TITLE" },
+{ "PetEncyclopedia", "MyForeverSuite_PetEncyclopedia", added = "1.36.0", category = "character", description = "PETENCYCLOPEDIA_DESC", title = "PETENCYCLOPEDIA_OPEN" },
 })

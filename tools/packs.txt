@@ -164,3 +164,4 @@ QuickFix
 MuteSounds
 SettingsBackup
 PetTooltip
+PetEncyclopedia
