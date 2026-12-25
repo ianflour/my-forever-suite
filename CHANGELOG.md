@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.35.0
+
+- **New module: Hunter Pet Tooltip** (off by default, Units group). Point at a beast to see it as a pet: its family, how fast it attacks, whether it's rare, elite or a dungeon boss, its look, the ability ranks it teaches when tamed, Petopia's note on where to find it, the family ability and its damage, armor and health bonuses, what the family eats, and the level you need to tame it. Covers all 745 tameable beasts Petopia lists for WoW Forever, found by NPC ID. Options: show to every class, not just hunters; show the family details.
+- **Twink Helper, hunter pets:** the best normal and rare tames now come from Petopia's full beast list (every family and look page), not only its attack speed table.
+
 ## 1.34.1
 
 - **Twink Helper, hunter pets: Zephras Isle counts.** Its beasts can be picked for both factions, so a Horde level 29 Bird of Prey is now a Shadowgale Shriekling there. When a picked beast doesn't know its family's ability, the line says which beast teaches it, for example Mine! from a Child of Jai'vhanel in Darkshore.

@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**165 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**166 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (165)
+## Every module (166)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -156,7 +156,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **What's Training**: A list of the class spells you can train now and what they cost (with your reputation discount), the ones coming in the next levels and the ones a talent would unlock; spells quests teach, warlock grimoires and hunter pet skills; and a Professions tab with the recipes your trainers teach for your skill. With a button on your spellbook, beside your trainer and /training. Data from the What's Training addon (MIT License).
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
-### Units (21)
+### Units (22)
 
 - **Battleground Timers**: A small panel in battlegrounds: the countdown to the spirit healer's next resurrection while you're dead, the time left on each base, tower or graveyard being captured, when the Warsong Gulch flags come back, and in Arathi Basin who wins at the current pace and with what score.
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
@@ -166,6 +166,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Gear Score**: Other players' Gear Score and average item level, to check people for a raid: in their tooltip, next to Group Finder listings, and for your whole group with /gs. The game only lets an addon inspect a player within about 28 yards, so players are inspected as you point at them and as your group's members come close, and every score is remembered.
 - **Hide Elite Border**: Take the gold elite or silver rare dragon off the portraits of the unit frames you pick.
 - **Hide Player and Target Frames**: Hide Blizzard's player and target frames until the mouse is over them. A hidden frame can still be clicked, and both show in Edit Mode.
+- **Hunter Pet Tooltip**: For hunters: point at a beast to see it as a pet. Its family and attack speed, whether it's rare or elite, the pet ability ranks you learn by taming it, its family's ability and damage, armor and health bonus, and the level you need to tame it.
 - **Minimal Status Text**: Health and power bars show only the current value
 - **Mob Type Nameplate Colors**: Color the health bar of an enemy NPC's nameplate by what it is: a boss, a rare, an elite, or a caster, each in a color you pick.
 - **NPC Nameplates**: Always show friendly NPCs' names, with their title. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.

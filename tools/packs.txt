@@ -163,3 +163,4 @@ Rotation
 QuickFix
 MuteSounds
 SettingsBackup
+PetTooltip

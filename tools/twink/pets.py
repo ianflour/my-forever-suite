@@ -4,13 +4,16 @@ Sources:
 - pet_abilities.json: every pet ability rank with the pet level it needs, its training point cost and the
   beasts that teach it. Parsed from wow-petopia.com/forever/abilities.php (Petopia's Forever data); costs of
   0 there are abilities new in Forever whose cost isn't known yet.
+- pet_beasts.json: Petopia's look and family pages, every tameable beast by npc id (petopia_looks.py).
 - FAMILIES below: each family's ability and where to tame one per bracket, from
   foreverbattlegrounds.com/classes/hunter/pets (game data, client 1.60.1.71619, updated 28 Nov 2026).
 - Training points: level x (loyalty - 1), from wow-petopia.com/forever/training.php.
 
+Also writes MyForeverSuite_PetTooltip/Data.lua, the beasts Hunter Pet Tooltip describes.
+
 Run: python -I tools/twink/pets.py, then luajit tools/gen_twink.lua.
 """
-import json, os
+import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRACKETS = [19, 29, 39, 49, 59]
@@ -127,19 +130,33 @@ TAME_HORDE = {
     "Cat": {19: "Savannah Patriarch (14-16) in the Barrens, attacks every 1.3"},
     "Carrion Bird": {19: "Taloned Swoop (8-10) in Mulgore, knows Demoralizing Screech 1, then level it"},
 }
-# Above 19 the best tames are picked from Petopia's Forever attack speeds (pet_speeds.json, every tameable beast
+# Above 19 the best tames are picked from Petopia's Forever beasts (pet_beasts.json, every tameable beast
 # with its speed, level and zone): you can tame it by the bracket, the fastest first (more hits, more interrupts),
 # then one that already knows the family ability, then the highest level, open world before a dungeon.
-SPEEDS = json.load(open(os.path.join(HERE, "pet_speeds.json"), encoding="utf8"))
+# pet_beasts.json: Petopia's look pages, every tameable beast by npc id with its look, level, area, the ranks
+# it knows when tamed and its attack speed; plus each family's diet (written by petopia_looks.py). It replaces the
+# attack speed list as the pool of beasts to pick from.
+PB = json.load(open(os.path.join(HERE, "pet_beasts.json"), encoding="utf8"))
+FAMILY_NAME = {"bat": "Bat", "bear": "Bear", "birdofprey": "Bird of Prey", "boar": "Boar", "carrionbird": "Carrion Bird",
+    "cat": "Cat", "crab": "Crab", "crocolisk": "Crocolisk", "fox": "Fox", "gorilla": "Gorilla", "hyena": "Hyena",
+    "raptor": "Raptor", "scorpid": "Scorpid", "spider": "Spider", "tallstrider": "Tallstrider", "turtle": "Turtle",
+    "windserpent": "Wind Serpent", "wolf": "Wolf", "corehound": "Core Hound"}
+SPEEDS = [{"name": e["name"], "family": FAMILY_NAME.get(e["family"], e["family"]), "min": e["min"], "max": e["max"],
+           "rare": e["rare"], "elite": e["elite"], "zone": e["zone"], "speed": e["speed"]} for e in PB["beasts"].values()]
 # Tameable rares Petopia hasn't timed yet (foreverbattlegrounds.com's tables); speed shown as unknown.
-SPEEDS += [
+SPEEDS += [e for e in [
     {"name": "Carrodin", "family": "Bird of Prey", "min": 25, "max": 25, "rare": True, "elite": False, "zone": "Wetlands", "speed": None},
-]
+] if not any(x["name"] == e["name"] for x in SPEEDS)]
 ALLIANCE_ONLY = {"Elwynn Forest", "Westfall", "Dun Morogh", "Loch Modan", "Teldrassil", "Darkshore", "Redridge Mountains",
                  "Duskwood", "Stormwind City", "Ironforge", "Darnassus"}
 HORDE_ONLY = {"Durotar", "Mulgore", "The Barrens", "Tirisfal Glades", "Silverpine Forest", "Orgrimmar", "Thunder Bluff",
               "Undercity"}
 KNOWS = {}
+for _e in PB["beasts"].values():
+    for _k in _e["knows"]:
+        _m = re.match(r"(.+) (\d+)$", _k)
+        if _m:
+            KNOWS.setdefault(_e["name"], {})[_m.group(1)] = max(int(_m.group(2)), KNOWS.get(_e["name"], {}).get(_m.group(1), 0))
 for _ab, _ranks in ABIL.items():
     for _r, _info in _ranks.items():
         for _b in _info["beasts"]:
@@ -287,3 +304,41 @@ for fam in ("Spider", "Crocolisk", "Bird of Prey", "Bat", "Cat"):
         for side in ("Alliance", "Horde"):
             b = pets["families"][fam]["best"][br][side]
             print(fam, br, side[0], "|", b["normal"], "|", b["rare"])
+
+# Hunter Pet Tooltip: every tameable beast by name, merged across Petopia's attack speed list and its teacher lists.
+# name -> "family\tminLevel\tmaxLevel\tspeed\tflags(R rare, E elite, D dungeon)\tzone\tteaches"
+FAMILY_MOD = {  # damage, armor, health from the family's hidden passive (foreverbattlegrounds.com, client data)
+    "Raptor": (10, 3, -5), "Cat": (10, 0, -2), "Bat": (7, 0, 0), "Bird of Prey": (7, 0, 0), "Spider": (7, 0, 0),
+    "Wind Serpent": (7, 0, 0), "Gorilla": (2, 0, 4), "Crocolisk": (0, 10, -5), "Carrion Bird": (0, 5, 0), "Fox": (0, 5, 0),
+    "Hyena": (0, 5, 0), "Wolf": (0, 5, 0), "Tallstrider": (0, 0, 5), "Crab": (-5, 13, -4), "Scorpid": (-6, 10, 0),
+    "Bear": (-9, 5, 8), "Turtle": (-10, 13, 0), "Boar": (-10, 9, 4),
+}
+FAMILY_ABILITY = {"Spider": "Web", "Crocolisk": "Dismember", "Bat": "Sonic Blast", "Bird of Prey": "Mine!", "Crab": "Pinch",
+    "Hyena": "Tendon Rip", "Carrion Bird": "Demoralizing Screech", "Boar": "Charge", "Cat": "Prowl", "Wind Serpent": "Lightning Breath",
+    "Gorilla": "Thunderstomp", "Raptor": "Savage Rend", "Wolf": "Furious Howl", "Bear": "Swipe", "Scorpid": "Scorpid Poison",
+    "Turtle": "Shell Shield", "Fox": "Trickster's Dance", "Tallstrider": "Dust Cloud"}
+rows = []
+for npc in sorted(PB["beasts"], key=int):
+    e = PB["beasts"][npc]
+    flags = ("R" if e["rare"] else "") + ("E" if e["elite"] else "") + ("D" if "Dungeon" in e["zone"] else "") + ("B" if e.get("boss") else "")
+    fields = [e["name"], FAMILY_NAME.get(e["family"], e["family"]), str(e["min"]), str(e["max"]),
+              ("%.1f" % e["speed"]) if e["speed"] else "", flags, e["zone"].replace(" (Dungeon)", ""),
+              ", ".join(e["knows"]), e["look"], e["note"]]
+    rows.append('\t[%s] = "%s",\n' % (npc, "\\t".join(x.replace("\t", " ") for x in fields).replace('"', '\\"')))
+DIET = {FAMILY_NAME.get(k, k): v for k, v in PB["diet"].items()}
+fam = "".join('\t["%s"] = { ability = "%s", damage = %d, armor = %d, health = %d, diet = "%s" },\n' % (f, FAMILY_ABILITY.get(f, ""), *m, DIET.get(f, ""))
+              for f, m in sorted(FAMILY_MOD.items()))
+out = """-- Generated by tools/twink/pets.py: don't edit, change the script.
+-- Tameable beasts from wow-petopia.com/forever's look pages (npc id, look, level, area, the ranks each knows when
+-- tamed, attack speed) and family pages (diet); each family's damage, armor and health bonus from
+-- foreverbattlegrounds.com/classes/hunter/pets (the client's data).
+local _, ns = ...
+local D = ns.modules.PetTooltip.internal.D
+-- npc id = "name \\t family \\t min level \\t max level \\t attack speed \\t flags (R rare, E elite, D dungeon, B boss) \\t area \\t knows when
+-- tamed \\t look \\t Petopia's note"
+D.Beasts = {
+""" + "".join(rows) + """}
+D.Families = {
+""" + fam + "}\n"
+open(os.path.join(HERE, "..", "..", "MyForeverSuite_PetTooltip", "Data.lua"), "w", encoding="utf8", newline="\n").write(out)
+print("pet tooltip beasts", len(rows))

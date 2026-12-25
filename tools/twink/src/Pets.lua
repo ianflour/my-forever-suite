@@ -22,11 +22,11 @@ D.HunterPets = {
 				},
 				[29] = {
 					Alliance = {
-						normal = "Bloodwing Bat (25-26) in Hillsbrad Foothills: attacks every 2.0, knows Sonic Blast 2",
+						normal = "Blood Seeker (23-24) in Shadowfang Keep: attacks every 2.0, knows Sonic Blast 1",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Bloodwing Bat (25-26) in Hillsbrad Foothills: attacks every 2.0, knows Sonic Blast 2",
+						normal = "Blood Seeker (23-24) in Shadowfang Keep: attacks every 2.0, knows Sonic Blast 1",
 						rare = "none within 15 levels",
 					},
 				},
@@ -432,21 +432,21 @@ D.HunterPets = {
 				},
 				[29] = {
 					Alliance = {
-						normal = "Child of Jai'vhanel (11-12) in Darkshore: attacks every 2.0, knows Mine! 1",
+						normal = "Jai'vhanel (12) in Ameth'Aran, Darkshore: attacks every 2.0, knows Mine! 1",
 						rare = "Carrodin (25) in Wetlands: speed not measured yet, learn Mine! 1 from Child of Jai'vhanel (11-12, Darkshore)",
 					},
 					Horde = {
-						normal = "Shadowgale Shriekling (10-11) in Zephras Isle: attacks every 2.0, learn Mine! 1 from Child of Jai'vhanel (11-12, Darkshore)",
+						normal = "Jai'vhanel (12) in Ameth'Aran, Darkshore: attacks every 2.0, knows Mine! 1",
 						rare = "Carrodin (25) in Wetlands: speed not measured yet, learn Mine! 1 from Child of Jai'vhanel (11-12, Darkshore)",
 					},
 				},
 				[39] = {
 					Alliance = {
-						normal = "Marsh Owl (34-36) in Alterac Mountains: attacks every 2.0, knows Mine! 3",
+						normal = "Marsh Owl (34-36) in Misty Shore, Alterac Mountains: attacks every 2.0, knows Mine! 3",
 						rare = "Carrodin (25) in Wetlands: speed not measured yet, learn Mine! 3 from Marsh Owl (34-36, Alterac Mountains)",
 					},
 					Horde = {
-						normal = "Marsh Owl (34-36) in Alterac Mountains: attacks every 2.0, knows Mine! 3",
+						normal = "Marsh Owl (34-36) in Misty Shore, Alterac Mountains: attacks every 2.0, knows Mine! 3",
 						rare = "Carrodin (25) in Wetlands: speed not measured yet, learn Mine! 3 from Marsh Owl (34-36, Alterac Mountains)",
 					},
 				},
@@ -463,11 +463,11 @@ D.HunterPets = {
 				[59] = {
 					Alliance = {
 						normal = "Winterspring Screecher (57-59) in Winterspring: attacks every 2.0, knows Mine! 5, Claw 8",
-						rare = "none within 15 levels",
+						rare = "Olm the Wise (52) in Felwood: speed not measured yet, learn Mine! 5 from Hyjal Owl (56-57, Mount Hyjal)",
 					},
 					Horde = {
 						normal = "Winterspring Screecher (57-59) in Winterspring: attacks every 2.0, knows Mine! 5, Claw 8",
-						rare = "none within 15 levels",
+						rare = "Olm the Wise (52) in Felwood: speed not measured yet, learn Mine! 5 from Hyjal Owl (56-57, Mount Hyjal)",
 					},
 				},
 			},
@@ -842,11 +842,11 @@ D.HunterPets = {
 				},
 				[29] = {
 					Alliance = {
-						normal = "Dire Condor (18-19) in Redridge Mountains: attacks every 2.0, learn Demoralizing Screech 1 from Taloned Swoop (8-10, Mulgore)",
+						normal = "Dire Condor (18-19) in Lakeridge Highway, Redridge Mountains: attacks every 2.0, learn Demoralizing Screech 1 from Taloned Swoop (8-10, Mulgore)",
 						rare = "Vultros (26) in Westfall: attacks every 2.0, learn Demoralizing Screech 1 from Taloned Swoop (8-10, Mulgore)",
 					},
 					Horde = {
-						normal = "Taloned Swoop (8-10) in Mulgore: attacks every 2.0, knows Demoralizing Screech 1",
+						normal = "Dire Condor (18-19) in Lakeridge Highway, Redridge Mountains: attacks every 2.0, learn Demoralizing Screech 1 from Taloned Swoop (8-10, Mulgore)",
 						rare = "none within 15 levels",
 					},
 				},
@@ -1618,51 +1618,51 @@ D.HunterPets = {
 			best = {
 				[19] = {
 					Alliance = {
-						normal = "Sand Crawler (13-14) in Westfall: attacks every 2.0, knows Pinch 3",
+						normal = "Sand Crawler (13-14) in Longshore, Westfall: attacks every 2.0, knows Pinch 3",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Clattering Crawler (19-20) in Ashenvale: attacks every 2.0, knows Claw 3; learn Pinch 1 from Tide Crawler (12-14, Darkshore)",
+						normal = "Sand Crawler (13-14) in Longshore, Westfall: attacks every 2.0, knows Pinch 3",
 						rare = "none within 15 levels",
 					},
 				},
 				[29] = {
 					Alliance = {
-						normal = "Barbed Crustacean (25-26, elite) in Blackfathom Deeps: attacks every 2.0, knows Pinch 2, Claw 4",
+						normal = "Barbed Crustacean (25-26, elite) in Moonshrine Ruins, Blackfathom Deeps: attacks every 2.0, knows Pinch 2, Claw 4",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Barbed Crustacean (25-26, elite) in Blackfathom Deeps: attacks every 2.0, knows Pinch 2, Claw 4",
+						normal = "Barbed Crustacean (25-26, elite) in Moonshrine Ruins, Blackfathom Deeps: attacks every 2.0, knows Pinch 2, Claw 4",
 						rare = "none within 15 levels",
 					},
 				},
 				[39] = {
 					Alliance = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 				},
 				[49] = {
 					Alliance = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 				},
 				[59] = {
 					Alliance = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 					Horde = {
-						normal = "Shore Crawler (39-40) in Riverglades: attacks every 2.0, knows Pinch 4",
+						normal = "Shore Crawler (39-40) in Eastwind Shore, Riverglades: attacks every 2.0, knows Pinch 4",
 						rare = "none within 15 levels",
 					},
 				},
@@ -2046,7 +2046,7 @@ D.HunterPets = {
 					},
 					Horde = {
 						normal = "Elder Crocolisk (27, elite) in Excavation Site: Wetlands: attacks every 2.0, knows Dismember 2",
-						rare = "none within 15 levels",
+						rare = "Kackle (15-16) in The Loch, Loch Modan: attacks every 2.0, knows Bite 2; learn Dismember 2 from Marsh Crocolisk (26, Excavation Site: Wetlands (Dungeon))",
 					},
 				},
 				[39] = {
@@ -2061,21 +2061,21 @@ D.HunterPets = {
 				},
 				[49] = {
 					Alliance = {
-						normal = "Elder Daggermaw (48-49) in Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
+						normal = "Elder Daggermaw (48-49) in Beezil's Wreck, Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
 						rare = "Ripscale (39) in Dustwallow Marsh: attacks every 2.0, knows Bite 6; learn Dismember 4 from Elder Daggermaw (48-49, Dustwallow Marsh)",
 					},
 					Horde = {
-						normal = "Elder Daggermaw (48-49) in Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
+						normal = "Elder Daggermaw (48-49) in Beezil's Wreck, Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
 						rare = "Ripscale (39) in Dustwallow Marsh: attacks every 2.0, knows Bite 6; learn Dismember 4 from Elder Daggermaw (48-49, Dustwallow Marsh)",
 					},
 				},
 				[59] = {
 					Alliance = {
-						normal = "Elder Daggermaw (48-49) in Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
+						normal = "Elder Daggermaw (48-49) in Beezil's Wreck, Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
 						rare = "Sewer Beast (50) in Stormwind City: attacks every 2.0, knows Bite 7; learn Dismember 4 from Elder Daggermaw (48-49, Dustwallow Marsh)",
 					},
 					Horde = {
-						normal = "Elder Daggermaw (48-49) in Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
+						normal = "Elder Daggermaw (48-49) in Beezil's Wreck, Dustwallow Marsh: attacks every 2.0, knows Dismember 4",
 						rare = "none within 15 levels",
 					},
 				},
@@ -2861,12 +2861,12 @@ D.HunterPets = {
 				},
 				[29] = {
 					Alliance = {
-						normal = "Carrion Recluse (25-26) in Duskwood: attacks every 2.0, knows Web 2",
+						normal = "Carrion Recluse (25-26) in Raven Hill Cemetery, Duskwood: attacks every 2.0, knows Web 2",
 						rare = "Naraxis (27) in Duskwood: attacks every 2.0, knows Bite 4; learn Web 2 from Giant Moss Creeper (24-25, Hillsbrad Foothills)",
 					},
 					Horde = {
-						normal = "Giant Moss Creeper (24-25) in Hillsbrad Foothills: attacks every 2.0, knows Web 2, Bite 4",
-						rare = "Creepthess (24) in Hillsbrad Foothills: attacks every 2.0, knows Bite 3; learn Web 2 from Giant Moss Creeper (24-25, Hillsbrad Foothills)",
+						normal = "Carrion Recluse (25-26) in Raven Hill Cemetery, Duskwood: attacks every 2.0, knows Web 2",
+						rare = "Leech Widow (24) in Wetlands: attacks every 2.0, knows Bite 4; learn Web 2 from Giant Moss Creeper (24-25, Hillsbrad Foothills)",
 					},
 				},
 				[39] = {
@@ -2876,7 +2876,7 @@ D.HunterPets = {
 					},
 					Horde = {
 						normal = "Darkmist Silkspinner (38-39) in Dustwallow Marsh: attacks every 2.0, knows Web 3",
-						rare = "Creepthess (24) in Hillsbrad Foothills: attacks every 2.0, knows Bite 3; learn Web 3 from Sorrow Spinner (36-37, Swamp of Sorrows)",
+						rare = "Leech Widow (24) in Wetlands: attacks every 2.0, knows Bite 4; learn Web 3 from Sorrow Spinner (36-37, Swamp of Sorrows)",
 					},
 				},
 				[49] = {
@@ -3285,11 +3285,11 @@ D.HunterPets = {
 				},
 				[39] = {
 					Alliance = {
-						normal = "Ghostpaw Alpha (27-28) in Ashenvale: attacks every 1.3, knows Furious Howl 2, Bite 4",
+						normal = "Ghostpaw Alpha (27-28) in Nightsong Woods, Ashenvale: attacks every 1.3, knows Furious Howl 2, Bite 4",
 						rare = "Barnabus (38) in Badlands: attacks every 2.0, knows Bite 5; learn Furious Howl 2 from Black Ravager Mastiff (25-26, Duskwood)",
 					},
 					Horde = {
-						normal = "Ghostpaw Alpha (27-28) in Ashenvale: attacks every 1.3, knows Furious Howl 2, Bite 4",
+						normal = "Ghostpaw Alpha (27-28) in Nightsong Woods, Ashenvale: attacks every 1.3, knows Furious Howl 2, Bite 4",
 						rare = "Barnabus (38) in Badlands: attacks every 2.0, knows Bite 5; learn Furious Howl 2 from Black Ravager Mastiff (25-26, Duskwood)",
 					},
 				},
