@@ -1,0 +1,5967 @@
+{
+"Arcane Resistance": {
+"1": {
+"pet": 20,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 30,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 40,
+"tp": 45,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 50,
+"tp": 90,
+"from": "trainers",
+"beasts": []
+}
+},
+"Bite": {
+"1": {
+"pet": 1,
+"tp": 1,
+"from": "taming",
+"beasts": [
+{
+"name": "Juvenile Vuldren",
+"family": "Fox",
+"min": 1,
+"max": 1,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Ragged Scavenger",
+"family": "Wolf",
+"min": 2,
+"max": 3,
+"rare": false,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Night Web Spider",
+"family": "Spider",
+"min": 3,
+"max": 4,
+"rare": false,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Night Web Matriarch",
+"family": "Spider",
+"min": 5,
+"max": 5,
+"rare": false,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Githyiss the Vile",
+"family": "Spider",
+"min": 5,
+"max": 5,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Prairie Wolf",
+"family": "Wolf",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Forest Spider",
+"family": "Spider",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Snow Tracker Wolf",
+"family": "Wolf",
+"min": 6,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Vuldren",
+"family": "Fox",
+"min": 6,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Winter Wolf",
+"family": "Wolf",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Gray Forest Wolf",
+"family": "Wolf",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Webwood Venomfang",
+"family": "Spider",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Prairie Stalker",
+"family": "Wolf",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Mother Fang",
+"family": "Spider",
+"min": 7,
+"max": 7,
+"rare": false,
+"elite": true,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Ukorsbane",
+"family": "Spider",
+"min": 8,
+"max": 8,
+"rare": false,
+"elite": true,
+"zone": "Durotar"
+},
+{
+"name": "Dreadmaw Crocolisk",
+"family": "Crocolisk",
+"min": 9,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+}
+]
+},
+"2": {
+"pet": 8,
+"tp": 4,
+"from": "taming",
+"beasts": [
+{
+"name": "Starving Winter Wolf",
+"family": "Wolf",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Vulgara the Insatiable",
+"family": "Fox",
+"min": 8,
+"max": 8,
+"rare": false,
+"elite": true,
+"zone": "Zephras Isle"
+},
+{
+"name": "Prowler",
+"family": "Wolf",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Vicious Night Web Spider",
+"family": "Spider",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Bloodtalon Matriarch",
+"family": "Raptor",
+"min": 9,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Prairie Wolf Alpha",
+"family": "Wolf",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Timber",
+"family": "Wolf",
+"min": 10,
+"max": 10,
+"rare": true,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Forest Lurker",
+"family": "Spider",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Worg",
+"family": "Wolf",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Giant Webwood Spider",
+"family": "Spider",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Vuldren Alpha",
+"family": "Fox",
+"min": 10,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Coyote",
+"family": "Wolf",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Coyote Packleader",
+"family": "Wolf",
+"min": 11,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Lady Sathrah",
+"family": "Spider",
+"min": 12,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Sri'Skulk",
+"family": "Spider",
+"min": 13,
+"max": 13,
+"rare": true,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Loch Crocolisk",
+"family": "Crocolisk",
+"min": 14,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Kackle",
+"family": "Crocolisk",
+"min": 15,
+"max": 16,
+"rare": true,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Daggerfang",
+"family": "Crocolisk",
+"min": 15,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Oasis Snapjaw",
+"family": "Turtle",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Tarantula",
+"family": "Spider",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": false,
+"zone": "Redridge Mountains"
+}
+]
+},
+"3": {
+"pet": 16,
+"tp": 7,
+"from": "taming",
+"beasts": [
+{
+"name": "Bloodsnout Worg",
+"family": "Wolf",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Deepmoss Creeper",
+"family": "Spider",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+},
+{
+"name": "Wood Lurker",
+"family": "Spider",
+"min": 17,
+"max": 18,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Shanda the Spinner",
+"family": "Spider",
+"min": 19,
+"max": 19,
+"rare": true,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Ghostpaw Runner",
+"family": "Wolf",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Deepmoss Webspinner",
+"family": "Spider",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+},
+{
+"name": "Greater Tarantula",
+"family": "Spider",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Redridge Mountains"
+},
+{
+"name": "Strider Clutchmother",
+"family": "Tallstrider",
+"min": 20,
+"max": 20,
+"rare": true,
+"elite": true,
+"zone": "Darkshore"
+},
+{
+"name": "Forest Moss Creeper",
+"family": "Spider",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Kresh",
+"family": "Turtle",
+"min": 20,
+"max": 20,
+"rare": false,
+"elite": true,
+"zone": "Wailing Caverns (Dungeon)"
+},
+{
+"name": "Besseleth",
+"family": "Spider",
+"min": 21,
+"max": 21,
+"rare": false,
+"elite": true,
+"zone": "Stonetalon Mountains"
+},
+{
+"name": "Green Recluse",
+"family": "Spider",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Large Loch Crocolisk",
+"family": "Crocolisk",
+"min": 22,
+"max": 22,
+"rare": true,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Aku'mai Fisher",
+"family": "Turtle",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Lupos",
+"family": "Wolf",
+"min": 23,
+"max": 23,
+"rare": true,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Chatter",
+"family": "Spider",
+"min": 23,
+"max": 23,
+"rare": true,
+"elite": false,
+"zone": "Redridge Mountains"
+},
+{
+"name": "Creepthess",
+"family": "Spider",
+"min": 24,
+"max": 24,
+"rare": true,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+}
+]
+},
+"4": {
+"pet": 24,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Leech Widow",
+"family": "Spider",
+"min": 24,
+"max": 24,
+"rare": true,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Giant Moss Creeper",
+"family": "Spider",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Black Ravager",
+"family": "Wolf",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Black Ravager Mastiff",
+"family": "Wolf",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Giant Wetlands Crocolisk",
+"family": "Crocolisk",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Ghamoo-ra",
+"family": "Turtle",
+"min": 25,
+"max": 25,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Elder Moss Creeper",
+"family": "Spider",
+"min": 26,
+"max": 27,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Highland Tortoise",
+"family": "Turtle",
+"min": 26,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Aku'mai Snapjaw",
+"family": "Turtle",
+"min": 26,
+"max": 27,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Highland Spider",
+"family": "Spider",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Ghostpaw Alpha",
+"family": "Wolf",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Naraxis",
+"family": "Spider",
+"min": 27,
+"max": 27,
+"rare": true,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Wildthorn Lurker",
+"family": "Spider",
+"min": 28,
+"max": 29,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Snapjaw",
+"family": "Turtle",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Cranky Benj",
+"family": "Turtle",
+"min": 32,
+"max": 32,
+"rare": true,
+"elite": false,
+"zone": "Alterac Mountains"
+}
+]
+},
+"5": {
+"pet": 32,
+"tp": 13,
+"from": "taming",
+"beasts": [
+{
+"name": "Plains Creeper",
+"family": "Spider",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Arathi Highlands"
+},
+{
+"name": "Juvenile Paletusk",
+"family": "Boar",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Sparkleshell Snapper",
+"family": "Turtle",
+"min": 34,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Giant Plains Creeper",
+"family": "Spider",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Arathi Highlands"
+},
+{
+"name": "Crag Coyote",
+"family": "Wolf",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Drywallow Crocolisk",
+"family": "Crocolisk",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Darkfang Spider",
+"family": "Spider",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Plains Coyote",
+"family": "Wolf",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Mudrock Tortoise",
+"family": "Turtle",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Darkfang Lurker",
+"family": "Spider",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Drywallow Snapper",
+"family": "Crocolisk",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Sootfur",
+"family": "Wolf",
+"min": 38,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Barnabus",
+"family": "Wolf",
+"min": 38,
+"max": 38,
+"rare": true,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Mottled Drywallow Crocolisk",
+"family": "Crocolisk",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Darkfang Creeper",
+"family": "Spider",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Plains Prowler",
+"family": "Wolf",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+}
+]
+},
+"6": {
+"pet": 40,
+"tp": 17,
+"from": "taming",
+"beasts": [
+{
+"name": "Ripscale",
+"family": "Crocolisk",
+"min": 39,
+"max": 39,
+"rare": true,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Drywallow Daggermaw",
+"family": "Crocolisk",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Longtooth Runner",
+"family": "Wolf",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Deathstrike Tarantula",
+"family": "Spider",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Sawtooth Snapper",
+"family": "Crocolisk",
+"min": 41,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Mudrock Snapjaw",
+"family": "Turtle",
+"min": 41,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Ghostmaw",
+"family": "Crocolisk",
+"min": 42,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Krek the Noxious",
+"family": "Turtle",
+"min": 42,
+"max": 42,
+"rare": false,
+"elite": true,
+"zone": "Riverglades"
+},
+{
+"name": "Snarler",
+"family": "Wolf",
+"min": 42,
+"max": 42,
+"rare": true,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Old Cliff Jumper",
+"family": "Wolf",
+"min": 42,
+"max": 42,
+"rare": true,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Deadmire",
+"family": "Crocolisk",
+"min": 45,
+"max": 45,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Timberweb Recluse",
+"family": "Spider",
+"min": 47,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "Azshara"
+},
+{
+"name": "Felpaw Wolf",
+"family": "Wolf",
+"min": 47,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Death Howl",
+"family": "Wolf",
+"min": 49,
+"max": 49,
+"rare": true,
+"elite": false,
+"zone": "Felwood"
+}
+]
+},
+"7": {
+"pet": 48,
+"tp": 21,
+"from": "taming",
+"beasts": [
+{
+"name": "Rekk'tilac",
+"family": "Spider",
+"min": 48,
+"max": 48,
+"rare": true,
+"elite": false,
+"zone": "Searing Gorge"
+},
+{
+"name": "Saltwater Snapjaw",
+"family": "Turtle",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Vilebranch Raiding Wolf",
+"family": "Wolf",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": true,
+"zone": "The Hinterlands"
+},
+{
+"name": "Sewer Beast",
+"family": "Crocolisk",
+"min": 50,
+"max": 50,
+"rare": true,
+"elite": false,
+"zone": "Stormwind City"
+},
+{
+"name": "Cave Creeper",
+"family": "Spider",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Depths (Dungeon)"
+},
+{
+"name": "Felpaw Ravager",
+"family": "Wolf",
+"min": 51,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Ironback",
+"family": "Turtle",
+"min": 51,
+"max": 51,
+"rare": true,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Uhk'loc",
+"family": "Gorilla",
+"min": 52,
+"max": 52,
+"rare": true,
+"elite": false,
+"zone": "Un'Goro Crater"
+},
+{
+"name": "Diseased Wolf",
+"family": "Wolf",
+"min": 53,
+"max": 54,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Plague Lurker",
+"family": "Spider",
+"min": 54,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+}
+]
+},
+"8": {
+"pet": 56,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Ghostfang Alpha",
+"family": "Wolf",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Bloodaxe Worg",
+"family": "Wolf",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Spire (Dungeon)"
+},
+{
+"name": "Old Rusthowl",
+"family": "Wolf",
+"min": 57,
+"max": 58,
+"rare": true,
+"elite": true,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Giant Moonstrider",
+"family": "Tallstrider",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Moonglade"
+}
+]
+}
+},
+"Charge": {
+"1": {
+"pet": 1,
+"tp": 5,
+"from": "taming",
+"beasts": [
+{
+"name": "Young Thistle Boar",
+"family": "Boar",
+"min": 1,
+"max": 2,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Mottled Boar",
+"family": "Boar",
+"min": 1,
+"max": 2,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Thistle Boar",
+"family": "Boar",
+"min": 2,
+"max": 3,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Battleboar",
+"family": "Boar",
+"min": 3,
+"max": 4,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Small Crag Boar",
+"family": "Boar",
+"min": 3,
+"max": 3,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Bristleback Battleboar",
+"family": "Boar",
+"min": 4,
+"max": 5,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Crag Boar",
+"family": "Boar",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Stonetusk Boar",
+"family": "Boar",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Large Crag Boar",
+"family": "Boar",
+"min": 6,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Dire Mottled Boar",
+"family": "Boar",
+"min": 6,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Elder Crag Boar",
+"family": "Boar",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Porcine Entourage",
+"family": "Boar",
+"min": 7,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Rockhide Boar",
+"family": "Boar",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Scarred Crag Boar",
+"family": "Boar",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Elder Mottled Boar",
+"family": "Boar",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Princess",
+"family": "Boar",
+"min": 9,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Longsnout",
+"family": "Boar",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Mountain Boar",
+"family": "Boar",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Corrupted Mottled Boar",
+"family": "Boar",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+}
+]
+},
+"2": {
+"pet": 12,
+"tp": 9,
+"from": "taming",
+"beasts": [
+{
+"name": "Young Goretusk",
+"family": "Boar",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Mangy Mountain Boar",
+"family": "Boar",
+"min": 14,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Goretusk",
+"family": "Boar",
+"min": 14,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Elder Mountain Boar",
+"family": "Boar",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Great Goretusk",
+"family": "Boar",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Westfall; Redridge Mountains"
+}
+]
+},
+"3": {
+"pet": 24,
+"tp": 13,
+"from": "taming",
+"beasts": [
+{
+"name": "Bellygrub",
+"family": "Boar",
+"min": 24,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Redridge Mountains"
+},
+{
+"name": "Agam'ar",
+"family": "Boar",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Raging Agam'ar",
+"family": "Boar",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Rotting Agam'ar",
+"family": "Boar",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+}
+]
+},
+"4": {
+"pet": 36,
+"tp": 17,
+"from": "taming",
+"beasts": [
+{
+"name": "Young Paletusk",
+"family": "Boar",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Mature Paletusk",
+"family": "Boar",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+}
+]
+},
+"5": {
+"pet": 48,
+"tp": 21,
+"from": "taming",
+"beasts": [
+{
+"name": "Ashmane Boar",
+"family": "Boar",
+"min": 48,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Grunter",
+"family": "Boar",
+"min": 50,
+"max": 50,
+"rare": true,
+"elite": false,
+"zone": "Blasted Lands"
+}
+]
+},
+"6": {
+"pet": 60,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Plagued Swine",
+"family": "Boar",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+}
+]
+}
+},
+"Claw": {
+"1": {
+"pet": 1,
+"tp": 1,
+"from": "taming",
+"beasts": [
+{
+"name": "Scrawny Ursera",
+"family": "Bear",
+"min": 3,
+"max": 4,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Scorpid Worker",
+"family": "Scorpid",
+"min": 3,
+"max": 3,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Ursera Scavenger",
+"family": "Bear",
+"min": 4,
+"max": 4,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Sarkoth",
+"family": "Scorpid",
+"min": 4,
+"max": 4,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Strigid Owl",
+"family": "Bird of Prey",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Urs'anah",
+"family": "Bear",
+"min": 5,
+"max": 5,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Pygmy Surf Crawler",
+"family": "Crab",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Black Bear",
+"family": "Bear",
+"min": 7,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Ice Claw Bear",
+"family": "Bear",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Highlands Ursera",
+"family": "Bear",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Swoop",
+"family": "Carrion Bird",
+"min": 7,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+}
+]
+},
+"2": {
+"pet": 8,
+"tp": 4,
+"from": "taming",
+"beasts": [
+{
+"name": "Strigid Hunter",
+"family": "Bird of Prey",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Windsong Crawler",
+"family": "Crab",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Young Forest Bear",
+"family": "Bear",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Encrusted Surf Crawler",
+"family": "Crab",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Venomtail Scorpid",
+"family": "Scorpid",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Shadowgale Ursera",
+"family": "Bear",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Ghostfang",
+"family": "Cat",
+"min": 10,
+"max": 10,
+"rare": true,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Matriarch Bristlefur",
+"family": "Bear",
+"min": 10,
+"max": 10,
+"rare": true,
+"elite": false,
+"zone": "Elwynn Forest"
+},
+{
+"name": "Ferocious Grizzled Bear",
+"family": "Bear",
+"min": 11,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Mangeclaw",
+"family": "Bear",
+"min": 11,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Thistle Bear",
+"family": "Bear",
+"min": 11,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Death Flayer",
+"family": "Scorpid",
+"min": 11,
+"max": 11,
+"rare": true,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Bjarn",
+"family": "Bear",
+"min": 12,
+"max": 12,
+"rare": true,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Tide Crawler",
+"family": "Crab",
+"min": 12,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Elmpaw",
+"family": "Bear",
+"min": 12,
+"max": 12,
+"rare": false,
+"elite": true,
+"zone": "Elwynn Forest"
+}
+]
+},
+"3": {
+"pet": 16,
+"tp": 7,
+"from": "taming",
+"beasts": [
+{
+"name": "Black Bear Patriarch",
+"family": "Bear",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Shorecrawler",
+"family": "Crab",
+"min": 17,
+"max": 18,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Ghost Saber",
+"family": "Cat",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Clattering Crawler",
+"family": "Crab",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Den Mother",
+"family": "Bear",
+"min": 19,
+"max": 19,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Ol' Sooty",
+"family": "Bear",
+"min": 20,
+"max": 20,
+"rare": false,
+"elite": true,
+"zone": "Loch Modan"
+},
+{
+"name": "Gray Bear",
+"family": "Bear",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Ashenvale Bear",
+"family": "Bear",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Skittering Crustacean",
+"family": "Crab",
+"min": 22,
+"max": 23,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Snapping Crustacean",
+"family": "Crab",
+"min": 22,
+"max": 23,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+}
+]
+},
+"4": {
+"pet": 24,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Elder Ashenvale Bear",
+"family": "Bear",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Barbed Crustacean",
+"family": "Crab",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Scorpashi Snapper",
+"family": "Scorpid",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Scorpid Reaver",
+"family": "Scorpid",
+"min": 31,
+"max": 32,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+}
+]
+},
+"5": {
+"pet": 32,
+"tp": 13,
+"from": "taming",
+"beasts": [
+{
+"name": "Scorpashi Lasher",
+"family": "Scorpid",
+"min": 34,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Vile Sting",
+"family": "Scorpid",
+"min": 35,
+"max": 35,
+"rare": true,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Chasm Crawler",
+"family": "Crab",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": true,
+"zone": "The Drowned City (Dungeon)"
+},
+{
+"name": "Low Plains Buzzard",
+"family": "Carrion Bird",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "High Plains Buzzard",
+"family": "Carrion Bird",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Venomlash Scorpid",
+"family": "Scorpid",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": true,
+"zone": "Uldaman (Dungeon)"
+}
+]
+},
+"6": {
+"pet": 40,
+"tp": 17,
+"from": "taming",
+"beasts": [
+{
+"name": "Scorpid Hunter",
+"family": "Scorpid",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Silt Crawler",
+"family": "Crab",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Ironfur Bear",
+"family": "Bear",
+"min": 41,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Monstrous Crawler",
+"family": "Crab",
+"min": 43,
+"max": 44,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Old Grizzlegut",
+"family": "Bear",
+"min": 43,
+"max": 43,
+"rare": true,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "King Bangalash",
+"family": "Cat",
+"min": 43,
+"max": 43,
+"rare": false,
+"elite": true,
+"zone": "Stranglethorn Vale"
+}
+]
+},
+"7": {
+"pet": 48,
+"tp": 21,
+"from": "taming",
+"beasts": [
+{
+"name": "Ironfur Patriarch",
+"family": "Bear",
+"min": 48,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Angerclaw Mauler",
+"family": "Bear",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Mongress",
+"family": "Bear",
+"min": 50,
+"max": 50,
+"rare": true,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Ironbeak Hunter",
+"family": "Bird of Prey",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Shardtooth Bear",
+"family": "Bear",
+"min": 53,
+"max": 54,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Clack the Reaver",
+"family": "Scorpid",
+"min": 53,
+"max": 53,
+"rare": true,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Deathlash Scorpid",
+"family": "Scorpid",
+"min": 54,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Burning Steppes"
+},
+{
+"name": "Diseased Grizzly",
+"family": "Bear",
+"min": 55,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+}
+]
+},
+"8": {
+"pet": 56,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Ursius",
+"family": "Bear",
+"min": 56,
+"max": 56,
+"rare": false,
+"elite": true,
+"zone": "Winterspring"
+},
+{
+"name": "Elder Shardtooth",
+"family": "Bear",
+"min": 57,
+"max": 58,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Winterspring Screecher",
+"family": "Bird of Prey",
+"min": 57,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+}
+]
+}
+},
+"Cower": {
+"1": {
+"pet": 5,
+"tp": 8,
+"from": "taming",
+"beasts": [
+{
+"name": "Juvenile Snow Leopard",
+"family": "Cat",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Dun Morogh"
+},
+{
+"name": "Nightsaber",
+"family": "Cat",
+"min": 5,
+"max": 6,
+"rare": false,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Prideclaw",
+"family": "Cat",
+"min": 5,
+"max": 5,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Greater Duskbat",
+"family": "Bat",
+"min": 6,
+"max": 7,
+"rare": false,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Flatland Cougar",
+"family": "Cat",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Durotar Tiger",
+"family": "Cat",
+"min": 7,
+"max": 8,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Shriekling Fledgling",
+"family": "Bird of Prey",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Zephras Isle"
+},
+{
+"name": "Elder Plainstrider",
+"family": "Tallstrider",
+"min": 8,
+"max": 9,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Shal'ma",
+"family": "Cat",
+"min": 9,
+"max": 9,
+"rare": true,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Mazzranache",
+"family": "Tallstrider",
+"min": 9,
+"max": 9,
+"rare": true,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Moonstalker Runt",
+"family": "Cat",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Foreststrider Fledgling",
+"family": "Tallstrider",
+"min": 11,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Fleeting Plainstrider",
+"family": "Tallstrider",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+}
+]
+},
+"2": {
+"pet": 15,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Ornery Plainstrider",
+"family": "Tallstrider",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Moonstalker Sire",
+"family": "Cat",
+"min": 17,
+"max": 19,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Giant Foreststrider",
+"family": "Tallstrider",
+"min": 17,
+"max": 19,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Starving Mountain Lion",
+"family": "Cat",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Twilight Runner",
+"family": "Cat",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+}
+]
+},
+"3": {
+"pet": 25,
+"tp": 12,
+"from": "taming",
+"beasts": [
+{
+"name": "Crag Stalker",
+"family": "Cat",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Feral Mountain Lion",
+"family": "Cat",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Kraul Bat",
+"family": "Bat",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Young Stranglethorn Tiger",
+"family": "Cat",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Young Panther",
+"family": "Cat",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Blind Hunter",
+"family": "Bat",
+"min": 32,
+"max": 32,
+"rare": true,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Greater Kraul Bat",
+"family": "Bat",
+"min": 32,
+"max": 32,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Panther",
+"family": "Cat",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+}
+]
+},
+"4": {
+"pet": 35,
+"tp": 14,
+"from": "taming",
+"beasts": [
+{
+"name": "Savannah Patriarch",
+"family": "Cat",
+"min": 14,
+"max": 16,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Ridge Stalker",
+"family": "Cat",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Roving Tallstrider",
+"family": "Tallstrider",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Wildplains Patriarch",
+"family": "Cat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Wildplains Huntress",
+"family": "Cat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Ridge Huntress",
+"family": "Cat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Shrike Bat",
+"family": "Bat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": true,
+"zone": "Uldaman (Dungeon)"
+},
+{
+"name": "Crazed Sandstrider",
+"family": "Tallstrider",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"5": {
+"pet": 45,
+"tp": 16,
+"from": "taming",
+"beasts": [
+{
+"name": "Jaguero Stalker",
+"family": "Cat",
+"min": 50,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Plaguebat",
+"family": "Bat",
+"min": 53,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+},
+{
+"name": "Noxious Plaguebat",
+"family": "Bat",
+"min": 54,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+}
+]
+},
+"6": {
+"pet": 55,
+"tp": 18,
+"from": "taming",
+"beasts": [
+{
+"name": "Frostsaber Cub",
+"family": "Cat",
+"min": 55,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Monstrous Plaguebat",
+"family": "Bat",
+"min": 56,
+"max": 58,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+},
+{
+"name": "Ta'shkal",
+"family": "Cat",
+"min": 57,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+}
+},
+"Dash": {
+"1": {
+"pet": 30,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Sandstrider",
+"family": "Tallstrider",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Stranglethorn Tiger",
+"family": "Cat",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Kurzen War Tiger",
+"family": "Cat",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Scarlet Tracking Hound",
+"family": "Hyena",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": true,
+"zone": "Scarlet Monastery (Dungeon)"
+},
+{
+"name": "Bonepaw Hyena",
+"family": "Hyena",
+"min": 33,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Crag Coyote",
+"family": "Wolf",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Spot",
+"family": "Wolf",
+"min": 35,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Swamp Jaguar",
+"family": "Cat",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Feral Crag Coyote",
+"family": "Wolf",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Broken Tooth",
+"family": "Cat",
+"min": 37,
+"max": 37,
+"rare": true,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Magram Bonepaw",
+"family": "Hyena",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Sin'Dall",
+"family": "Cat",
+"min": 37,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Elder Crag Coyote",
+"family": "Wolf",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Crazed Sandstrider",
+"family": "Tallstrider",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"2": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Ridge Stalker Patriarch",
+"family": "Cat",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Longtooth Runner",
+"family": "Wolf",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Bhag'thera",
+"family": "Cat",
+"min": 40,
+"max": 40,
+"rare": false,
+"elite": true,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Ombassa",
+"family": "Cat",
+"min": 41,
+"max": 41,
+"rare": false,
+"elite": true,
+"zone": "Riverglades"
+},
+{
+"name": "Starving Blisterpaw",
+"family": "Hyena",
+"min": 41,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Elder Shadowmaw Panther",
+"family": "Cat",
+"min": 42,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Rabid Crag Coyote",
+"family": "Wolf",
+"min": 42,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Old Cliff Jumper",
+"family": "Wolf",
+"min": 42,
+"max": 42,
+"rare": true,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Murderous Blisterpaw",
+"family": "Hyena",
+"min": 43,
+"max": 43,
+"rare": true,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Blisterpaw Hyena",
+"family": "Hyena",
+"min": 44,
+"max": 45,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Silvermane Stalker",
+"family": "Wolf",
+"min": 47,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Rabid Blisterpaw",
+"family": "Hyena",
+"min": 47,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Nightsaber Guardian",
+"family": "Cat",
+"min": 57,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+},
+"3": {
+"pet": 50,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Vilebranch Raiding Wolf",
+"family": "Wolf",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": true,
+"zone": "The Hinterlands"
+},
+{
+"name": "Grunter",
+"family": "Boar",
+"min": 50,
+"max": 50,
+"rare": true,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Ravage",
+"family": "Hyena",
+"min": 51,
+"max": 51,
+"rare": true,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Scarshield Worg",
+"family": "Wolf",
+"min": 53,
+"max": 54,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Spire (Dungeon)"
+},
+{
+"name": "Blackrock Worg",
+"family": "Wolf",
+"min": 54,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Burning Steppes"
+},
+{
+"name": "Bloodaxe Worg",
+"family": "Wolf",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Spire (Dungeon)"
+},
+{
+"name": "Rak'Shiri",
+"family": "Cat",
+"min": 57,
+"max": 57,
+"rare": true,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Frostsaber Huntress",
+"family": "Cat",
+"min": 58,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Frostsaber Stalker",
+"family": "Cat",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Zulian Panther",
+"family": "Cat",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "Zul'Gurub (Raid)"
+}
+]
+}
+},
+"Demoralizing Screech": {
+"1": {
+"pet": 8,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Taloned Swoop",
+"family": "Carrion Bird",
+"min": 8,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Mulgore"
+},
+{
+"name": "Young Fleshripper",
+"family": "Carrion Bird",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Greater Fleshripper",
+"family": "Carrion Bird",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Salt Flats Vulture",
+"family": "Carrion Bird",
+"min": 32,
+"max": 34,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Dread Ripper",
+"family": "Carrion Bird",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Gharrik",
+"family": "Carrion Bird",
+"min": 40,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Zopilote",
+"family": "Carrion Bird",
+"min": 43,
+"max": 43,
+"rare": true,
+"elite": true,
+"zone": "Tanaris"
+}
+]
+},
+"3": {
+"pet": 48,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Carrion Vulture",
+"family": "Carrion Bird",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Dark Screecher",
+"family": "Bat",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Depths (Dungeon)"
+}
+]
+},
+"4": {
+"pet": 56,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Zaricotl",
+"family": "Carrion Bird",
+"min": 55,
+"max": 56,
+"rare": true,
+"elite": true,
+"zone": "Badlands"
+}
+]
+}
+},
+"Dismember": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Loch Crocolisk",
+"family": "Crocolisk",
+"min": 14,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Daggerfang",
+"family": "Crocolisk",
+"min": 15,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Young Wetlands Crocolisk",
+"family": "Crocolisk",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Wetlands Crocolisk",
+"family": "Crocolisk",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Marsh Crocolisk",
+"family": "Crocolisk",
+"min": 26,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Excavation Site: Wetlands (Dungeon)"
+},
+{
+"name": "Elder Crocolisk",
+"family": "Crocolisk",
+"min": 27,
+"max": 27,
+"rare": false,
+"elite": true,
+"zone": "Excavation Site: Wetlands (Dungeon)"
+},
+{
+"name": "River Crocolisk",
+"family": "Crocolisk",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Young Sawtooth Crocolisk",
+"family": "Crocolisk",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Saltwater Crocolisk",
+"family": "Crocolisk",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Drywallow Vicejaw",
+"family": "Crocolisk",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Hungry Crocolisk",
+"family": "Crocolisk",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Freshwater Crocolisk",
+"family": "Crocolisk",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Ghostmaw",
+"family": "Crocolisk",
+"min": 42,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Elder Daggermaw",
+"family": "Crocolisk",
+"min": 48,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+}
+]
+}
+},
+"Dive": {
+"1": {
+"pet": 30,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Kraul Bat",
+"family": "Bat",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Young Mesa Buzzard",
+"family": "Carrion Bird",
+"min": 31,
+"max": 32,
+"rare": false,
+"elite": false,
+"zone": "Arathi Highlands"
+},
+{
+"name": "Blind Hunter",
+"family": "Bat",
+"min": 32,
+"max": 32,
+"rare": true,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Greater Kraul Bat",
+"family": "Bat",
+"min": 32,
+"max": 32,
+"rare": false,
+"elite": true,
+"zone": "Razorfen Kraul (Dungeon)"
+},
+{
+"name": "Mesa Buzzard",
+"family": "Carrion Bird",
+"min": 34,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Arathi Highlands"
+},
+{
+"name": "Wayward Buzzard",
+"family": "Carrion Bird",
+"min": 35,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Dread Flyer",
+"family": "Carrion Bird",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Shrike Bat",
+"family": "Bat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": true,
+"zone": "Uldaman (Dungeon)"
+}
+]
+},
+"2": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Vale Screecher",
+"family": "Wind Serpent",
+"min": 41,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Roc",
+"family": "Carrion Bird",
+"min": 42,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Zopilote",
+"family": "Carrion Bird",
+"min": 43,
+"max": 43,
+"rare": true,
+"elite": true,
+"zone": "Tanaris"
+},
+{
+"name": "Fire Roc",
+"family": "Carrion Bird",
+"min": 43,
+"max": 45,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Rogue Vale Screecher",
+"family": "Wind Serpent",
+"min": 44,
+"max": 46,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Greater Firebird",
+"family": "Carrion Bird",
+"min": 46,
+"max": 46,
+"rare": true,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Searing Roc",
+"family": "Carrion Bird",
+"min": 47,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Ironbeak Owl",
+"family": "Bird of Prey",
+"min": 48,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Arash-ethis",
+"family": "Wind Serpent",
+"min": 49,
+"max": 49,
+"rare": true,
+"elite": false,
+"zone": "Feralas"
+}
+]
+},
+"3": {
+"pet": 50,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Carrion Vulture",
+"family": "Carrion Bird",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Ironbeak Hunter",
+"family": "Bird of Prey",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Dark Screecher",
+"family": "Bat",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Depths (Dungeon)"
+},
+{
+"name": "Spawn of Hakkar",
+"family": "Wind Serpent",
+"min": 51,
+"max": 51,
+"rare": false,
+"elite": true,
+"zone": "The Temple of Atal'Hakkar (Dungeon)"
+},
+{
+"name": "Ironbeak Screecher",
+"family": "Bird of Prey",
+"min": 52,
+"max": 53,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Spiteflayer",
+"family": "Carrion Bird",
+"min": 52,
+"max": 52,
+"rare": true,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Plaguebat",
+"family": "Bat",
+"min": 53,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+},
+{
+"name": "Winterspring Owl",
+"family": "Bird of Prey",
+"min": 54,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+},
+{
+"name": "Zaricotl",
+"family": "Carrion Bird",
+"min": 55,
+"max": 56,
+"rare": true,
+"elite": true,
+"zone": "Badlands"
+},
+{
+"name": "Plaguewing Vulture",
+"family": "Carrion Bird",
+"min": 56,
+"max": 58,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Vale Screamer",
+"family": "Wind Serpent",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+}
+]
+}
+},
+"Dust Cloud": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Fleeting Plainstrider",
+"family": "Tallstrider",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Foreststrider",
+"family": "Tallstrider",
+"min": 14,
+"max": 16,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Strider Clutchmother",
+"family": "Tallstrider",
+"min": 20,
+"max": 20,
+"rare": true,
+"elite": true,
+"zone": "Darkshore"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Sandstrider",
+"family": "Tallstrider",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Roving Tallstrider",
+"family": "Tallstrider",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Crazed Sandstrider",
+"family": "Tallstrider",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Moonstrider",
+"family": "Tallstrider",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Moonglade"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Giant Moonstrider",
+"family": "Tallstrider",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Moonglade"
+}
+]
+}
+},
+"Fire Resistance": {
+"1": {
+"pet": 20,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 30,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 40,
+"tp": 45,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 50,
+"tp": 90,
+"from": "trainers",
+"beasts": []
+}
+},
+"Frost Resistance": {
+"1": {
+"pet": 20,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 30,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 40,
+"tp": 45,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 50,
+"tp": 90,
+"from": "trainers",
+"beasts": []
+}
+},
+"Furious Howl": {
+"1": {
+"pet": 10,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Worg",
+"family": "Wolf",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Coyote Packleader",
+"family": "Wolf",
+"min": 11,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Coldrasp",
+"family": "Wolf",
+"min": 12,
+"max": 12,
+"rare": true,
+"elite": true,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Mist Howler",
+"family": "Wolf",
+"min": 22,
+"max": 22,
+"rare": true,
+"elite": false,
+"zone": "Ashenvale"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Black Ravager Mastiff",
+"family": "Wolf",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Ghostpaw Alpha",
+"family": "Wolf",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Elder Crag Coyote",
+"family": "Wolf",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Longtooth Howler",
+"family": "Wolf",
+"min": 43,
+"max": 44,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Silvermane Howler",
+"family": "Wolf",
+"min": 45,
+"max": 46,
+"rare": false,
+"elite": false,
+"zone": "The Hinterlands"
+}
+]
+},
+"3": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Longtooth Runner",
+"family": "Wolf",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Snarler",
+"family": "Wolf",
+"min": 42,
+"max": 42,
+"rare": true,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Silvermane Wolf",
+"family": "Wolf",
+"min": 43,
+"max": 44,
+"rare": false,
+"elite": false,
+"zone": "The Hinterlands"
+},
+{
+"name": "Felpaw Wolf",
+"family": "Wolf",
+"min": 47,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Death Howl",
+"family": "Wolf",
+"min": 49,
+"max": 49,
+"rare": true,
+"elite": false,
+"zone": "Felwood"
+}
+]
+},
+"4": {
+"pet": 56,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Ghostfang Alpha",
+"family": "Wolf",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Bloodaxe Worg",
+"family": "Wolf",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Spire (Dungeon)"
+},
+{
+"name": "Old Rusthowl",
+"family": "Wolf",
+"min": 57,
+"max": 58,
+"rare": true,
+"elite": true,
+"zone": "Mount Hyjal"
+}
+]
+}
+},
+"Great Stamina": {
+"1": {
+"pet": 1,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 12,
+"tp": 10,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 18,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 24,
+"tp": 25,
+"from": "trainers",
+"beasts": []
+},
+"5": {
+"pet": 30,
+"tp": 50,
+"from": "trainers",
+"beasts": []
+},
+"6": {
+"pet": 36,
+"tp": 75,
+"from": "trainers",
+"beasts": []
+},
+"7": {
+"pet": 42,
+"tp": 100,
+"from": "trainers",
+"beasts": []
+},
+"8": {
+"pet": 48,
+"tp": 125,
+"from": "trainers",
+"beasts": []
+},
+"9": {
+"pet": 54,
+"tp": 150,
+"from": "trainers",
+"beasts": []
+},
+"10": {
+"pet": 60,
+"tp": 185,
+"from": "trainers",
+"beasts": []
+}
+},
+"Growl": {
+"1": {
+"pet": 1,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 10,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 20,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 30,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"5": {
+"pet": 40,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"6": {
+"pet": 50,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+},
+"7": {
+"pet": 60,
+"tp": 0,
+"from": "trainers",
+"beasts": []
+}
+},
+"Lightning Breath": {
+"2": {
+"pet": 12,
+"tp": 5,
+"from": "taming",
+"beasts": [
+{
+"name": "Deviate Coiler",
+"family": "Wind Serpent",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": true,
+"zone": "The Barrens"
+},
+{
+"name": "Deviate Stinglash",
+"family": "Wind Serpent",
+"min": 16,
+"max": 17,
+"rare": false,
+"elite": true,
+"zone": "The Barrens"
+},
+{
+"name": "Thunderhawk Hatchling",
+"family": "Wind Serpent",
+"min": 18,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Thunderhawk Cloudscraper",
+"family": "Wind Serpent",
+"min": 20,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Deviate Dreadfang",
+"family": "Wind Serpent",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": true,
+"zone": "Wailing Caverns (Dungeon)"
+},
+{
+"name": "Deviate Venomwing",
+"family": "Wind Serpent",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": true,
+"zone": "Wailing Caverns (Dungeon)"
+},
+{
+"name": "Greater Thunderhawk",
+"family": "Wind Serpent",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+}
+]
+},
+"3": {
+"pet": 24,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Washte Pawne",
+"family": "Wind Serpent",
+"min": 25,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Cloud Serpent",
+"family": "Wind Serpent",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Venomous Cloud Serpent",
+"family": "Wind Serpent",
+"min": 26,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Elder Cloud Serpent",
+"family": "Wind Serpent",
+"min": 27,
+"max": 29,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+}
+]
+},
+"4": {
+"pet": 36,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Vale Screecher",
+"family": "Wind Serpent",
+"min": 41,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Rogue Vale Screecher",
+"family": "Wind Serpent",
+"min": 44,
+"max": 46,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+}
+]
+},
+"5": {
+"pet": 48,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Mirrorscale",
+"family": "Wind Serpent",
+"min": 48,
+"max": 48,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Hakkari Frostwing",
+"family": "Wind Serpent",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": true,
+"zone": "The Temple of Atal'Hakkar (Dungeon)"
+},
+{
+"name": "Arash-ethis",
+"family": "Wind Serpent",
+"min": 49,
+"max": 49,
+"rare": true,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Hakkari Sapper",
+"family": "Wind Serpent",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": true,
+"zone": "The Temple of Atal'Hakkar (Dungeon)"
+},
+{
+"name": "Spawn of Hakkar",
+"family": "Wind Serpent",
+"min": 51,
+"max": 51,
+"rare": false,
+"elite": true,
+"zone": "The Temple of Atal'Hakkar (Dungeon)"
+}
+]
+},
+"6": {
+"pet": 60,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Son of Hakkar",
+"family": "Wind Serpent",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "Zul'Gurub (Raid)"
+},
+{
+"name": "Vale Screamer",
+"family": "Wind Serpent",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+}
+]
+}
+},
+"Mine!": {
+"1": {
+"pet": 10,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Nightscreech",
+"family": "Bird of Prey",
+"min": 10,
+"max": 10,
+"rare": true,
+"elite": false,
+"zone": "Teldrassil"
+},
+{
+"name": "Child of Jai'vhanel",
+"family": "Bird of Prey",
+"min": 11,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Jai'vhanel",
+"family": "Bird of Prey",
+"min": 12,
+"max": 12,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+}
+]
+},
+"3": {
+"pet": 30,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Marsh Owl",
+"family": "Bird of Prey",
+"min": 34,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Alterac Mountains"
+}
+]
+},
+"4": {
+"pet": 40,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Ironbeak Owl",
+"family": "Bird of Prey",
+"min": 48,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Winterspring Owl",
+"family": "Bird of Prey",
+"min": 54,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+}
+]
+},
+"5": {
+"pet": 50,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Hyjal Owl",
+"family": "Bird of Prey",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Winterspring Screecher",
+"family": "Bird of Prey",
+"min": 57,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+}
+]
+}
+},
+"Natural Armor": {
+"1": {
+"pet": 1,
+"tp": 1,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 12,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 18,
+"tp": 10,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 24,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"5": {
+"pet": 30,
+"tp": 25,
+"from": "trainers",
+"beasts": []
+},
+"6": {
+"pet": 36,
+"tp": 50,
+"from": "trainers",
+"beasts": []
+},
+"7": {
+"pet": 42,
+"tp": 75,
+"from": "trainers",
+"beasts": []
+},
+"8": {
+"pet": 48,
+"tp": 100,
+"from": "trainers",
+"beasts": []
+},
+"9": {
+"pet": 54,
+"tp": 125,
+"from": "trainers",
+"beasts": []
+},
+"10": {
+"pet": 60,
+"tp": 150,
+"from": "trainers",
+"beasts": []
+}
+},
+"Nature Resistance": {
+"1": {
+"pet": 20,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 30,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 40,
+"tp": 45,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 50,
+"tp": 90,
+"from": "trainers",
+"beasts": []
+}
+},
+"Pinch": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Tide Crawler",
+"family": "Crab",
+"min": 12,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Sand Crawler",
+"family": "Crab",
+"min": 13,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Reef Crawler",
+"family": "Crab",
+"min": 15,
+"max": 17,
+"rare": false,
+"elite": false,
+"zone": "Darkshore"
+},
+{
+"name": "Shorecrawler",
+"family": "Crab",
+"min": 17,
+"max": 18,
+"rare": false,
+"elite": false,
+"zone": "Westfall"
+},
+{
+"name": "Raging Reef Crawler",
+"family": "Crab",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": false,
+"zone": "Darkshore; Ashenvale"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Barbed Crustacean",
+"family": "Crab",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Enraged Reef Crawler",
+"family": "Crab",
+"min": 30,
+"max": 32,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Sand Crawler",
+"family": "Crab",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Chasm Crawler",
+"family": "Crab",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": true,
+"zone": "The Drowned City (Dungeon)"
+},
+{
+"name": "Silt Crawler",
+"family": "Crab",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Shore Crawler",
+"family": "Crab",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Methuselah Crab",
+"family": "Crab",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+}
+]
+}
+},
+"Prowl": {
+"1": {
+"pet": 30,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Mountain Lion",
+"family": "Cat",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Alterac Mountains"
+},
+{
+"name": "Ridge Stalker",
+"family": "Cat",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Shadowmaw Panther",
+"family": "Cat",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Shadow Panther",
+"family": "Cat",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+}
+]
+},
+"2": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Ridge Stalker Patriarch",
+"family": "Cat",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Badlands"
+},
+{
+"name": "Elder Shadowmaw Panther",
+"family": "Cat",
+"min": 42,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "King Bangalash",
+"family": "Cat",
+"min": 43,
+"max": 43,
+"rare": false,
+"elite": true,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Nightsaber Guardian",
+"family": "Cat",
+"min": 57,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+},
+"3": {
+"pet": 50,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Jaguero Stalker",
+"family": "Cat",
+"min": 50,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Ta'shkal",
+"family": "Cat",
+"min": 57,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Frostsaber Stalker",
+"family": "Cat",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Winterspring"
+}
+]
+}
+},
+"Savage Rend": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Sunscale Screecher",
+"family": "Raptor",
+"min": 13,
+"max": 15,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Highland Raptor",
+"family": "Raptor",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Highland Lashtail",
+"family": "Raptor",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Mottled Screecher",
+"family": "Raptor",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Highland Scytheclaw",
+"family": "Raptor",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Mottled Scytheclaw",
+"family": "Raptor",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Mottled Razormaw",
+"family": "Raptor",
+"min": 26,
+"max": 27,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Highland Razormaw",
+"family": "Raptor",
+"min": 27,
+"max": 28,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Thicket Lurker",
+"family": "Raptor",
+"min": 27,
+"max": 27,
+"rare": false,
+"elite": true,
+"zone": "Excavation Site: Wetlands (Dungeon)"
+},
+{
+"name": "Elder Razormaw",
+"family": "Raptor",
+"min": 29,
+"max": 29,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Young Stranglethorn Raptor",
+"family": "Raptor",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Young Lashtail Raptor",
+"family": "Raptor",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Stranglethorn Raptor",
+"family": "Raptor",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Jungle Stalker",
+"family": "Raptor",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Highland Fleshstalker",
+"family": "Raptor",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Arathi Highlands"
+},
+{
+"name": "Bloodfen Screecher",
+"family": "Raptor",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Young Jungle Stalker",
+"family": "Raptor",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Bloodfen Scytheclaw",
+"family": "Raptor",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Bloodfen Razormaw",
+"family": "Raptor",
+"min": 39,
+"max": 40,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Bloodfen Lashtail",
+"family": "Raptor",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Ravasaur Matriarch",
+"family": "Raptor",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+},
+{
+"name": "Ravasaur Trapper",
+"family": "Raptor",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+},
+{
+"name": "Ironhide Ravasaur",
+"family": "Raptor",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Venomhide Ravasaur",
+"family": "Raptor",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": false,
+"zone": "Un'Goro Crater"
+},
+{
+"name": "Ravasaur Stalker",
+"family": "Raptor",
+"min": 58,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+},
+{
+"name": "Ravasaur Juvenile",
+"family": "Raptor",
+"min": 59,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "The Shaper's Terrace (Dungeon)"
+},
+{
+"name": "Ravasaur Hunter",
+"family": "Raptor",
+"min": 60,
+"max": 61,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+}
+]
+}
+},
+"Scorpid Poison": {
+"1": {
+"pet": 8,
+"tp": 10,
+"from": "taming",
+"beasts": [
+{
+"name": "Venomtail Scorpid",
+"family": "Scorpid",
+"min": 9,
+"max": 10,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Corrupted Scorpid",
+"family": "Scorpid",
+"min": 10,
+"max": 11,
+"rare": false,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Death Flayer",
+"family": "Scorpid",
+"min": 11,
+"max": 11,
+"rare": true,
+"elite": false,
+"zone": "Durotar"
+},
+{
+"name": "Silithid Creeper",
+"family": "Scorpid",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Sillithid Swarmer",
+"family": "Scorpid",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Scorpashi Snapper",
+"family": "Scorpid",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Scorpid Reaver",
+"family": "Scorpid",
+"min": 31,
+"max": 32,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Scorpid Terror",
+"family": "Scorpid",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Scorpashi Lasher",
+"family": "Scorpid",
+"min": 34,
+"max": 35,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Vile Sting",
+"family": "Scorpid",
+"min": 35,
+"max": 35,
+"rare": true,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Cleft Scorpid",
+"family": "Scorpid",
+"min": 35,
+"max": 36,
+"rare": false,
+"elite": false,
+"zone": "Uldaman (Dungeon)"
+},
+{
+"name": "Scorpashi Venomlash",
+"family": "Scorpid",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+}
+]
+},
+"3": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Scorpid Hunter",
+"family": "Scorpid",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Deadly Cleft Scorpid",
+"family": "Scorpid",
+"min": 42,
+"max": 43,
+"rare": false,
+"elite": false,
+"zone": "Uldaman (Dungeon)"
+},
+{
+"name": "Scorpid Tail Lasher",
+"family": "Scorpid",
+"min": 43,
+"max": 44,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Scorpid Dunestalker",
+"family": "Scorpid",
+"min": 46,
+"max": 47,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Scorpid Duneburrower",
+"family": "Scorpid",
+"min": 46,
+"max": 47,
+"rare": false,
+"elite": false,
+"zone": "Tanaris"
+},
+{
+"name": "Deep Stinger",
+"family": "Scorpid",
+"min": 50,
+"max": 52,
+"rare": false,
+"elite": false,
+"zone": "Blackrock Depths (Dungeon)"
+},
+{
+"name": "Scorpok Stinger",
+"family": "Scorpid",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": false,
+"zone": "Blasted Lands"
+},
+{
+"name": "Venomtip Scorpid",
+"family": "Scorpid",
+"min": 52,
+"max": 53,
+"rare": false,
+"elite": false,
+"zone": "Burning Steppes"
+},
+{
+"name": "Deathlash Scorpid",
+"family": "Scorpid",
+"min": 54,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Burning Steppes"
+},
+{
+"name": "Stonelash Scorpid",
+"family": "Scorpid",
+"min": 54,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Silithus"
+}
+]
+},
+"4": {
+"pet": 56,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Stonelash Pincer",
+"family": "Scorpid",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Silithus"
+},
+{
+"name": "Krellack",
+"family": "Scorpid",
+"min": 56,
+"max": 56,
+"rare": true,
+"elite": false,
+"zone": "Silithus"
+},
+{
+"name": "Firetail Scorpid",
+"family": "Scorpid",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Burning Steppes"
+},
+{
+"name": "Stonelash Flayer",
+"family": "Scorpid",
+"min": 58,
+"max": 59,
+"rare": false,
+"elite": false,
+"zone": "Silithus"
+}
+]
+}
+},
+"Shadow Resistance": {
+"1": {
+"pet": 20,
+"tp": 5,
+"from": "trainers",
+"beasts": []
+},
+"2": {
+"pet": 30,
+"tp": 15,
+"from": "trainers",
+"beasts": []
+},
+"3": {
+"pet": 40,
+"tp": 45,
+"from": "trainers",
+"beasts": []
+},
+"4": {
+"pet": 40,
+"tp": 90,
+"from": "trainers",
+"beasts": []
+}
+},
+"Shell Shield": {
+"1": {
+"pet": 20,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Kresh",
+"family": "Turtle",
+"min": 20,
+"max": 20,
+"rare": false,
+"elite": true,
+"zone": "Wailing Caverns (Dungeon)"
+},
+{
+"name": "Aku'mai Fisher",
+"family": "Turtle",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Ghamoo-ra",
+"family": "Turtle",
+"min": 25,
+"max": 25,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Aku'mai Snapjaw",
+"family": "Turtle",
+"min": 26,
+"max": 27,
+"rare": false,
+"elite": true,
+"zone": "Blackfathom Deeps (Dungeon)"
+},
+{
+"name": "Snapjaw",
+"family": "Turtle",
+"min": 30,
+"max": 31,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Cranky Benj",
+"family": "Turtle",
+"min": 32,
+"max": 32,
+"rare": true,
+"elite": false,
+"zone": "Alterac Mountains"
+},
+{
+"name": "Krek the Noxious",
+"family": "Turtle",
+"min": 42,
+"max": 42,
+"rare": false,
+"elite": true,
+"zone": "Riverglades"
+},
+{
+"name": "Child of Tortolla",
+"family": "Turtle",
+"min": 57,
+"max": 58,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+}
+},
+"Sonic Blast": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Ressan the Needler",
+"family": "Bat",
+"min": 12,
+"max": 12,
+"rare": true,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Foothills Duskbat",
+"family": "Bat",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Blood Seeker",
+"family": "Bat",
+"min": 23,
+"max": 24,
+"rare": false,
+"elite": false,
+"zone": "Shadowfang Keep (Dungeon)"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Bloodwing Bat",
+"family": "Bat",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Roosting Duskbat",
+"family": "Bat",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Shrike Bat",
+"family": "Bat",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": true,
+"zone": "Uldaman (Dungeon)"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Plaguebat",
+"family": "Bat",
+"min": 53,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Gargantuan Plaguebat",
+"family": "Bat",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Eastern Plaguelands"
+}
+]
+}
+},
+"Swipe": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Giant Grizzled Bear",
+"family": "Bear",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Grizzled Black Bear",
+"family": "Bear",
+"min": 13,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Mystmane",
+"family": "Bear",
+"min": 13,
+"max": 13,
+"rare": true,
+"elite": false,
+"zone": "Zephras Isle"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Elder Gray Bear",
+"family": "Bear",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Maddened Rotclaw",
+"family": "Bear",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Ironfur Bear",
+"family": "Bear",
+"min": 41,
+"max": 42,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+},
+{
+"name": "Grizzled Ironfur Bear",
+"family": "Bear",
+"min": 44,
+"max": 45,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Angerclaw Mauler",
+"family": "Bear",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Felwood"
+},
+{
+"name": "Hyjal Bear",
+"family": "Bear",
+"min": 55,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+},
+{
+"name": "Tainted Hyjal Bear",
+"family": "Bear",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Ursius",
+"family": "Bear",
+"min": 56,
+"max": 56,
+"rare": false,
+"elite": true,
+"zone": "Winterspring"
+},
+{
+"name": "Head Scratcher",
+"family": "Bear",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "Mount Hyjal"
+}
+]
+}
+},
+"Tendon Rip": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Kolkar Packhound",
+"family": "Hyena",
+"min": 13,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Hecklefang Hyena",
+"family": "Hyena",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Hecklefang Snarler",
+"family": "Hyena",
+"min": 18,
+"max": 19,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+},
+{
+"name": "Hecklefang Stalker",
+"family": "Hyena",
+"min": 22,
+"max": 23,
+"rare": false,
+"elite": false,
+"zone": "The Barrens"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Pesterhide Hyena",
+"family": "Hyena",
+"min": 26,
+"max": 27,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Pesterhide Snarler",
+"family": "Hyena",
+"min": 28,
+"max": 29,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Steelsnap",
+"family": "Hyena",
+"min": 30,
+"max": 30,
+"rare": false,
+"elite": false,
+"zone": "Thousand Needles"
+},
+{
+"name": "Scarlet Tracking Hound",
+"family": "Hyena",
+"min": 33,
+"max": 34,
+"rare": false,
+"elite": true,
+"zone": "Scarlet Monastery (Dungeon)"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Rabid Bonepaw",
+"family": "Hyena",
+"min": 36,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Maraudine Bonepaw",
+"family": "Hyena",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Desolace"
+},
+{
+"name": "Slavering Hound",
+"family": "Hyena",
+"min": 47,
+"max": 47,
+"rare": false,
+"elite": true,
+"zone": "Alcaz Prison (Dungeon)"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Snickerfang Hyena",
+"family": "Hyena",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Blasted Lands"
+}
+]
+},
+"5": {
+"pet": 60,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Snickerfang Matriarch",
+"family": "Hyena",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": false,
+"zone": "Blasted Lands"
+}
+]
+}
+},
+"Thunderstomp": {
+"1": {
+"pet": 30,
+"tp": 15,
+"from": "taming",
+"beasts": [
+{
+"name": "Mistvale Gorilla",
+"family": "Gorilla",
+"min": 32,
+"max": 33,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Jungle Thunderer",
+"family": "Gorilla",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+}
+]
+},
+"2": {
+"pet": 40,
+"tp": 20,
+"from": "taming",
+"beasts": [
+{
+"name": "Elder Mistvale Gorilla",
+"family": "Gorilla",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Stranglethorn Vale"
+},
+{
+"name": "Groddoc Thunderer",
+"family": "Gorilla",
+"min": 49,
+"max": 50,
+"rare": false,
+"elite": false,
+"zone": "Feralas"
+}
+]
+},
+"3": {
+"pet": 50,
+"tp": 25,
+"from": "taming",
+"beasts": [
+{
+"name": "Un'Goro Thunderer",
+"family": "Gorilla",
+"min": 52,
+"max": 53,
+"rare": false,
+"elite": false,
+"zone": "Un'Goro Crater"
+},
+{
+"name": "U'cha",
+"family": "Gorilla",
+"min": 55,
+"max": 55,
+"rare": false,
+"elite": false,
+"zone": "Un'Goro Crater"
+},
+{
+"name": "Eastgrotto Dweller",
+"family": "Gorilla",
+"min": 60,
+"max": 60,
+"rare": false,
+"elite": true,
+"zone": "The Shaper's Terrace (Dungeon)"
+}
+]
+}
+},
+"Trickster's Dance": {
+"1": {
+"pet": 20,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Gray Fox",
+"family": "Fox",
+"min": 22,
+"max": 23,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Rustleaf Fox",
+"family": "Fox",
+"min": 56,
+"max": 57,
+"rare": false,
+"elite": false,
+"zone": "Mount Hyjal"
+}
+]
+}
+},
+"Web": {
+"1": {
+"pet": 12,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Moss Stalker",
+"family": "Spider",
+"min": 12,
+"max": 13,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Sri'Skulk",
+"family": "Spider",
+"min": 13,
+"max": 13,
+"rare": true,
+"elite": false,
+"zone": "Tirisfal Glades"
+},
+{
+"name": "Cliff Lurker",
+"family": "Spider",
+"min": 13,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Loch Modan"
+},
+{
+"name": "Mist Creeper",
+"family": "Spider",
+"min": 13,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Silverpine Forest"
+},
+{
+"name": "Deepmoss Hatchling",
+"family": "Spider",
+"min": 14,
+"max": 14,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+},
+{
+"name": "Spider",
+"family": "Spider",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": true,
+"zone": "Ruins of Lordaeron (Dungeon)"
+},
+{
+"name": "Deep Widow",
+"family": "Spider",
+"min": 15,
+"max": 16,
+"rare": false,
+"elite": true,
+"zone": "Ruins of Lordaeron (Dungeon)"
+},
+{
+"name": "Broodwidow",
+"family": "Spider",
+"min": 16,
+"max": 16,
+"rare": false,
+"elite": true,
+"zone": "Ruins of Lordaeron (Dungeon)"
+},
+{
+"name": "Deepmoss Venomspitter",
+"family": "Spider",
+"min": 17,
+"max": 18,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+},
+{
+"name": "Pygmy Venom Web Spider",
+"family": "Spider",
+"min": 18,
+"max": 19,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Venom Web Spider",
+"family": "Spider",
+"min": 19,
+"max": 20,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Wildthorn Stalker",
+"family": "Spider",
+"min": 20,
+"max": 21,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Leech Stalker",
+"family": "Spider",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Cave Stalker",
+"family": "Spider",
+"min": 21,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Wetlands"
+},
+{
+"name": "Deepmoss Matriarch",
+"family": "Spider",
+"min": 22,
+"max": 22,
+"rare": false,
+"elite": false,
+"zone": "Stonetalon Mountains"
+}
+]
+},
+"2": {
+"pet": 24,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Giant Moss Creeper",
+"family": "Spider",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Hillsbrad Foothills"
+},
+{
+"name": "Wildthorn Venomspitter",
+"family": "Spider",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Ashenvale"
+},
+{
+"name": "Black Widow Hatchling",
+"family": "Spider",
+"min": 24,
+"max": 25,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+},
+{
+"name": "Carrion Recluse",
+"family": "Spider",
+"min": 25,
+"max": 26,
+"rare": false,
+"elite": false,
+"zone": "Duskwood"
+}
+]
+},
+"3": {
+"pet": 36,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Sorrow Spinner",
+"family": "Spider",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Swamp of Sorrows"
+},
+{
+"name": "Darkmist Recluse",
+"family": "Spider",
+"min": 36,
+"max": 37,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Venomweb Spitter",
+"family": "Spider",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Riverglades"
+},
+{
+"name": "Darkmist Lurker",
+"family": "Spider",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Darkfang Venomspitter",
+"family": "Spider",
+"min": 37,
+"max": 38,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Darkmist Silkspinner",
+"family": "Spider",
+"min": 38,
+"max": 39,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+},
+{
+"name": "Giant Darkfang Spider",
+"family": "Spider",
+"min": 40,
+"max": 41,
+"rare": false,
+"elite": false,
+"zone": "Dustwallow Marsh"
+}
+]
+},
+"4": {
+"pet": 48,
+"tp": 0,
+"from": "taming",
+"beasts": [
+{
+"name": "Searing Lava Spider",
+"family": "Spider",
+"min": 47,
+"max": 49,
+"rare": false,
+"elite": false,
+"zone": "Searing Gorge"
+},
+{
+"name": "Venom Mist Lurker",
+"family": "Spider",
+"min": 50,
+"max": 51,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Carrion Lurker",
+"family": "Spider",
+"min": 52,
+"max": 53,
+"rare": false,
+"elite": false,
+"zone": "Western Plaguelands"
+},
+{
+"name": "Sand Skitterer",
+"family": "Spider",
+"min": 55,
+"max": 56,
+"rare": false,
+"elite": false,
+"zone": "Silithus"
+}
+]
+}
+}
+}

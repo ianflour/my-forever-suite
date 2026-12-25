@@ -310,15 +310,17 @@ for _, bracket in ipairs({ 19, 29, 39, 49 }) do
   th.db.view.bracket, th.db.view.class = bracket, "HUNTER"
   local rows
   for _, tab in ipairs(TH.TABS) do if tab[1] == "gear" then rows = tab[3]() end end
-  local pet, tame, train
+  local pet, tame, train, best
   for _, r in ipairs(rows) do
     local t = r.text or ""
     if t:find("^Pet %(level " .. bracket) then pet = true end
     if t:find("^Tame: ") and not t:find("?", 1, true) then tame = true end
-    if t:find("rank %d+ %(pet level") then train = true end
+    if t:find("%(pet level %d+") then train = true end
+    if t:find("^Best rare: ") then best = true end
   end
   if not (pet and tame and train) then for i = 1, math.min(#rows, 400) do if rows[i].text then print("  ", rows[i].text) end end end
   check(pet and tame and train, format("hunter %d: pet, tame and training rows", bracket))
+  check((bracket == 19) == (best == true), format("hunter %d: best normal and rare tames only at 19", bracket))
 end
 th.db.view = {}
 for _, tab in ipairs({ "gear", "consumables", "twink" }) do

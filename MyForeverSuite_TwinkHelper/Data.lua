@@ -5,7 +5,7 @@ local _, ns = ...
 local D = ns.modules.TwinkHelper.internal.D
 D.Meta = {
 	built = "2026-12-25",
-	foreverDB = "2026.12.25.326",
+	foreverDB = "2026.12.25.328",
 }
 D.Brackets = {
 	{

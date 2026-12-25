@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.33.0
+
+- **Twink Helper, hunter pets: training within your pet's points.** Each pet family now has a training plan for your bracket that fits the pet's training points (level x 5 at full loyalty). In order: its family ability, Bite or Claw, Growl, Great Stamina, Natural Armor, Dash or Dive from 30, Cower, then the resistances with what's left. Each rank shows its pet level and its cost in training points, and the abilities new in Forever say "cost not known yet". Ranks, costs and teacher beasts now come from Petopia's Forever pages.
+- **Level 19: the best normal and the best rare tame** for each family the specs use, for example Pygmy Venom Web Spider and Shanda the Spinner for a Beast Mastery spider.
+- The taming tips say you can own 3 pets and how to learn a rank faster (turn off the beast's other abilities, fight easy mobs).
+
 ## 1.32.0
 
 - **Twink Helper, hunters: a Pet section on the Gear tab.** It shows the pet family for your build's spec (Spider or Crocolisk for Beast Mastery, Crocolisk or Bat for Marksmanship, Bird of Prey or Spider for Survival) and where to tame one for your bracket. It also lists what to train: the highest rank of the family ability, Bite or Claw, Cower and Dash or Dive your pet can use at the bracket, with the beasts that teach each rank, and the pet trainer's ranks. Pet picks and tames come from Forever Battlegrounds; which beast teaches each rank comes from Talents Forever.

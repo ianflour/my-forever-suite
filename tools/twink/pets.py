@@ -1,12 +1,12 @@
 """Writes tools/twink/src/Pets.lua, the hunter pet section of Twink Helper.
 
 Sources:
-- pet_teachers.json: which beasts teach each rank of each pet ability, with the pet level each rank needs.
-  Parsed from talentsforever.com/hunter-pets (its data: the game's pet tables, build 1.60.1.71427, and
-  AllTheThings' Forever database, read 14 Dec 2026).
+- pet_abilities.json: every pet ability rank with the pet level it needs, its training point cost and the
+  beasts that teach it. Parsed from wow-petopia.com/forever/abilities.php (Petopia's Forever data); costs of
+  0 there are abilities new in Forever whose cost isn't known yet.
 - FAMILIES below: each family's ability and where to tame one per bracket, from
   foreverbattlegrounds.com/classes/hunter/pets (game data, client 1.60.1.71619, updated 28 Nov 2026).
-- Pet-trainer ranks (Growl, Great Stamina, Natural Armor, resistances): talentsforever.com/hunter-pets.
+- Training points: level x (loyalty - 1), from wow-petopia.com/forever/training.php.
 
 Run: python -I tools/twink/pets.py, then luajit tools/gen_twink.lua.
 """
@@ -14,7 +14,7 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRACKETS = [19, 29, 39, 49, 59]
-TEACH = json.load(open(os.path.join(HERE, "pet_teachers.json"), encoding="utf8"))
+ABIL = json.load(open(os.path.join(HERE, "pet_abilities.json"), encoding="utf8"))
 
 # family: ability, what it does in a battleground, attack ability, tames per bracket "beast (levels, speed) - where"
 FAMILIES = {
@@ -66,12 +66,31 @@ FAMILIES = {
         39: "Elder Crag Coyote (39-40) in the Badlands",
         49: "Felpaw Scavenger (49-50) in Felwood",
         59: "Ghostfang Alpha (56-57) in Mount Hyjal, attacks every 1.3"}),
-    "Carrion Bird": ("Screech", "Lowers the melee attack power of every enemy next to the pet for 30 seconds.", "Bite", {
+    "Carrion Bird": ("Demoralizing Screech", "Lowers the melee attack power of every enemy next to the pet for 30 seconds.", "Bite", {
         19: "Dire Condor (18-19) in Redridge Mountains",
         29: "Vultros (26, rare) in Westfall",
         39: "Buzzard (37-39) in the Badlands",
         49: "Searing Roc (47-49) in Tanaris",
         59: "Spiteflayer (52, rare, attacks every 1.2) in the Blasted Lands"}),
+}
+# Best beast you can tame by level 19, normal and rare, for the families the specs use (Petopia's Forever
+# attack speeds and ability lists: every one of these attacks every 2.0, so they're ranked by level and by
+# the ranks they already know, which saves a tame).
+BEST19 = {
+    "Spider": ("Pygmy Venom Web Spider (18-19) in Duskwood, Elwynn Forest or Westfall: knows Web 1. Horde: Deepmoss Venomspitter (17-18) in Stonetalon Mountains, also Web 1",
+               "Shanda the Spinner (19) in Loch Modan: knows Bite 3, teach it Web. Sri'Skulk (13) in Tirisfal Glades knows Web 1 and Bite 2"),
+    "Crocolisk": ("Daggerfang (15) or Loch Crocolisk (14-15) in Loch Modan: know Dismember 1 and Bite 2",
+                  "Kackle (15-16) in Loch Modan: knows Bite 2"),
+    "Bird of Prey": ("Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
+                     "Nightscreech (10) in Teldrassil: knows Mine! 1"),
+    "Bat": ("Foothills Duskbat (12-13) in Silverpine Forest: knows Sonic Blast 1",
+            "Ressan the Needler (12) in Tirisfal Glades: knows Sonic Blast 1"),
+    "Hyena": ("Hecklefang Snarler (18-19) in the Barrens: knows Tendon Rip 1",
+              "Snort the Heckler (17) in the Barrens"),
+    "Cat": ("Moonstalker Matriarch (19-20) or Moonstalker Sire (17-19) in Darkshore: attack every 1.3",
+            "The Rake (10) in Mulgore: attacks every 1.2, the fastest you can tame by 19 outside a dungeon"),
+    "Wolf": ("Slavering Worg (18-19) in Shadowfang Keep: attacks every 1.2",
+             "Coldrasp (12, elite) in Tirisfal Glades: attacks every 1.5"),
 }
 # Which pet per spec (foreverbattlegrounds.com): the pick, then the alternative.
 SPECS = {
@@ -79,34 +98,55 @@ SPECS = {
     "Marksmanship": ("Crocolisk", "Bat", "Dismember cuts healing by 25%: land Aimed Shot in that window. Bat on maps full of healers. With Lone Wolf, keep the pet away for 15% more damage."),
     "Survival": ("Bird of Prey", "Spider", "You trade blows with Warriors, Rogues and Paladins, and Mine! disarms them. Spider roots a runner while you drop a trap in his path."),
 }
-# Pet-trainer abilities (no taming): pet level of each rank.
-TRAINER = {
-    "Growl": [10, 10, 20, 30, 40, 50, 60],
-    "Great Stamina": [10, 12, 18, 24, 30, 36, 42, 48, 54, 60],
-    "Natural Armor": [10, 12, 18, 24, 30, 36, 42, 48, 54, 60],
-    "Resistances": [20, 30, 40, 50],
-}
+NEW = {"Web", "Dismember", "Sonic Blast", "Mine!", "Pinch", "Tendon Rip", "Savage Rend", "Swipe", "Dust Cloud", "Trickster's Dance"}
 
-def teachers(ability, bracket):
-    """Highest rank your pet can use at this bracket that some beast you can tame teaches, and up to 3 teachers."""
-    ranks = TEACH.get(ability, {})
+def best_rank(ability, bracket, budget):
+    """Highest rank the pet can use at this bracket that you can learn (a teacher you can tame, or the
+    pet trainer) and that fits the training points left. Returns (rank, info, teachers) or None."""
+    ranks = ABIL.get(ability, {})
     best = None
     for r in sorted(ranks, key=int):
         info = ranks[r]
-        if info["pet"] > bracket:
-            break
+        if info["pet"] > bracket or info["tp"] > budget:
+            continue
+        if info["from"] == "trainers":
+            best = (int(r), info, None)
+            continue
         ok = [b for b in info["beasts"] if b["min"] <= bracket]
         if ok:
-            best = (int(r), info["pet"], ok)
-    if not best:
-        return None
-    r, pet, ok = best
-    ok.sort(key=lambda b: (b["rare"], b["min"]))
+            ok.sort(key=lambda b: (b["rare"] or b["elite"], "Dungeon" in b["zone"], b["min"]))
+            best = (int(r), info, ok)
+    return best
+
+def teacher_text(ok):
     names = []
     for b in ok[:3]:
         lv = str(b["min"]) if b["min"] == b["max"] else "%d-%d" % (b["min"], b["max"])
-        names.append("%s (%s%s, %s)" % (b["name"], lv, ", rare" if b["rare"] else "", b["zone"]))
-    return {"rank": r, "pet": pet, "from": "; ".join(names)}
+        tags = ", ".join(t for t in ("rare" if b["rare"] else "", "elite" if b["elite"] else "") if t)
+        names.append("%s (%s%s, %s)" % (b["name"], lv, ", " + tags if tags else "", b["zone"]))
+    return "; ".join(names)
+
+def plan(fam, ability, attack, bracket):
+    """What to train, in order of how much it matters in a battleground, within level x 5 training points."""
+    budget = bracket * 5
+    order = [ability, attack, "Growl", "Great Stamina", "Natural Armor"]
+    if bracket >= 30:
+        order.append("Dive" if fam in ("Bat", "Bird of Prey", "Carrion Bird") else "Dash")
+    order.append("Cower")
+    # what's left goes to the resistances, from pet level 20 (against casters)
+    order += ["Shadow Resistance", "Frost Resistance", "Fire Resistance", "Nature Resistance", "Arcane Resistance"]
+    lines, used = [], 0
+    for ab in order:
+        got = best_rank(ab, bracket, budget - used)
+        if not got:
+            continue
+        rank, info, ok = got
+        cost = info["tp"]
+        used += cost
+        line = {"ability": ab, "rank": rank, "pet": info["pet"], "tp": cost,
+                "from": teacher_text(ok) if ok else "", "unknownCost": ab in NEW}
+        lines.append(line)
+    return lines, used, budget
 
 def lua(v, ind=""):
     if isinstance(v, str):
@@ -124,41 +164,29 @@ def lua(v, ind=""):
         out.append(inner + key + " = " + lua(v[k], inner) + ",\n")
     return "{\n" + "".join(out) + ind + "}"
 
-pets = {"specs": {}, "families": {}, "trainer": {}}
+pets = {"specs": {}, "families": {}}
 for spec, (pick, alt, why) in SPECS.items():
     pets["specs"][spec] = {"pick": pick, "alt": alt, "why": why}
 for fam, (ability, what, attack, tames) in FAMILIES.items():
-    f = {"ability": ability, "what": what, "attack": attack, "tame": {}, "train": {}}
+    f = {"ability": ability, "what": what, "attack": attack, "tame": {}, "train": {}, "tp": {}}
     for br in BRACKETS:
         f["tame"][br] = tames[br]
-        lines = []
-        for ab in (ability, attack, "Cower"):
-            t = teachers(ab, br)
-            if t:
-                lines.append({"ability": ab, "rank": t["rank"], "pet": t["pet"], "from": t["from"]})
-        if br >= 30:
-            t = teachers("Dive" if fam in ("Bat", "Bird of Prey", "Carrion Bird") else "Dash", br)
-            if t:
-                lines.append({"ability": "Dive" if fam in ("Bat", "Bird of Prey", "Carrion Bird") else "Dash", "rank": t["rank"], "pet": t["pet"], "from": t["from"]})
+        lines, used, budget = plan(fam, ability, attack, br)
         f["train"][br] = lines
+        f["tp"][br] = {"used": used, "budget": budget}
+    if fam in BEST19:
+        f["best19"] = {"normal": BEST19[fam][0], "rare": BEST19[fam][1]}
     pets["families"][fam] = f
-for br in BRACKETS:
-    out = []
-    for ab, levels in TRAINER.items():
-        rank = sum(1 for lv in levels if lv <= br)
-        if rank:
-            out.append({"ability": ab, "rank": rank})
-    pets["trainer"][br] = out
 
 head = '''-- Generated by tools/twink/pets.py: don't edit, change the script.
 -- Sources: foreverbattlegrounds.com/classes/hunter/pets (pet per spec, where to tame, from the game's data,
--- client 1.60.1.71619) and talentsforever.com/hunter-pets (which beasts teach each rank, from the game's pet
--- tables and AllTheThings' Forever database, read 14 Dec 2026).
+-- client 1.60.1.71619) and wow-petopia.com/forever (each rank's pet level, training point cost and the beasts
+-- that teach it; training points = level x (loyalty - 1)).
 local _, ns = ...
 local D = ns.Data
 D.HunterPets = '''
 open(os.path.join(HERE, "src", "Pets.lua"), "w", encoding="utf8", newline="\n").write(head + lua(pets) + "\n")
 print("families", len(pets["families"]))
-for fam in ("Spider", "Crocolisk", "Bird of Prey"):
+for fam in ("Spider", "Crocolisk", "Bird of Prey", "Cat"):
     for br in (19, 29, 39):
-        print(fam, br, [(l["ability"], l["rank"]) for l in pets["families"][fam]["train"][br]])
+        print(fam, br, pets["families"][fam]["tp"][br], [(l["ability"], l["rank"], l["tp"]) for l in pets["families"][fam]["train"][br]])

@@ -472,18 +472,17 @@ text(rows, line, nil, 14)
 end
 end
 end
--- Hunter pet: the family for the build's spec, where to tame one for the bracket, and what to train.
+-- Hunter pet: the family for the build's spec, where to tame one for the bracket, and what to train
+-- within the pet's training points.
 local function petRows(rows, build, bracket)
 local P = D.HunterPets
 if not P then
 return
 end
-local br = bracket
-if not P.trainer[br] then
+local br = 19
 for _, b in ipairs({ 19, 29, 39, 49, 59 }) do
 if b <= bracket then
 br = b
-end
 end
 end
 local specs = {}
@@ -495,6 +494,7 @@ end
 if #specs == 0 then
 specs = { "Beast Mastery", "Marksmanship", "Survival" }
 end
+table.sort(specs)
 header(rows, format(L.TWINKHELPER_PET_HEAD, bracket))
 local shown = {}
 for _, spec in ipairs(specs) do
@@ -507,17 +507,29 @@ if f and not shown[fam] then
 shown[fam] = true
 text(rows, format(L.TWINKHELPER_PET_FAMILY, fam, f.ability, f.what), C.white, 4)
 text(rows, format(L.TWINKHELPER_PET_TAME, f.tame[br] or "?"), nil, 8)
-for _, t in ipairs(f.train[br] or {}) do
-text(rows, format(L.TWINKHELPER_PET_TRAIN, t.ability, t.rank, t.pet, t.from), C.grey, 8)
+if br == 19 and f.best19 then
+text(rows, format(L.TWINKHELPER_PET_BEST_NORMAL, f.best19.normal), nil, 8)
+text(rows, format(L.TWINKHELPER_PET_BEST_RARE, f.best19.rare), nil, 8)
 end
-end
-end
+local tp = f.tp and f.tp[br]
+if tp then
+text(rows, format(L.TWINKHELPER_PET_TP, tp.used, tp.budget), nil, 8)
 end
 local trainer = {}
-for _, t in ipairs(P.trainer[br] or {}) do
-trainer[#trainer + 1] = format("%s %d", t.ability, t.rank)
+for _, t in ipairs(f.train[br] or {}) do
+local cost = t.unknownCost and L.TWINKHELPER_PET_COST_UNKNOWN or format(L.TWINKHELPER_PET_COST, t.tp)
+if t.from ~= "" then
+text(rows, format(L.TWINKHELPER_PET_TRAIN, t.ability, t.rank, t.pet, cost, t.from), C.grey, 8)
+else
+trainer[#trainer + 1] = format("%s %d (%s)", t.ability, t.rank, cost)
 end
-text(rows, format(L.TWINKHELPER_PET_TRAINER, concat(trainer, ", ")))
+end
+if #trainer > 0 then
+text(rows, format(L.TWINKHELPER_PET_TRAINER, concat(trainer, ", ")), C.grey, 8)
+end
+end
+end
+end
 text(rows, L.TWINKHELPER_PET_HOWTO, C.grey)
 text(rows, L.TWINKHELPER_PET_CARE, C.grey)
 end
