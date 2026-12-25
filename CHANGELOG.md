@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.34.1
+
+- **Twink Helper, hunter pets: Zephras Isle counts.** Its beasts can be picked for both factions, so a Horde level 29 Bird of Prey is now a Shadowgale Shriekling there. When a picked beast doesn't know its family's ability, the line says which beast teaches it, for example Mine! from a Child of Jai'vhanel in Darkshore.
+
 ## 1.34.0
 
 - **Twink Helper, hunter pets: best normal and rare tame at every bracket.** Levels 29, 39, 49 and 59 now show them too, for each faction, like level 19 did. They're picked from Petopia's Forever attack speeds: a beast you can tame by the bracket, the fastest first, then one that already knows the family ability, then the highest level, open world before a dungeon. Rares stay within 15 levels of the bracket. Where your faction has no such beast on its side, the section names the nearest one across the line.

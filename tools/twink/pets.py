@@ -93,7 +93,7 @@ BEST19 = {
     "Bird of Prey": {
         "Alliance": ("Jai'vhanel (12) or Child of Jai'vhanel (11-12) in Darkshore: know Mine! 1",
                      "Nightscreech (10) in Teldrassil: knows Mine! 1"),
-        "Horde": ("Child of Jai'vhanel (11-12) in Darkshore, through Ashenvale: only Darkshore and Teldrassil birds teach Mine! by 19",
+        "Horde": ("Shadowgale Shriekling (10-11) on Zephras Isle; it doesn't know Mine!, so learn that from a Child of Jai'vhanel (11-12) in Darkshore, through Ashenvale",
                   "none on the Horde side by 19"),
     },
     "Bat": {
@@ -148,8 +148,7 @@ for _ab, _ranks in ABIL.items():
 def side_ok(zone, side):
     zones = [z.strip() for z in zone.split(";")]
     bad = ALLIANCE_ONLY if side == "Horde" else HORDE_ONLY
-    # Zephras Isle is a starting island: left out, as it's unclear who can go back there.
-    return any(z not in bad and "Raid" not in z and z != "Zephras Isle" for z in zones)
+    return any(z not in bad and "Raid" not in z for z in zones)
 
 def best_tame(fam, ability, bracket, side, rare):
     pool = [o for o in SPEEDS if o["family"] == fam and o["min"] <= bracket and o["rare"] == rare
@@ -167,8 +166,12 @@ def best_tame(fam, ability, bracket, side, rare):
     k = KNOWS.get(o["name"], {})
     known = ", ".join("%s %d" % (a, r) for a, r in sorted(k.items(), key=lambda x: x[0] != ability))
     speed = ("attacks every %.1f" % o["speed"]) if o["speed"] else "speed not measured yet"
+    if ability in ABIL and not k.get(ability):
+        got = best_rank(ability, bracket, 10 ** 6)
+        if got and got[2]:
+            known = (known + "; " if known else "") + "learn %s %d from %s" % (ability, got[0], teacher_text(got[2][:1]))
     return "%s (%s%s) in %s: %s%s" % (o["name"], lv, ", " + tags if tags else "", o["zone"].replace(" (Dungeon)", ""),
-                                       speed, ", knows " + known if known else "")
+                                       speed, (", knows " + known if not known.startswith("learn") else ", " + known) if known else "")
 
 # Which pet per spec (foreverbattlegrounds.com): the pick, then the alternative.
 SPECS = {
