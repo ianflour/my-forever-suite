@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.30.4
+
+- **Twink Helper, level 19 hunter:** three new builds from Forever Twinking's guide, each with gear and talents:
+  - Marksmanship Max DPS: Segmented Spider Leg and Venomstrike, 171.8 damage per second.
+  - Beast Mastery Max DPS: Segmented Spider Leg and Venomstrike, 166.5 damage per second.
+  - Survival Max DPS: Twisted Chanter's Staff and Lil Timmy's Peashooter, 137.3 damage per second.
+
 ## 1.30.3
 
 - **Twink Helper, level 19 hunter:** updated from Forever Twinking's guide.

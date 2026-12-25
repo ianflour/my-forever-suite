@@ -1499,6 +1499,584 @@ ns.Data.FT19 = {
 					},
 				},
 			},
+			{
+				name = "Beast Mastery Max DPS",
+				summary = "Segmented Spider Leg and Venomstrike, 166.5 damage per second as a Night Elf",
+				gear = {
+					{
+						slot = "HEAD",
+						label = "Head",
+						A = {
+							id = 19972,
+							name = "Lucky Fishing Hat",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+						H = {
+							id = 4373,
+							name = "Shadow Goggles",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "NECK",
+						label = "Neck",
+						A = {
+							id = 20444,
+							name = "Sentinel's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+						H = {
+							id = 20442,
+							name = "Scout's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+					},
+					{
+						slot = "SHOULDER",
+						label = "Shoulder",
+						both = {
+							id = 5404,
+							name = "Serpent's Shoulders",
+						},
+					},
+					{
+						slot = "BACK",
+						label = "Back",
+						both = {
+							id = 6449,
+							name = "Glowing Lizardscale Cloak",
+							enchant = "Agility",
+							enchantSpell = 1219587,
+						},
+					},
+					{
+						slot = "CHEST",
+						label = "Chest",
+						A = {
+							id = 2041,
+							name = "Tunic of Westfall",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+						H = {
+							id = 9782,
+							name = "Bandit Jerkin of Agility",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+					},
+					{
+						slot = "WRIST",
+						label = "Wrist",
+						both = {
+							id = 3202,
+							name = "Forest Leather Bracers",
+							enchant = "Agility",
+							enchantSpell = 1217203,
+						},
+					},
+					{
+						slot = "HANDS",
+						label = "Hands",
+						both = {
+							id = 10413,
+							name = "Gloves of the Fang",
+							enchant = "Superior Agility",
+							enchantSpell = 25080,
+						},
+					},
+					{
+						slot = "WAIST",
+						label = "Waist",
+						both = {
+							id = 10403,
+							name = "Blackened Defias Belt",
+						},
+					},
+					{
+						slot = "LEGS",
+						label = "Legs",
+						both = {
+							id = 10410,
+							name = "Leggings of the Fang",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "FEET",
+						label = "Feet",
+						both = {
+							id = 10411,
+							name = "Footpads of the Fang",
+							enchant = "Greater Agility",
+							enchantSpell = 20023,
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						both = {
+							id = 273298,
+							name = "Lookie's Spyglass",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						A = {
+							id = 274445,
+							name = "Greater Insignia of the Alliance",
+						},
+						H = {
+							id = 274444,
+							name = "Greater Insignia of the Horde",
+						},
+					},
+					{
+						slot = "MAINHAND",
+						label = "Main Hand",
+						both = {
+							id = 271203,
+							name = "Segmented Spider Leg",
+							enchant = "Agility",
+							enchantSpell = 27837,
+						},
+					},
+					{
+						slot = "RANGED",
+						label = "Ranged",
+						both = {
+							id = 6469,
+							name = "Venomstrike",
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
+						},
+					},
+					{
+						slot = "AMMO",
+						label = "Ammo",
+						both = {
+							id = 3464,
+							name = "Feathered Arrow",
+						},
+					},
+					{
+						slot = "QUIVER",
+						label = "Quiver",
+						A = {
+							id = 3605,
+							name = "Quiver of the Night Watch",
+						},
+						H = {
+							id = 2101,
+							name = "Light Quiver",
+						},
+					},
+				},
+			},
+			{
+				name = "Marksmanship Max DPS",
+				summary = "Segmented Spider Leg and Venomstrike, 171.8 damage per second as a Night Elf",
+				gear = {
+					{
+						slot = "HEAD",
+						label = "Head",
+						both = {
+							id = 4373,
+							name = "Shadow Goggles",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "NECK",
+						label = "Neck",
+						A = {
+							id = 20444,
+							name = "Sentinel's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+						H = {
+							id = 20442,
+							name = "Scout's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+					},
+					{
+						slot = "SHOULDER",
+						label = "Shoulder",
+						both = {
+							id = 5404,
+							name = "Serpent's Shoulders",
+						},
+					},
+					{
+						slot = "BACK",
+						label = "Back",
+						both = {
+							id = 6449,
+							name = "Glowing Lizardscale Cloak",
+							enchant = "Agility",
+							enchantSpell = 1219587,
+						},
+					},
+					{
+						slot = "CHEST",
+						label = "Chest",
+						A = {
+							id = 2041,
+							name = "Tunic of Westfall",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+						H = {
+							id = 252491,
+							name = "Trapper's Leather Armor",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+					},
+					{
+						slot = "WRIST",
+						label = "Wrist",
+						both = {
+							id = 3202,
+							name = "Forest Leather Bracers",
+							enchant = "Agility",
+							enchantSpell = 1217203,
+						},
+					},
+					{
+						slot = "HANDS",
+						label = "Hands",
+						both = {
+							id = 10413,
+							name = "Gloves of the Fang",
+							enchant = "Superior Agility",
+							enchantSpell = 25080,
+						},
+					},
+					{
+						slot = "WAIST",
+						label = "Waist",
+						both = {
+							id = 10403,
+							name = "Blackened Defias Belt",
+						},
+					},
+					{
+						slot = "LEGS",
+						label = "Legs",
+						both = {
+							id = 10410,
+							name = "Leggings of the Fang",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "FEET",
+						label = "Feet",
+						both = {
+							id = 10411,
+							name = "Footpads of the Fang",
+							enchant = "Greater Agility",
+							enchantSpell = 20023,
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						both = {
+							id = 273298,
+							name = "Lookie's Spyglass",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						A = {
+							id = 274445,
+							name = "Greater Insignia of the Alliance",
+						},
+						H = {
+							id = 274444,
+							name = "Greater Insignia of the Horde",
+						},
+					},
+					{
+						slot = "MAINHAND",
+						label = "Main Hand",
+						A = {
+							id = 271203,
+							name = "Segmented Spider Leg",
+							enchant = "Agility",
+							enchantSpell = 27837,
+						},
+						H = {
+							id = 6505,
+							name = "Crescent Staff",
+							enchant = "Agility",
+							enchantSpell = 27837,
+						},
+					},
+					{
+						slot = "RANGED",
+						label = "Ranged",
+						both = {
+							id = 6469,
+							name = "Venomstrike",
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
+						},
+					},
+					{
+						slot = "AMMO",
+						label = "Ammo",
+						both = {
+							id = 3464,
+							name = "Feathered Arrow",
+						},
+					},
+					{
+						slot = "QUIVER",
+						label = "Quiver",
+						A = {
+							id = 3605,
+							name = "Quiver of the Night Watch",
+						},
+						H = {
+							id = 2101,
+							name = "Light Quiver",
+						},
+					},
+				},
+			},
+			{
+				name = "Survival - Max DPS",
+				summary = "Twisted Chanter's Staff and Lil Timmy's Peashooter, 137.3 damage per second as a Night Elf",
+				gear = {
+					{
+						slot = "HEAD",
+						label = "Head",
+						both = {
+							id = 4373,
+							name = "Shadow Goggles",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "NECK",
+						label = "Neck",
+						A = {
+							id = 20444,
+							name = "Sentinel's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+						H = {
+							id = 20442,
+							name = "Scout's Medallion",
+							enchant = "Agility",
+							enchantSpell = 1249059,
+						},
+					},
+					{
+						slot = "SHOULDER",
+						label = "Shoulder",
+						both = {
+							id = 5404,
+							name = "Serpent's Shoulders",
+						},
+					},
+					{
+						slot = "BACK",
+						label = "Back",
+						both = {
+							id = 6449,
+							name = "Glowing Lizardscale Cloak",
+							enchant = "Agility",
+							enchantSpell = 1219587,
+						},
+					},
+					{
+						slot = "CHEST",
+						label = "Chest",
+						A = {
+							id = 2041,
+							name = "Tunic of Westfall",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+						H = {
+							id = 252491,
+							name = "Trapper's Leather Armor",
+							enchant = "Greater Stats",
+							enchantSpell = 20025,
+						},
+					},
+					{
+						slot = "WRIST",
+						label = "Wrist",
+						both = {
+							id = 3202,
+							name = "Forest Leather Bracers",
+							enchant = "Agility",
+							enchantSpell = 1217203,
+						},
+					},
+					{
+						slot = "HANDS",
+						label = "Hands",
+						both = {
+							id = 10413,
+							name = "Gloves of the Fang",
+							enchant = "Superior Agility",
+							enchantSpell = 25080,
+						},
+					},
+					{
+						slot = "WAIST",
+						label = "Waist",
+						both = {
+							id = 10403,
+							name = "Blackened Defias Belt",
+						},
+					},
+					{
+						slot = "LEGS",
+						label = "Legs",
+						both = {
+							id = 10400,
+							name = "Blackened Defias Leggings",
+							enchant = "Lesser Arcane Amalgamation",
+							enchantSpell = 15402,
+						},
+					},
+					{
+						slot = "FEET",
+						label = "Feet",
+						both = {
+							id = 10402,
+							name = "Blackened Defias Boots",
+							enchant = "Greater Agility",
+							enchantSpell = 20023,
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "FINGER",
+						label = "Finger",
+						both = {
+							id = 285330,
+							name = "Signet of the Zhevra",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						both = {
+							id = 260802,
+							name = "EZ-Thro Bronze Mortar",
+						},
+					},
+					{
+						slot = "TRINKET",
+						label = "Trinket",
+						both = {
+							id = 273298,
+							name = "Lookie's Spyglass",
+						},
+					},
+					{
+						slot = "MAINHAND",
+						label = "Main Hand",
+						both = {
+							id = 890,
+							name = "Twisted Chanter's Staff",
+							enchant = "Agility",
+							enchantSpell = 27837,
+						},
+					},
+					{
+						slot = "RANGED",
+						label = "Ranged",
+						both = {
+							id = 13136,
+							name = "Lil Timmy's Peashooter",
+							enchant = "Sniper Scope",
+							enchantSpell = 12460,
+						},
+					},
+					{
+						slot = "AMMO",
+						label = "Ammo",
+						both = {
+							id = 3465,
+							name = "Exploding Shot",
+						},
+					},
+					{
+						slot = "QUIVER",
+						label = "Quiver",
+						A = {
+							id = 3604,
+							name = "Bandolier of the Night Watch",
+						},
+						H = {
+							id = 2102,
+							name = "Small Ammo Pouch",
+						},
+					},
+				},
+			},
 		},
 		statPriority = "Ranged Weapon DPS > Hit > Agility > Stamina >= Attack Power > Intellect > Crit > everything else",
 		statBuild = "Beast Mastery Utility",
@@ -1613,6 +2191,133 @@ ns.Data.FT19 = {
 							{
 								name = "Improved Wing Clip",
 								rank = 1,
+								max = 3,
+								spell = 19228,
+							},
+							{
+								name = "Surefooted",
+								rank = 3,
+								max = 3,
+								spell = 19290,
+							},
+							{
+								name = "Deterrence",
+								rank = 1,
+								max = 1,
+								spell = 19263,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Beast Mastery Max DPS",
+				trees = {
+					{
+						tree = "Beast Mastery",
+						picks = {
+							{
+								name = "Deadly Aspects",
+								rank = 5,
+								max = 5,
+								spell = 19552,
+							},
+							{
+								name = "Endurance Training",
+								rank = 3,
+								max = 5,
+								spell = 19583,
+							},
+							{
+								name = "Focused Fire",
+								rank = 2,
+								max = 2,
+								spell = 1223755,
+							},
+							{
+								name = "Unleashed Fury",
+								rank = 5,
+								max = 5,
+								spell = 19616,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Marksmanship Max DPS",
+				trees = {
+					{
+						tree = "Beast Mastery",
+						picks = {
+							{
+								name = "Deadly Aspects",
+								rank = 4,
+								max = 5,
+								spell = 19552,
+							},
+						},
+					},
+					{
+						tree = "Marksmanship",
+						picks = {
+							{
+								name = "Lethal Attacks",
+								rank = 5,
+								max = 5,
+								spell = 19426,
+							},
+							{
+								name = "Careful Aim",
+								rank = 5,
+								max = 5,
+								spell = 1223984,
+							},
+							{
+								name = "Lone Wolf",
+								rank = 1,
+								max = 1,
+								spell = 415370,
+							},
+						},
+					},
+				},
+			},
+			{
+				faction = "both",
+				build = "Survival - Max DPS",
+				trees = {
+					{
+						tree = "Marksmanship",
+						picks = {
+							{
+								name = "Lethal Attacks",
+								rank = 1,
+								max = 5,
+								spell = 19426,
+							},
+						},
+					},
+					{
+						tree = "Survival",
+						picks = {
+							{
+								name = "Improved Tracking",
+								rank = 5,
+								max = 5,
+								spell = 24293,
+							},
+							{
+								name = "Savage Strikes",
+								rank = 2,
+								max = 2,
+								spell = 19159,
+							},
+							{
+								name = "Improved Wing Clip",
+								rank = 3,
 								max = 3,
 								spell = 19228,
 							},

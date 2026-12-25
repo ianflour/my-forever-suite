@@ -88,6 +88,8 @@ D.Items = {
 	[2059] = "Sentry Cloak\00919\9\9Drops in Blackfathom Deeps\9Dungeon: Blackfathom Deeps\0091\9",
 	[2091] = "Magic Dust\00910\9\9World drop\9World drops\9\9",
 	[2100] = "Precisely Calibrated Boomstick\00943\9\9Drops in Blackrock Depths\9Dungeon: Blackrock Depths\0091\9",
+	[2101] = "Light Quiver\0091\9\9Vendor: Marda Weller in Stormwind City or Naela Trance in Wetlands\9Reputation & vendors\9\9",
+	[2102] = "Small Ammo Pouch\0091\9\9Vendor: Mazk Snipeshot in Stranglethorn Vale or Burkrum in Ashenvale\9Reputation & vendors\9\9",
 	[2163] = "Shadowblade\00948\9\9Drops in Blackrock Depths\9Dungeon: Blackrock Depths\0091\9",
 	[2231] = "Inferno Robe\00935\9q\9Quest: WANTED: Baron Vardus (min level 35)\9Quests\9\9Mocha (Nov 15 2026): Inferno Robe isn't obtainable for level 19 twinks right now.",
 	[2245] = "Helm of Narv\00954\9\9Drops in Blackrock Spire\9Dungeon: Blackrock Spire\0091\9",
@@ -118,8 +120,10 @@ D.Items = {
 	[3391] = "Elixir of Ogre Strength\00920\9\9Alchemy 150, or the Auction House\9Crafting & Auction House\9\9",
 	[3463] = "Silver Star\00930\9q\9Quest: Stealing Supplies (min level 30)\9Quests\9\9",
 	[3464] = "Feathered Arrow\00914\9q\9Quest: Scramble (min level 14) / Stealing Supplies (min level 30)\9Quests\9\9",
+	[3465] = "Exploding Shot\00914\9q\9Quest: Scramble (min level 14) / Stealing Supplies (min level 30)\9Quests\9\9",
 	[3480] = "Rough Bronze Shoulders\00917\9\9Blacksmithing, or the Auction House\9Crafting & Auction House\9\9",
 	[3573] = "Hunting Quiver\00915\9q\9Quest: Vyrin's Revenge, Loch Modan\9Quests\9\9",
+	[3604] = "Bandolier of the Night Watch\00918\9q\9Quest: The Night Watch (min level 18)\9Quests\9\9",
 	[3605] = "Quiver of the Night Watch\00918\9q\9Quest: The Night Watch (min level 18)\9Quests\9\9",
 	[3665] = "Curiously Tasty Omelet\00915\9\9Cooking 130, or the Auction House\9Crafting & Auction House\9\9",
 	[3761] = "Deadskull Shield\00919\9q\9Quest: Battle of Hillsbrad, Hillsbrad Foothills\9Quests\0091\9",
@@ -132,6 +136,7 @@ D.Items = {
 	[4119] = "Raptor Hunter Tunic\00928\9q\9Quest: Raptor Mastery, Stranglethorn Vale\9Quests\0091\9",
 	[4197] = "Berylline Pads\00929\9q\9Quest: The Crone of the Kraul, Razorfen Kraul\9Quests\0091\9",
 	[4314] = "Double-Stitched Woolen Shoulders\00917\9\9Tailoring, or the Auction House\9Crafting & Auction House\9\9",
+	[4373] = "Shadow Goggles\9\9\9Engineering 120, or the Auction House\9Crafting & Auction House\9\9",
 	[4380] = "Big Bronze Bomb\9\9\9Engineering 140, or the Auction House\9Crafting & Auction House\9\9",
 	[4381] = "Minor Recombobulator\9\9\9Engineering 140, or the Auction House\9Crafting & Auction House\9\9",
 	[4384] = "Explosive Sheep\9\9\9Engineering 150, or the Auction House\9Crafting & Auction House\9\9",
@@ -275,6 +280,7 @@ D.Items = {
 	[9624] = "Triprunner Dungarees\00925\9q\9Quest: Rig Wars, Gnomeregan\9Quests\0091\9",
 	[9641] = "Lifeblood Amulet\00945\9\9Antu'sul, Zul'Farrak\9Dungeon: Zul'Farrak\0091\9",
 	[9768] = "Greenweave Bracers\00916\9\9Deviate Adder, Wailing Caverns (2%)\9Dungeon: Wailing Caverns\9\9",
+	[9782] = "Bandit Jerkin\00918\9\9Lupine Horror, Shadowfang Keep (6%)\9Dungeon: Shadowfang Keep\9\9",
 	[9811] = "Fortified Bracers\00919\9\9Drops from Mutanus the Devourer (17%)\9World drops\9\9",
 	[9887] = "Huntsman's Armor\00938\9\9Scarlet Abbot, Scarlet Monastery (2%)\9Dungeon: Scarlet Monastery\9\9",
 	[9907] = "Royal Boots\00939\9\9Stone Steward, Uldaman (2%)\9Dungeon: Uldaman\9\9",
@@ -286,6 +292,9 @@ D.Items = {
 	[10329] = "Scarlet Belt\00932\9\9Scarlet Defender or Scarlet Myrmidon, Scarlet Monastery\9Dungeon: Scarlet Monastery\0091\9",
 	[10330] = "Scarlet Leggings\00939\9\9Herod or Scarlet Commander Mograine, Scarlet Monastery\9Dungeon: Scarlet Monastery\0091\9",
 	[10399] = "Blackened Defias Armor\00917\9\9Edwin VanCleef, The Deadmines\9Dungeon: The Deadmines\0091\9",
+	[10400] = "Blackened Defias Leggings\00914\9\9Defias Taskmaster, The Deadmines (6%)\9Dungeon: The Deadmines\9\9",
+	[10402] = "Blackened Defias Boots\00915\9\9Defias Strip Miner, The Deadmines (4%)\9Dungeon: The Deadmines\9\9",
+	[10403] = "Blackened Defias Belt\00917\9\9Captain Greenskin, The Deadmines (20%)\9Dungeon: The Deadmines\9\9",
 	[10410] = "Leggings of the Fang\00917\9\9Lord Cobrahn, Wailing Caverns\9Dungeon: Wailing Caverns\0091\9",
 	[10411] = "Footpads of the Fang\00917\9\9Lord Serpentis, Wailing Caverns\9Dungeon: Wailing Caverns\0091\9",
 	[10412] = "Belt of the Fang\00916\9\9Lady Anacondra, Wailing Caverns (50%)\9Dungeon: Wailing Caverns\9\9",
@@ -375,6 +384,7 @@ D.Items = {
 	[13127] = "Frostreaver Crown\00927\9\9Drops in Razorfen Downs\9Dungeon: Razorfen Downs\0091\9",
 	[13131] = "Sparkleshell Mantle\00924\9\9Drops in Scarlet Monastery\9Dungeon: Scarlet Monastery\0091\9",
 	[13132] = "Skeletal Shoulders\00938\9\9Drops in Maraudon\9Dungeon: Maraudon\0091\9",
+	[13136] = "Lil Timmy's Peashooter\00916\9\9Drops from Chok'sul, Loch Modan (<0.1%)\9World drops\9\9",
 	[13137] = "Ironweaver\00929\9\9Drops in Uldaman\9Dungeon: Uldaman\0091\9",
 	[13142] = "Brigam Girdle\00958\9\9General Drakkisath, Blackrock Spire\9Dungeon: Blackrock Spire\0091\9",
 	[13162] = "Reiver Claws\00956\9\9Overlord Wyrmthalak, Blackrock Spire\9Dungeon: Blackrock Spire\0091\9",
@@ -796,6 +806,7 @@ D.Items = {
 	[270276] = "Cleansed Vilebranch Icon\00940\9q\9Quest: Saving Sharpbeak, The Hinterlands\9Quests\9\9",
 	[271201] = "Atrophic Girdle\00915\9\9Witherfang (seen in Forever)\9World drops\9\9",
 	[271202] = "Witherbite Bracers\00915\9\9Drops from Witherfang (14%)\9World drops\9\9",
+	[271203] = "Segmented Spider Leg\00915\9\9Drops from Witherfang (29%)\9World drops\9\9",
 	[271204] = "Meathook Slicer\00915\9\9Dungeon drop: The Butcher, Ruins of Lordaeron (seen in Forever)\9Dungeon: Ruins of Lordaeron\9\9",
 	[271207] = "Rotmender's Leggings\00917\9\9Drops from The Abandoned (33%)\9World drops\9\9",
 	[271211] = "Vilewalkers\00917\9\9Drops from Viktor the Vile (36%)\9World drops\9\9",
@@ -1200,6 +1211,21 @@ D.FT19 = {
 				name = "Survival - Utility",
 				summary = "Runic Darkblade and Outrider's Bow, 101.9 damage per second as a Troll",
 			},
+			{
+				gear = "HEAD\9\00919972:15402\0094373:15402\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0096449:1219587\9=\nCHEST\9\0092041:20025\0099782:20025:of Agility\nWRIST\9\0093202:1217203\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910403\9=\nLEGS\9\00910410:15402\9=\nFEET\9\00910411:20023\9=\nFINGER\9\009285330\9=\nFINGER\9\009285330\9=\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\009271203:27837\9=\nRANGED\9\0096469:12460\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0092101",
+				name = "Beast Mastery Max DPS",
+				summary = "Segmented Spider Leg and Venomstrike, 166.5 damage per second as a Night Elf",
+			},
+			{
+				gear = "HEAD\9\0094373:15402\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0096449:1219587\9=\nCHEST\9\0092041:20025\009252491:20025\nWRIST\9\0093202:1217203\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910403\9=\nLEGS\9\00910410:15402\9=\nFEET\9\00910411:20023\9=\nFINGER\9\009285330\9=\nFINGER\9\009285330\9=\nTRINKET\9\009273298\9=\nTRINKET\9\009274445\009274444\nMAINHAND\9\009271203:27837\0096505:27837\nRANGED\9\0096469:12460\9=\nAMMO\9\0093464\9=\nQUIVER\9\0093605\0092101",
+				name = "Marksmanship Max DPS",
+				summary = "Segmented Spider Leg and Venomstrike, 171.8 damage per second as a Night Elf",
+			},
+			{
+				gear = "HEAD\9\0094373:15402\9=\nNECK\9\00920444:1249059\00920442:1249059\nSHOULDER\9\0095404\9=\nBACK\9\0096449:1219587\9=\nCHEST\9\0092041:20025\009252491:20025\nWRIST\9\0093202:1217203\9=\nHANDS\9\00910413:25080\9=\nWAIST\9\00910403\9=\nLEGS\9\00910400:15402\9=\nFEET\9\00910402:20023\9=\nFINGER\9\009285330\9=\nFINGER\9\009285330\9=\nTRINKET\9\009260802\9=\nTRINKET\9\009273298\9=\nMAINHAND\9\009890:27837\9=\nRANGED\9\00913136:12460\9=\nAMMO\9\0093465\9=\nQUIVER\9\0093604\0092102",
+				name = "Survival - Max DPS",
+				summary = "Twisted Chanter's Staff and Lil Timmy's Peashooter, 137.3 damage per second as a Night Elf",
+			},
 		},
 		howToGear = "A level 19 Hunter's damage comes from the bow. The Beast Mastery and Marksmanship builds use Venomstrike, which drops from Lord Serpentis in Wailing Caverns, fitted with an Accurate Scope; the Survival build takes Outrunner's Bow (Alliance) or Outrider's Bow (Horde) with the same scope. Fill the quiver with Feathered Arrow, and Alliance Hunters can carry Quiver of the Night Watch from the quest The Night Watch. Wailing Caverns is also where the armor comes from: Gloves of the Fang, Belt of the Fang, Leggings of the Fang and, for most builds, Serpent's Shoulders. Add Cultist's Armguards from Blackfathom Villainy, Nat Pagle's Extreme Anglin' Boots with Minor Speed, Lucky Fishing Hat, and Lookie's Spyglass from Cookie in the Deadmines beside your faction's Greater Insignia. In the melee slot, Beast Mastery and Marksmanship carry Buzz Saw (Alliance) or Crescent Staff (Horde) for their stats, with Furbolg Medicine Pouch beside them. Survival takes Twisted Chanter's Staff (Alliance) or Runic Darkblade (Horde) with Fiery Weapon. Enchant the gloves with Superior Agility and the cloak with Greater Resistance.",
 		statPriority = "Ranged Weapon DPS > Hit > Agility > Stamina >= Attack Power > Intellect > Crit > everything else",
@@ -1313,6 +1339,133 @@ D.FT19 = {
 								max = 3,
 								name = "Improved Wing Clip",
 								rank = 1,
+								spell = 19228,
+							},
+							{
+								max = 3,
+								name = "Surefooted",
+								rank = 3,
+								spell = 19290,
+							},
+							{
+								max = 1,
+								name = "Deterrence",
+								rank = 1,
+								spell = 19263,
+							},
+						},
+						tree = "Survival",
+					},
+				},
+			},
+			{
+				build = "Beast Mastery Max DPS",
+				faction = "both",
+				trees = {
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Deadly Aspects",
+								rank = 5,
+								spell = 19552,
+							},
+							{
+								max = 5,
+								name = "Endurance Training",
+								rank = 3,
+								spell = 19583,
+							},
+							{
+								max = 2,
+								name = "Focused Fire",
+								rank = 2,
+								spell = 1223755,
+							},
+							{
+								max = 5,
+								name = "Unleashed Fury",
+								rank = 5,
+								spell = 19616,
+							},
+						},
+						tree = "Beast Mastery",
+					},
+				},
+			},
+			{
+				build = "Marksmanship Max DPS",
+				faction = "both",
+				trees = {
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Deadly Aspects",
+								rank = 4,
+								spell = 19552,
+							},
+						},
+						tree = "Beast Mastery",
+					},
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Lethal Attacks",
+								rank = 5,
+								spell = 19426,
+							},
+							{
+								max = 5,
+								name = "Careful Aim",
+								rank = 5,
+								spell = 1223984,
+							},
+							{
+								max = 1,
+								name = "Lone Wolf",
+								rank = 1,
+								spell = 415370,
+							},
+						},
+						tree = "Marksmanship",
+					},
+				},
+			},
+			{
+				build = "Survival - Max DPS",
+				faction = "both",
+				trees = {
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Lethal Attacks",
+								rank = 1,
+								spell = 19426,
+							},
+						},
+						tree = "Marksmanship",
+					},
+					{
+						picks = {
+							{
+								max = 5,
+								name = "Improved Tracking",
+								rank = 5,
+								spell = 24293,
+							},
+							{
+								max = 2,
+								name = "Savage Strikes",
+								rank = 2,
+								spell = 19159,
+							},
+							{
+								max = 3,
+								name = "Improved Wing Clip",
+								rank = 3,
 								spell = 19228,
 							},
 							{
