@@ -38,7 +38,7 @@ local ADDON = "Blizzard_GroupFinder_VanillaStyle"
 local ROLES = { "TANK", "HEALER", "DAMAGER" }
 local OFFER = { TANK = "tank", HEALER = "healer", DAMAGER = "dps" }
 local CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
-local readable = ns.IsReadable
+local readable, isTable = ns.IsReadable, ns.IsTable
 
 local function api()
 return _G.C_LFGList
@@ -53,12 +53,12 @@ return { TANK = tanks, HEALER = healers, DAMAGER = size - tanks - healers }
 end
 local function groupSize(info)
 local C = api()
-local activity = type(info.activityIDs) == "table" and info.activityIDs[1] or info.activityID
+local activity = isTable(info.activityIDs) and info.activityIDs[1] or info.activityID
 if not (activity and readable(activity) and C.GetActivityInfoTable) then
 return 5
 end
 local ok, data = pcall(C.GetActivityInfoTable, activity)
-local size = ok and type(data) == "table" and data.maxNumPlayers
+local size = ok and isTable(data) and data.maxNumPlayers
 return readable(size) and size or 5
 end
 local function anyOn(set)
@@ -74,7 +74,7 @@ function internal.Matches(resultID)
 local C = api()
 local db = module.db
 local ok, info = pcall(C.GetSearchResultInfo, resultID)
-if not (ok and type(info) == "table") then
+if not (ok and isTable(info)) then
 return true
 end
 local members = info.numMembers
@@ -86,12 +86,12 @@ if not anyOn(db.offer) and not anyOn(db.classes) then
 return true
 end
 local okP, player = pcall(C.GetSearchResultPlayerInfo, resultID, 1)
-if not (okP and type(player) == "table") then
+if not (okP and isTable(player)) then
 return true
 end
 if anyOn(db.offer) then
 local roles = player.lfgRoles
-if type(roles) == "table" then
+if isTable(roles) then
 local offered = false
 for role, field in pairs(OFFER) do
 if db.offer[role] and ns.IsTrue(roles[field]) then
@@ -115,7 +115,7 @@ if not anyOn(db.need) then
 return true
 end
 local okC, counts = pcall(C.GetSearchResultMemberCounts, resultID)
-if not (okC and type(counts) == "table") then
+if not (okC and isTable(counts)) then
 return true
 end
 local slots = internal.Slots(groupSize(info))
@@ -132,7 +132,7 @@ end
 local rows = setmetatable({}, { __mode = "k" })
 local function leaderOf(resultID)
 local ok, info = pcall(api().GetSearchResultInfo, resultID)
-local name = ok and type(info) == "table" and info.leaderName
+local name = ok and isTable(info) and info.leaderName
 return ns.IsText(name, true) and name or nil
 end
 -- A whisper typed into the chat box as "/w Name ": the chat box reads it itself, so nothing of
@@ -191,7 +191,7 @@ if not (panel and C.GetSearchResults) then
 return
 end
 local ok, a, b = pcall(C.GetSearchResults)
-local list = type(a) == "table" and a or type(b) == "table" and b or {}
+local list = isTable(a) and a or isTable(b) and b or {}
 local matching = 0
 for _, id in ipairs(ok and list or {}) do
 if internal.Matches(id) then
@@ -225,9 +225,9 @@ end
 -- The listings to show, from the game's sorted list. Delisted ones are left out.
 function internal.Visible(ids)
 local C, out = api(), {}
-for _, id in ipairs(type(ids) == "table" and ids or {}) do
+for _, id in ipairs(isTable(ids) and ids or {}) do
 local ok, info = pcall(C.GetSearchResultInfo, id)
-if ok and type(info) == "table" and not ns.IsTrue(info.isDelisted) and internal.Matches(id) then
+if ok and isTable(info) and not ns.IsTrue(info.isDelisted) and internal.Matches(id) then
 out[#out + 1] = id
 end
 end
@@ -248,7 +248,7 @@ end
 local mine, by = {}, { group = {}, solo = {} }
 for _, id in ipairs(ids) do
 local ok, info = pcall(C.GetSearchResultInfo, id)
-info = ok and type(info) == "table" and info or {}
+info = ok and isTable(info) and info or {}
 if ns.IsTrue(info.hasSelf) then
 mine[#mine + 1] = { id = id }
 else
@@ -276,13 +276,13 @@ function internal.Toggle(key)
 module.db.collapsed[key] = not module.db.collapsed[key] or nil
 end
 local function gameResults(browse)
-if type(browse.results) == "table" then
+if isTable(browse.results) then
 return browse.results
 end
 local C = api()
 if C.GetFilteredSearchResults then
 local ok, a, b = pcall(C.GetFilteredSearchResults)
-return ok and (type(b) == "table" and b or type(a) == "table" and a) or {}
+return ok and (isTable(b) and b or isTable(a) and a) or {}
 end
 return {}
 end
@@ -299,13 +299,13 @@ end
 internal.roleIcon = roleIcon
 local function activityText(info)
 local C = api()
-local ids = type(info.activityIDs) == "table" and info.activityIDs or { info.activityID }
+local ids = isTable(info.activityIDs) and info.activityIDs or { info.activityID }
 if ns.IsTrue(info.hasSelf) then
 return _G.LFG_SELF_LISTING or "Your listing"
 end
 if #ids == 1 and readable(ids[1]) and C.GetActivityInfoTable then
 local ok, data = pcall(C.GetActivityInfoTable, ids[1])
-if ok and type(data) == "table" then
+if ok and isTable(data) then
 local named = _G.LFGUtil_GetActivityInfoName
 local okN, name = false, nil
 if named then
@@ -324,9 +324,9 @@ function internal.RoleText(id, info)
 local C = api()
 if readable(info.numMembers) and info.numMembers <= 1 then
 local ok, player = pcall(C.GetSearchResultPlayerInfo, id, 1)
-local roles = ok and type(player) == "table" and player.lfgRoles
+local roles = ok and isTable(player) and player.lfgRoles
 local parts = {}
-if type(roles) == "table" then
+if isTable(roles) then
 for _, role in ipairs(ROLES) do
 if ns.IsTrue(roles[OFFER[role]]) then
 parts[#parts + 1] = roleIcon(role)
@@ -336,7 +336,7 @@ end
 return table.concat(parts, " ")
 end
 local okC, counts = pcall(C.GetSearchResultMemberCounts, id)
-if not (okC and type(counts) == "table") then
+if not (okC and isTable(counts)) then
 return readable(info.numMembers) and tostring(info.numMembers) or ""
 end
 local slots = internal.Slots(groupSize(info))
@@ -365,7 +365,7 @@ tip:SetPoint("TOPLEFT", row, "TOPRIGHT", 8, 38)
 return
 end
 local ok, info = pcall(api().GetSearchResultInfo, id)
-if not (ok and type(info) == "table") then
+if not (ok and isTable(info)) then
 return
 end
 GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
@@ -480,7 +480,7 @@ end
 local function drawRow(row, id)
 local C = api()
 local ok, info = pcall(C.GetSearchResultInfo, id)
-if not (ok and type(info) == "table") then
+if not (ok and isTable(info)) then
 row:Hide()
 return
 end
@@ -495,12 +495,12 @@ local solo = readable(info.numMembers) and info.numMembers <= 1
 local class, level
 if solo then
 local okP, player = pcall(C.GetSearchResultPlayerInfo, id, 1)
-if okP and type(player) == "table" then
+if okP and isTable(player) then
 class, level = player.classFilename, player.level
 end
 else
 local okL, leader = pcall(C.GetSearchResultLeaderInfo or function() end, id)
-class = okL and type(leader) == "table" and leader.classFilename or nil
+class = okL and isTable(leader) and leader.classFilename or nil
 end
 local atlas = solo and readable(class) and class and _G.GetClassAtlas and _G.GetClassAtlas(class)
 if atlas then

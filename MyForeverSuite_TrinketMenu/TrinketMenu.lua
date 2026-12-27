@@ -386,13 +386,12 @@ end)
 end)
 self:On("PLAYER_UNGHOST", flush)
 self:On("PLAYER_ALIVE", flush)
-self:On("UNIT_SPELLCAST_STOP", function(_, unit)
-if unit == "player" then
+-- Only the player's casts: a unit filter instead of every caster nearby.
+self:OnUnit("UNIT_SPELLCAST_STOP", { "player" }, function()
 flush()
-end
 end)
-self:On("UNIT_SPELLCAST_SUCCEEDED", function(_, unit)
-if unit == "player" and module.db.rotate then
+self:OnUnit("UNIT_SPELLCAST_SUCCEEDED", { "player" }, function()
+if module.db.rotate then
 C_Timer.After(1, rotate)
 end
 end)

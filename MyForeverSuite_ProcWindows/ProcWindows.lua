@@ -1,5 +1,6 @@
 local _, ns = ...
 local ipairs, GetTime, CreateFrame, UIParent = ipairs, GetTime, CreateFrame, UIParent
+local UnitHealth, UnitHealthMax, UnitExists, UnitIsDead = UnitHealth, UnitHealthMax, UnitExists, UnitIsDead
 local L = ns.L
 local module = ns.NewModule("ProcWindows", L.PROCWINDOWS_DESC, {
 enabled = false,
@@ -25,6 +26,21 @@ local SPELLS = {
 19306,
 1495,
 }
+-- Execute (any rank, by name): a window only while the target is under 20% health. When the game
+-- keeps the target's health secret (often in combat) there's no icon: no guessing.
+local EXECUTE = 5308
+local LOW_HEALTH = 0.2
+SPELLS[#SPELLS + 1] = EXECUTE
+local function targetLow()
+if not ns.IsTrue(UnitExists("target")) or ns.IsTrue(UnitIsDead("target")) then
+return false
+end
+local now, top = UnitHealth("target"), UnitHealthMax("target")
+if not (ns.IsNumber(now) and ns.IsNumber(top)) or top <= 0 then
+return false
+end
+return now / top < LOW_HEALTH
+end
 local GCD = 1.6
 local frame, sampling
 local tracked = {}
@@ -40,7 +56,7 @@ local ranks = ns.Spellbook.Available() and ns.Spellbook.Ranks() or {}
 for _, id in ipairs(SPELLS) do
 local name = spellName(id)
 if name and (ranks[name] or ns.Spellbook.IsKnown(id)) then
-tracked[#tracked + 1] = { id = id, name = name,
+tracked[#tracked + 1] = { id = id, name = name, lowHealth = id == EXECUTE or nil,
 icon = C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(id) or 134400 }
 end
 end
@@ -101,7 +117,7 @@ return
 end
 local list, opened = {}, false
 for _, spell in ipairs(tracked) do
-local now = usable(spell.name)
+local now = (not spell.lowHealth or targetLow()) and usable(spell.name)
 if now then
 list[#list + 1] = spell
 if not open[spell.name] then
@@ -115,6 +131,7 @@ ns.Sounds.PlayOption(module, "sound")
 end
 draw(list)
 end
+module.internal = { tracked = tracked, TargetLow = targetLow, Usable = usable, Rebuild = rebuild, Look = look }
 local watcher
 local function watch()
 local on = module.enabled and #tracked > 0 and (UnitAffectingCombat("player") or UnitExists("target"))

@@ -171,7 +171,8 @@ end
 local food = module.enabled and hasPet() and current
 local feed = spellName(FEED_PET)
 button:SetAttribute("type1", food and feed and "macro" or nil)
-button:SetAttribute("macrotext1", food and feed and format("/cast %s\n/use %d %d", feed, food.bag, food.slot) or nil)
+-- By item id, not bag and slot: the macro can't change in combat, and bags shift while you loot.
+button:SetAttribute("macrotext1", food and feed and format("/cast %s\n/use item:%d", feed, food.id) or nil)
 button:EnableMouse(hasPet() or module.editing or false)
 end)
 end

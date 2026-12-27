@@ -41,7 +41,7 @@ local ALLI, HORDE = 1 + 4 + 8 + 64, 2 + 16 + 32 + 128
 -- Load sources
 ---------------------------------------------------------------------------
 local ns = { Data = {} }
-for _, f in ipairs({ "Builds19", "GearFB", "Mocha19", "FBExtra", "Picks", "Hand", "FU", "Static" }) do
+for _, f in ipairs({ "Builds19", "GearFB", "Mocha19", "FBExtra", "Picks", "Hand", "FU", "Static", "Wuber" }) do
 	assert(loadfile(SRC .. f .. ".lua"))("ForeverTwink", ns)
 end
 local S = ns.Data
@@ -393,6 +393,18 @@ for br, groups in pairs(S.PicksSrc) do
 		out[#out + 1] = { title = g.title, note = g.note, items = list }
 	end
 	Picks[br] = out
+end
+
+-- The Wuber guides' items (src/Wuber.lua): in the game and usable at the guide's level.
+for class, guide in pairs(S.Wuber) do
+	for _, g in ipairs(guide.items) do
+		for _, x in ipairs(g.items) do
+			local it = assert(F.item[x[1]], class .. " Wuber item " .. x[1] .. " is not in ForeverDB")
+			assert(not (F.nyi and F.nyi["i" .. x[1]]), class .. " Wuber item " .. x[1] .. " is not in the game")
+			assert((it[3] or 0) <= guide.level, class .. " Wuber item " .. x[1] .. " needs level " .. tostring(it[3]))
+			want(x[1])
+		end
+	end
 end
 
 -- Mocha's guide names items only in text: resolve every [Name] to an id.

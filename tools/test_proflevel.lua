@@ -36,7 +36,8 @@ end
 local linen = find(197, 2963)
 check(linen and linen[F.ITEM] == 2996 and linen[F.SOURCE] == 0 and linen[F.REAGENTS] == 2589, "Bolt of Linen Cloth: 2 Linen Cloth, with the profession")
 local pack = find(197, 3813)
-check(pack and pack[F.SOURCE] == 1 and pack[F.LEARN] == 150, "Small Silk Pack: trainer, at 150")
+-- Learn level comes from ForeverDB (125 since its 2026.12.27 data, 150 before): only its shape is pinned.
+check(pack and pack[F.SOURCE] == 1 and pack[F.LEARN] >= 100 and pack[F.LEARN] <= 150, "Small Silk Pack: trainer, around 125-150")
 
 -- Chances: orange certain, gray none, halfway between yellow and gray half.
 check(I.Chance(linen, 10) == 1 and I.Chance(linen, 50) == 0 and math.abs(I.Chance(linen, 37.5) - 0.5) < 1e-9, "skill-up chances")

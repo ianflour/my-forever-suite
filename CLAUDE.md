@@ -88,7 +88,8 @@ function module:OnDisable() ns.Slash.Remove("KEY", "/cmd") end
 | `MyForeverSuite_ItemUses`, ProfessionLeveling data | `tools/gen_itemuses.py`, `dump_skilling.lua` + `gen_skilling.py` | ForeverDB + datamine dump |
 | `MyForeverSuite_WhatsTraining/Trainer*.lua` | `tools/convert_whatstraining.lua <AddOns>` | What's Training addon (MIT) |
 | `MyForeverSuite_WaylaidCrates` data | `tools/gen_writs.lua`, `tools/gen_waylaid.lua` | Crate-O-Matic, CommerceAuthority (MIT) |
-| `MyForeverSuite_MapReveal/Overlays.lua` | `tools/gen_overlays.py` | client DB2 |
+| `MyForeverSuite_MapReveal/Overlays.lua` | `python -I tools/gen_overlays.py <dump> MyForeverSuite_MapReveal/Overlays.lua` | datamine dump (WorldMapOverlay, WorldMapOverlayTile) |
+| `MyForeverSuite_MuteSounds/SoundData.lua` | `python -I tools/gen_sounddata.py <dump>` | datamine dump (Mount, MountXDisplay, CreatureDisplayInfo, CreatureModelData, CreatureSoundData, SoundKitEntry) |
 | `MyForeverSuite/Lib/Generated/QuestHidden.lua` | `tools/gen_questhidden.lua` | Questie's correction lists |
 
 After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_itemuses + skilling.

@@ -2,7 +2,6 @@ local _, suite = ...
 local L = suite.L
 local ns = {}
 suite.BetterStats = ns
-ns.VERSION = "1.3.7"
 ns.SECTIONS = {
 { key = "general", blizzardName = "STAT_CATEGORY_GENERAL", fallback = "General" },
 { key = "equipment", after = "general", label = L.BETTERSTATS_EQUIPMENT },

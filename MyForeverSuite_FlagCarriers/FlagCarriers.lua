@@ -95,10 +95,12 @@ return unit
 end
 end
 end
--- A carrier's class from the scoreboard, for the name's color.
-local function classOf(name)
+-- A carrier's class from the scoreboard, for the name's color. Remembered by name (the frame
+-- redraws four times a second); a name not on the board yet is looked for again after a while.
+local classes, missedAt = {}, {}
+local RETRY = 5
+local function scanClass(name)
 local C = _G.C_PvP
-name = plain(name)
 local count = _G.GetNumBattlefieldScores and _G.GetNumBattlefieldScores() or 0
 if not (name and ns.IsNumber(count)) then
 return nil
@@ -114,6 +116,30 @@ return classToken
 end
 end
 end
+local function classOf(name)
+name = plain(name)
+if not name then
+return nil
+end
+if classes[name] then
+return classes[name]
+end
+local now = _G.GetTime()
+if missedAt[name] and now - missedAt[name] < RETRY then
+return nil
+end
+local class = scanClass(name)
+if ns.IsText(class, true) then
+classes[name], missedAt[name] = class, nil
+return class
+end
+missedAt[name] = now
+return nil
+end
+internal.classOf = classOf
+function internal.ForgetClasses()
+classes, missedAt = {}, {}
+end
 
 -- The two buttons: one per flag.
 local frame, buttons = nil, {}
@@ -127,7 +153,8 @@ return
 end
 for _, side in ipairs(ORDER) do
 local button = buttons[side]
-local name = plain(carriers[side])
+-- The full Name-Realm: players from other realms share first names.
+local name = ns.IsText(carriers[side], true) and carriers[side] or nil
 if button and wanted[side] ~= (name or "") then
 wanted[side] = name or ""
 button:SetAttribute("macrotext", name and ("/targetexact " .. name) or "")
@@ -214,6 +241,7 @@ local function onWorld()
 local inside, kind = _G.IsInInstance()
 if not (ns.IsTrue(inside) and kind == "pvp") then
 carriers.Alliance, carriers.Horde = nil, nil
+internal.ForgetClasses()
 draw()
 end
 end

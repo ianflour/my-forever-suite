@@ -32,15 +32,15 @@ module.options = {
 min = 10, max = 200, step = 10, format = "%d" },
 }
 
--- The battleground factions, by side, with each one's Mark of Honor (its icon). Forever's own
--- battleground factions have no known id: they're found by name in your reputation list, and any
+-- The battleground factions, by side, with each one's Mark of Honor (its icon). Forever's Darkspear
+-- Islands factions (Faction.db2 2799/2798) are also found by name in your reputation list, and any
 -- faction a match gives rep to is learned from the chat line.
 local FACTIONS = {
-Alliance = { { 890, 20558 }, { 509, 20559 }, { 730, 20560 } },
-Horde = { { 889, 20558 }, { 510, 20559 }, { 729, 20560 } },
+Alliance = { { 890, 20558 }, { 509, 20559 }, { 730, 20560 }, { 2799, 274895 } },
+Horde = { { 889, 20558 }, { 510, 20559 }, { 729, 20560 }, { 2798, 274895 } },
 }
 local BY_NAME = {
-Alliance = { "Theramore Expeditionary" },
+Alliance = { "Theramore Expeditionary Force" },
 Horde = { "Darkspear Raiders" },
 }
 -- Which battleground a faction belongs to: names matches saved before the battleground's own name
@@ -49,8 +49,9 @@ local BG_OF = {
 [889] = "Warsong Gulch", [890] = "Warsong Gulch",
 [509] = "Arathi Basin", [510] = "Arathi Basin",
 [729] = "Alterac Valley", [730] = "Alterac Valley",
+[2798] = "Darkspear Islands", [2799] = "Darkspear Islands",
 }
-local MARKS = { 20558, 20559, 20560 }
+local MARKS = { 20558, 20559, 20560, 274895 }
 local MARK_OF = {}
 for _, list in pairs(FACTIONS) do
 for _, entry in ipairs(list) do

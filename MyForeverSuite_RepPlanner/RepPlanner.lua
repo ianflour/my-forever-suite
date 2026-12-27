@@ -52,13 +52,6 @@ return { id = factionID, name = data.name, reaction = data.reaction or 4, value 
 from = data.currentReactionThreshold or 0, to = data.nextReactionThreshold or 0 }
 end
 end
-local get = _G.GetFactionInfoByID
-if get then
-local ok, name, _, reaction, from, to, value = pcall(get, factionID)
-if ok and ns.IsText(name, true) and ns.IsNumber(value) then
-return { id = factionID, name = name, reaction = reaction or 4, value = value, from = from or 0, to = to or 0 }
-end
-end
 -- One you haven't met yet: the game has nothing on it, so Neutral from the start.
 local name = internal.NAMES and internal.NAMES[factionID]
 if name then

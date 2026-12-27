@@ -114,7 +114,8 @@ local match = self.match
 for _, frame in pairs(ns.ItemButtons.Frames()) do
 if frame:IsVisible() and frame:GetEffectiveAlpha() > 0 and frame.EnumerateValidItems then
 for _, button in frame:EnumerateValidItems() do
-if button:IsVisible() then
+-- Bag replacements can leave holes in the list.
+if button and button.IsVisible and button.GetBagID and button:IsVisible() then
 local bag, slot = button:GetBagID(), button:GetID()
 local itemID = C_Container.GetContainerItemID(bag, slot)
 local value = itemID and match(itemID, bag, slot)

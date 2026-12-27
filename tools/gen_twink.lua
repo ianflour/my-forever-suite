@@ -27,7 +27,7 @@ local function run(path)
 end
 run(twink .. "src/Core.lua")
 run(twink .. "out/Data.lua")
-for _, f in ipairs({ "Static", "Mocha19", "FBExtra", "Specs", "Stacking", "Pets" }) do
+for _, f in ipairs({ "Static", "Mocha19", "FBExtra", "Specs", "Stacking", "Pets", "Wuber" }) do
   run(twink .. "src/" .. f .. ".lua")
 end
 
@@ -101,7 +101,7 @@ write("Data.lua", { "Meta", "Brackets", "RankRP", "XPItems", "XPBuffSpells", "It
 -- The guide's other tabs.
 write("Guide.lua", { "XPRules", "Legacy", "Races", "ClassRaces", "RacePicks", "WSGVendors", "Consumables19",
   "ConsumablesBracket", "ConsumableNotes", "BracketPrep", "Prep19", "Ranks", "Macros", "Hotfixes", "DataDates", "Mocha19", "WSGPlaybook",
-  "HunterPets" })
+  "HunterPets", "Wuber" })
 
 local function count(t)
   local n = 0

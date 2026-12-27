@@ -164,6 +164,8 @@ note = "Allows more entries to be shown at once in the group browser.",
 onChange = function(on)
 enabled = on
 height = MyForeverSuiteESDB.lfgFrameHeight or DEFAULT_HEIGHT
+-- Turned on or off with the window open: resize it now, not at its next show.
+Apply()
 end,
 })
 ESF:Checkbox({

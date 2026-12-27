@@ -14,7 +14,8 @@ Builds `MyForeverSuite_TwinkHelper/Data.lua` + `Guide.lua`:
 | `GearFB.lua`, `FBExtra.lua` | foreverbattlegrounds.com BiS + race/WSG notes | `fbscrape.py` |
 | `Hand.lua` | forevertwinking hand-picked BiS (29/39) | hand |
 | `FU.lua` | foreverupgrade.com outfits 29/39 | `fufetch.py` + `fuparse.py` |
-| `Specs.lua` | damagemeters.com PvP talent specs 29/39 + class notes | `dmparse.py` |
+| `Specs.lua` | PvP talent specs 19-59 for every class and tree: damagemeters.com's one spec per class at 19/29/39/49 (`dmparse.py`), every other spec written from Forever's trees + foreverupgrade.com key talents (Dec 27 2026) + class notes | `dmparse.py` + hand |
+| `Wuber.lua` | Wuber service guides (Wuber tab): level 20 summoner Warlock, level 60 Wuber Eats Mage; items checked in `build.lua` | hand |
 | `Picks.lua` | extra trinket/item picks per bracket | hand |
 | `Stacking.lua` | consumable stacking kinds | `stacking.py <ForeverDB dir> <datamine dump>` |
 | `Pets.lua` | hunter pets per spec/bracket, training plans, best tames | `pets.py` |
@@ -25,6 +26,9 @@ Builds `MyForeverSuite_TwinkHelper/Data.lua` + `Guide.lua`:
 - forevertwinking.com pages: `https://forevertwinking.com/guides/<class>-<bracket>-gear`; the
   `update19.py`-style scraper lived in the scratchpad: parse the page's JSON build blocks (random-enchant items
   appear as "id:suffix").
+- Forever's talent trees (names, max ranks, tier gates, prerequisites) are in the JSON of
+  `https://damagemeters.com/forever/build/<class>` (talent objects `{"id","tab","row","col","maxRanks","spellId","name","gate","requires"}`);
+  the client's Talent DB2 lacks Forever's new talents. Validate hand-written builds against it (points add up, gates, prereqs).
 - Talent names/ranks must match **Forever's** trees (Classic guide builds often don't fit; Warcraft Tavern's guides
   are Classic: skip them).
 - forevertwinking.com re-simulates pages (e.g. Dec 11, Dec 24): when a page changed, rebuild that build's whole gear

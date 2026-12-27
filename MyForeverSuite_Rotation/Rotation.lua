@@ -374,12 +374,12 @@ local WEAKENED_SOUL = 6788
 
 local function spellName(id)
 local C = _G.C_Spell
-local name = C and C.GetSpellName and C.GetSpellName(id) or (_G.GetSpellInfo and _G.GetSpellInfo(id))
+local name = C and C.GetSpellName and C.GetSpellName(id)
 return ns.IsText(name, true) and name or nil
 end
 local function spellIcon(id)
 local C = _G.C_Spell
-local icon = C and C.GetSpellTexture and C.GetSpellTexture(id) or (_G.GetSpellTexture and _G.GetSpellTexture(id))
+local icon = C and C.GetSpellTexture and C.GetSpellTexture(id)
 return icon or 134400
 end
 local function percent(unit, powerType)
@@ -422,32 +422,13 @@ return nil, name
 end
 
 -- The spec: class, tree index, tree name, and whether it's the leveling guess (no talents yet).
-local function classicTabs()
-if not (_G.GetNumTalentTabs and _G.GetTalentTabInfo) then
-return nil
-end
-local tabs = {}
-for i = 1, (_G.GetNumTalentTabs() or 0) do
-local ok, a, b, c, _, e = pcall(_G.GetTalentTabInfo, i)
-if ok then
-local name, spent
-if type(a) == "string" then
-name, spent = a, c
-else
-name, spent = b, e
-end
-tabs[#tabs + 1] = { index = i, name = name, spent = ns.IsNumber(spent) and spent or 0 }
-end
-end
-return #tabs > 0 and tabs or nil
-end
 function internal.Spec()
 local _, class = _G.UnitClass("player")
 local data = class and internal.DATA[class]
 if not data then
 return nil
 end
-local tabs = ns.Talents and ns.Talents.Tabs and ns.Talents.Tabs() or classicTabs()
+local tabs = ns.Talents.Tabs()
 local index, leveling = tonumber(module.db.spec), false
 if not index then
 local best, total = nil, 0
@@ -502,12 +483,6 @@ return true, data.expirationTime, data.applications
 end
 return false
 end
-if _G.AuraUtil and _G.AuraUtil.FindAuraByName then
-local found, _, count, _, _, expires = _G.AuraUtil.FindAuraByName(name, unit, filter)
-if found then
-return true, expires, count
-end
-end
 return false
 end
 -- None of these auras is on the unit, or the one that is runs out within a global cooldown.
@@ -554,8 +529,6 @@ local start, duration
 local cd = C and C.GetSpellCooldown and C.GetSpellCooldown(castID)
 if type(cd) == "table" then
 start, duration = cd.startTime, cd.duration
-elseif _G.GetSpellCooldown then
-start, duration = _G.GetSpellCooldown(castID)
 end
 if not (ns.IsNumber(start) and ns.IsNumber(duration)) then
 return false
@@ -687,15 +660,11 @@ local C = _G.C_Spell
 local usable, noPower
 if C and C.IsSpellUsable then
 usable, noPower = C.IsSpellUsable(id)
-elseif _G.IsUsableSpell then
-usable, noPower = _G.IsUsableSpell(id)
 end
 local start, duration
 local cd = C and C.GetSpellCooldown and C.GetSpellCooldown(id)
 if type(cd) == "table" then
 start, duration = cd.startTime, cd.duration
-elseif _G.GetSpellCooldown then
-start, duration = _G.GetSpellCooldown(id)
 end
 local left = 0
 if ns.IsNumber(start) and ns.IsNumber(duration) and start > 0 and duration > 1.5 then
@@ -706,10 +675,6 @@ end
 local inRange = true
 if not selfCast(e) and _G.UnitExists("target") then
 local r = C and C.IsSpellInRange and C.IsSpellInRange(id, "target")
-if r == nil and _G.IsSpellInRange then
-local name = spellName(id)
-r = name and _G.IsSpellInRange(name, "target")
-end
 inRange = not ns.IsReadable(r) or not (r == false or r == 0)
 end
 return ns.IsTrue(usable), ns.IsTrue(noPower), left, inRange, start, duration

@@ -49,6 +49,21 @@ check(#list == 3, "units without threat are left out: " .. #list)
 check(list[1].unit == "party1" and list[1].tanking and list[1].percent == 100, "tank first at 100%")
 check(list[2].unit == "player" and list[2].percent == 80, "my share of the tank's: " .. tostring(list[2].percent))
 check(T.Short(1234500) == "12.3k" and T.Short(5000) == "50", "threat in hundredths")
+-- Secret threat values: no rows, and the list says threat is hidden.
+local SECRET = setmetatable({}, { __tostring = function() return "secret" end })
+local realSecret = ns.IsReadable
+ns.IsReadable = function(v) return v ~= SECRET end
+local saved = threat
+threat = { player = { false, SECRET }, party1 = { true, SECRET } }
+local hiddenList, hidden = T.List("target", units)
+check(#hiddenList == 0 and hidden == true, "secret threat: empty list flagged hidden")
+threat = saved
+local _, notHidden = T.List("target", units)
+check(notHidden == false, "readable threat: not flagged hidden")
+UnitGUID = function() return nil end
+check(#T.List("target", units) == 0, "units without a readable GUID are left out")
+UnitGUID = function(u) return "G-" .. u end
+ns.IsReadable = realSecret
 local form, role, specRole = 0, "NONE", nil
 GetShapeshiftFormID = function() return form end
 IsInGroup = function() return true end

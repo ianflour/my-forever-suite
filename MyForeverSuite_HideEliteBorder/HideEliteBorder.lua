@@ -29,6 +29,8 @@ key = entry.key, name = entry.label, description = L.HIDEELITEBORDER_FRAME_DESC,
 end
 local PLAIN_BORDER = "Interface\\TargetingFrame\\UI-TargetingFrame"
 local hidden = setmetatable({}, { __mode = "k" })
+-- Borders swapped for the plain one: their own file, put back when the frame is turned off.
+local swapped = setmetatable({}, { __mode = "k" })
 local function isDragon(texture)
 local key = texture.GetParentKey and texture:GetParentKey()
 if ns.IsText(key, true) and key:find("BossPortrait") then
@@ -70,12 +72,15 @@ if not frame then
 return
 end
 eachTexture(frame, function(texture)
-if hidden[texture] and not on then
+if not on then
+if hidden[texture] then
 texture:SetAlpha(1)
 hidden[texture] = nil
-return
 end
-if not on then
+if swapped[texture] then
+texture:SetTexture(swapped[texture])
+swapped[texture] = nil
+end
 return
 end
 local kind = hidden[texture] and "alpha" or isDragon(texture)
@@ -87,6 +92,7 @@ texture:SetAlpha(0)
 end
 hidden[texture] = true
 elseif kind == "border" then
+swapped[texture] = texture:GetTexture()
 texture:SetTexture(PLAIN_BORDER)
 end
 end, 0)
@@ -129,6 +135,7 @@ end
 function module:OnDisable()
 update()
 end
+module.internal = { apply = apply }
 function module:OnOptionChanged()
 update()
 end

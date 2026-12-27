@@ -66,7 +66,8 @@ local _, _, race = UnitRace("player")
 local _, _, class = UnitClass("player")
 local out = {}
 for _, entry in ipairs(list) do
-local info = questInfo(entry.id)
+-- Quests not in the game (Questie's hidden list) never show.
+local info = not QuestieDB.Hidden(entry.id) and questInfo(entry.id)
 if info and (not race or QuestieDB.HasRace(info.races, race))
 and (not class or QuestieDB.HasClass(info.classes, class)) then
 out[#out + 1] = { id = entry.id, info = info, state = stateOf(entry.id, info), level = info.level or 0 }
@@ -115,16 +116,18 @@ local wanted = { [IN_LOG] = db.questsInLog, [OPEN] = db.questsOpen, [DONE] = db.
 local common = #list > COMMON
 local shown, more = 0, 0
 for _, entry in ipairs(list) do
+-- An item many quests want: only quests in your log get lines, the rest count into "+N more".
+if wanted[entry.state] then
 if common and entry.state ~= IN_LOG then
-break
-end
-local text = wanted[entry.state] and questText(entry)
-if text then
-if shown < lines then
+more = more + 1
+else
+local text = questText(entry)
+if text and shown < lines then
 shown = shown + 1
 ItemTooltip.AddInfo(tooltip, L.ITEMQUESTS_LINE, text, align, "white")
-else
+elseif text then
 more = more + 1
+end
 end
 end
 end
@@ -132,6 +135,7 @@ if more > 0 then
 ItemTooltip.AddInfo(tooltip, L.ITEMQUESTS_LINE, format(Text.Plural(L.ITEMQUESTS_MORE, more), more), align, "gray")
 end
 end
+ns.modules.ItemTooltips.internal.itemQuests = { playerQuests = playerQuests, addQuests = addQuests }
 function module:OnEnable()
 QuestieDB.OnReady(index)
 ItemTooltip.OnInfo(addQuests, module)

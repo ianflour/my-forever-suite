@@ -730,6 +730,17 @@ tracker():SetAlpha(on and module.db.fadeOpacity / 100 or 1)
 end
 local HOLD = 1
 local held, heldUntil
+-- Changing watches or the followed quest from addon code while the world map is open (its quest pins
+-- get acquired under taint: ADDON_ACTION_BLOCKED SetPassThroughButtons) or in combat (the tracker's
+-- aura code then reads secrets) taints Blizzard's code: wait for both to end.
+local function blizzardBusy()
+if InCombatLockdown() then
+return true
+end
+local map = _G.WorldMapFrame
+return map ~= nil and map:IsShown() and true or false
+end
+internal.blizzardBusy = blizzardBusy
 local function followingNothing()
 if C_SuperTrack.IsSuperTrackingAnything then
 return not ns.IsTrueOrSecret(C_SuperTrack.IsSuperTrackingAnything())
@@ -744,6 +755,9 @@ if GetTime() > heldUntil or not C_QuestLog.GetLogIndexForQuestID(held) then
 held = nil
 return
 end
+if blizzardBusy() then
+return
+end
 if followingNothing() then
 C_SuperTrack.SetSuperTrackedQuestID(held)
 end
@@ -754,7 +768,7 @@ if not (questID and C_SuperTrack and C_SuperTrack.SetSuperTrackedQuestID) then
 return
 end
 held, heldUntil = questID, GetTime() + HOLD
-restoreHeld()
+restoreHeldSoon()
 end
 internal.keepFollowed = keepFollowed
 local function onSuperTrackingChanged()
@@ -834,6 +848,10 @@ end
 if InCombatLockdown() then
 sortAfterCombat = true
 leavingSince = nil
+return
+end
+if blizzardBusy() then
+requestSort()
 return
 end
 if blocksLeaving() then

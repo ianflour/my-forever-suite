@@ -922,6 +922,9 @@ save()
 end
 function module:OnDisable()
 ns.Slash.Remove("MFSATTUNE", "/attune")
+if internal.StopIndexing then
+internal.StopIndexing()
+end
 if window then
 window:Hide()
 end

@@ -1,5 +1,6 @@
 local _, ns = ...
 local ipairs, pairs, next, min, max = ipairs, pairs, next, math.min, math.max
+local InCombatLockdown = InCombatLockdown
 local L = ns.L
 local EditMode = ns.EditMode
 local module = ns.NewModule("TotemTimers", L.TOTEMTIMERS_DESC, {
@@ -82,7 +83,16 @@ end
 table.sort(list, function(a, b) return (a.layoutIndex or 0) < (b.layoutIndex or 0) end)
 return list
 end
+-- ElvUI and EllesmereUI hide the player frame (and the totem frame in it): the timers then sit
+-- in UIParent, under the player frame that UI shows instead.
+local function replacedPlayer()
+return ns.UICompat.Replacement("player")
+end
 local function blizzardSpot()
+local player = replacedPlayer()
+if player then
+return player, "BOTTOMLEFT", -BLIZZ_LEFT, -4 - BLIZZ_TOP
+end
 if TotemFrame and TotemFrame:IsShown() and TotemFrame:GetLeft() then
 return TotemFrame, "TOPLEFT", 0, 0
 end
@@ -171,9 +181,36 @@ for _, button in ipairs(preview) do
 button:SetShown(on)
 end
 end
-local function apply()
+-- Totem buttons are Blizzard's own (right-click destroys a totem): moving, reparenting them or resizing
+-- TotemFrame in combat would block or taint them. In combat they stay where Blizzard puts them; the
+-- layout runs once combat ends.
+local applyAfterCombat = false
+local apply
+local function applyLater()
+if applyAfterCombat then
+return
+end
+applyAfterCombat = true
+ns.AfterCombat(function()
+applyAfterCombat = false
+if module.enabled then
+apply()
+elseif next(taken) then
+restore()
+end
+end)
+end
+apply = function()
 if not (TotemFrame and TotemFrame.totemPool and holder) then
 return
+end
+if InCombatLockdown() then
+applyLater()
+return
+end
+local parent = replacedPlayer() and UIParent or PlayerFrame
+if holder:GetParent() ~= parent then
+holder:SetParent(parent)
 end
 holder:SetFrameStrata(TotemFrame:GetFrameStrata())
 holder:SetFrameLevel(TotemFrame:GetFrameLevel())
@@ -218,7 +255,11 @@ showPreview(false)
 holder:Hide()
 end
 if next(taken) then
+if InCombatLockdown() then
+applyLater()
+else
 restore()
+end
 end
 end
 function module:OnOptionChanged()

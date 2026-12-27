@@ -1,5 +1,5 @@
 local _, ns = ...
-local format = string.format
+local format, ipairs = string.format, ipairs
 local CreateFrame, GameTooltip, IsAltKeyDown, IsControlKeyDown, IsShiftKeyDown =
 CreateFrame, GameTooltip, IsAltKeyDown, IsControlKeyDown, IsShiftKeyDown
 local C_Container, C_Item = C_Container, C_Item
@@ -41,9 +41,16 @@ return IsAltKeyDown() and IsControlKeyDown() and not IsShiftKeyDown()
 end
 return IsAltKeyDown() and not IsControlKeyDown() and not IsShiftKeyDown()
 end
+-- Windows where a bag click hands the item away (sell, trade, mail, auction), and spell targeting.
+local DANGER_FRAMES = { "MerchantFrame", "TradeFrame", "SendMailFrame", "AuctionHouseFrame" }
 local function danger()
-local merchant = _G.MerchantFrame
-return (merchant and merchant:IsShown()) or (SpellIsTargeting and SpellIsTargeting()) or false
+for _, name in ipairs(DANGER_FRAMES) do
+local frame = _G[name]
+if frame and frame.IsShown and frame:IsShown() then
+return true
+end
+end
+return (SpellIsTargeting and SpellIsTargeting()) or false
 end
 local shields = setmetatable({}, { __mode = "k" })
 local function onShieldEnter(shield)
@@ -120,6 +127,10 @@ shield:EnableMouse(on)
 end
 end
 end
+local onDangerSoon = ns.Frames.Coalesce(onDanger, 0.05, module)
+local DANGER_EVENTS = { "MERCHANT_SHOW", "MERCHANT_CLOSED", "TRADE_SHOW", "TRADE_CLOSED", "MAIL_SHOW", "MAIL_CLOSED",
+"AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED" }
+module.internal = { danger = function() return danger() end }
 local function toggle(bag, slot)
 local itemID = itemAt(bag, slot)
 if not itemID then
@@ -171,8 +182,14 @@ end
 local popupHooked
 function module:OnEnable()
 walk:Hook()
-self:On("MERCHANT_SHOW", onDanger)
-self:On("MERCHANT_CLOSED", onDanger)
+-- Closing events fire before the window hides: look again a moment later.
+for _, event in ipairs(DANGER_EVENTS) do
+self:On(event, onDangerSoon)
+end
+if _G.SendMailFrame then
+self:HookScript(_G.SendMailFrame, "OnShow", onDangerSoon)
+self:HookScript(_G.SendMailFrame, "OnHide", onDangerSoon)
+end
 self:On("CURRENT_SPELL_CAST_CHANGED", onDanger)
 self:On("BAG_UPDATE_DELAYED", hookSoon)
 ItemButtons.HookAddonBags(self, hookSoon)

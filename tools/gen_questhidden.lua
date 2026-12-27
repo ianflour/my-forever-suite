@@ -59,9 +59,29 @@ run("Database/Corrections/QuestieQuestBlacklist.lua")
 local Expansions = modules.Expansions
 assert(Expansions.Current == Expansions.Era, "Questie should treat Forever as classic content")
 local list = modules.QuestieQuestBlacklist:Load()
-local hidden, onMap, count = {}, {}, 0
+-- Quests QuestieDB's WoW Forever corrections define are in the game (Questie's classic blacklist still
+-- hides some, e.g. the library books 84394-84402 and 82208): never hide those. Except the two books
+-- players never found on Forever (Ataeric's old spot, The Liminal and the Arcane in the Nightmare).
+local NOT_ON_FOREVER = { [79096] = true, [81951] = true }
+local forever, foreverCount = {}, 0
+do
+	local path = addons .. "/QuestieDB/src/corrections/Forever/foreverQuestFixes.lua"
+	local f = assert(io.open(path, "rb"), "QuestieDB's Forever quest fixes not found: " .. path)
+	for id in f:read("*a"):gmatch("\n%s*%[(%d+)%]%s*=%s*{") do
+		id = tonumber(id)
+		if not forever[id] and not NOT_ON_FOREVER[id] then
+			forever[id] = true
+			foreverCount = foreverCount + 1
+		end
+	end
+	f:close()
+	assert(foreverCount > 100, "too few Forever quest fixes read: " .. foreverCount)
+end
+local hidden, onMap, count, kept = {}, {}, 0, 0
 for questID, flag in pairs(list) do
-	if flag == true then
+	if forever[questID] then
+		kept = kept + 1
+	elseif flag == true then
 		hidden[#hidden + 1] = questID
 	elseif flag == "HIDE_ON_MAP" then
 		onMap[#onMap + 1] = questID
@@ -173,5 +193,6 @@ local target = addons .. "/MyForeverSuite/Lib/Generated/QuestHidden.lua"
 local f = assert(io.open(target, "wb"))
 f:write(table.concat(out, "\n"), "\n")
 f:close()
+print(("Forever fixes %d (%d blacklisted by Questie, kept)"):format(foreverCount, kept))
 print(("hidden %d, off the map %d, holidays %d, holiday quests %d, lunar years %d -> %s"):format(#hidden, #onMap,
 	#names, eventCount, #years, target))

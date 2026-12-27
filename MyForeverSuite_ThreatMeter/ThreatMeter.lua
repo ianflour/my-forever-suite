@@ -47,7 +47,7 @@ local raid = IsInRaid()
 local count = raid and GetNumGroupMembers() or GetNumSubgroupMembers()
 for i = 1, ns.IsNumber(count) and count or 0 do
 local unit = (raid and "raid" or "party") .. i
-if not (raid and UnitIsUnit(unit, "player")) then
+if not (raid and ns.IsTrue(UnitIsUnit(unit, "player"))) then
 units[#units + 1] = unit
 if pets then
 units[#units + 1] = (raid and "raidpet" or "partypet") .. i
@@ -59,28 +59,33 @@ end
 -- Who to read threat on: your target if it's an enemy, else your target's target.
 function module.Mob()
 for _, unit in ipairs({ "target", "targettarget", "focus" }) do
-if UnitExists(unit) and UnitCanAttack("player", unit) and not UnitIsDead(unit) then
+if ns.IsTrue(UnitExists(unit)) and ns.IsTrue(UnitCanAttack("player", unit)) and not ns.IsTrue(UnitIsDead(unit)) then
 return unit
 end
 end
 end
 -- The threat list: { unit, name, value, percent, tanking, class }, highest first. `percent` is
--- the share of the tank's threat (100 = the tank).
+-- the share of the tank's threat (100 = the tank). Second result: true when the game hides threat
+-- here (secret values), so the list can say so instead of looking empty.
 function module.List(mob, units)
-local list, seen, tank = {}, {}, 0
+local list, seen, tank, hidden = {}, {}, 0, false
 local detailed = _G.UnitDetailedThreatSituation
 if not (mob and detailed) then
-return list
+return list, hidden
 end
 for _, unit in ipairs(units) do
-if UnitExists(unit) then
+if ns.IsTrue(UnitExists(unit)) then
 local guid = UnitGUID(unit)
-if guid and not seen[guid] then
+-- A secret GUID can't be a table key: such a unit is left out.
+if ns.IsText(guid, true) and not seen[guid] then
 seen[guid] = true
 local tanking, _, _, raw, value = detailed(unit, mob)
-if ns.IsNumber(value) and value > 0 then
+if not ns.IsReadable(value) then
+hidden = true
+elseif ns.IsNumber(value) and value > 0 then
 local _, class = UnitClass(unit)
-local entry = { unit = unit, name = UnitName(unit), value = value, tanking = ns.IsTrue(tanking),
+local name = UnitName(unit)
+local entry = { unit = unit, name = ns.IsText(name) and name or nil, value = value, tanking = ns.IsTrue(tanking),
 class = class, raw = ns.IsNumber(raw) and raw or nil }
 list[#list + 1] = entry
 if entry.tanking then
@@ -102,7 +107,7 @@ end
 for _, entry in ipairs(list) do
 entry.percent = tank > 0 and entry.value / tank * 100 or 0
 end
-return list
+return list, hidden and #list == 0
 end
 -- Pulling threat: 110% of the tank's in melee range, 130% at range.
 function module.PullAt(mob)
@@ -218,13 +223,17 @@ return
 end
 local db = module.db
 local mob = module.Mob()
-local list = mob and module.List(mob, module.Units(db.pets)) or {}
+local list, hidden = {}, false
+if mob then
+list, hidden = module.List(mob, module.Units(db.pets))
+end
 local pull = mob and module.PullAt(mob) or 110
 local editing = ns.EditMode.IsActive()
 if #list == 0 and editing then
 list = SAMPLE
 end
-frame.title:SetText(mob and UnitName(mob) or L.THREATMETER_TITLE)
+local mobName = mob and UnitName(mob)
+frame.title:SetText(ns.IsText(mobName, true) and mobName or L.THREATMETER_TITLE)
 local shown = min(#list, db.rows)
 local mine
 for i = 1, shown do
@@ -250,7 +259,11 @@ end
 -- As a tank, pulling threat is the job: no warning (unless asked for).
 local quiet = not db.tankWarn and module.IsTank()
 local danger = not quiet and mine and not mine.tanking and mine.percent >= db.warn and db.warn > 0
+if hidden and #list == 0 then
+frame.pull:SetText(L.THREATMETER_HIDDEN)
+else
 frame.pull:SetText(not quiet and mine and not mine.tanking and format(L.THREATMETER_PULL, pull, floor(mine.percent + 0.5)) or "")
+end
 if danger and not warned then
 warned = true
 ns.Sounds.PlayOption(module, "sound")

@@ -559,8 +559,7 @@ end
 end
 local driver = CreateFrame("Frame")
 local scanAcc = 0
-driver:RegisterEvent("PLAYER_LOGIN")
-driver:SetScript("OnEvent", function(self)
+local function start(self)
 self:UnregisterEvent("PLAYER_LOGIN")
 if _G.ChattynatorHyperlinkHandler then
 useChattynator = true
@@ -583,7 +582,14 @@ UpdateHideButtons()
 end
 Tick(dt)
 end)
-end)
+end
+-- Turned on after login (the pack loads on demand): PLAYER_LOGIN has come and gone, start now.
+if _G.IsLoggedIn and _G.IsLoggedIn() == true then
+start(driver)
+else
+driver:RegisterEvent("PLAYER_LOGIN")
+driver:SetScript("OnEvent", start)
+end
 local function SettingsChanged()
 local now = GetTime()
 for _, u in pairs(units) do

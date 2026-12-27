@@ -189,10 +189,18 @@ local function fresh(name)
 local entry = name and module.db.players[name]
 return entry and (time() - (entry.at or 0)) < FRESH
 end
+-- A unit's GUID, or nil when the game keeps it secret (compare only readable ones).
+local function guidOf(unit)
+local guid = unit and UnitGUID(unit)
+return ns.IsText(guid, true) and guid or nil
+end
 -- The unit token for a player we want, or nil while they're out of reach.
 local function unitFor(guid)
+if not guid then
+return nil
+end
 for _, unit in ipairs({ "mouseover", "target", "focus" }) do
-if UnitGUID(unit) == guid then
+if guidOf(unit) == guid then
 return unit
 end
 end
@@ -200,7 +208,7 @@ local raid = _G.IsInRaid and _G.IsInRaid()
 local count = _G.GetNumGroupMembers and _G.GetNumGroupMembers() or 0
 for i = 1, count do
 local unit = raid and ("raid" .. i) or ("party" .. i)
-if UnitGUID(unit) == guid then
+if guidOf(unit) == guid then
 return unit
 end
 end
@@ -239,7 +247,7 @@ if not pending then
 return
 end
 local unit = pending.unit
-if UnitGUID(unit) ~= pending.guid then
+if guidOf(unit) ~= pending.guid then
 unit = unitFor(pending.guid)
 end
 if not unit then
@@ -322,7 +330,7 @@ internal.groupUnits = groupUnits
 local function queueGroup(all)
 for _, unit in ipairs(groupUnits()) do
 if unit ~= "player" and (all or not fresh(nameOf(unit))) then
-internal.Queue(UnitGUID(unit))
+internal.Queue(guidOf(unit))
 end
 end
 end
@@ -368,7 +376,7 @@ local unit = tooltipUnit(tooltip)
 if not unit then
 return
 end
-local guid = UnitGUID(unit)
+local guid = guidOf(unit)
 shownFor = guid
 if ns.IsTrue(_G.UnitIsUnit(unit, "player")) then
 storeSelf()
@@ -393,7 +401,7 @@ if not (tooltip and tooltip:IsShown() and shownFor) then
 return
 end
 local unit = tooltipUnit(tooltip)
-if unit and UnitGUID(unit) == shownFor and tooltip.RefreshData then
+if unit and guidOf(unit) == shownFor and tooltip.RefreshData then
 pcall(tooltip.RefreshData, tooltip)
 end
 end

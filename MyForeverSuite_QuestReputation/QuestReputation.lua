@@ -42,13 +42,11 @@ local HANDSHAKE = "Interface\\Icons\\Achievement_Reputation_01"
 local BANNER = { Alliance = "Interface\\Icons\\INV_BannerPVP_02", Horde = "Interface\\Icons\\INV_BannerPVP_01" }
 local BUTTON_WIDTH, BUTTON_HEIGHT = 130, 30
 local COLUMN_GAP, ROW_GAP, SECTION_GAP = 8, 2, 5
-local MAP_X, MAP_Y = 12, -52
-local PANEL_PADDING = 62
+local BOX_PADDING, BOX_GAP = 6, 2
 local suffix
 local holder
 local buttons = {}
 local rewardOf = setmetatable({}, { __mode = "k" })
-local standalone
 local function rewards()
 local list = {}
 local count, info = _G.GetNumQuestLogRewardFactions, _G.GetQuestLogRewardFactionInfo
@@ -140,7 +138,6 @@ local function hideButtons()
 if holder then
 holder:Hide()
 end
-standalone = nil
 end
 local function icon()
 if module.db.icon == "banner" then
@@ -152,8 +149,9 @@ end
 local function layout(list)
 local texture = icon()
 if not holder then
-holder = _G.CreateFrame("Frame")
-holder:SetSize(BUTTON_WIDTH * 2 + COLUMN_GAP, BUTTON_HEIGHT)
+holder = ns.Frames.TooltipBox(nil)
+holder:SetClampedToScreen(true)
+holder:SetWidth(BUTTON_WIDTH * 2 + COLUMN_GAP + BOX_PADDING * 2)
 end
 for _, button in ipairs(buttons) do
 button:Hide()
@@ -172,37 +170,31 @@ button.Name:SetText(reward.name)
 button.RewardAmount:SetText(amountText(reward.amount, true))
 local column, row = (i - 1) % 2, floor((i - 1) / 2)
 button:ClearAllPoints()
-button:SetPoint("TOPLEFT", holder, "TOPLEFT", column * (BUTTON_WIDTH + COLUMN_GAP),
--row * (BUTTON_HEIGHT + ROW_GAP))
+button:SetPoint("TOPLEFT", holder, "TOPLEFT", BOX_PADDING + column * (BUTTON_WIDTH + COLUMN_GAP),
+-BOX_PADDING - row * (BUTTON_HEIGHT + ROW_GAP))
 button:Show()
 end
 local rows = ceil(#list / 2)
 local height = rows * BUTTON_HEIGHT + (rows - 1) * ROW_GAP
-holder:SetHeight(height)
-holder:Show()
+holder:SetHeight(height + BOX_PADDING * 2)
 return height
 end
+-- The reputation rewards sit in their own box at the bottom edge of the map's quest details, over
+-- the map. Resizing Blizzard's rewards panel (SetRewardsHeight, MapQuestInfoRewardsFrame:SetHeight)
+-- from addon code taints the quest details, so Blizzard's frames keep their own size.
 local function applyRewards(parent)
 hideButtons()
-local frame = _G.MapQuestInfoRewardsFrame
+local details = _G.QuestMapFrame and _G.QuestMapFrame.DetailsFrame
 local list = module.db.show == "rewards" and selected() or {}
-if not (frame and parent and #list > 0) then
+if not (details and parent and #list > 0) then
 return
 end
-if frame:IsShown() then
-local top = frame:GetHeight() + SECTION_GAP
-local height = layout(list)
-holder:SetParent(frame)
-holder:ClearAllPoints()
-holder:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -top)
-frame:SetHeight(top + height)
-else
 layout(list)
-holder:SetParent(parent)
+holder:SetParent(details)
+holder:SetFrameLevel(details:GetFrameLevel() + 20)
 holder:ClearAllPoints()
-holder:SetPoint("TOPLEFT", parent, "TOPLEFT", MAP_X, MAP_Y - SECTION_GAP)
-standalone = true
-end
+holder:SetPoint("BOTTOMRIGHT", details, "BOTTOMLEFT", -BOX_GAP, SECTION_GAP)
+holder:Show()
 end
 local function onDisplay(template, parent)
 local rewardsTemplate = template == _G.QUEST_TEMPLATE_MAP_REWARDS
@@ -216,23 +208,8 @@ end
 local popup = template == _G.QUEST_TEMPLATE_LOG
 applyDescription(module.enabled and (module.db.show == "description" or popup))
 end
-local function onShowDetails()
-if not (standalone and holder and holder:IsShown()) then
-return
-end
-local details = _G.QuestMapFrame and _G.QuestMapFrame.DetailsFrame
-if details and details.SetRewardsHeight then
-details:SetRewardsHeight(holder:GetHeight() + SECTION_GAP + PANEL_PADDING)
-local label = details.RewardsFrameContainer and details.RewardsFrameContainer.RewardsFrame
-and details.RewardsFrameContainer.RewardsFrame.Label
-if label then
-label:Show()
-end
-end
-end
 function module:OnEnable()
 self:Hook("QuestInfo_Display", onDisplay)
-self:Hook("QuestMapFrame_ShowQuestDetails", onShowDetails)
 applyDescription(false)
 end
 function module:OnDisable()

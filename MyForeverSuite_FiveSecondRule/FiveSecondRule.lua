@@ -117,7 +117,7 @@ return false
 end
 local function onCast(_, _, _, spellID)
 lastCast = GetTime()
-if costsMana(spellID) then
+if ns.IsNumber(spellID) and costsMana(spellID) then
 start()
 end
 end

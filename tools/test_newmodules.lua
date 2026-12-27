@@ -211,6 +211,18 @@ check(#holders == 1 and holders[1].key == "Alt-Tester" and holders[1].total == 2
 check(AI.Where(holders[1]) == "bags 5, bank 20", "where: " .. AI.Where(holders[1]))
 check(#AI.Holders(2589) == 2, "with this character")
 check(AI.KindOf(2589) == "trade", "Linen Cloth is a trade good")
+ai.db.chars["Old-Some Realm"] = { class = "MAGE", bags = { [2589] = 2 }, bank = {}, mail = {}, worn = {}, at = 5 }
+ai.db.bankers.trade = "Old-Some Realm"
+AI.MigrateKeys()
+check(ai.db.chars["Old-SomeRealm"] and not ai.db.chars["Old-Some Realm"] and ai.db.bankers.trade == "Old-SomeRealm",
+  "realm spaces taken out of saved keys")
+ai.db.chars["Old-SomeRealm"], ai.db.bankers.trade = nil, nil
+local savedEnum = Enum
+Enum = { BagIndex = { Keyring = -1, ReagentBag = 5, CharacterBankTab_1 = 6, CharacterBankTab_2 = 7 } }
+local bankList, bagList = AI.bankIds(), AI.bagIds()
+check(#bankList == 2 and bankList[1] == 6 and bankList[2] == 7, "bank = the character bank tabs, not the keyring")
+check(bagList[#bagList] == 5, "the reagent bag counts as a bag")
+Enum = savedEnum
 -- The public API over Alt Items and the Wishlist (atlas1000 reads these).
 local API = MyForeverSuiteAPI.v1
 rawset(ai, "enabled", true)
@@ -258,6 +270,49 @@ for _, bracket in ipairs({ 29, 39 }) do
   check(#names > 0 and #rows > 5, "hunter builds for " .. bracket)
   check(TH.D.Specs[bracket] and TH.D.Specs[bracket].HUNTER, "hunter talent specs for " .. bracket)
 end
+-- Talent specs: every class has one for every tree from 29 up, and at least one at 19; each names its points.
+local TREES = { DRUID = { "Balance", "Feral Combat", "Restoration" }, HUNTER = { "Beast Mastery", "Marksmanship", "Survival" },
+  MAGE = { "Arcane", "Fire", "Frost" }, PALADIN = { "Holy", "Protection", "Retribution" }, PRIEST = { "Discipline", "Holy", "Shadow" },
+  ROGUE = { "Assassination", "Combat", "Subtlety" }, SHAMAN = { "Elemental", "Enhancement", "Restoration" },
+  WARLOCK = { "Affliction", "Demonology", "Destruction" }, WARRIOR = { "Arms", "Fury", "Protection" } }
+for _, bracket in ipairs({ 19, 29, 39, 49, 59 }) do
+  local total = TH.BracketInfo(bracket).talents
+  for class, trees in pairs(TREES) do
+    local list = TH.D.Specs[bracket] and TH.D.Specs[bracket][class] or {}
+    local have = {}
+    for _, sp in ipairs(list) do
+      have[sp.spec] = true
+      local sum = 0
+      for n in sp.points:gmatch("(%d+) ") do sum = sum + tonumber(n) end
+      local ranks = 0
+      for r in sp.talents:gmatch(" (%d+)/%d+") do ranks = ranks + tonumber(r) end
+      check(sum == total and ranks == total and sp.summary ~= "", format("%s %s %d: %d points", class, sp.spec, bracket, ranks))
+    end
+    if bracket == 19 then
+      check(#list > 0, format("%s has a talent spec at 19", class))
+    else
+      for _, t in ipairs(trees) do check(have[t], format("%s %s has a talent spec at %d", class, t, bracket)) end
+    end
+  end
+end
+-- Wuber guides: a level 20 summoner Warlock, a level 60 Wuber Eats Mage; their items resolved; cap 20 holds.
+local W = TH.D.Wuber
+check(W.WARLOCK.level == 20 and W.WARLOCK.cap == "20" and W.MAGE.level == 60, "Wuber guides: Warlock 20, Mage 60")
+for class, g in pairs(W) do
+  for _, grp in ipairs(g.items) do
+    for _, x in ipairs(grp.items) do
+      local f = TH.Item(x[1])
+      check(f and (f.req or 0) <= g.level, format("%s Wuber item %d resolved, usable at %d", class, x[1], g.level))
+    end
+  end
+end
+th.db.cap = "20"
+level = 20
+UnitXP, UnitXPMax = function() return 100 end, function() return 9000 end
+local xs = TH.XPState()
+check(TH.Cap() == 20 and xs and xs.state == "CAP", "cap 20: the summoner stays at 20")
+level = 19
+th.db.cap = "auto"
 local goals = TH.RepGoals({ { name = "Cloak", source = "Silverwing Sentinels Revered, vendor" } }, "Alliance")
 check(#goals == 1 and goals[1].need == "Revered" and goals[1].faction == "Silverwing Sentinels", "reputation goal")
 check(#TH.RepGoals({}, "Horde") == 1, "Warsong Outriders always")
@@ -305,6 +360,19 @@ for _, bracket in ipairs({ 19, 29, 39 }) do
     end
   end
 end
+-- The Wuber tab: the summoner guide for a Warlock, Wuber Eats for a Mage, a pointer for other classes.
+for _, class in ipairs({ "WARLOCK", "MAGE" }) do
+  th.db.view.class = class
+  local rows
+  for _, tab in ipairs(TH.TABS) do if tab[1] == "wuber" then rows = tab[3]() end end
+  local items, head = 0, nil
+  for _, r in ipairs(rows) do
+    if r.type == "item" then items = items + 1 end
+    if r.type == "header" and not head then head = r.text end
+  end
+  check(head == TH.D.Wuber[class].title and items >= 4, format("Wuber tab for %s: %s, %d items", class, tostring(head), items))
+end
+th.db.view.class = nil
 -- A hunter's Gear tab has the pet section: a family, where to tame it and what to train.
 for _, bracket in ipairs({ 19, 29, 39, 49 }) do
   th.db.view.bracket, th.db.view.class = bracket, "HUNTER"

@@ -30,7 +30,8 @@ Q.Object = function(id)
   if id == 409501 then return { name = "Obj", instances = { 33 } } end
   return { name = "Obj", spawns = { { uiMapID = 2, x = 0.1, y = 0.2 } } }
 end
-Q.Npc = function(id) return { name = id == 211022 and "Owen Thadd" or "Garion Wendell", spawns = { { uiMapID = 90, x = 0.7, y = 0.4 } } } end
+local NPCS = { [211022] = "Owen Thadd", [211033] = "Garion Wendell", [7825] = "Oran Snakewrithe", [5497] = "Jennea Cannon" }
+Q.Npc = function(id) return { name = NPCS[id], spawns = { { uiMapID = 90, x = 0.7, y = 0.4 } } } end
 local waypoints = {}
 ns.WorldMap.SetWaypoint = function(map, x, y, text) waypoints[#waypoints + 1] = { map, x, y, text } end
 assert(H.loadAddon(addons, "MyForeverSuite_Library"), "library load")
@@ -114,4 +115,44 @@ C_Map.GetMapInfo = function(id) return { mapType = id == 12 and 2 or 3, name = "
 layer.Release = function() end
 pcall(layer.Draw, layer)
 check(#filled == 0, "no book pins on a continent map")
+-- the second set and the books not on Forever
+done = { [84395] = true }
+log = {}
+local _, first, sets = I.Books()
+local n1, n2, unconfirmed = 0, 0, 0
+for _, e in ipairs(I.BOOKS) do
+  if e.unconfirmed then unconfirmed = unconfirmed + 1 elseif e.set == 2 then n2 = n2 + 1 else n1 = n1 + 1 end
+end
+check(n2 == 8 and unconfirmed == 2, "8 second-set books, 2 unconfirmed")
+check(sets[1].total == n1 and sets[2].total == 8, "totals leave the unconfirmed books out: " .. sets[1].total)
+check(first == 0 and sets[2].done == 1, "second-set book counts in its own set")
+done[79096] = true
+local _, first2 = I.Books()
+check(first2 == 0, "an unconfirmed book never counts")
+done[79096] = nil
+local b2 = I.Book({ 84396, 463206, set = 2 })
+check(b2.set == 2 and b2.quest == 84396, "second-set book reads")
+log[84396] = 2
+b2 = I.Book({ 84396, 463206, set = 2 })
+UnitFactionGroup = function() return "Horde" end
+check(I.StateText(b2):find("Oran Snakewrithe", 1, true) ~= nil, "second-set book goes to Oran Snakewrithe")
+check(I.Librarian(2) == "Oran Snakewrithe", "Horde second librarian")
+UnitFactionGroup = function() return "Alliance" end
+check(I.Librarian(2) == "Jennea Cannon", "Alliance second librarian")
+local found
+for _, m in ipairs(I.Milestones(0, 8)) do
+  if m.quest == 84394 then found = m end
+  if m.quest == 82208 then check(m.rewards and #m.rewards == 3, "25-book rewards listed") end
+end
+check(found and found.set == 2 and not found.ready, "Greater Friend of the Library (84394) is the second set's")
+for _, e in ipairs(I.BOOKS) do
+  if e.unconfirmed then
+    done[e[1]] = nil; log[e[1]] = nil
+  end
+end
+for _, e in ipairs(I.BOOKS) do if not e.unconfirmed then done[e[1]] = true end end
+check(I.Nearest() == nil, "the route skips books not on Forever")
+C_Item = { GetItemNameByID = function(id) return id == 277203 and "Scholarly Pendant" or nil end,
+  RequestLoadItemDataByID = function() end }
+check(I.ItemName(277203) == "Scholarly Pendant" and I.ItemName(1) == "#1", "reward names from the game")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))

@@ -95,6 +95,13 @@ end
 end
 end)
 end
+-- Turning the module off stops the indexing (a later IndexDungeonQuests starts it again).
+function internal.StopIndexing()
+if indexing then
+indexing:Cancel()
+indexing = nil
+end
+end
 
 local function flagged(quest)
 local Q = _G.C_QuestLog

@@ -1,6 +1,6 @@
 local _, ns = ...
 local _G, ipairs, setmetatable = _G, ipairs, setmetatable
-local CreateFrame, InCombatLockdown = CreateFrame, InCombatLockdown
+local InCombatLockdown = InCombatLockdown
 local UnitHealth, UnitHealthMax, UnitPower, UnitPowerMax = UnitHealth, UnitHealthMax, UnitPower, UnitPowerMax
 local L = ns.L
 local module = ns.NewModule("HideUnitFrames", L.HIDEUNITFRAMES_DESC, {
@@ -24,7 +24,8 @@ requires = "player" },
 { key = "alpha", name = L.HIDEUNITFRAMES_ALPHA, description = L.HIDEUNITFRAMES_ALPHA_DESC,
 min = 0, max = 90, step = 5, format = "%d%%" },
 }
-local FADE_IN, FADE_OUT, HOLD = 0.15, 0.2, 1
+-- Shows and hides at once (no fade): HOLD seconds after the mouse leaves.
+local HOLD = 1
 local POLL = 0.1
 local MANA = Enum and Enum.PowerType and Enum.PowerType.Mana or 0
 local frames = {
@@ -35,7 +36,6 @@ for _, entry in ipairs(frames) do
 entry.alpha, entry.goal, entry.away = 1, 1, HOLD
 end
 local watcher
-local fader
 local saved = setmetatable({}, { __mode = "k" })
 function module:IsAvailable()
 local player = _G.PlayerFrame
@@ -92,24 +92,6 @@ if frame and saved[frame] ~= nil then
 frame:SetAlpha(value)
 end
 end
-local function onFade(self, elapsed)
-local moving = false
-for _, entry in ipairs(frames) do
-local alpha, goal = entry.alpha, entry.goal
-if alpha ~= goal then
-local step = elapsed / (goal > alpha and FADE_IN or FADE_OUT)
-if goal > alpha then
-set(entry, alpha + step < goal and alpha + step or goal)
-else
-set(entry, alpha - step > goal and alpha - step or goal)
-end
-moving = moving or entry.alpha ~= goal
-end
-end
-if not moving then
-self:Hide()
-end
-end
 local function fadeTo(entry, value)
 entry.goal = value
 if entry.alpha ~= value then
@@ -159,23 +141,18 @@ end
 function module:OnEnable()
 if not watcher then
 watcher = ns.Frames.Watcher(self, POLL, poll)
-fader = CreateFrame("Frame")
-fader:Hide()
-fader:SetScript("OnUpdate", ns.Profiler.Wrap(self, onFade))
 end
 apply()
 watcher:Show()
 end
 function module:OnDisable()
 watcher:Hide()
-fader:Hide()
 for _, entry in ipairs(frames) do
 release(entry)
 end
 end
 function module:OnOptionChanged()
-if self.enabled and fader then
-fader:Hide()
+if self.enabled and watcher then
 apply()
 end
 end

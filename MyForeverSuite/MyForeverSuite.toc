@@ -75,6 +75,7 @@ Lib\Generated\ExplorableMaps.lua
 Lib\PlateLabel.lua
 Lib\AddOns.lua
 Lib\Rivals.lua
+Lib\UICompat.lua
 Lib\Errors.lua
 Lib\WorldMap.lua
 Lib\MapTooltip.lua

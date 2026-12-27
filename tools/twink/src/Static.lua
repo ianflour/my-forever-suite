@@ -342,5 +342,7 @@ D.DataDates = {
 	{ source = "Mocha's level 19 guide (xpoff)", date = "Dec 7 2026", note = "Patch 1.60.1 + Dec 1 hotfixes; rechecked Dec 8" },
 	{ source = "Forever Battlegrounds (19-59 gear, races, ranks, WSG playbooks)", date = "Dec 8 2026", note = "client 1.60.1.71309 + Dec 7 hotfixes" },
 	{ source = "xpoff trinket list, library rings, crafted 29 helms", date = "Dec 2026", note = "community picks per bracket on the Gear tab, checked against ForeverDB" },
+	{ source = "Talent specs 19-59 (damagemeters.com, Forever's trees, foreverupgrade.com key talents)", date = "Dec 27 2026", note = "every build checked against Forever's talent trees (client 1.60.1.71619)" },
+	{ source = "Wuber guides (summoner Warlock, Wuber Eats Mage)", date = "Dec 27 2026", note = "client data 1.60.1.71619 with hotfixes, Wuber 2.9.25, timesaver.gg price survey" },
 	{ source = "Legacy perks", date = "Oct 31 2026", note = "beta listings, values checked against the live client's perk spells (build 71309)" },
 }

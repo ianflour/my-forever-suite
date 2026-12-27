@@ -1,7 +1,8 @@
 """Build MyForeverSuite_MapReveal/Overlays.lua from the client's own map overlay tables.
 
 Usage: python -I gen_overlays.py <dump dir> <out.lua>
-<dump dir> holds WorldMapOverlay/WorldMapOverlayTile JSON from iemon-crew/tools/datamine.py. Each
+<dump dir> holds WorldMapOverlay/WorldMapOverlayTile JSON: `python -I fdm.py latest` in
+c:/Users/0/code/forever-datamine (`python -I fdm.py dump WorldMapOverlay WorldMapOverlayTile` if missing). Each
 overlay becomes one string "width:height:offsetX:offsetY:fid,fid,..." with its tile files in row-major
 order, grouped by UiMapArtID: in game C_Map.GetMapArtID(uiMapID) finds the art of a map (the client's
 UiMapXMapArt table lacks most classic zones, so it is not used).

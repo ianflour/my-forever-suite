@@ -85,8 +85,7 @@ player.level = UnitLevel and UnitLevel("player") or 1
 player.race = select(3, UnitRace("player"))
 player.class = select(3, UnitClass("player"))
 local range = UnitQuestTrivialLevelRange and UnitQuestTrivialLevelRange("player")
-or GetQuestGreenRange and GetQuestGreenRange("player")
-player.trivial = type(range) == "number" and range or 8
+player.trivial = ns.IsNumber(range) and range or 8
 end
 internal.player = player
 local done = {}

@@ -38,8 +38,20 @@ module.db.characters[guid] = entry
 return entry
 end
 local rememberSoon = ns.Frames.Coalesce(remember, 1, module)
+-- What the tooltip shows: the saved bag value (kept fresh by BAG_UPDATE_DELAYED), and gold read now.
+-- Only the very first look scans the bags.
+local function cached()
+local guid = UnitGUID("player")
+local entry = guid and module.db.characters[guid]
+if not (entry and entry.bags) then
+return remember()
+end
+entry.money = GetMoney()
+return entry
+end
+module.internal = { Cached = cached, Remember = remember }
 local function addLines(tooltip)
-local mine = remember()
+local mine = cached()
 if not mine then
 return
 end

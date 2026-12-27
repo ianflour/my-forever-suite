@@ -259,15 +259,11 @@ rows[i]:Hide()
 end
 panel.child:SetHeight(max(10, y))
 end
--- Where the details show: the popup quest log, the classic quest log, or the map's quest log.
+-- Where the details show: the popup quest log or the map's quest log (Forever has no classic quest log).
 local function host()
 local popup = _G.QuestLogPopupDetailFrame
 if popup and popup:IsVisible() then
 return popup
-end
-local classic = _G.QuestLogFrame
-if classic and classic:IsVisible() then
-return classic
 end
 local map = _G.QuestMapFrame
 local details = map and map.DetailsFrame
@@ -304,10 +300,6 @@ local popup = _G.QuestLogPopupDetailFrame
 if popup then
 module:HookScript(popup, "OnHide", queue)
 end
-local classic = _G.QuestLogFrame
-if classic then
-module:HookScript(classic, "OnHide", queue)
-end
 local map = _G.QuestMapFrame
 if map and map.DetailsFrame then
 module:HookScript(map.DetailsFrame, "OnHide", queue)
@@ -320,8 +312,6 @@ queue()
 end
 function module:OnEnable()
 self:Hook("QuestInfo_Display", onDisplay)
-self:Hook("QuestLog_UpdateQuestDetails", onDisplay)
-self:Hook("SelectQuestLogEntry", onDisplay)
 self:On("QUEST_LOG_UPDATE", queue)
 self:On("ZONE_CHANGED_NEW_AREA", queue)
 QuestieDB.OnReady(queue)

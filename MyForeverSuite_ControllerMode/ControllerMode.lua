@@ -100,8 +100,27 @@ applied.mode = mode
 apply(mode)
 end
 end
+-- Picking up or putting down the controller mid-session: switch then, not at the next login.
+-- The interface style follows the event a moment later; changes wait for the end of a fight.
+local function switchIfChanged()
+ns.AfterCombat(function()
+if not module.enabled then
+return
+end
+local mode = current()
+if module.db.applied.mode ~= mode then
+module.db.applied.mode = mode
+apply(mode)
+end
+end)
+end
+local onPadChanged = ns.Frames.Coalesce(switchIfChanged, 0.5, module)
+module.internal = { switchIfChanged = switchIfChanged }
 function module:OnEnable()
 self:On("PLAYER_ENTERING_WORLD", onWorld)
+if ns.HasEvent("GAME_PAD_ACTIVE_CHANGED") then
+self:On("GAME_PAD_ACTIVE_CHANGED", onPadChanged)
+end
 end
 ns.OnModuleChanged(function(name, key)
 if name == module.name and key == nil and module.enabled then

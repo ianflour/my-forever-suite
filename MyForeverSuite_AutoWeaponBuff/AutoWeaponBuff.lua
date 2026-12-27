@@ -289,7 +289,7 @@ function module:OnEnable()
 overlays:Enable()
 self:On("PLAYER_EQUIPMENT_CHANGED", overlays.refresh)
 self:Hook(C_Container, "UseContainerItem", onUse)
-self:On("UNIT_SPELLCAST_SUCCEEDED", onCast)
+self:OnUnit("UNIT_SPELLCAST_SUCCEEDED", { "player" }, onCast)
 if GetActionInfo then
 ns.ActionButtons.Each(function(button)
 self:HookScript(button, "PreClick", onActionPreClick)

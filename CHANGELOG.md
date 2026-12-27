@@ -1,5 +1,66 @@
 # My Forever Suite
 
+## 1.39.0
+
+- **Twink Helper:** talent specs for every class and every talent tree at levels 29, 39, 49 and 59, plus new level 19 specs. damagemeters.com's level 19 and 49 builds were added; the rest are built from Forever's own talent trees around foreverupgrade.com's key PvP talents, and every build is checked against those trees.
+- **Twink Helper:** new Wuber tab. Warlocks get a level 20 summoner guide for the Wuber addon (ritual needs, prices, where to stand, staying at 20, Soul Shards, talents, gear, kit, safety and dirty-gold warnings) with your Soul Shard count.
+- **Twink Helper:** new Bracket Cap choice "20 (summoner)": the XP guard holds a summoner Warlock at level 20.
+- **Twink Helper:** Mages get a Wuber Eats guide on the Wuber tab: why level 60 (rank 7 water and food, 10 per cast), deliveries and fees, portals and teleports, talents, gear and kit.
+- **ElvUI and EllesmereUI:** modules now work with them out of the box. Junk Delete shows on ElvUI's loot window; Range Finder and Totem Timers follow their unit frames; Map Windows leaves the map's size to ElvUI's smaller world map; map pins stay inside EllesmereUI's rectangular minimap. Modules that copy one of their features step aside only while that feature is on: XP and rep bar text, Quest XP Bar, Loot Rolls, Totem Timers, Bag Options, Hide Unit Frames, and Movable Windows (EllesmereUI's window mover).
+- **Rivals:** Auto Decline steps aside while Leatrix Plus declines duels, Auto Release while Leatrix Plus releases in PvP, and Library while Forever Library Scout runs.
+- **Auto Decline:** join requests to your group are declined again (they were missed on this client) and show who asked.
+- **Alt Items:** bank items are counted from the right bank tabs (the keyring no longer counts as bank), the reagent bag counts, and characters saved with a spaced realm name are merged.
+- **Auto Gossip:** Ctrl+clicking an option in the gossip window remembers it again.
+- **Battleground Reputation:** tracks Darkspear Islands (Theramore Expeditionary Force / Darkspear Raiders) and its Mark of Honor.
+- **Bug Tracker:** the taint probe no longer errors on protected frames.
+- **Console Variables:** popular settings use the names this client has (combat text, world text, nameplate insets and stacking, status text); settings the game no longer has are removed.
+- **Attunements:** data updated to the latest ForeverDB; turning the module off stops its background indexing.
+- **Bag Options:** bag order and reagent bag no longer store data on the game's bag frames.
+- **Action Bar Glow:** the weapon oil/poison glow also checks your off-hand weapon.
+- **Auto Vendor:** sells junk first, then repairs with the money it made.
+- **Auto Dismount:** standing up no longer shows a movement error.
+- **Auto Shot Timer, Auto Weapon Buff, Character Window:** listen only to your own and your pet's events (less work in groups).
+- **Combat Logging:** the start announcement uses a raid warning only in a raid, party chat in a party.
+- **Required Levels:** no more error when opening the merchant's Buyback tab or with the merchant place turned off.
+- **Quest Tracker:** keeping your focused quest and sorting the tracker wait until the world map is closed and you're out of combat, avoiding blocked-action errors.
+- **Range Finder:** no errors when the game hides unit or range info; resetting position and size works without reloading the UI.
+- **Quest Reputation:** reputation rewards on the map's quest details show in their own box instead of resizing the game's rewards panel (avoids taint).
+- **Totem Timers:** totem buttons are rearranged only out of combat; totems dropped in combat move into place when combat ends.
+- **Threat Meter:** says "The game hides threat here." instead of an empty list when threat is hidden.
+- **Queue Helper:** uses no CPU while you're not queued.
+- **Trinket Menu:** listens only to your own casts.
+- **Set Bags:** never tries to put set items into quivers, soul bags or other special bags; refused moves aren't counted or retried over and over.
+- **What's Training:** trainer data updated from What's Training 12.1.1.
+- **Rotation, Stance Keybinds, Settings Backup, Rep Planner, Situation Gear:** removed old code paths for functions this client doesn't have.
+- **Group Finder Filters:** no more "secret table" errors in instances; listings whose details the game hides stay in the list.
+- **Item Uses, Recipe Sources, Profession Leveling:** data from ForeverDB 2026.12.27 (Item Uses now reads every ForeverDB file).
+- **Item Tooltips:** quest lines leave out quests that aren't in the game; quests not shown count into "+N more".
+- **Junk Delete:** never deletes items you locked with Item Lock.
+- **Item Lock:** locked items are also protected while the trade, mail or auction house window is open.
+- **Gathering Tracking:** stops swapping as soon as the game blocks it.
+- **Bag Clicks:** no error when a bag addon leaves gaps in its buttons.
+- **Feed Pet Button:** feeds the right food even after your bags change in combat.
+- **Farm:** counts kills again once the game opens the combat log to addons.
+- **Hide Chat:** works right away when turned on, without a reload.
+- **Expand LFG Window:** resizes as soon as you turn it on or off.
+- **Group Buffs:** no errors where buffs are hidden; updates only for your group's buffs.
+- **Flag Carriers:** the target button works on players from other realms.
+- **Fishing Cast, Fishing Log, Five Second Rule:** only your own casts are watched; no errors from hidden values.
+- **Hide Elite Border:** turning it off puts the elite and rare borders back.
+- **Controller Mode:** switches setups when you pick up or put down the controller, not only at login.
+- **Gear Score:** no errors in instances where player IDs are hidden.
+- **Druid Mana Bar:** updates on every mana tick instead of polling.
+- **Map Windows:** opening the World Map in combat no longer gets blocked. The battlefield map's opacity no longer changes the game's own setting; the dark backdrop is only made see-through and still catches clicks. The player arrow and group icon size options are removed (they caused the block).
+- **Library Books:** adds the second set of 8 books (Oran Snakewrithe in Undercity / Jennea Cannon in Stormwind) and its milestone quest, and shows each tier's rewards. Two books that aren't on WoW Forever are marked and left out of the totals, route and map.
+- **Quest data:** quests WoW Forever really has (library books and their milestones, among others) are no longer kept off the map; updated from the latest Questie lists.
+- **Profession Cooldowns:** only looks at crafting casts (and the Salt Shaker), never in combat; lighter.
+- **Minimal Status Text:** no errors or extra work when health or power values are hidden in combat.
+- **Pet and Minimap Tweaks:** hidden quest areas stay hidden after a zone change or picking another quest.
+- **Proc Windows:** shows Execute while your target is under 20% health (when the game lets addons read it).
+- **Net Worth:** the backpack tooltip no longer scans your bags on every hover.
+- **Nameplate Combo Points:** for druids, points only show in Cat Form or while points are still on the target.
+- **Mute Sounds:** mount sound list rebuilt from the current client.
+
 ## 1.38.0
 
 - **New module: Gold Farms** (off by default, Loot group). `/goldfarms` lists 118 gold farms for WoW Forever, for every class and spec from level 10 to 60: solo dungeon runs (Zul'Farrak, Maraudon, Dire Maul, Blackrock Depths), mage AoE spots, rogue pockets, hunter and warlock tribute and satyr runs, open-world mobs, mining, herbalism, skinning and fishing routes, professions and services. It opens on your class, spec and level; filter by type and sort by gold per hour. Hover a farm for its route, drops, needs, risks, a tip for your class, a rough gold per hour with its source, and what the key drops sell for right now (Auctionator or the suite's own scan).

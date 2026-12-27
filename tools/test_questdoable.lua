@@ -107,8 +107,9 @@ on(2027, 1, 1)
 check(Q.SuiteHidden(7062) == false, "Winter Veil quest shown on 1 January (over New Year)")
 on(2027, 1, 3)
 check(Q.SuiteHidden(7062) == true, "Winter Veil over on 3 January")
-on(2026, 12, 15, 9)
-check(Q.SuiteHidden(7062) == true, "Winter Veil not started before 10:00 on 15 December")
+-- Questie's event table gives the start hour (06:00 since its late-2026 update).
+on(2026, 12, 15, 5)
+check(Q.SuiteHidden(7062) == true, "Winter Veil not started before 06:00 on 15 December")
 -- Darkmoon Faire: 1 December 2026 is a Tuesday, so the faire runs Monday 7th 04:00 to Monday 14th 04:00.
 on(2026, 12, 6)
 check(not Q.HolidayOn("Darkmoon Faire"), "no faire on the 6th")

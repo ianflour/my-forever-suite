@@ -146,16 +146,17 @@ end
 function module:OnEnable()
 restoreSound()
 ns.CVars.RestoreAll(self.db.saved)
-self:On("UNIT_SPELLCAST_CHANNEL_START", onChannelStart)
-self:On("UNIT_SPELLCAST_CHANNEL_STOP", onChannelStop)
+-- Your casts only: not every nameplate's and party member's.
+self:OnUnit("UNIT_SPELLCAST_CHANNEL_START", { "player" }, onChannelStart)
+self:OnUnit("UNIT_SPELLCAST_CHANNEL_STOP", { "player" }, onChannelStop)
 if not button then
 button = CreateFrame("Button", nil, UIParent, "SecureActionButtonTemplate")
 end
 lastClick = 0
 self:On("GLOBAL_MOUSE_DOWN", onMouseDown)
 self:On("GLOBAL_MOUSE_UP", onMouseUp)
-self:On("UNIT_SPELLCAST_CHANNEL_START", onCastStart)
-self:On("UNIT_SPELLCAST_START", onCastStart)
+self:OnUnit("UNIT_SPELLCAST_CHANNEL_START", { "player" }, onCastStart)
+self:OnUnit("UNIT_SPELLCAST_START", { "player" }, onCastStart)
 self:On("PLAYER_REGEN_DISABLED", function()
 if armed then
 ns.AfterCombat(disarm)

@@ -1,7 +1,7 @@
 local _, ns = ...
 local select, ipairs, type, tostring, floor = select, ipairs, type, tostring, math.floor
 local CreateFrame, UnitClass, UnitPowerMax, GetComboPoints = CreateFrame, UnitClass, UnitPowerMax, GetComboPoints
-local GetTime = GetTime
+local GetTime, GetShapeshiftFormID = GetTime, GetShapeshiftFormID
 local C_NamePlate, C_Texture = C_NamePlate, C_Texture
 local L = ns.L
 local HasAtlas = ns.Frames.HasAtlas
@@ -198,6 +198,20 @@ gate:SetShown(socketed ~= nil)
 points[1].empty:SetShown(socketed ~= nil)
 holder:SetScale(BAR_SCALE * module.db.size / 100)
 end
+-- Druids: the sockets only in Cat Form, or while points are still on the target after shifting out.
+-- A secret count outside Cat Form counts as none (combo points outside it are rare).
+local CAT_FORM = 1
+local isDruid = select(2, UnitClass("player")) == "DRUID"
+local function druidHides(count)
+if not isDruid or module.db.preview then
+return false
+end
+local form = GetShapeshiftFormID and GetShapeshiftFormID()
+if ns.IsNumber(form) and form == CAT_FORM then
+return false
+end
+return not (ns.IsNumber(count) and count > 0)
+end
 local function update()
 if not holder or not holder:IsShown() then
 return
@@ -208,6 +222,7 @@ count = floor(GetTime()) % (#points + 1)
 else
 count = GetComboPoints("player", "target")
 end
+holder:SetAlpha(druidHides(count) and 0 or 1)
 for _, bar in ipairs(bars) do
 bar:SetValue(count)
 end
@@ -252,6 +267,7 @@ ns.Print(L.NAMEPLATECOMBO_PRINT_LINE:format(
 ns.IsReadable(count) and tostring(count) or "secret", maxPoints(),
 tostring(plate ~= nil and plate.UnitFrame ~= nil)))
 end
+module.internal = { DruidHides = druidHides, SetDruid = function(on) isDruid = on end }
 module.debugActions = {
 {
 name = L.NAMEPLATECOMBO_PRINT, button = L.NAMEPLATECOMBO_PRINT_BUTTON,
@@ -271,6 +287,9 @@ ns.Nameplates.Register(self, handlers)
 self:On("PLAYER_TARGET_CHANGED", attach)
 self:OnUnit("UNIT_POWER_UPDATE", { "player" }, update)
 self:OnUnit("UNIT_POWER_FREQUENT", { "player" }, update)
+if isDruid then
+self:On("UPDATE_SHAPESHIFT_FORM", update)
+end
 attach()
 end
 function module:OnDisable()

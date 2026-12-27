@@ -11,12 +11,10 @@ local TICK_SIZE, TICK_STEP = 2, 6.5
 local enabled = { Hostile = false, Friendly = false }
 local unlocked = false
 local function SpellName(id)
-if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
-return (GetSpellInfo(id))
+return C_Spell.GetSpellName(id)
 end
 local function SpellIcon(id)
-if C_Spell and C_Spell.GetSpellTexture then return C_Spell.GetSpellTexture(id) end
-return GetSpellTexture(id)
+return C_Spell.GetSpellTexture(id)
 end
 local function CollectSpells()
 local list, seen = {}, {}
@@ -28,6 +26,7 @@ seen[name] = true
 list[#list + 1] = { id = id, name = name }
 end
 if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines then
+-- The old spell-tab globals (GetNumSpellTabs, IsPassiveSpell) don't exist on this client.
 local bank = Enum.SpellBookSpellBank.Player
 for line = 1, C_SpellBook.GetNumSpellBookSkillLines() do
 local li = C_SpellBook.GetSpellBookSkillLineInfo(line)
@@ -39,14 +38,6 @@ and not info.isPassive and not info.isOffSpec then
 add(info.spellID)
 end
 end
-end
-end
-elseif GetNumSpellTabs then
-for tab = 1, GetNumSpellTabs() do
-local _, _, offset, num = GetSpellTabInfo(tab)
-for i = offset + 1, offset + num do
-local t, id = GetSpellBookItemInfo(i, "spell")
-if t == "SPELL" and not IsPassiveSpell(i, "spell") then add(id) end
 end
 end
 end
@@ -79,7 +70,12 @@ dot:SetSize(r * 2, r * 2)
 if UpdateHandle then UpdateHandle() end
 end
 ApplySize()
+-- The target frame on screen: ElvUI's or EllesmereUI's own when they hide the game's.
+local function Target()
+return ns.UICompat.UnitFrame("target") or TargetFrame
+end
 local function TargetHealthBar()
+if Target() ~= TargetFrame then return nil end
 local obj = TargetFrame
 for _, k in ipairs({ "TargetFrameContent", "TargetFrameContentMain", "HealthBarsContainer", "HealthBar" }) do
 if type(obj) ~= "table" then return nil end
@@ -104,11 +100,11 @@ local function ApplyPosition()
 local pos = MyForeverSuiteESDB and MyForeverSuiteESDB.rangeDotPos
 dot:ClearAllPoints()
 if pos then
-dot:SetPoint("CENTER", TargetFrame, "CENTER", pos.x, pos.y)
+dot:SetPoint("CENTER", Target(), "CENTER", pos.x, pos.y)
 return
 end
 MeasureBarDx()
-dot:SetPoint("BOTTOM", TargetFrame, "TOP", barDx or 0, DOT_GAP_ABOVE)
+dot:SetPoint("BOTTOM", Target(), "TOP", barDx or 0, DOT_GAP_ABOVE)
 end
 dot:SetScript("OnDragStart", function(self)
 if unlocked then self:StartMoving() end
@@ -116,9 +112,10 @@ end)
 dot:SetScript("OnDragStop", function(self)
 self:StopMovingOrSizing()
 local dx, dy = self:GetCenter()
-local tx, ty = TargetFrame:GetCenter()
+local frame = Target()
+local tx, ty = frame:GetCenter()
 if dx and tx then
-local k = TargetFrame:GetEffectiveScale() / self:GetEffectiveScale()
+local k = frame:GetEffectiveScale() / self:GetEffectiveScale()
 MyForeverSuiteESDB.rangeDotPos = { x = dx - tx * k, y = dy - ty * k }
 end
 ApplyPosition()
@@ -188,27 +185,23 @@ UpdateHandle()
 end)
 handle:SetScript("OnEnter", function() handleTex:SetAlpha(1) end)
 handle:SetScript("OnLeave", function() handleTex:SetAlpha(0.85) end)
+-- The range answer can be secret in restricted contexts: then the dot stays hidden.
 local function IsOutOfRange(spellName)
-local ok, out = pcall(function()
-local r
-if C_Spell and C_Spell.IsSpellInRange then
-r = C_Spell.IsSpellInRange(spellName, "target")
-else
-r = IsSpellInRange(spellName, "target")
+local ok, r = pcall(C_Spell.IsSpellInRange, spellName, "target")
+if not ok or not ns.IsReadable(r) then
+return false
 end
 return r == false or r == 0
-end)
-return ok and out
 end
 local function Update()
 if not MyForeverSuiteESCharDB then return end
 if unlocked then dot:Show() return end
 local out = false
-if UnitExists("target") then
+if ns.IsTrue(UnitExists("target")) then
 local kind
-if UnitCanAttack("player", "target") then
+if ns.IsTrue(UnitCanAttack("player", "target")) then
 kind = "Hostile"
-elseif UnitCanAssist("player", "target") then
+elseif ns.IsTrue(UnitCanAssist("player", "target")) then
 kind = "Friendly"
 end
 local spell = kind and enabled[kind] and MyForeverSuiteESCharDB["range" .. kind .. "Spell"]
@@ -226,7 +219,7 @@ Update()
 end
 local function Refresh()
 ApplySize()
-local active = (enabled.Hostile or enabled.Friendly) and UnitExists("target")
+local active = (enabled.Hostile or enabled.Friendly) and ns.IsTrue(UnitExists("target"))
 driver:SetScript("OnUpdate", active and OnUpdate or nil)
 Update()
 end
@@ -330,6 +323,14 @@ end
 picker = f
 return f
 end
+-- Back to the default spot and size at once, no reload needed.
+local function ResetDot()
+MyForeverSuiteESDB.rangeDotPos = nil
+MyForeverSuiteESDB.rangeDotRadius = nil
+ApplySize()
+ApplyPosition()
+ESF:RefreshSettings()
+end
 local mod = ESF:Module({
 id = "RangeFinder", category = "units", name = "Range Finder", key = "rangeFinder",
 desc = "A movable dot that indicates when the target is out of range",
@@ -354,9 +355,7 @@ rest = strlower(rest or "")
 if rest == "hostile" or rest == "friendly" then
 PickAbility(rest == "hostile" and "Hostile" or "Friendly")
 elseif rest == "reset" then
-MyForeverSuiteESDB.rangeDotPos = nil
-MyForeverSuiteESDB.rangeDotRadius = nil
-ReloadUI()
+ResetDot()
 else
 local h, f = MyForeverSuiteESCharDB.rangeHostileSpell, MyForeverSuiteESCharDB.rangeFriendlySpell
 print("|cff33d0ffRange Finder|r hostile: " .. (h and h.name or "-") .. ", friendly: "
@@ -384,17 +383,13 @@ onChange = function() ApplySize() end,
 })
 ESF:Custom({
 label = "Dot Position",
-tooltip = "Moves the dot back above the target frame and restores the default size (reloads the UI).",
+tooltip = "Moves the dot back above the target frame and restores the default size.",
 create = function(row)
 local btn = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
 btn:SetSize(200, 22)
 btn:SetPoint("LEFT", row, "CENTER", -80, 0)
 btn:SetText("Reset Position and Size")
-btn:SetScript("OnClick", function()
-MyForeverSuiteESDB.rangeDotPos = nil
-MyForeverSuiteESDB.rangeDotRadius = nil
-ReloadUI()
-end)
+btn:SetScript("OnClick", ResetDot)
 return btn
 end,
 })

@@ -77,15 +77,17 @@ return
 end
 lastLoot = GetTime()
 local items, pool = {}, nil
-for slot = 1, _G.GetNumLootItems() do
+local slots = _G.GetNumLootItems()
+for slot = 1, ns.IsNumber(slots) and slots or 0 do
 local link = _G.GetLootSlotLink(slot)
-local id = link and tonumber(link:match("item:(%d+)"))
+local id = ns.IsText(link, true) and tonumber(link:match("item:(%d+)"))
 if id then
 local _, _, quantity = _G.GetLootSlotInfo(slot)
 items[id] = (items[id] or 0) + (ns.IsNumber(quantity) and quantity or 1)
 end
 if not pool and _G.GetLootSourceInfo then
-pool = poolName(internal.ObjectID((_G.GetLootSourceInfo(slot))))
+local guid = _G.GetLootSourceInfo(slot)
+pool = ns.IsText(guid, true) and poolName(internal.ObjectID(guid)) or nil
 end
 end
 if next(items) then
@@ -93,7 +95,7 @@ internal.Record(zoneName(), pool or OPEN_WATER, items)
 end
 end
 local function onCast(_, unit, _, spellID)
-if unit == "player" and FISHING_SPELLS[spellID] then
+if unit == "player" and ns.IsNumber(spellID) and FISHING_SPELLS[spellID] then
 local record = zoneRecord(zoneName())
 record.casts = record.casts + 1
 end

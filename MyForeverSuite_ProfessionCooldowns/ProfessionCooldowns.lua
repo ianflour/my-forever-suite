@@ -1,7 +1,7 @@
 local _, ns = ...
 local format, time, floor = string.format, time, math.floor
 local GetTime, UnitGUID, UnitName, GetRealmName = GetTime, UnitGUID, UnitName, GetRealmName
-local C_TradeSkillUI, C_Timer = C_TradeSkillUI, C_Timer
+local C_TradeSkillUI, C_Timer, C_Spell, InCombatLockdown = C_TradeSkillUI, C_Timer, C_Spell, InCombatLockdown
 local L = ns.L
 local module = ns.NewModule("ProfessionCooldowns", L.PROFESSIONCOOLDOWNS_DESC, {
 enabled = false,
@@ -13,6 +13,7 @@ characters = {},
 })
 module.title = L.PROFESSIONCOOLDOWNS_TITLE
 module.category = "character"
+module.added = "1.13.0"
 module.options = {
 { key = "alts", name = L.PROFESSIONCOOLDOWNS_ALTS, description = L.PROFESSIONCOOLDOWNS_ALTS_DESC },
 { key = "alert", name = L.PROFESSIONCOOLDOWNS_ALERT, description = L.PROFESSIONCOOLDOWNS_ALERT_DESC },
@@ -23,10 +24,14 @@ local MIN_COOLDOWN = 3 * 3600
 local CHECK = 60
 local FIRST_CHECK = 8
 local CAST_LOOK = 1
-local getSpellCooldown = C_Spell and C_Spell.GetSpellCooldown or GetSpellCooldown
-local getSpellName = C_Spell and C_Spell.GetSpellName or function(id)
-return (GetSpellInfo(id))
+-- Casts that aren't recipes but have a long profession cooldown (the Salt Shaker's own spell).
+local EXTRA = { [19566] = true }
+local function getSpellName(spellID)
+local name = C_Spell.GetSpellName(spellID)
+return ns.IsText(name, true) and name or nil
 end
+module.internal = {}
+local internal = module.internal
 local ticker
 local firstTimer = ns.Frames.Timer(module)
 local function mine()
@@ -44,13 +49,8 @@ entry.name = format("%s-%s", UnitName("player") or "?", GetRealmName() or "?")
 return entry
 end
 local function spellLeft(spellID)
-if not getSpellCooldown then
-return 0
-end
-local start, duration = getSpellCooldown(spellID)
-if type(start) == "table" then
-start, duration = start.startTime, start.duration
-end
+local info = C_Spell.GetSpellCooldown(spellID)
+local start, duration = info and info.startTime, info and info.duration
 if not (ns.IsNumber(start) and ns.IsNumber(duration)) or start <= 0 or duration <= 0 then
 return 0
 end
@@ -125,29 +125,56 @@ for _, recipeID in ipairs(T.GetAllRecipeIDs() or {}) do
 local info = T.GetRecipeInfo and T.GetRecipeInfo(recipeID)
 local learned = not info or info.learned ~= false
 local left = learned and T.GetRecipeCooldown(recipeID)
-if left and left >= MIN_COOLDOWN then
+if ns.IsNumber(left) and left >= MIN_COOLDOWN then
 track(recipeID, left)
 end
 end
 end
 local queueScan = ns.Frames.Coalesce(scanWindow, 1, module)
-local function onCast(_, _, _, spellID)
-if not spellID then
-return
+-- A recipe (or one of the EXTRA spells): every other cast is ignored, with no timer made for it.
+local function isTradeSkill(spellID)
+if EXTRA[spellID] then
+return true
 end
-C_Timer.After(CAST_LOOK, function()
-if not module.enabled then
+local T = C_TradeSkillUI
+local line = T and T.GetTradeSkillLineForRecipe and T.GetTradeSkillLineForRecipe(spellID)
+if ns.IsNumber(line) and line > 0 then
+return true
+end
+return ns.IsText(C_Spell.GetSpellTradeSkillLink and C_Spell.GetSpellTradeSkillLink(spellID), true)
+end
+internal.IsTradeSkill = isTradeSkill
+local pending
+local function lookAtCast()
+local spellID = pending
+pending = nil
+if not (module.enabled and spellID) then
 return
 end
 local left = spellLeft(spellID)
-if left < MIN_COOLDOWN and C_TradeSkillUI and C_TradeSkillUI.GetRecipeCooldown then
-left = math.max(left, C_TradeSkillUI.GetRecipeCooldown(spellID) or 0)
+local T = C_TradeSkillUI
+if left < MIN_COOLDOWN and T and T.GetRecipeCooldown then
+local recipe = T.GetRecipeCooldown(spellID)
+if ns.IsNumber(recipe) then
+left = math.max(left, recipe)
+end
 end
 if left >= MIN_COOLDOWN then
 track(spellID, left)
 end
-end)
 end
+local function onCast(_, _, _, spellID)
+if InCombatLockdown() or not ns.IsNumber(spellID) or not isTradeSkill(spellID) then
+return
+end
+-- One look a second after the last craft, however many were queued.
+if not pending then
+C_Timer.After(CAST_LOOK, lookAtCast)
+end
+pending = spellID
+end
+internal.OnCast = onCast
+internal.LookAtCast = lookAtCast
 local function say(spell, who)
 local text = who and format(L.PROFESSIONCOOLDOWNS_READY_ALT, spell, who)
 or format(L.PROFESSIONCOOLDOWNS_READY, spell)

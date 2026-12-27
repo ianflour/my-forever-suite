@@ -1,5 +1,6 @@
 local _, ns = ...
-local format, ipairs, pairs = string.format, ipairs, pairs
+local format, ipairs, pairs, type, wipe = string.format, ipairs, pairs, type, wipe
+local band = bit and bit.band
 local C_Container, C_EquipmentSet, InCombatLockdown = C_Container, C_EquipmentSet, InCombatLockdown
 local L = ns.L
 local module = ns.NewModule("SetBags", L.SETBAGS_DESC, {
@@ -10,6 +11,8 @@ bags = {},
 module.title = L.SETBAGS_TITLE
 module.category = "items"
 module.perCharacter = { bags = true }
+module.internal = {}
+local internal = module.internal
 module.options = {
 ns.ChatOption(L.SETBAGS_CHAT_DESC),
 }
@@ -51,6 +54,19 @@ return slot
 end
 end
 end
+-- A special bag (quiver, soul bag, herb bag) takes only its own kind of item.
+local function fits(itemID, bag)
+local _, bagFamily = C_Container.GetContainerNumFreeSlots(bag)
+if not ns.IsNumber(bagFamily) or bagFamily == 0 then
+return true
+end
+local family = C_Item and C_Item.GetItemFamily and C_Item.GetItemFamily(itemID)
+return ns.IsNumber(family) and family ~= 0 and band ~= nil and band(family, bagFamily) ~= 0
+end
+internal.fits = fits
+-- Items that didn't move: skipped until the sets, the bags or a manual sort change something,
+-- so a move the game refuses isn't retried on every bag update.
+local failed = {}
 local moved = 0
 local function moveOne()
 if not module.enabled or InCombatLockdown() or GetCursorInfo() then
@@ -63,17 +79,20 @@ end
 for bag = 0, ns.Bags.LAST do
 for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
 local itemID = C_Container.GetContainerItemID(bag, slot)
-local target = itemID and wanted[itemID]
-if target and target ~= bag then
+local target = itemID and not failed[itemID] and wanted[itemID]
+if target and target ~= bag and fits(itemID, target) then
 local info = C_Container.GetContainerItemInfo(bag, slot)
 local free = freeSlot(target)
 if free and not (info and info.isLocked) then
 C_Container.PickupContainerItem(bag, slot)
 C_Container.PickupContainerItem(target, free)
 if GetCursorInfo() then
+-- Still on the cursor: the game refused the move.
 ClearCursor()
-end
+failed[itemID] = true
+else
 moved = moved + 1
+end
 return true
 end
 end
@@ -90,13 +109,19 @@ module:Print(format(L.SETBAGS_MOVED, moved))
 moved = 0
 end
 end
+internal.moveOne = moveOne
+internal.moved = function() return moved end
 local sortSoon = ns.Frames.Coalesce(sortSets, 0.3, module)
+local function sortAgain()
+wipe(failed)
+sortSoon()
+end
 local function assign(name, bag)
 module.db.bags[name] = bag
 if bag then
 module:Print(format(L.SETBAGS_ASSIGNED, name, bagName(bag)))
 end
-sortSoon()
+sortAgain()
 end
 local function addSetEntries(root, bag)
 local list = sets()
@@ -165,7 +190,7 @@ if not names[name] then
 module.db.bags[name] = nil
 end
 end
-sortSoon()
+sortAgain()
 end
 function module:IsAvailable()
 return C_EquipmentSet ~= nil and C_EquipmentSet.GetEquipmentSetIDs ~= nil
@@ -177,7 +202,7 @@ self:On("PLAYER_REGEN_ENABLED", sortSoon)
 self:On("EQUIPMENT_SETS_CHANGED", onSetsChanged)
 if C_Container.SortBags then
 self:Hook(C_Container, "SortBags", function()
-C_Timer.After(1.5, sortSoon)
+C_Timer.After(1.5, sortAgain)
 end)
 end
 sortSoon()
@@ -189,6 +214,6 @@ fn = openAssignMenu,
 },
 {
 name = L.SETBAGS_SORT, button = L.SETBAGS_SORT_BUTTON, description = L.SETBAGS_SORT_DESC,
-fn = sortSoon,
+fn = sortAgain,
 },
 }

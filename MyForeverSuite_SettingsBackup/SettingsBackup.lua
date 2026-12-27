@@ -150,8 +150,6 @@ end
 local function addChannel(frame, name)
 if frame.AddChannel then
 return pcall(frame.AddChannel, frame, name)
-elseif _G.ChatFrame_AddChannel then
-return pcall(_G.ChatFrame_AddChannel, frame, name)
 elseif _G.AddChatWindowChannel then
 return pcall(_G.AddChatWindowChannel, frame:GetID(), name)
 end

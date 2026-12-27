@@ -1,9 +1,11 @@
 local _, ns = ...
 -- Library: WoW Forever's library books. Each book is a quest that starts at a book somewhere in
--- the world and is handed in to the librarian (Owen Thadd in Undercity, Garion Wendell in
--- Stormwind); handing in 10, 20 and all of them completes the Friend of the Library quests. The
--- list of book quests comes from QuestieDB's WoW Forever corrections; names, where each book lies
--- and who takes it come from QuestieDB in the game, and what you've done from the game.
+-- the world and is handed in to a librarian: the first set to Owen Thadd (Undercity) / Garion
+-- Wendell (Stormwind), where 10, 20 and 25 books complete the Friend of the Library quests; the
+-- second set to Oran Snakewrithe (Undercity) / Jennea Cannon (Stormwind). The list of book quests
+-- comes from QuestieDB's WoW Forever corrections; names, where each book lies and who takes it
+-- come from QuestieDB in the game, and what you've done from the game. Reward item ids per tier
+-- are facts checked against the Forever Library Scout addon's list.
 local _G, ipairs, format, floor, max, min = _G, ipairs, string.format, math.floor, math.max, math.min
 local CreateFrame, GameTooltip = CreateFrame, GameTooltip
 local L = ns.L
@@ -25,19 +27,31 @@ module.options = {
 module.internal = {}
 local internal = module.internal
 
--- [book quest] = the book in the world (a QuestieDB object).
+-- [book quest] = the book in the world (a QuestieDB object). set = 2: the second librarian's books.
+-- unconfirmed: not found on Forever (Ataeric's old spot; The Liminal and the Arcane lay in the
+-- Nightmare), so listed but left out of the totals, the route and the map.
 internal.BOOKS = {
 { 78124, 409496 }, { 78127, 409501 }, { 78142, 409562 }, { 78143, 409692 }, { 78145, 409700 },
 { 78146, 409717 }, { 78147, 409735 }, { 78148, 409731 }, { 78149, 409711 }, { 79091, 386691 },
-{ 79092, 386759 }, { 79093, 408014 }, { 79094, 405149 }, { 79095, 405879 }, { 79096, 410299 },
+{ 79092, 386759 }, { 79093, 408014 }, { 79094, 405149 }, { 79095, 405879 }, { 79096, 410299, unconfirmed = true },
 { 79097, 407566 }, { 79535, 421526 }, { 79947, 423895 }, { 79948, 423896 }, { 79949, 423897 },
 { 79950, 423898 }, { 79951, 423899 }, { 79952, 423900 }, { 79953, 423901 }, { 81947, 441247 },
-{ 81949, 441248 }, { 81951, 441249 }, { 81952, 441250 }, { 81953, 441251 }, { 81954, 441252 },
+{ 81949, 441248 }, { 81951, 441249, unconfirmed = true }, { 81952, 441250 }, { 81953, 441251 }, { 81954, 441252 },
 { 81955, 441253 }, { 81956, 441254 },
+{ 84395, 463213, set = 2 }, { 84396, 463206, set = 2 }, { 84397, 463209, set = 2 }, { 84398, 463207, set = 2 },
+{ 84399, 463214, set = 2 }, { 84400, 463208, set = 2 }, { 84401, 463212, set = 2 }, { 84402, 463211, set = 2 },
 }
--- The librarian's own quests: how many books each one wants (nil: not a count).
-internal.MILESTONES = { { 78150, 10 }, { 79536, 20 }, { 82208, 25 }, { 97286 } }
+-- The librarians' own quests: how many books of their set each one wants (nil: not a count), and
+-- the items you choose from.
+internal.MILESTONES = {
+{ 78150, 10, rewards = { 277203, 277204 } },
+{ 79536, 20, rewards = { 281635, 281634 } },
+{ 82208, 25, rewards = { 277254, 277258, 277260 } },
+{ 97286 },
+{ 84394, set = 2 },
+}
 internal.LIBRARIAN = { Horde = 211022, Alliance = 211033 }
+internal.LIBRARIAN2 = { Horde = 7825, Alliance = 5497 }
 local BOOK_ICON = "Interface\\Icons\\INV_Misc_Book_09"
 
 local function flagged(questID)
@@ -59,7 +73,7 @@ local quest = QuestieDB.Quest(questID)
 local object = QuestieDB.Object(objectID)
 local spot = object and object.spawns and object.spawns[1]
 local book = {
-quest = questID, object = objectID,
+quest = questID, object = objectID, set = entry.set or 1, unconfirmed = entry.unconfirmed or nil,
 name = ns.Quests.Title(questID) or (quest and quest.name) or (object and object.name) or ("#" .. questID),
 state = flagged(questID) and "done" or inLog(questID) and "log" or "find",
 }
@@ -71,13 +85,19 @@ book.zone = L.LIBRARY_IN_DUNGEON
 end
 return book
 end
+-- The sorted list, the first set's books handed in, and { [set] = { done =, total = } } without
+-- the unconfirmed books.
 function internal.Books()
-local list, done = {}, 0
+local list, sets = {}, { { done = 0, total = 0 }, { done = 0, total = 0 } }
 for _, entry in ipairs(internal.BOOKS) do
 local book = internal.Book(entry)
 list[#list + 1] = book
+if not book.unconfirmed then
+local set = sets[book.set]
+set.total = set.total + 1
 if book.state == "done" then
-done = done + 1
+set.done = set.done + 1
+end
 end
 end
 local ORDER = { log = 1, find = 2, done = 3 }
@@ -90,24 +110,40 @@ return (a.zone or "~") < (b.zone or "~")
 end
 return a.name < b.name
 end)
-return list, done
+return list, sets[1].done, sets
 end
-function internal.Milestones(done)
+-- done: books of the first set handed in; done2: of the second.
+function internal.Milestones(done, done2)
 local out = {}
 for _, entry in ipairs(internal.MILESTONES) do
 local quest = QuestieDB.Quest(entry[1])
+local have = entry.set == 2 and (done2 or 0) or done
 out[#out + 1] = {
-quest = entry[1], books = entry[2],
+quest = entry[1], books = entry[2], set = entry.set or 1, rewards = entry.rewards,
 name = ns.Quests.Title(entry[1]) or (quest and quest.name) or ("#" .. entry[1]),
 done = flagged(entry[1]), log = inLog(entry[1]),
-ready = entry[2] and done >= entry[2] or false,
+ready = entry[2] and have >= entry[2] or false,
 }
 end
 return out
 end
-function internal.Librarian()
+local function itemName(itemID)
+local C_Item = _G.C_Item
+local name = C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(itemID)
+if ns.IsText(name) and name ~= "" then
+return name
+end
+if C_Item and C_Item.RequestLoadItemDataByID then
+C_Item.RequestLoadItemDataByID(itemID)
+end
+return "#" .. itemID
+end
+internal.ItemName = itemName
+-- set 2: the second set's librarian.
+function internal.Librarian(set)
 local side = _G.UnitFactionGroup("player")
-local npc = QuestieDB.Npc(internal.LIBRARIAN[side == "Horde" and "Horde" or "Alliance"])
+local npcs = set == 2 and internal.LIBRARIAN2 or internal.LIBRARIAN
+local npc = QuestieDB.Npc(npcs[side == "Horde" and "Horde" or "Alliance"])
 local spot = npc and npc.spawns and npc.spawns[1]
 return npc and npc.name or "?", spot
 end
@@ -135,7 +171,7 @@ local pm, px, py = ns.WorldMap.PlayerPosition()
 local pc, pwx, pwy = world(pm, px, py)
 local best, bestDistance
 for i, entry in ipairs(internal.BOOKS) do
-if not flagged(entry[1]) and not inLog(entry[1]) then
+if not entry.unconfirmed and not flagged(entry[1]) and not inLog(entry[1]) then
 local book = internal.Book(entry)
 if book.spot then
 local c, wx, wy = world(book.spot.map, book.spot.x, book.spot.y)
@@ -187,11 +223,18 @@ return false
 end
 internal.IsBook = isBook
 
+-- What a book's state says; a book in the log names who takes it.
+function internal.StateText(book)
+if book.state == "log" then
+return format(L.LIBRARY_STATE_LOG_TO, (internal.Librarian(book.set)))
+end
+return L["LIBRARY_STATE_" .. book.state:upper()]
+end
 -- Map pins on the books you haven't handed in.
 local pinInfos = {}
 local function fill(mapID, add)
 for _, entry in ipairs(internal.BOOKS) do
-if not flagged(entry[1]) then
+if not entry.unconfirmed and not flagged(entry[1]) then
 local book = internal.Book(entry)
 if book.spot and book.spot.map == mapID then
 local info = pinInfos[entry[1]] or { texture = BOOK_ICON, round = true, trim = true, size = 16, waypoint = true,
@@ -199,7 +242,7 @@ clickHint = L.LIBRARY_CLICK }
 info.click = function() waypoint(book.spot, book.name) end
 pinInfos[entry[1]] = info
 info.title = book.name
-info.lines = { { book.state == "log" and L.LIBRARY_STATE_LOG or L.LIBRARY_STATE_FIND, 1, 0.82, 0 } }
+info.lines = { { book.state == "log" and internal.StateText(book) or L.LIBRARY_STATE_FIND, 1, 0.82, 0 } }
 add(book.spot.x, book.spot.y, info)
 end
 end
@@ -256,7 +299,10 @@ return
 end
 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 GameTooltip:SetText(book.name, 1, 1, 1)
-GameTooltip:AddLine(L["LIBRARY_STATE_" .. book.state:upper()], 1, 0.82, 0)
+GameTooltip:AddLine(internal.StateText(book), 1, 0.82, 0)
+if book.unconfirmed then
+GameTooltip:AddLine(L.LIBRARY_UNCONFIRMED, 1, 0.5, 0.25, true)
+end
 if book.spot then
 GameTooltip:AddLine(format("%s %.1f, %.1f", book.zone or "?", book.spot.x * 100, book.spot.y * 100), 1, 1, 1)
 GameTooltip:AddLine(L.LIBRARY_CLICK, 0.25, 1, 0.25)
@@ -271,17 +317,25 @@ function redraw()
 if not (window and window:IsShown()) then
 return
 end
-local books, done = internal.Books()
-local total = #internal.BOOKS
+local books, _, sets = internal.Books()
 local librarian, spot = internal.Librarian()
 window.librarianSpot = spot
-window.summary:SetText(format(L.LIBRARY_SUMMARY, done, total, librarian))
+window.summary:SetText(format(L.LIBRARY_SUMMARY, sets[1].done, sets[1].total, librarian) .. "\n"
+.. format(L.LIBRARY_SUMMARY2, sets[2].done, sets[2].total, (internal.Librarian(2))))
 window.route:SetText(internal.routing and L.LIBRARY_ROUTE_STOP or L.LIBRARY_ROUTE)
 local parts = {}
-for _, m in ipairs(internal.Milestones(done)) do
+for _, m in ipairs(internal.Milestones(sets[1].done, sets[2].done)) do
 local mark = m.done and "|cff40ff40" or m.ready and "|cffffd100" or "|cff999999"
-parts[#parts + 1] = mark .. (m.books and format(L.LIBRARY_MILESTONE, m.books, m.name) or m.name)
+local line = mark .. (m.books and format(L.LIBRARY_MILESTONE, m.books, m.name) or m.name)
 .. (m.done and " " .. L.LIBRARY_DONE or m.ready and " " .. L.LIBRARY_READY or "") .. "|r"
+if m.rewards and not m.done then
+local names = {}
+for i, itemID in ipairs(m.rewards) do
+names[i] = itemName(itemID)
+end
+line = line .. " |cffb0b0b0" .. table.concat(names, ", ") .. "|r"
+end
+parts[#parts + 1] = line
 end
 window.milestones:SetText(table.concat(parts, "\n"))
 wipe(shown)
@@ -301,7 +355,7 @@ r:SetPoint("TOPRIGHT", 0, -(i - 1) * ROW)
 if book then
 r.book = book
 local c = COLORS[book.state]
-r.text:SetText(MARK[book.state] .. " " .. book.name)
+r.text:SetText(MARK[book.state] .. " " .. book.name .. (book.unconfirmed and " " .. L.LIBRARY_UNCONFIRMED_MARK or ""))
 r.text:SetTextColor(c[1], c[2], c[3])
 r.where:SetText(book.spot and format("%s %d, %d", book.zone or "?", floor(book.spot.x * 100 + 0.5),
 floor(book.spot.y * 100 + 0.5)) or (book.zone or L.LIBRARY_NO_SPOT))
@@ -353,7 +407,7 @@ window.milestones:SetPoint("TOPLEFT", window.summary, "BOTTOMLEFT", 0, -8)
 window.milestones:SetPoint("RIGHT", -16, 0)
 window.milestones:SetJustifyH("LEFT")
 window.inset = ns.Frames.Inset(window)
-window.inset:SetPoint("TOPLEFT", 10, -150)
+window.inset:SetPoint("TOPLEFT", window.milestones, "BOTTOMLEFT", -6, -8)
 window.inset:SetPoint("BOTTOMRIGHT", -10, 34)
 window.list = CreateFrame("Frame", nil, window.inset)
 window.list:SetPoint("TOPLEFT", 4, -4)
@@ -398,6 +452,7 @@ if module.enabled and module.db.mapPins then
 layer:Refresh()
 end
 end, 0.5, module)
+local redrawSoon = ns.Frames.Coalesce(function() redraw() end, 0.5, module)
 module.actions = {
 { name = L.LIBRARY_OPEN, button = L.LIBRARY_OPEN_BUTTON, description = L.LIBRARY_OPEN_DESC,
 fn = function() module.Toggle() end },
@@ -412,6 +467,12 @@ end
 refreshSoon()
 end)
 self:On("QUEST_REMOVED", refreshSoon)
+-- Reward names arrive after the first look: redraw an open window, nothing else.
+self:On("GET_ITEM_INFO_RECEIVED", function()
+if window and window:IsShown() then
+redrawSoon()
+end
+end)
 ns.Slash.Add("MFSLIBRARY", "/library", function() module.Toggle() end, L.LIBRARY_SLASH_HELP)
 QuestieDB.OnReady(applyPins)
 end

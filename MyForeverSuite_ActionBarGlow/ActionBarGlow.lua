@@ -1,5 +1,5 @@
 local _, ns = ...
-local _G, ipairs, pairs, type = _G, ipairs, pairs, type
+local _G, ipairs, pairs, type, select = _G, ipairs, pairs, type, select
 local GetActionCount, GetActionCooldown = GetActionCount, GetActionCooldown
 local IsConsumableAction, IsStackableAction = IsConsumableAction, IsStackableAction
 local InCombatLockdown, GetTime = InCombatLockdown, GetTime
@@ -102,9 +102,22 @@ local get = _G.GetWeaponEnchantInfo
 if not get then
 return true
 end
-local main = get()
-return ns.IsTrue(main)
+local main, _, _, _, off = get()
+if not ns.IsTrue(main) then
+return false
 end
+-- A weapon in the off hand (not a shield or held item) needs its own coat too.
+local id = _G.GetInventoryItemID("player", 17)
+local C = _G.C_Item
+if id and C and C.GetItemInfoInstant then
+local classID = select(6, C.GetItemInfoInstant(id))
+if classID == 2 and not ns.IsTrue(off) then
+return false
+end
+end
+return true
+end
+internal.weaponBuffed = weaponBuffed
 function internal.IsWeaponItem(name)
 if not ns.IsText(name, true) then
 return false

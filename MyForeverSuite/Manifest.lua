@@ -85,7 +85,7 @@ ns.Packs.Define({
 { "BetterStats", "MyForeverSuite_BetterStats", added = "1.11.0", category = "character", description = "BETTERSTATS_DESC", title = "BETTERSTATS_TITLE" },
 { "DurabilityWarning", "MyForeverSuite_DurabilityWarning", added = "1.5.0", category = "character", description = "DURABILITYWARNING_DESC", title = "DURABILITYWARNING_TITLE" },
 { "FiveSecondRule", "MyForeverSuite_FiveSecondRule", category = "character", description = "FIVESECONDRULE_DESC", title = "FIVESECONDRULE_TITLE" },
-{ "ProfessionCooldowns", "MyForeverSuite_ProfessionCooldowns", category = "character", description = "PROFESSIONCOOLDOWNS_DESC", title = "PROFESSIONCOOLDOWNS_TITLE" },
+{ "ProfessionCooldowns", "MyForeverSuite_ProfessionCooldowns", added = "1.13.0", category = "character", description = "PROFESSIONCOOLDOWNS_DESC", title = "PROFESSIONCOOLDOWNS_TITLE" },
 { "BuffReminders", "MyForeverSuite_BuffReminders", category = "character", description = "BUFFREMINDERS_DESC", title = "BUFFREMINDERS_TITLE" },
 { "ProcWindows", "MyForeverSuite_ProcWindows", category = "character", description = "PROCWINDOWS_DESC", title = "PROCWINDOWS_TITLE" },
 { "ForeverQuestIcons", "MyForeverSuite_ForeverQuestIcons", category = "quests", description = "FOREVERQUESTICONS_DESC", title = "FOREVERQUESTICONS_TITLE" },

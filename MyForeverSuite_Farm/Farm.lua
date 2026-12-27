@@ -180,7 +180,7 @@ end
 end
 -- Kills: yours, your pet's and your group's, from the combat log.
 local function mine(guid)
-if not guid then
+if not ns.IsText(guid, true) then
 return false
 end
 if guid == _G.UnitGUID("player") or guid == _G.UnitGUID("pet") then
@@ -199,12 +199,29 @@ if not (get and internal.Running()) then
 return
 end
 local _, sub, _, source = get()
-if sub == "PARTY_KILL" and mine(source) then
+if ns.IsText(sub) and sub == "PARTY_KILL" and mine(source) then
 local s = session()
 s.kills = (s.kills or 0) + 1
 changed()
 end
 end
+
+-- The combat log can be closed to addons (restricted): listen only while it's open, and again
+-- when the restriction lifts.
+local listening
+local function syncCombatLog()
+local want = not ns.CombatLogRestricted()
+if want == (listening == true) then
+return
+end
+listening = want
+if want then
+module:On("COMBAT_LOG_EVENT_UNFILTERED", internal.OnCombatLog)
+else
+module:Off("COMBAT_LOG_EVENT_UNFILTERED", internal.OnCombatLog)
+end
+end
+internal.SyncCombatLog = syncCombatLog
 
 -- Instances: each new run counts against the limit; going back into the same one doesn't, until
 -- it's reset (or it's been empty an hour).
@@ -587,7 +604,12 @@ self:On("CHAT_MSG_MONEY", internal.OnLoot)
 self:On("CHAT_MSG_SYSTEM", onSystem)
 self:On("ADDON_ACTION_FORBIDDEN", onForbidden)
 self:On("ADDON_ACTION_BLOCKED", onForbidden)
-self:On("COMBAT_LOG_EVENT_UNFILTERED", internal.OnCombatLog)
+listening = nil
+syncCombatLog()
+if ns.HasEvent("ADDON_RESTRICTION_STATE_CHANGED") then
+self:On("ADDON_RESTRICTION_STATE_CHANGED", syncCombatLog)
+end
+self:On("PLAYER_ENTERING_WORLD", syncCombatLog)
 self:On("PLAYER_ENTERING_WORLD", zoneChanged)
 self:On("ZONE_CHANGED_NEW_AREA", zoneChanged)
 self:On("GET_ITEM_INFO_RECEIVED", changed)
@@ -595,6 +617,7 @@ ns.Slash.Add("MFSFARM", "/farm", slash, L.FARM_SLASH_HELP)
 zoneChanged()
 end
 function module:OnDisable()
+listening = nil
 ns.Slash.Remove("MFSFARM", "/farm")
 if panel then
 ns.EditMode.Unregister(panel)

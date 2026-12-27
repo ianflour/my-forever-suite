@@ -86,7 +86,7 @@ local count = _G.GetNumBindings and _G.GetNumBindings()
 return ns.IsNumber(count) and count or 0
 end
 local function activeSpec()
-local get = _G.GetActiveTalentGroup or (_G.C_SpecializationInfo and _G.C_SpecializationInfo.GetActiveSpecGroup)
+local get = _G.C_SpecializationInfo and _G.C_SpecializationInfo.GetActiveSpecGroup
 local spec = get and get()
 return ns.IsNumber(spec) and spec or 1
 end

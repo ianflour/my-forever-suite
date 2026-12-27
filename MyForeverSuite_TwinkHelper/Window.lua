@@ -7,7 +7,7 @@ local module = ns.modules.TwinkHelper
 local internal = module.internal
 local D = internal.D
 -- The twink guide: a window with tabs (Twink, Gear, Talents, Enchants, Consumables, Legacy, PvP, Roster,
--- Prep), each a scrolling list of header, text, item and spell rows. First written for ForeverTwink.
+-- Prep, Wuber), each a scrolling list of header, text, item and spell rows. First written for ForeverTwink.
 
 local C = {
 gold = { 1, 0.82, 0 }, grey = { 0.6, 0.6, 0.6 }, green = { 0.2, 1, 0.2 }, red = { 1, 0.3, 0.3 },
@@ -1080,6 +1080,65 @@ end
 return rows
 end
 
+-- Wuber tab: service characters for the Wuber addon. Warlock: a level 20 summoner (Ritual of Summoning comes at 20).
+-- Mage: a level 60 Wuber Eats courier (food and water). Data: tools/twink/src/Wuber.lua.
+local SHARD = 6265
+local CAP_NAMES = { ["20"] = L.TWINKHELPER_CAP_SUMMONER, off = L.TWINKHELPER_CAP_OFF }
+local function wuberRows()
+local rows = {}
+local class, faction = internal.ViewClass(), internal.ViewFaction()
+local guide = D.Wuber[class]
+if not guide then
+text(rows, L.TWINKHELPER_WUBER_NONE, nil, nil, "GameFontHighlight")
+return rows
+end
+header(rows, guide.title)
+text(rows, guide.intro, nil, nil, "GameFontHighlight")
+if guide.cap and internal.OwnClass() then
+local name = CAP_NAMES[guide.cap] or guide.cap
+local set = module.db.cap == guide.cap
+text(rows, format(set and L.TWINKHELPER_WUBER_CAP_OK or L.TWINKHELPER_WUBER_CAP, name), set and C.green or C.orange, 4)
+end
+local addons = _G.C_AddOns
+local ok, have = pcall(function() return addons.DoesAddOnExist("Wuber") end)
+text(rows, (ok and have == true) and L.TWINKHELPER_WUBER_HAVE or L.TWINKHELPER_WUBER_MISSING, C.grey, 4)
+if class == "WARLOCK" and internal.OwnClass() then
+local okCount, bags, all = pcall(function()
+return _G.C_Item.GetItemCount(SHARD), _G.C_Item.GetItemCount(SHARD, true)
+end)
+if okCount and ns.IsNumber(bags) and ns.IsNumber(all) then
+text(rows, format(L.TWINKHELPER_WUBER_SHARDS, bags, all), bags < 4 and C.orange or C.white, 4)
+end
+end
+for _, sec in ipairs(guide.sections) do
+header(rows, sec.title)
+for _, line in ipairs(sec.lines) do
+text(rows, "- " .. line, nil, 4)
+end
+end
+for _, t in ipairs(guide.talents) do
+header(rows, format(L.TWINKHELPER_WUBER_TALENTS, t.points, t.spec))
+text(rows, t.talents, { 0.4, 0.8, 1 }, 4)
+text(rows, t.note, C.grey, 4)
+end
+local side = faction == "Horde" and "H" or "A"
+for _, g in ipairs(guide.items) do
+header(rows, format(L.TWINKHELPER_WUBER_ITEMS, g.title))
+for _, x in ipairs(g.items) do
+-- the two PvP insignias: only your faction's
+local only = x[1] == 274445 and "A" or x[1] == 274444 and "H" or nil
+if not only or only == side then
+local row = internal.MakeRow(nil, nil, x[1])
+row.note = x[2]
+itemRow(rows, row)
+end
+end
+end
+text(rows, guide.sources, C.grey)
+return rows
+end
+internal.WuberRows = wuberRows
+
 -- The window.
 local TABS = {
 { "twink", L.TWINKHELPER_TAB_TWINK, twinkRows },
@@ -1091,6 +1150,7 @@ local TABS = {
 { "pvp", L.TWINKHELPER_TAB_PVP, pvpRows },
 { "roster", L.TWINKHELPER_TAB_ROSTER, rosterRows },
 { "prep", L.TWINKHELPER_TAB_PREP, prepRows },
+{ "wuber", L.TWINKHELPER_TAB_WUBER, wuberRows },
 }
 internal.TABS = TABS
 local window

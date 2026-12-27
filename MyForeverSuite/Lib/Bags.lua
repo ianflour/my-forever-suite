@@ -145,3 +145,8 @@ count(Bags.REAGENT)
 end
 return room
 end
+-- Whether Item Lock (while on) protects this item: selling and deleting helpers skip it.
+function ns.ItemLocked(itemID)
+local lock = ns.modules and ns.modules.ItemLock
+return itemID and lock and lock.enabled and lock.db and lock.db.locked and lock.db.locked[itemID] and true or false
+end

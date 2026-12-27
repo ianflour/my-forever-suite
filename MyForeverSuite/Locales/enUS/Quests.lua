@@ -8,7 +8,7 @@ L.QUESTPLATES_DESC = "From QuestieDB and your quest log, an icon on the nameplat
 .. "who takes in a finished quest, a skull or a bag with your progress on what you still have to kill or loot, "
 .. "and a ! on who has a quest for you. NPCs only show one with friendly NPC nameplates on."
 L.LIBRARY_TITLE = "Library Books"
-L.LIBRARY_DESC = "A window for WoW Forever's 32 library books: which you've handed in, which are in your quest log "
+L.LIBRARY_DESC = "A window for WoW Forever's library books (both librarians' sets): which you've handed in, which are in your quest log "
 .. "and where the rest lie, with a waypoint on a click, the Friend of the Library rewards and map pins on the books."
 L.SECRETS_TITLE = "Secrets"
 L.SECRETS_DESC = "WoW Forever's hidden quest chains, pets and toys from the community guides, step by step: "

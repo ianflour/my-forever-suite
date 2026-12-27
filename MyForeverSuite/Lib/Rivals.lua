@@ -114,14 +114,46 @@ return feature.mode ~= "none"
 end
 return feature.enabled == true
 end
+-- EllesmereUI's action bars hide the game's XP and reputation bars unless told to keep them.
+local function euiDataBarsHidden()
+local profile = euiProfile("EllesmereUIActionBars")
+return not (profile and profile.useBlizzardDataBars == true)
+end
+-- Its Totem Bar takes the game's totem frame for the classes picked in it.
+local function euiTotemBar()
+local profile = euiProfile("EllesmereUIResourceBars")
+local bar = profile and profile.totemBar
+local classes = type(bar) == "table" and bar.enabledClasses
+local _, class = UnitClass("player")
+return type(classes) == "table" and ns.IsText(class) and classes[class] == true or false
+end
+-- Its Shift-drag window mover.
+local function euiShifter()
+return type(_G.EllesmereUIDB) == "table" and _G.EllesmereUIDB.shifterEnabled == true
+end
+-- Its bags leave the game's bags alone with the Gamepad interface style.
+local function notGamepad()
+return not (ns.Gamepad and ns.Gamepad.On())
+end
 local MENU_BARS = { "MovableMenuBars", "HideMenuBars", "ShortKeybinds" }
-local PLAYER_FRAMES = { "HideEliteBorder", "DruidManaBar", "MinimalStatusText" }
-local STATUS_BARS = { "XPBarText", "RepBarText", "QuestXPBar" }local NAMEPLATES = { "NameplateColors", "NpcNameplates", "PlayerNameplates", "DungeonNameplates",
+local PLAYER_FRAMES = { "HideEliteBorder", "DruidManaBar", "MinimalStatusText", "HideUnitFrames" }
+local STATUS_BARS = { "XPBarText", "RepBarText", "QuestXPBar" }
+local NAMEPLATES = { "NameplateColors", "NpcNameplates", "PlayerNameplates", "DungeonNameplates",
 "NameplateComboPoints" }
+-- Leatrix Plus keeps each feature's switch in LeaPlusDB as "On"/"Off".
+local function leatrix(key)
+return function()
+local db = LeaPlusDB
+return type(db) == "table" and db[key] == "On"
+end
+end
 -- addon folder, the name to show, the modules it stands in for, and optionally when.
 local LIST = {
 { addon = "Leatrix_Plus", title = "Leatrix Plus", modules = LEATRIX_PLUS },
 { addon = "Leatrix_Maps", title = "Leatrix Maps", modules = LEATRIX_MAPS },
+{ addon = "Leatrix_Plus", title = "Leatrix Plus", modules = { "AutoDecline" }, on = leatrix("NoDuelRequests") },
+{ addon = "Leatrix_Plus", title = "Leatrix Plus", modules = { "AutoRelease" }, on = leatrix("AutoReleasePvP") },
+{ addon = "ForeverLibrary", title = "Forever Library Scout", modules = { "Library" } },
 { addon = "Questie", title = "Questie", modules = { "QuestAutomation" }, on = questie },
 { addon = "RXPGuides", title = "RXP Guides", modules = { "QuestAutomation" }, on = rxp },
 { addon = "Chattynator", title = "Chattynator", modules = { "ChatTweaks" } },
@@ -153,9 +185,18 @@ on = elvui("unitframe.enable", "unitframe.disabledBlizzardFrames.player") },
 { addon = "ElvUI", title = "ElvUI", modules = { "CompactMinimap" }, on = elvui("general.minimap.enable") },
 { addon = "ElvUI", title = "ElvUI", modules = { "TooltipTweaks" }, on = elvui("tooltip.enable") },
 { addon = "ElvUI", title = "ElvUI", modules = { "BuffTimers" }, on = elvui("auras.enable", "auras.disableBlizzard") },
+-- ElvUI's action bars always hide the game's XP and reputation bars (its own data bars show both).
+{ addon = "ElvUI", title = "ElvUI", modules = STATUS_BARS, on = elvui("actionbar.enable") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "LootRolls" }, on = elvui("general.lootRoll") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "TotemTimers" }, on = elvui("general.totemTracker") },
+{ addon = "ElvUI", title = "ElvUI", modules = { "BagOptions" }, on = elvui("bags.enable") },
 { addon = "EllesmereUIActionBars", title = "EllesmereUI Action Bars", modules = MENU_BARS },
 { addon = "EllesmereUIUnitFrames", title = "EllesmereUI Unit Frames", modules = { "HideEliteBorder", "DruidManaBar",
-"MinimalStatusText", "BuffTimers" } },
+"MinimalStatusText", "BuffTimers", "HideUnitFrames" } },
+{ addon = "EllesmereUIActionBars", title = "EllesmereUI Action Bars", modules = STATUS_BARS, on = euiDataBarsHidden },
+{ addon = "EllesmereUIResourceBars", title = "EllesmereUI Resource Bars", modules = { "TotemTimers" }, on = euiTotemBar },
+{ addon = "EllesmereUIBags", title = "EllesmereUI Bags", modules = { "BagOptions" }, on = notGamepad },
+{ addon = "EllesmereUIQoL", title = "EllesmereUI Quality of Life", modules = { "MovableWindows" }, on = euiShifter },
 { addon = "EllesmereUIRaidFrames", title = "EllesmereUI Raid & Party Frames", modules = { "PartyFrames" } },
 { addon = "EllesmereUINameplates", title = "EllesmereUI Nameplates", modules = NAMEPLATES },
 { addon = "EllesmereUIMinimap", title = "EllesmereUI Minimap", modules = { "CompactMinimap" } },

@@ -54,3 +54,20 @@ curve:AddPoint(1, full)
 end
 return curve
 end
+-- A table the game handed us that we may index and count: secret tables (C_LFGList in instances)
+-- error on # and ipairs. canaccesstable or issecrettable, whichever the client has; neither = readable.
+-- Looked up on each call (rawget: no global lookups through metatables).
+function ns.IsTable(value)
+if type(value) ~= "table" or issecretvalue and issecretvalue(value) then
+return false
+end
+local canAccess, isSecret = rawget(_G, "canaccesstable"), rawget(_G, "issecrettable")
+if canAccess then
+local ok, yes = pcall(canAccess, value)
+return ok and yes == true
+elseif isSecret then
+local ok, yes = pcall(isSecret, value)
+return ok and yes == false
+end
+return true
+end

@@ -46,10 +46,43 @@ end)
 return list
 end
 module.junkSlots = junkSlots
+local function repair()
+if not (CanMerchantRepair and ns.IsTrue(CanMerchantRepair())) then
+return
+end
+local cost, canRepair = GetRepairAllCost()
+if not (ns.IsNumber(cost) and cost > 0 and ns.IsTrue(canRepair)) then
+return
+end
+if module.db.guildRepair and IsInGuild() and CanGuildBankRepair and ns.IsTrue(CanGuildBankRepair()) then
+local allowance = GetGuildBankWithdrawMoney and GetGuildBankWithdrawMoney()
+if ns.IsNumber(allowance) and (allowance == -1 or allowance >= cost) then
+RepairAllItems(true)
+module:Print(format(L.AUTOVENDOR_REPAIRED_GUILD, ns.Money(cost)))
+return
+end
+end
+if GetMoney() < cost then
+module:Print(format(L.AUTOVENDOR_CANT_AFFORD, ns.Money(cost)))
+return
+end
+RepairAllItems()
+module:Print(format(L.AUTOVENDOR_REPAIRED, ns.Money(cost)))
+end
+-- Repair waits for the junk sale: its money arrives a moment after the last item goes.
+local repairAfter = false
 local function finish()
 selling = false
 if sold > 0 then
 module:Print(format(L.AUTOVENDOR_SOLD, sold, ns.Money(earned)))
+end
+if repairAfter then
+repairAfter = false
+C_Timer.After(sold > 0 and PAUSE or 0, function()
+if module.enabled and atMerchant then
+ns.Call(repair)
+end
+end)
 end
 end
 local function sellBatch()
@@ -79,40 +112,17 @@ else
 finish()
 end
 end
-local function repair()
-if not (CanMerchantRepair and ns.IsTrue(CanMerchantRepair())) then
-return
-end
-local cost, canRepair = GetRepairAllCost()
-if not (ns.IsNumber(cost) and cost > 0 and ns.IsTrue(canRepair)) then
-return
-end
-if module.db.guildRepair and IsInGuild() and CanGuildBankRepair and ns.IsTrue(CanGuildBankRepair()) then
-local allowance = GetGuildBankWithdrawMoney and GetGuildBankWithdrawMoney()
-if ns.IsNumber(allowance) and (allowance == -1 or allowance >= cost) then
-RepairAllItems(true)
-module:Print(format(L.AUTOVENDOR_REPAIRED_GUILD, ns.Money(cost)))
-return
-end
-end
-if GetMoney() < cost then
-module:Print(format(L.AUTOVENDOR_CANT_AFFORD, ns.Money(cost)))
-return
-end
-RepairAllItems()
-module:Print(format(L.AUTOVENDOR_REPAIRED, ns.Money(cost)))
-end
 local function onShow()
 atMerchant = true
 if Keys.IsDown(module.db.pause) then
 return
 end
-if module.db.repair then
-repair()
-end
 if module.db.sellJunk and not selling then
 selling, sold, earned = true, 0, 0
+repairAfter = module.db.repair and true or false
 sellBatch()
+elseif module.db.repair and not selling then
+repair()
 end
 end
 local function onClosed()
@@ -123,5 +133,5 @@ self:On("MERCHANT_SHOW", onShow)
 self:On("MERCHANT_CLOSED", onClosed)
 end
 function module:OnDisable()
-atMerchant, selling = false, false
+atMerchant, selling, repairAfter = false, false, false
 end

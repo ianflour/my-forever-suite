@@ -138,7 +138,7 @@ sampling = active and true or false
 wake()
 end
 local function onCast(_, _, _, spellID)
-if spellID == AUTO_SHOT then
+if ns.IsNumber(spellID) and spellID == AUTO_SHOT then
 internal.Shot(GetTime())
 wake()
 end

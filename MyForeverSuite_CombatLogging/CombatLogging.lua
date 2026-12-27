@@ -132,13 +132,14 @@ return ns.Text.Clock(seconds)
 end
 local updateBadge
 -- Tells the group the log is running: a raid warning when you may send one (raid leader or
--- assistant, party leader), otherwise plain raid, instance or party chat. Alone: nothing.
+-- assistant), otherwise plain raid, instance or party chat. Alone: nothing.
 local function channel()
 if not ns.IsTrue(IsInGroup()) then
 return nil
 end
 local lead = ns.IsTrue(UnitIsGroupLeader("player")) or ns.IsTrue(UnitIsGroupAssistant("player"))
-if lead then
+-- Raid warnings only reach a raid; in a party they'd fail, so the leader uses party chat there.
+if lead and ns.IsTrue(IsInRaid()) then
 return "RAID_WARNING"
 end
 local instance = LE_PARTY_CATEGORY_INSTANCE

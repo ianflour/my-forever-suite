@@ -107,8 +107,6 @@ end
 function GroupInvites.Invite(name)
 if C_PartyInfo and C_PartyInfo.InviteUnit then
 C_PartyInfo.InviteUnit(name)
-elseif InviteUnit then
-InviteUnit(name)
 end
 end
 function GroupInvites.InviteGameAccount(gameAccountID, name)

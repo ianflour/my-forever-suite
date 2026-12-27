@@ -6,6 +6,9 @@ local FIRST_BAG = 0
 local LAST_BAG = (Enum and Enum.BagIndex and Enum.BagIndex.ReagentBag) or 5
 local frames = {}
 local waiting = false
+-- Our own notes about Blizzard's bag buttons and frames, kept off them (fields on them taint).
+local posOf = setmetatable({}, { __mode = "k" })
+local touched = setmetatable({}, { __mode = "k" })
 local function BagOf(button)
 if button.GetBagID then return button:GetBagID() end
 local parent = button:GetParent()
@@ -34,7 +37,7 @@ end
 local function Round(v) return math.floor(v + 0.5) end
 local function Arrange(frame)
 if not frame:IsShown() then return end
-if not enabled and not frame.esfTouched then return end
+if not enabled and not touched[frame] then return end
 local list = Buttons(frame)
 if Blocked(list) then waiting = true return end
 local fl, ft = frame:GetLeft(), frame:GetTop()
@@ -45,14 +48,14 @@ local bag = BagOf(b)
 if bag and bag >= FIRST_BAG and bag <= LAST_BAG then
 local l, t = b:GetLeft(), b:GetTop()
 if not (l and t) then return end
-b.esfPos = { l - fl, t - ft }
+posOf[b] = { l - fl, t - ft }
 byBag[bag] = byBag[bag] or {}
 table.insert(byBag[bag], b)
 end
 end
 for _, buttons in pairs(byBag) do
 local positions = {}
-for i, b in ipairs(buttons) do positions[i] = b.esfPos end
+for i, b in ipairs(buttons) do positions[i] = posOf[b] end
 table.sort(positions, function(a, c)
 local ya, yc = Round(a[2]), Round(c[2])
 if ya ~= yc then return ya > yc end
@@ -62,14 +65,14 @@ table.sort(buttons, function(a, c) return a:GetID() < c:GetID() end)
 local n = #buttons
 for i, b in ipairs(buttons) do
 local pos = positions[enabled and (n - i + 1) or i]
-local cur = b.esfPos
+local cur = posOf[b]
 if math.abs(cur[1] - pos[1]) > 0.5 or math.abs(cur[2] - pos[2]) > 0.5 then
 b:ClearAllPoints()
 b:SetPoint("TOPLEFT", frame, "TOPLEFT", pos[1], pos[2])
 end
 end
 end
-frame.esfTouched = enabled
+touched[frame] = enabled or nil
 end
 local function ArrangeAll()
 for frame in pairs(frames) do Arrange(frame) end

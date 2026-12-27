@@ -31,9 +31,15 @@ end
 local enabled = { player = false, target = false, pet = false, party = false }
 local texts = {}
 local groupOf = {}
+-- A readable number gets thousands separators; a secret one (combat) is handed to SetText as it is,
+-- which can show it but not format it. No closure per update.
 local function SetValueText(fs, v)
-if pcall(function() fs:SetText(BreakUpLargeNumbers(v)) end) then return true end
-return pcall(fs.SetText, fs, v)
+if ns.IsNumber(v) then
+fs:SetText(BreakUpLargeNumbers(v))
+return true
+end
+if v == nil then return false end
+return (pcall(fs.SetText, fs, v))
 end
 local function SetBlizzAlpha(bar, a)
 if bar.TextString then bar.TextString:SetAlpha(a) end
@@ -49,7 +55,7 @@ SetBlizzAlpha(bar, 1)
 return
 end
 local unit = bar.unit or groupOf[bar]
-if UnitIsDead(unit) then
+if ns.IsTrue(UnitIsDead(unit)) then
 fs:Hide()
 SetBlizzAlpha(bar, 1)
 return

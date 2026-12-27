@@ -3,6 +3,7 @@ local ESF = ns.ESF
 local enabled = false
 local REAGENT_BAG = (Enum and Enum.BagIndex and Enum.BagIndex.ReagentBag) or 5
 local FIRST_BAG, LAST_BAG = 0, NUM_BAG_SLOTS or 4
+local hooked = setmetatable({}, { __mode = "k" })
 local GetNumSlots = C_Container and C_Container.GetContainerNumSlots or GetContainerNumSlots
 local function Combined()
 return ContainerFrameCombinedBags and ContainerFrameCombinedBags:IsShown()
@@ -52,8 +53,8 @@ local id = frame:GetID()
 return id and id >= FIRST_BAG and id <= LAST_BAG
 end
 local function HookFrame(frame)
-if not frame or frame.esfReagentHooked then return end
-frame.esfReagentHooked = true
+if not frame or hooked[frame] then return end
+hooked[frame] = true
 frame:HookScript("OnShow", function(self)
 if frame == ContainerFrameCombinedBags then
 combinedNow = true

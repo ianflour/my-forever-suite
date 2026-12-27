@@ -73,13 +73,20 @@ local text = icon:GetParent():CreateFontString(nil, "OVERLAY", "NumberFontNormal
 text:SetDrawLayer("OVERLAY", 7)
 return text
 end)
-local walk = ItemButtons.Walk(module, function(icon, link)
-local need = link and required(link)
+-- The level to show on an item and whether it is too high; nil when nothing shows. The walker passes
+-- false for an empty slot or a place that is off (merchant buyback, merchant place off).
+local function levelFor(link)
+local need = type(link) == "string" and required(link) or nil
 local mine = myLevel()
 local tooLow = need ~= nil and mine ~= nil and need > mine
 if need and module.db.onlyTooLow and not tooLow then
 need = nil
 end
+return need, tooLow
+end
+module.internal = { levelFor = levelFor }
+local walk = ItemButtons.Walk(module, function(icon, link)
+local need, tooLow = levelFor(link)
 local text = marks:Set(icon, need)
 if not text then
 return

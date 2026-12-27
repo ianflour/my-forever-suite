@@ -101,6 +101,8 @@ areasHidden = areasOff
 end
 local areaWatch = CreateFrame("Frame")
 areaWatch:SetScript("OnEvent", ApplyAreas)
+-- The game puts the blob alpha back on a new zone and when another quest is selected: apply again then.
+local AREA_EVENTS = { "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "SUPER_TRACKING_CHANGED" }
 mod = ESF:Module({
 id = "PetAndMinimapTweaks", category = "interface", name = "Pet and Minimap Tweaks", key = "misc",
 desc = "Pet keybinds that toggle autocast (/mfses petautocast picks the abilities), and hiding quest areas on the minimap.",
@@ -146,10 +148,8 @@ key = "miscHideQuestAreas", label = "Hide Unselected Quest Areas", default = fal
 tooltip = "Hides the blue quest areas on the minimap. The selected quest's area always stays visible.",
 onChange = function(on)
 areasOff = on and mod:IsOn() or false
-if areasOff then
-areaWatch:RegisterEvent("PLAYER_ENTERING_WORLD")
-else
-areaWatch:UnregisterEvent("PLAYER_ENTERING_WORLD")
+for _, e in ipairs(AREA_EVENTS) do
+if areasOff then areaWatch:RegisterEvent(e) else areaWatch:UnregisterEvent(e) end
 end
 ApplyAreas()
 end,

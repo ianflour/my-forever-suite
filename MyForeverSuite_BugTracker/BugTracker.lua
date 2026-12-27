@@ -69,8 +69,16 @@ if ok and not secure then
 return by or "?"
 end
 end
+-- Forbidden tables (protected frames) error on any read: skip them.
+local function readable(holder)
+if not canaccesstable then
+return true
+end
+local ok, can = pcall(canaccesstable, holder)
+return not (ok and can == false)
+end
 local function scan(label, holder, out, depth, seen)
-if type(holder) ~= "table" or seen[holder] then
+if type(holder) ~= "table" or seen[holder] or not readable(holder) then
 return
 end
 seen[holder] = true
@@ -95,7 +103,7 @@ local by = insecure(_G, name)
 if by then
 out[#out + 1] = { name, by }
 end
-scan(name, frame, out, 1, seen)
+pcall(scan, name, frame, out, 1, seen)
 end
 local manager = _G.EditModeManagerFrame
 local systems = manager and manager.registeredSystemFrames

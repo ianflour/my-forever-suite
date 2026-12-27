@@ -80,12 +80,6 @@ if data and ns.IsNumber(data.reaction) then
 return data.reaction
 end
 end
-if _G.GetFactionInfoByID then
-local standing = select(3, _G.GetFactionInfoByID(ARGENT_DAWN))
-if ns.IsNumber(standing) then
-return standing
-end
-end
 end
 function internal.ArgentWanted()
 local db = module.db

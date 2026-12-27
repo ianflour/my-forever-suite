@@ -1,5 +1,5 @@
 local _, ns = ...
-local _G, ipairs, type, format, floor, max, time = _G, ipairs, type, string.format, math.floor, math.max, time
+local _G, ipairs, next, type, format, floor, max, time = _G, ipairs, next, type, string.format, math.floor, math.max, time
 local CreateFrame, UIParent, InCombatLockdown = CreateFrame, UIParent, InCombatLockdown
 local L = ns.L
 -- Battleground queues: how long you've waited, what the game expects and what your own last
@@ -205,10 +205,18 @@ ns.Frames.StyleBox(frame.box, true, 70)
 frame.content = CreateFrame("Frame", nil, frame)
 frame.content:SetAllPoints()
 frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 1)
-frame:SetScript("OnUpdate", ns.Frames.Throttled(0.25, draw))
 end
+-- The clock only ticks while a queue is up; UPDATE_BATTLEFIELD_STATUS starts and stops it.
+local tick = ns.Frames.Throttled(0.25, draw)
+local function setTicking()
+if frame then
+frame:SetScript("OnUpdate", next(queues) ~= nil and tick or nil)
+end
+end
+internal.setTicking = setTicking
 local function onStatus()
 internal.Scan()
+setTicking()
 draw()
 end
 function module:OnEnable()
@@ -230,6 +238,7 @@ end
 function module:OnDisable()
 ns.AfterCombat(function()
 if frame and not module.enabled then
+frame:SetScript("OnUpdate", nil)
 frame:Hide()
 ns.EditMode.Unregister(frame)
 end

@@ -31,14 +31,39 @@ local KINDS = {
 internal.KINDS = KINDS
 local MAIL_ATTACHMENTS = 12
 
+-- Keys are "Name-Realm" with the realm's spaces taken out (UnitFullName's form), whichever API gave the realm.
+local function normalKey(key)
+return (key:gsub("%s", ""))
+end
+internal.normalKey = normalKey
 local function charKey()
 local name, realm = _G.UnitFullName("player")
 if not ns.IsText(name, true) then
 return nil
 end
-return name .. "-" .. (ns.IsText(realm, true) and realm or (_G.GetRealmName() or "?"))
+return normalKey(name .. "-" .. (ns.IsText(realm, true) and realm or (_G.GetRealmName() or "?")))
 end
 internal.charKey = charKey
+-- Older versions could save a realm with spaces (GetRealmName): move those to the spaceless key.
+function internal.MigrateKeys()
+local chars = module.db.chars
+local moved = {}
+for key, char in pairs(chars) do
+local fixed = normalKey(key)
+if fixed ~= key then
+moved[key] = fixed
+if not chars[fixed] or (char.at or 0) > (chars[fixed].at or 0) then
+chars[fixed] = char
+end
+end
+end
+for key in pairs(moved) do
+chars[key] = nil
+end
+for kind, banker in pairs(module.db.bankers) do
+module.db.bankers[kind] = normalKey(banker)
+end
+end
 local function record()
 local key = charKey()
 if not key then
@@ -69,23 +94,44 @@ end
 end
 return items
 end
+-- Forever's Enum.BagIndex: -1 is the keyring, 5 the reagent bag, 6-14 the character bank tabs.
+local function bagIndex()
+return _G.Enum and _G.Enum.BagIndex or {}
+end
 local function bagIds()
+local B = bagIndex()
 local last = _G.NUM_BAG_SLOTS or 4
 local list = {}
 for bag = 0, last do
 list[#list + 1] = bag
 end
+if type(B.ReagentBag) == "number" and B.ReagentBag > last then
+list[#list + 1] = B.ReagentBag
+end
 return list
 end
+internal.bagIds = bagIds
 local function bankIds()
+local B = bagIndex()
+local list = {}
+if B.CharacterBankTab_1 then
+for i = 1, 9 do
+local id = B["CharacterBankTab_" .. i]
+if type(id) == "number" then
+list[#list + 1] = id
+end
+end
+return list
+end
+-- Classic layout: the bank container (-1 there) and the bank bags after the bag slots.
+list[1] = B.Bank or _G.BANK_CONTAINER or -1
 local first = (_G.NUM_BAG_SLOTS or 4) + 1
-local count = _G.NUM_BANKBAGSLOTS or 7
-local list = { (_G.Enum and _G.Enum.BagIndex and _G.Enum.BagIndex.Bank) or -1 }
-for bag = first, first + count - 1 do
+for bag = first, first + (_G.NUM_BANKBAGSLOTS or 7) - 1 do
 list[#list + 1] = bag
 end
 return list
 end
+internal.bankIds = bankIds
 local function saveBags()
 local char = record()
 if not char then
@@ -377,7 +423,7 @@ module:Print(format(L.ALTITEMS_BANKER_CLEARED, kind))
 return
 end
 local realm = _G.GetRealmName() or "?"
-module.db.bankers[kind] = name:find("-", 1, true) and name or (name .. "-" .. realm:gsub("%s", ""))
+module.db.bankers[kind] = normalKey(name:find("-", 1, true) and name or (name .. "-" .. realm))
 module:Print(format(L.ALTITEMS_BANKER_SET, kind, name))
 return
 end
@@ -401,6 +447,7 @@ end },
 local queueBags = ns.Frames.Coalesce(saveBags, 1, module)
 local queueBank = ns.Frames.Coalesce(saveBank, 0.5, module)
 function module:OnEnable()
+internal.MigrateKeys()
 self:On("BAG_UPDATE_DELAYED", queueBags)
 self:On("PLAYER_EQUIPMENT_CHANGED", queueBags)
 self:On("PLAYER_MONEY", queueBags)

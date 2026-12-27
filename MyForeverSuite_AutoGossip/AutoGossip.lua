@@ -155,6 +155,19 @@ choices[current] = { id = id, name = name }
 module:Print(format(L.AUTOGOSSIP_REMEMBERED, name or ""))
 end
 module.onSelect = onSelect
+-- The gossip window's buttons pick by position (orderIndex): turn that back into the option id.
+local function onSelectByIndex(index)
+if not (C_GossipInfo and C_GossipInfo.GetOptions) then
+return
+end
+for _, option in ipairs(C_GossipInfo.GetOptions() or {}) do
+if option.orderIndex == index and option.gossipOptionID then
+onSelect(option.gossipOptionID)
+return
+end
+end
+end
+module.onSelectByIndex = onSelectByIndex
 -- Options that ask to confirm (a cost, a reset) are never chosen without you.
 local function onConfirm(_, id)
 local saved = current and module.db.choices[current]
@@ -189,6 +202,9 @@ self:On("GOSSIP_CONFIRM", onConfirm)
 self:On("GOSSIP_CLOSED", onClosed)
 if C_GossipInfo then
 self:Hook(C_GossipInfo, "SelectOption", onSelect)
+if C_GossipInfo.SelectOptionByIndex then
+self:Hook(C_GossipInfo, "SelectOptionByIndex", onSelectByIndex)
+end
 end
 end
 function module:OnDisable()

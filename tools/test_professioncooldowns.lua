@@ -8,6 +8,8 @@ dofile(here .. "harness.lua")
 issecretvalue = function() return false end
 securecallfunction = function(fn, ...) return fn(...) end
 local now = 1800000000
+local combat = false
+InCombatLockdown = function() return combat end
 time = function() return now end
 UnitGUID = function() return "Player-1-0001" end
 UnitName = function() return "Ford" end
@@ -95,6 +97,34 @@ handlers.TRADE_SKILL_SHOW()
 check(spells[888] == nil, "linked profession not saved")
 linked = false
 cooldowns[888] = nil
+-- casts: only recipes (and the Salt Shaker) are looked at, never in combat, never a secret id
+C_TradeSkillUI.GetTradeSkillLineForRecipe = function(id) return (id == 11480 or id == 11481) and 171 or nil end
+C_Spell.GetSpellTradeSkillLink = function() return nil end
+C_Spell.GetSpellCooldown = function() return nil end
+local I = m.internal
+check(I.IsTradeSkill(11480) and I.IsTradeSkill(19566) and not I.IsTradeSkill(133), "tradeskill casts known")
+cooldowns[11480], cooldowns[133] = 2 * 86400, 2 * 86400
+local after = C_Timer.After
+local queued = 0
+C_Timer.After = function(_, fn) queued = queued + 1 end
+I.OnCast(nil, "player", nil, 133)
+check(queued == 0, "a non-profession cast makes no timer")
+ns.IsNumber = (function(orig) return function(v) if v == "secret" then return false end return orig(v) end end)(ns.IsNumber)
+I.OnCast(nil, "player", nil, "secret")
+check(queued == 0, "a secret spell id is skipped")
+combat = true
+I.OnCast(nil, "player", nil, 11480)
+check(queued == 0, "nothing in combat")
+combat = false
+I.OnCast(nil, "player", nil, 11480)
+I.OnCast(nil, "player", nil, 11480)
+check(queued == 1, "one look for a burst of crafts")
+I.LookAtCast()
+local saved = false
+for _, spell in pairs(spells) do if spell.ready == now + 2 * 86400 then saved = true end end
+check(saved, "the recipe's cooldown is saved")
+C_Timer.After = after
+cooldowns[11480], cooldowns[133] = nil, nil
 -- when it ends, it's announced once
 printed = {}
 now = now + 4 * 86400 + 10

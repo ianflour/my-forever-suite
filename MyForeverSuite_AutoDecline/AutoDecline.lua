@@ -1,6 +1,6 @@
 local _, ns = ...
 local format = string.format
-local ipairs, pcall = ipairs, pcall
+local ipairs, pcall, type = ipairs, pcall, type
 local CancelDuel, DeclineGroup, DeclineQuest = CancelDuel, DeclineGroup, DeclineQuest
 local UnitExists, UnitIsPlayer, UnitName = UnitExists, UnitIsPlayer, UnitName
 local QUEST_UNITS = { "questnpc", "npc" }
@@ -108,21 +108,48 @@ end
 DeclineQuest()
 module:Print(format(L.AUTODECLINE_DECLINED_QUEST, who(name)))
 end
-local function onJoinRequest(_, guid)
-if not (RespondToInviteConfirmation and ns.IsText(guid)) then
+-- GROUP_INVITE_CONFIRMATION has no payload on this client: read the pending requests from the
+-- global API (C_PartyInfo has no GetInviteConfirmationInfo here).
+local function pendingInvites()
+local list = {}
+if GetPendingInviteConfirmations then
+local ok, pending = pcall(GetPendingInviteConfirmations)
+if ok and type(pending) == "table" then
+for _, guid in ipairs(pending) do
+list[#list + 1] = guid
+end
+end
+end
+if #list == 0 and GetNextPendingInviteConfirmation then
+local ok, guid = pcall(GetNextPendingInviteConfirmation)
+if ok and guid then
+list[1] = guid
+end
+end
+return list
+end
+local function onJoinRequest()
+if not RespondToInviteConfirmation then
 return
 end
-if module.db.allowFriends and (Units.IsFriendGUID(guid) or Units.IsGuildmateGUID(guid)) then
-return
-end
+local kept, declined = false, false
+for _, guid in ipairs(pendingInvites()) do
 local name
-if C_PartyInfo and C_PartyInfo.GetInviteConfirmationInfo then
-local ok, _, found = pcall(C_PartyInfo.GetInviteConfirmationInfo, guid)
-name = ok and found or nil
+if GetInviteConfirmationInfo then
+local ok, _, found = pcall(GetInviteConfirmationInfo, guid)
+name = ok and ns.IsText(found) and found or nil
 end
+if module.db.allowFriends and ns.IsText(guid) and (Units.IsFriendGUID(guid) or Units.IsGuildmateGUID(guid)) then
+kept = true
+else
 RespondToInviteConfirmation(guid, false)
-ns.ClosePopup("GROUP_INVITE_CONFIRMATION")
+declined = true
 module:Print(format(L.AUTODECLINE_DECLINED_JOIN, who(name)))
+end
+end
+if declined and not kept then
+ns.ClosePopup("GROUP_INVITE_CONFIRMATION")
+end
 end
 local function onGuild()
 if module.db.allowFriends then

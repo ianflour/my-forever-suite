@@ -44,7 +44,7 @@ module.category = "character"
 module.added = "1.12.0"
 module.options = {
 { key = "cap", name = L.TWINKHELPER_CAP, description = L.TWINKHELPER_CAP_DESC, choices = {
-{ "auto", L.TWINKHELPER_CAP_AUTO }, { "19", "19" }, { "29", "29" }, { "39", "39" }, { "49", "49" }, { "59", "59" },
+{ "auto", L.TWINKHELPER_CAP_AUTO }, { "19", "19" }, { "20", L.TWINKHELPER_CAP_SUMMONER }, { "29", "29" }, { "39", "39" }, { "49", "49" }, { "59", "59" },
 { "off", L.TWINKHELPER_CAP_OFF },
 } },
 { key = "quests", name = L.TWINKHELPER_QUESTS, description = L.TWINKHELPER_QUESTS_DESC,

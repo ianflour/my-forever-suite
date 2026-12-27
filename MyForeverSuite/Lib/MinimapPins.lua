@@ -84,21 +84,36 @@ if icons and icons.SetButtonRadius and ns.IsNumber(icons.radius) then
 icons:SetButtonRadius(icons.radius)
 end
 end
+-- EllesmereUI's rectangular minimap shows only a band of the square map: it cuts the top and
+-- bottom off by the same amount and sets that as the map's top and bottom hit insets.
+local function crop()
+local _, _, top, bottom = Minimap:GetHitRectInsets()
+top, bottom = ns.IsNumber(top) and top or 0, ns.IsNumber(bottom) and bottom or 0
+return max(top, bottom, 0)
+end
+MinimapPins.Crop = crop
 function MinimapPins.Inside(right, up, inset)
 local radius = Minimap:GetWidth() / 2 - (inset or 0)
 if square() then
-return abs(right) <= radius and abs(up) <= radius
+return abs(right) <= radius and abs(up) <= radius - crop()
 end
 return right * right + up * up <= radius * radius
 end
 function MinimapPins.ToEdge(right, up, inset)
 local radius = Minimap:GetWidth() / 2 - (inset or 0)
 if square() then
-local far = max(abs(right), abs(up))
-if far == 0 then
+local tall = max(radius - crop(), 0)
+local k
+if right ~= 0 then
+k = radius / abs(right)
+end
+if up ~= 0 and (not k or tall / abs(up) < k) then
+k = tall / abs(up)
+end
+if not k then
 return 0, 0
 end
-return right * radius / far, up * radius / far
+return right * k, up * k
 end
 local length = sqrt(right * right + up * up)
 if length == 0 then

@@ -50,7 +50,7 @@ end
 end
 local function stand()
 if C_ChatInfo and C_ChatInfo.PerformEmote then
-C_ChatInfo.PerformEmote("STAND")
+C_ChatInfo.PerformEmote("STAND", nil, true)
 elseif DoEmote then
 DoEmote("STAND")
 end

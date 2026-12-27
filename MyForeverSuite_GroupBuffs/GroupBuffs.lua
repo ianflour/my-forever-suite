@@ -58,8 +58,12 @@ end
 -- Seconds left of a buff on a unit (either version), 0 for no end, or nil when it's missing.
 function internal.Left(unit, buff, now)
 for _, name in ipairs({ buff.name, buff.groupAura }) do
-local aura = name and _G.C_UnitAuras and _G.C_UnitAuras.GetAuraDataBySpellName
-and _G.C_UnitAuras.GetAuraDataBySpellName(unit, name, "HELPFUL")
+local get = _G.C_UnitAuras and _G.C_UnitAuras.GetAuraDataBySpellName
+local ok, aura = false, nil
+if name and get then
+ok, aura = pcall(get, unit, name, "HELPFUL")
+aura = ok and ns.IsTable(aura) and aura or nil
+end
 if not aura and name and not (_G.C_UnitAuras and _G.C_UnitAuras.GetAuraDataBySpellName)
 and _G.AuraUtil and _G.AuraUtil.FindAuraByName then
 local found, _, _, _, _, expires = _G.AuraUtil.FindAuraByName(name, unit, "HELPFUL")
@@ -90,6 +94,10 @@ end
 function internal.Wanted(now)
 local mine = internal.Mine()
 if #mine == 0 or (not module.db.solo and not _G.IsInGroup()) then
+return {}
+end
+-- Auras the game keeps secret (instances, restrictions): nothing can be told, list nobody.
+if not ns.AurasReadable() then
 return {}
 end
 local out, soon = {}, (module.db.refresh or 0) * 60
@@ -171,7 +179,7 @@ r:SetAttribute("type2", w.buff.group and "spell" or nil)
 r:SetAttribute("spell2", w.buff.group)
 r:SetAttribute("unit", w.unit)
 local inRange = _G.C_Spell and _G.C_Spell.IsSpellInRange and _G.C_Spell.IsSpellInRange(w.buff.name, w.unit)
-local far = inRange == false
+local far = ns.IsReadable(inRange) and inRange == false
 r.text:SetText(format("%s  |cff%s%s%s|r", nameOf(w.unit), far and "808080" or "ffd200", w.buff.name,
 w.left and w.left > 0 and format(" (%d:%02d)", math.floor(w.left / 60), math.floor(w.left % 60)) or ""))
 r:Show()
@@ -216,6 +224,13 @@ frame.more:SetPoint("BOTTOMLEFT", 8, 5)
 frame:Hide()
 end
 local queue = ns.Frames.Coalesce(draw, 0.5, module)
+-- Only you, your party and your raid: not every nameplate and target around.
+local function onAura(_, unit)
+if ns.IsText(unit) and (unit == "player" or unit:find("^party%d+$") or unit:find("^raid%d+$")) then
+queue()
+end
+end
+internal.onAura = onAura
 local ticker
 function module:IsAvailable()
 local _, class = _G.UnitClass("player")
@@ -223,7 +238,7 @@ return internal.BUFFS[class] ~= nil
 end
 function module:OnEnable()
 self:On("GROUP_ROSTER_UPDATE", queue)
-self:On("UNIT_AURA", queue)
+self:On("UNIT_AURA", onAura)
 self:On("PLAYER_REGEN_ENABLED", draw)
 self:On("PLAYER_REGEN_DISABLED", draw)
 self:On("SPELLS_CHANGED", queue)

@@ -269,14 +269,18 @@ lastOther = active
 end
 confirm(index, active)
 end
+-- The game names the pack that ran the call (MyForeverSuite_GatheringTracking), not the core.
 local function onBlocked(_, addon, action)
-if addon == ns.name and type(action) == "string" and action:find("SetTracking", 1, true)
+if ns.IsText(addon) and addon:find("^MyForeverSuite") and ns.IsText(action) and action:find("SetTracking", 1, true)
 and not blocked then
 blocked = true
 stopSwapping()
 module:Print(L.GATHERINGTRACKING_BLOCKED)
 end
 end
+module.internal = module.internal or {}
+module.internal.onBlocked = onBlocked
+module.internal.IsBlocked = function() return blocked end
 local REAPPLY_EVENTS = { "PLAYER_ENTERING_WORLD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }
 function module:OnEnable()
 for _, event in ipairs(REAPPLY_EVENTS) do

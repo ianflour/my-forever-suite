@@ -145,9 +145,11 @@ IsInGuild = function() return false end
 local av = enable("AutoVendor")
 av.handlers.MERCHANT_SHOW()
 check("sold only the unlocked gray", count("Use") == 1 and W.calls[#W.calls][2] == 0 and W.calls[#W.calls][3] == 1)
-check("repaired from own money", count("Repair") == 1)
+check("no repair before the junk is sold", count("Repair") == 0)
 check("summary says 1 item for 50c", printed[#printed] and printed[#printed]:find("Sold 1 junk", 1, true) ~= nil,
   printed[#printed])
+W.after()
+check("repaired from own money after selling", count("Repair") == 1)
 -- GameTweaks ------------------------------------------------------------------------
 W.cvars = { ffxDeath = "1", ffxNether = "1", ffxGlow = "1", weatherDensity = "3", cameraDistanceMaxZoomFactor = "1.9",
   nameplateShowEnemies = "1" }
@@ -249,6 +251,10 @@ ag.onConfirm(nil, 21)
 check("confirm-needing option forgotten", ag.db.choices["Creature:5678"] == nil)
 W.keyDown = "ctrl"; ag.onSelect(22); ag.onSelect(22); W.keyDown = nil
 check("ctrl-click again forgets", ag.db.choices["Creature:5678"] == nil)
+W.options = { { gossipOptionID = 21, name = "Train me.", orderIndex = 0 }, { gossipOptionID = 22, name = "Reset talents.", orderIndex = 1 } }
+W.keyDown = "ctrl"; ag.onSelectByIndex(1); W.keyDown = nil
+check("ctrl-click by window position remembers", ag.db.choices["Creature:5678"] and ag.db.choices["Creature:5678"].id == 22)
+ag.db.choices["Creature:5678"] = nil
 W.options = { { gossipOptionID = 31, name = "Make this inn your home.", icon = 132052 } }
 W.now = W.now + 5; ag.handlers.GOSSIP_SHOW()
 check("innkeeper bind never picked as only option", count("SelectOption") == 2)

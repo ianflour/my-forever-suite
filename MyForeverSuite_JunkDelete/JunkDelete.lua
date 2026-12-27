@@ -64,7 +64,7 @@ local CORNER_SIZE = 24
 local FIT, NUDGE_X, NUDGE_Y = 1.08, 3.6, 2.3
 local function eligible(bag, slot, info)
 local db = module.db
-if not info or not info.itemID or db.ignored[info.itemID] then
+if not info or not info.itemID or db.ignored[info.itemID] or ns.ItemLocked(info.itemID) then
 return false
 end
 if ns.Bags.IsJunk(bag, slot, info, db.common) then
@@ -82,6 +82,7 @@ local inSet = C_Container.GetContainerItemEquipmentSetInfo
 and C_Container.GetContainerItemEquipmentSetInfo(bag, slot)
 return not inSet
 end
+module.internal = { eligible = eligible }
 local function worth(link)
 local vendor = ns.Prices.Vendor(link)
 if not module.db.auction then
@@ -97,6 +98,16 @@ end
 local button
 local corner
 local target
+-- The loot window the buttons sit on: ElvUI's own while its loot window replaces the game's.
+local owner
+local function lootFrame()
+return owner or ns.UICompat.LootFrame()
+end
+-- The corner button sits by the game's close button: a window without one gets the button below.
+local function placeBelow()
+local loot = lootFrame()
+return module.db.place == "below" or not (loot and loot.ClosePanelButton)
+end
 local function lootFits(index)
 local link = GetLootSlotLink and GetLootSlotLink(index)
 if not ns.IsText(link, true) then
@@ -138,7 +149,7 @@ end
 return false
 end
 local function wanted()
-local loot = _G.LootFrame
+local loot = lootFrame()
 return module.enabled and loot ~= nil and loot:IsShown() and not InCombatLockdown()
 and not ns.Gamepad.On() and lootNeedsRoom()
 end
@@ -178,7 +189,7 @@ highlight:SetPoint("TOP", corner, "TOP", 0, -NUDGE_Y)
 end
 end
 local function placeCorner()
-local loot = _G.LootFrame
+local loot = lootFrame()
 local close = loot and loot.ClosePanelButton
 if not (close and close:IsShown()) then
 return
@@ -221,19 +232,19 @@ bag = bag, slot = slot, link = info.hyperlink, count = info.stackCount,
 itemID = info.itemID, value = value, name = name,
 }
 local widest = MAX_WIDTH
-if module.db.place ~= "below" then
+if not placeBelow() then
 widest = MIN_WIDTH
 elseif module.db.onButton then
 button:SetText(format(L.JUNKDELETE_BUTTON, name, ns.Money(value)))
 else
 button:SetText(L.JUNKDELETE_LABEL)
-local lootWidth = _G.LootFrame:GetWidth()
+local lootWidth = lootFrame():GetWidth()
 widest = ns.IsNumber(lootWidth) and lootWidth > MIN_WIDTH and lootWidth or LOOT_WIDTH
 end
 button:SetWidth(min(widest, max(MIN_WIDTH, button:GetTextWidth() + PADDING)))
 end
 end
-local below = module.db.place == "below"
+local below = placeBelow()
 button:SetShown(target ~= nil and below)
 if target and not below then
 placeCorner()
@@ -298,10 +309,13 @@ end
 destroy(want)
 end
 local function build()
-local loot = _G.LootFrame
+local loot = lootFrame()
 if button or not loot then
 return
 end
+owner = loot
+-- ElvUI shows its loot window from its own LOOT_OPENED handler, which may run after this one.
+module:HookScript(loot, "OnShow", refresh)
 button = ns.Frames.Button(loot, nil, MIN_WIDTH, onClick)
 button:SetPoint("TOP", loot, "BOTTOM", 0, -4)
 button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
