@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**167 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**169 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -91,7 +91,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (167)
+## Every module (169)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -126,8 +126,9 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Wide Vendor Window**: Show 20 items on each page of a vendor's window instead of 10, in a window about twice as wide.
 - **Window Extras**: Add a Wowhead link to the quest log, an Undress button to the dressing room, a Train All button to trainers, and make quest text larger.
 
-### Character (28)
+### Character (30)
 
+- **AI Export**: Copy this character as text for ChatGPT, Claude or another AI assistant (/aiexport, or /aiexport <question>): race, class, level and spec, every stat, each equipped item with item level, stats and enchant, the talents by tree, and professions, in a layout assistants read well. It tells the assistant the game is WoW: Forever.
 - **Auto Shot Timer**: Hunters: a bar for Auto Shot. Yellow while the bow reloads, when you can move; green for the last half second, the aim, when you must stand still; red if you're moving then and the shot waits. Place it in Edit Mode.
 - **Battleground Reputation**: Tracks the reputation each battleground match gives you: a window after the match with your standings, what is left to the next one and roughly how many matches that takes, today's totals, your Marks of Honor, reputation and honor per hour in each battleground, and your recent matches. Open it with /bgrep.
 - **Buff Reminders**: Show an icon out of combat for each of your own class buffs you're missing or that runs out soon, a missing weapon imbue or poison, an unhappy pet, and unspent talent points. Place it in Edit Mode.
@@ -155,6 +156,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Trinket Menu**: Two buttons with your trinkets: click one to use it, hover to pick another trinket from your bags. A trinket picked in combat is put on as soon as you leave combat. Can swap a used trinket for a ready one. Place it in Layout Mode.
 - **Twink Helper**: For twinks: everything the ForeverTwink addon did, now in the suite. Warns before a quest reward or experience takes you past your battleground bracket's cap, and opens a guide (/twink) with gear builds for every class and bracket marked with what you own, PvP talent specs, enchants, a consumables kit with what stacks, Legacy points, rank and reputation goals, a roster of your twinks and preparation steps. Gear from ForeverTwink (MIT), foreverbattlegrounds.com, foreverupgrade.com and forevertwinking.com; talent specs from damagemeters.com.
 - **What's Training**: A list of the class spells you can train now and what they cost (with your reputation discount), the ones coming in the next levels and the ones a talent would unlock; spells quests teach, warlock grimoires and hunter pet skills; and a Professions tab with the recipes your trainers teach for your skill. With a button on your spellbook, beside your trainer and /training. Data from the What's Training addon (MIT License).
+- **WoWSims Export**: Copy this character for the WoWSims Forever simulator (/wowsims): race, level, talents, professions and equipped gear with enchants, in the format the sim's Import > Addon box reads (the same as the WoWSims Exporter addon). It names the sim page for your spec.
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
 ### Units (22)

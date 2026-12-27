@@ -57,7 +57,7 @@ units = {
 "NameplateComboPoints", "TargetMarkers" } },
 { "unitframes", { "HideUnitFrames", "PartyFrames", "ClassColors", "HideEliteBorder", "MinimalStatusText",
 "DruidManaBar", "TotemTimers", "RangeFinder" } },
-{ "combat", { "ThreatMeter", "DangerAlerts", "GearScore", "RangeText" } },
+{ "combat", { "ThreatMeter", "DangerAlerts", "GearScore", "RangeText", "AIExport", "WoWSimsExport" } },
 { "pvp", { "QueueHelper", "BattlegroundTimers", "FlagCarriers" } },
 },
 }
@@ -100,6 +100,8 @@ QuickFix = "fix stuck camera graphics textures windows cursor combat log chat re
 MuteSounds = "mute sound pet mount crafting quiet audio",
 SettingsBackup = "backup restore keybinds bindings macros chat windows save",
 ProfessionLeveling = "leveling skill up skillup guide 1-300 cheapest tailoring bags profit profession train",
+AIExport = "ai chatgpt claude assistant export copy character gear talents professions stats llm",
+WoWSimsExport = "wowsims sim simulator simulation export import gear talents dps",
 GearScore = "gearscore gs item level ilvl inspect raid check lfg group finder",
 ItemUses = "whatsthatfor uses reagent recipe crafting what for writ crate reputation turn in",
 ActionBarGlow = "glowingbars glow action bar buff reagent rank cooldown ready highlight",

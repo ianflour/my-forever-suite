@@ -5,6 +5,7 @@ package-as: MyForeverSuite
 
 move-folders:
   MyForeverSuite/MyForeverSuite: MyForeverSuite
+  MyForeverSuite/MyForeverSuite_AIExport: MyForeverSuite_AIExport
   MyForeverSuite/MyForeverSuite_ActionBarGlow: MyForeverSuite_ActionBarGlow
   MyForeverSuite/MyForeverSuite_ActionBarSaver: MyForeverSuite_ActionBarSaver
   MyForeverSuite/MyForeverSuite_AddOnsList: MyForeverSuite_AddOnsList
@@ -176,6 +177,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_WideVendor: MyForeverSuite_WideVendor
   MyForeverSuite/MyForeverSuite_WindowExtras: MyForeverSuite_WindowExtras
   MyForeverSuite/MyForeverSuite_Wishlist: MyForeverSuite_Wishlist
+  MyForeverSuite/MyForeverSuite_WoWSimsExport: MyForeverSuite_WoWSimsExport
   MyForeverSuite/MyForeverSuite_XPBarText: MyForeverSuite_XPBarText
 
 ignore:

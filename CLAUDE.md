@@ -71,8 +71,9 @@ function module:OnDisable() ns.Slash.Remove("KEY", "/cmd") end
    Set-Location C:\Users\0\code\my-forever-suite; $f=0; foreach($t in Get-ChildItem tools\test_*.lua){ $o = luajit $t.FullName . 2>&1; if($LASTEXITCODE -ne 0){$f++; "FAIL $($t.Name)"; $o | Select-Object -Last 4} }; "failed files: $f"; $j = Start-Job { Set-Location C:\Users\0\code\my-forever-suite; luajit tools/sim.lua . 2>&1 | Select-Object -Last 1 }; if (Wait-Job $j -Timeout 240) { Receive-Job $j } else { "sim timeout"; Stop-Job $j }
    ```
    Need `failed files: 0` and `missing: 0`.
-3. `git add -A && git commit -m "..." && git push && git tag vX.Y.Z && git push origin vX.Y.Z`, then
-   `sleep 100 && gh run list -L 1`. TOCs never change (`@project-version@`); a repo copy reports "dev".
+3. As separate commands (a combined one gets denied): `git add -A`, `git commit -m "..."`, `git push`,
+   `git tag vX.Y.Z`, `git push origin vX.Y.Z`; later `gh run list -L 1` (no `sleep && gh`: blocked).
+   TOCs never change (`@project-version@`); a repo copy reports "dev".
 
 ## Generated files (edit the generator, not the output)
 
@@ -103,4 +104,34 @@ After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_
 - Errors that only show the suite's `Core.lua` dispatch or `BugTracker` in the stack are often another
   addon's blocked action recorded by BugTracker (e.g. RXPGuides' level-up emote).
 - Rival addons lock modules (`Lib/Rivals.lua`): ForeverTwink → TwinkHelper, What's Training → WhatsTraining,
-  Leatrix Plus, ForeverRecipes → RecipeSources, etc.
+  Leatrix Plus, ForeverRecipes → RecipeSources, etc. `/mfs blocked` lists them in game.
+- Helpers that **don't exist** (sessions invented them): `ns.Text`, `ns.IsSecret` (use `ns.IsReadable`),
+  `ns.EditMode.Active` (it's `IsActive`), option key `values` (it's `choices`). Grep `MyForeverSuite/` before using one.
+- Hooking a Blizzard mixin on every update (RecipeSources on the recipe view) stacked hooks until a C stack
+  overflow: hook once, guarded by a flag.
+- Suite windows on a strata above the game's windows covered bags/character sheet: use normal strata.
+- Players share first names on Forever: identify characters by the full `Name-Suffix` (mail, alts).
+
+## User decisions (don't undo)
+
+New modules start off; a new character starts with every module off. Profession Cooldowns: only cooldowns ≥ 3 h.
+Auto Gossip never picks or remembers "set hearthstone". Trinket Menu shows no tooltips. The minimap drawer and the
+MFS button menu stay open until clicked again. Farm: 5 instances per hour, no daily cap. Situation Gear swaps the
+Argent Dawn trinket only where kills still give rep.
+
+## Taint and Forever API traps (each one caused an error flood before)
+
+- Taints Blizzard code, don't do it: writing any field on a Blizzard frame (`LootFrame.panelMaxHeight` → TallLootWindow
+  retired); `EditModeManagerFrame:ClearSelectedSystem()`, `C_EditMode.SetActiveLayout`; opening/closing the Settings
+  panel from addon code while Edit Mode or the game menu is open; collapsing or re-sorting Blizzard's quest tracker
+  (add/remove watches, focus a quest); changing the open world map's zone; opening quest details through the window
+  manager (`ShowUIPanel`); filtering the Group Finder's own result list (its whispers then error).
+- Safe routes: `C_Map.OpenWorldMap(mapID)`, the quest details popup directly, own lists/panels beside Blizzard ones,
+  SetPoint/SetScale/hooksecurefunc, `ns.AfterCombat(fn)` for anything protected.
+- `UnitPower` and many unit/threat numbers are secret in combat (Rotation compared one: 25,752 errors).
+- Gone as globals on this client (namespaced versions exist): `GetSkillLineInfo` (use `ns.Professions`),
+  `PickupSpell` (`C_Spell.PickupSpell`), `EquipItemByName` (`C_Item.`). Missing: `ChatFrame_AddChannel`,
+  `CombatLogGetCurrentEventInfo`, event `SCRIPT_ERROR` (core skips unknown events). Check `../wow-forever-api` first.
+- Frame names differ from Classic: zone text `MinimapCluster.ZoneTextButton`, zoom `Minimap.ZoomIn/ZoomOut`, the
+  "sun" minimap icon is `AddonCompartmentFrame`; new-style tabs sit ~3 px apart (not 16 px overlap).
+- The XP bar is hidden at level 60 and the rep bar needs a watched faction: no CVar brings them back.

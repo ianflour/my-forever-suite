@@ -13,6 +13,17 @@ generators that read installed addons: those take `"D:/World of Warcraft/_foreve
   Its frames are placeholder mocks (no ScrollBox/dropdowns): test `module.internal` logic, not windows.
   Boilerplate: copy the top ~30 lines of `test_petencyclopedia.lua` (globals, `MyForeverSuiteCharDB = { known = true }`,
   load core, load pack, `check()` helper).
+- **Harness quirks** (most "failures" in new tests are these, not bugs):
+  - Every unknown global is auto-mocked (truthy, callable; `C_*` tables look present, uppercase globals come back as
+    strings). Fake the modern API explicitly, set unwanted globals to `false` (nil brings the mock back), test
+    existence with `rawget(_G, name)`. Loops over `SLASH_X1..n` never end: cap them; set `SlashCmdList = {}`.
+  - `securecallfunction` / `ns.Call` is a mock, so OnEnable bodies don't run: call handlers directly.
+  - `date`, `time`, `GetTime`, `Enum` are mocks: set `date, time = os.date, os.time` etc. in the test.
+  - `CreateFrame` returns one shared mock (state leaks between tests): give the test its own fake frames.
+  - Modules that capture globals as locals at load (`InCombatLockdown`, `GetTime`, `C_Item.*`) ignore later stubs:
+    stub before loading the pack, or look the function up at call time in the module.
+  - Mock `LootFrame:IsShown()` is truthy, `IsQuestFlaggedCompleted` says done, `PlayerHasToy` says owned: stub them.
+  - Test output: stderr text isn't a failure; match `(?m)^FAIL` or the `N checks, 0 failing` line.
 - Which test covers what: name matches the module (`test_<module>.lua`); grouped ones: `test_newmodules.lua`
   (TwinkHelper, Attunements and other newer modules), `test_leatrix.lua` (AutoAccept/AutoGossip/ChatTweaks/...),
   `test_classmodules.lua`, `test_combatmodules.lua`, `test_quicktools.lua`, `test_pvp.lua` (battleground modules),

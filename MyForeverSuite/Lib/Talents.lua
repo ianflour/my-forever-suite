@@ -95,6 +95,46 @@ end
 end)
 return ranks
 end
+-- Every talent of the active tree: { definitionID, spellID, name, rank, max, groupID, posY, posX }, ranks 0 included,
+-- in tree order (top to bottom, left to right). Empty when the game has no talent data yet.
+function Talents.Entries()
+local list = {}
+local configID, treeID = activeTree()
+if not (configID and C_Traits.GetTreeNodes and C_Traits.GetNodeInfo and C_Traits.GetEntryInfo
+and C_Traits.GetDefinitionInfo) then
+return list
+end
+local spellName = _G.C_Spell and _G.C_Spell.GetSpellName
+pcall(function()
+for _, nodeID in ipairs(C_Traits.GetTreeNodes(treeID) or {}) do
+local node = C_Traits.GetNodeInfo(configID, nodeID)
+if type(node) == "table" and readable(node.maxRanks) and node.maxRanks > 0 then
+local entryID = node.activeEntry and node.activeEntry.entryID
+or (type(node.entryIDs) == "table" and node.entryIDs[1])
+local entry = entryID and C_Traits.GetEntryInfo(configID, entryID)
+local defID = type(entry) == "table" and entry.definitionID
+local def = defID and C_Traits.GetDefinitionInfo(defID)
+local spell = type(def) == "table" and def.spellID
+local name = type(def) == "table" and ns.IsText(def.overrideName) and def.overrideName
+or spell and spellName and spellName(spell)
+local rank = ns.IsNumber(node.currentRank) and node.currentRank or ns.IsNumber(node.activeRank) and node.activeRank or 0
+local group = type(node.groupIDs) == "table" and node.groupIDs[1]
+if defID and ns.IsText(name) then
+list[#list + 1] = { definitionID = defID, spellID = spell, name = name, rank = rank, max = node.maxRanks,
+groupID = ns.IsNumber(group) and group or nil, posY = ns.IsNumber(node.posY) and node.posY or 0,
+posX = ns.IsNumber(node.posX) and node.posX or 0 }
+end
+end
+end
+end)
+sort(list, function(a, b)
+if a.posY ~= b.posY then
+return a.posY < b.posY
+end
+return a.posX < b.posX
+end)
+return list
+end
 function Talents.Dominant(configID, tabs)
 tabs = tabs or Talents.Tabs(configID)
 if not tabs then

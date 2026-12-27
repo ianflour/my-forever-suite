@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.37.0
+
+- **New module: AI Export** (off by default, Combat group). `/aiexport` (or `/aiexport <question>`) shows this character as text to paste into ChatGPT, Claude or another AI assistant: race, class, level and spec, all stats, every equipped item with item level, stats and enchant from the game's tooltip, talents by tree, and professions. It tells the assistant the game is WoW: Forever. Options: item IDs, and gear in your bags as possible swaps.
+- **New module: WoWSims Export** (off by default, Combat group). `/wowsims` shows the text the WoWSims Forever simulator imports (Import > Addon): race, level, talents, professions and equipped gear with enchants and random suffixes, in the same format as the WoWSims Exporter addon (MIT). It names the sim page for your spec.
+
 ## 1.36.0
 
 - **New module: Pet Encyclopedia** (off by default, Character group). A window of every tameable beast and every pet ability rank, opened with `/pets` (or `/pets <name>` to search). Pick a family to see its ability, damage, armor and health bonuses and diet; search by beast, area, look or ability; show only beasts you can tame at your level, rares, or beasts outside dungeons; sort by level, attack speed or name. The Abilities view lists each rank with its pet level, training point cost (or "not known yet" for the abilities new in Forever) and the beasts that teach it. Hover any row for the details. Data from Petopia's WoW Forever pages: 745 beasts, 18 families, 31 abilities.

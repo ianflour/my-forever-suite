@@ -165,3 +165,5 @@ MuteSounds
 SettingsBackup
 PetTooltip
 PetEncyclopedia
+AIExport
+WoWSimsExport

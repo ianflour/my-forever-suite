@@ -25,7 +25,15 @@ Builds `MyForeverSuite_TwinkHelper/Data.lua` + `Guide.lua`:
 - forevertwinking.com pages: `https://forevertwinking.com/guides/<class>-<bracket>-gear`; the
   `update19.py`-style scraper lived in the scratchpad: parse the page's JSON build blocks (random-enchant items
   appear as "id:suffix").
-- Talent names/ranks must match **Forever's** trees (Classic guide builds often don't fit).
+- Talent names/ranks must match **Forever's** trees (Classic guide builds often don't fit; Warcraft Tavern's guides
+  are Classic: skip them).
+- forevertwinking.com re-simulates pages (e.g. Dec 11, Dec 24): when a page changed, rebuild that build's whole gear
+  list from the page instead of patching slots. Its builds come from an API selected by cookies `ft-bracket`,
+  `ft-class`, `ft-race`, `ft-spec`.
+- Forever renamed some consumables (9206 "Elixir of Greater Strength", "Elixir of Ogre Strength", "Elixir of Fire
+  Power"); match by id, not Classic names. Items above a bracket's level don't belong in its consumables.
+- Scoring gear for a bracket: drop 0% "drops" and quest rewards whose quest min level is above the bracket.
+- Generators must write LF (open output with "wb").
 
 ## Pets (pets.py)
 

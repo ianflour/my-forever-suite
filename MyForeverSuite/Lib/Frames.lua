@@ -215,6 +215,58 @@ for _, p in ipairs(points) do
 frame:SetPoint(p[1], p[2], p[3], p[4], p[5])
 end
 end
+-- A window with a read-only text box to copy from: window:SetText(text) shows and selects it.
+function Frames.CopyWindow(name, title, opts)
+opts = opts or {}
+local f = Frames.PortraitWindow(name, title, {
+width = opts.width or 640, height = opts.height or 480, resize = { 420, 260, 1600, 1200 }, strata = "DIALOG",
+layout = opts.layout,
+})
+if f.Inset then
+f.Inset:Hide()
+end
+local inset = Frames.Inset(f)
+inset:SetPoint("TOPLEFT", 4, -60)
+inset:SetPoint("BOTTOMRIGHT", -6, 30)
+local scroll = CreateFrame("ScrollFrame", nil, inset, "UIPanelScrollFrameTemplate")
+scroll:SetPoint("TOPLEFT", 8, -6)
+scroll:SetPoint("BOTTOMRIGHT", -28, 6)
+local box = CreateFrame("EditBox", nil, scroll)
+box:SetMultiLine(true)
+box:SetAutoFocus(false)
+box:SetFontObject(opts.font or ChatFontNormal)
+box:SetWidth(560)
+box:SetScript("OnEscapePressed", function(self)
+self:ClearFocus()
+f:Hide()
+end)
+box:SetScript("OnTextChanged", function(self, user)
+if user then
+self:SetText(self.shown or "")
+self:HighlightText()
+end
+end)
+box:SetScript("OnEditFocusGained", function(self)
+self:HighlightText()
+end)
+scroll:SetScrollChild(box)
+scroll:SetScript("OnSizeChanged", function(_, width)
+box:SetWidth(width)
+end)
+local hint = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+hint:SetPoint("BOTTOMLEFT", 12, 10)
+hint:SetText(ns.L.FRAMES_COPY_HINT)
+f.box, f.hint = box, hint
+function f:SetText(text)
+box.shown = text or ""
+box:SetText(box.shown)
+box:SetCursorPosition(0)
+self:Show()
+box:SetFocus()
+box:HighlightText()
+end
+return f
+end
 function Frames.Button(parent, text, width, onClick)
 local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
 button:SetSize(width, 22)
