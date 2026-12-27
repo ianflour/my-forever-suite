@@ -44,6 +44,13 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
   profession gear when you gather, your fishing gear while you fish. It always puts your own
   gear back afterwards.
 - **Action Bar Saver:** separate action bars for each spec.
+- **Twink Helper:** best gear, enchants, consumables and talents for the 19, 29 and 39 PvP brackets,
+  with where each item comes from (quest, dungeon, Auction House) and your XP kept in check.
+- **Hunter pets:** Pet Tooltip shows any beast's family, attack speed and taught abilities as you point at
+  it; Pet Encyclopedia (`/pets`) lists every tameable beast and pet ability rank. Twink Helper adds the best
+  pet and training plan for your bracket.
+- **AI Export and WoWSims Export:** copy your gear, stats, talents and professions for ChatGPT, Claude or
+  another assistant (`/aiexport`), or for the WoWSims Forever simulator (`/wowsims`).
 - **Hunters, priests, mages and druids:** Auto Shot timer, a Feed Pet button, a group buff list.
 
 **Items and gold**
@@ -86,7 +93,7 @@ GitHub: https://github.com/ianflour/my-forever-suite/issues
 
 Open source under GPL-3.0. Some parts come from ExtraSausage, Forever Loot Sparkles,
 Voyager: Forever, Auxy Loot, ForeverDB, Questie, What's Training, Crate-O-Matic,
-CommerceAuthority and ForeverTwink. Thank you to their authors. Details are in CREDITS.md
+CommerceAuthority, ForeverTwink and the WoWSims Exporter; pet data from Petopia. Thank you to their authors. Details are in CREDITS.md
 in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite

@@ -22,6 +22,8 @@ other addons or is built from their data. Thank you to their authors.
 | Crate-O-Matic, by Paul (wowforevertalents.com) | MIT | Waylaid Crates, Item Uses (licence text in those packs) |
 | CommerceAuthority, by Tylesser | MIT | Waylaid Crates (licence text in that pack) |
 | ForeverTwink contributors | MIT | Twink Helper: its data, guide window and logic, moved into the suite; tools/twink (licence text in Twink Helper and tools/twink) |
+| WoWSims Exporter (wowsims/exporter), by General Wrex and contributors | MIT | WoWSims Export: its export format, race and spec rules and the Forever talent order (licence text in that pack) |
+| Petopia (wow-petopia.com/forever) | Facts read from its pages, no code | Pet Tooltip, Pet Encyclopedia, Twink Helper's hunter pets |
 | GearScoreLite, by Mirrikat45 | Its scoring formula only, no code | Gear Score |
 
 ## Used while running
