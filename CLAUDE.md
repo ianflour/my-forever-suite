@@ -1,6 +1,6 @@
 # My Forever Suite (MFS)
 
-One addon made of a core (`MyForeverSuite/`) and ~167 load-on-demand module addons
+One addon made of a core (`MyForeverSuite/`) and ~170 load-on-demand module addons
 (`MyForeverSuite_<Module>/`). GPL-3.0. CurseForge 1882064. What each module does: `MODULES.md`
 (generated; grep it instead of opening modules). Borrowed code/data and licences: `CREDITS.md`.
 Tools, tests and generators: `tools/` (see `tools/CLAUDE.md`).
@@ -112,6 +112,14 @@ After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_
   overflow: hook once, guarded by a flag.
 - Suite windows on a strata above the game's windows covered bags/character sheet: use normal strata.
 - Players share first names on Forever: identify characters by the full `Name-Suffix` (mail, alts).
+
+## Module notes not obvious from the code
+
+- CompactMinimap drawer: LibDBIcon buttons use SetFixedFrameStrata/Level, so the drawer unlocks, sets, re-locks them;
+  it's anchored at creation because WIM reads GetLeft() of collected buttons.
+- QuestTracker's own list hides Blizzard's tracker Questie-style (alpha 0 + Hide out of combat).
+- UndercutScan: one SendSearchQuery per item key, first page only; your own rows aren't competitors.
+- Waylaid Crates: Crate-O-Matic's and ForeverDB's writ rep (75/125/200) is pre-hotfix; don't use it.
 
 ## User decisions (don't undo)
 
