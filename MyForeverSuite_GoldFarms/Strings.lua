@@ -1,0 +1,43 @@
+local _, ns = ...
+-- English texts only this module uses: they load with the module.
+local L = ns.NewLocale("enUS")
+if not L then
+return
+end
+L.GOLDFARMS_WINDOW = "Gold Farms"
+L.GOLDFARMS_OPEN = "Gold Farms"
+L.GOLDFARMS_OPEN_BUTTON = "Open"
+L.GOLDFARMS_OPEN_DESC = "Browse gold farms for your class, spec and level."
+L.GOLDFARMS_SLASH_HELP = { usage = "[text]", description = "Open the gold farm list, or search it for a farm, zone or drop." }
+L.GOLDFARMS_MACRO_WHAT = "the gold farm list"
+L.GOLDFARMS_ALL_CLASSES = "All Classes"
+L.GOLDFARMS_ANY_SPEC = "Any Spec"
+L.GOLDFARMS_ALL_KINDS = "All Types"
+L.GOLDFARMS_KIND_SOLO = "Mobs"
+L.GOLDFARMS_KIND_GATHER = "Gathering"
+L.GOLDFARMS_KIND_DUNGEON = "Dungeon"
+L.GOLDFARMS_KIND_PROFESSION = "Profession"
+L.GOLDFARMS_KIND_OTHER = "Other"
+L.GOLDFARMS_LEVEL_NOW = "I Can Do Now"
+L.GOLDFARMS_LEVEL_BAND = "Made for My Level"
+L.GOLDFARMS_LEVEL_ALL = "Any Level"
+L.GOLDFARMS_SORT_GOLD = "By Gold/Hour"
+L.GOLDFARMS_SORT_LEVEL = "By Level"
+L.GOLDFARMS_SORT_NAME = "By Name"
+L.GOLDFARMS_HINT = "Gold/hour is the guide's estimate at auction prices (~ = only player reports). Hover a row for the route, drops and current prices."
+L.GOLDFARMS_COUNT = "%d shown"
+L.GOLDFARMS_SOURCE = "Data: Forever gold guides, Dec 2026"
+L.GOLDFARMS_NOTHING = "Nothing matches."
+L.GOLDFARMS_LEVEL = "level %s"
+L.GOLDFARMS_FOR = "For: %s"
+L.GOLDFARMS_GPH = "About %dg an hour (guide estimate)"
+L.GOLDFARMS_REPORTS = "Players report: %s"
+L.GOLDFARMS_ROUTE = "Route: %s"
+L.GOLDFARMS_DROPS = "Drops: %s"
+L.GOLDFARMS_NEEDS = "Needs: %s"
+L.GOLDFARMS_RISKS = "Risks: %s"
+L.GOLDFARMS_NOTE = "%s: %s"
+L.GOLDFARMS_PRICES = "Prices now: %s"
+L.GOLDFARMS_VENDOR = "(vendor)"
+L.GOLDFARMS_CLASSIC = "Classic-era info, not checked on Forever."
+L.GOLDFARMS_SOURCE_LINE = "Source: %s"

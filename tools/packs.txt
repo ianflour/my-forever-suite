@@ -167,3 +167,4 @@ PetTooltip
 PetEncyclopedia
 AIExport
 WoWSimsExport
+GoldFarms

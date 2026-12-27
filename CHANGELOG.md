@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.38.0
+
+- **New module: Gold Farms** (off by default, Loot group). `/goldfarms` lists 118 gold farms for WoW Forever, for every class and spec from level 10 to 60: solo dungeon runs (Zul'Farrak, Maraudon, Dire Maul, Blackrock Depths), mage AoE spots, rogue pockets, hunter and warlock tribute and satyr runs, open-world mobs, mining, herbalism, skinning and fishing routes, professions and services. It opens on your class, spec and level; filter by type and sort by gold per hour. Hover a farm for its route, drops, needs, risks, a tip for your class, a rough gold per hour with its source, and what the key drops sell for right now (Auctionator or the suite's own scan).
+
 ## 1.37.0
 
 - **New module: AI Export** (off by default, Combat group). `/aiexport` (or `/aiexport <question>`) shows this character as text to paste into ChatGPT, Claude or another AI assistant: race, class, level and spec, all stats, every equipped item with item level, stats and enchant from the game's tooltip, talents by tree, and professions. It tells the assistant the game is WoW: Forever. Options: item IDs, and gear in your bags as possible swaps.

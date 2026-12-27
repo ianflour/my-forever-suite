@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**169 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**170 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -98,7 +98,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (169)
+## Every module (170)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -133,7 +133,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Wide Vendor Window**: Show 20 items on each page of a vendor's window instead of 10, in a window about twice as wide.
 - **Window Extras**: Add a Wowhead link to the quest log, an Undress button to the dressing room, a Train All button to trainers, and make quest text larger.
 
-### Character (30)
+### Character (31)
 
 - **AI Export**: Copy this character as text for ChatGPT, Claude or another AI assistant (/aiexport, or /aiexport <question>): race, class, level and spec, every stat, each equipped item with item level, stats and enchant, the talents by tree, and professions, in a layout assistants read well. It tells the assistant the game is WoW: Forever.
 - **Auto Shot Timer**: Hunters: a bar for Auto Shot. Yellow while the bow reloads, when you can move; green for the last half second, the aim, when you must stand still; red if you're moving then and the shot waits. Place it in Edit Mode.
@@ -146,6 +146,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Feed Pet Button**: Hunters: one button, with a key if you like, that feeds your pet food from your bags. It learns which food each kind of pet eats and skips the rest; its ring shows how happy the pet is. Place it in Edit Mode.
 - **Fishing Log**: Log your fishing for all your characters: casts, catches and fish that got away by zone and pool, skill-ups, and the best spot for each catch. Fish tooltips show where they bite best; /fishlog opens the log.
 - **Five Second Rule**: Show a small bar for mana regeneration: it runs down for the five seconds after you spend mana, when Spirit regenerates nothing, and can then show when the next regeneration tick lands. Place it in Edit Mode.
+- **GOLDFARMS_OPEN**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
 - **Group Buffs**: Priests, mages and druids: a small list of who in your party or raid is missing your Fortitude, Divine Spirit, Shadow Protection, Arcane Intellect or Mark of the Wild, or has it running out. Click a name to buff them; right-click for the group version. Place it in Edit Mode.
 - **Macro Icon Search**: Add a search box to the macro window's icon picker. Type part of a spell's or item's name to see the icons of your spells and of the items you carry or wear that match.
 - **Macros**: Macros My Forever Suite makes in your general macros and keeps up to date, each with its own checkbox, deleted when you turn it off. Drag one from the Macros window (/macro) or use its Pick Up button.
