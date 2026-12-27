@@ -36,6 +36,7 @@ for _, line in ipairs({
 	"  - MODULES.md",
 	"  - CURSEFORGE.md",
 	"  - RELEASE.md",
+	"  - CLAUDE.md",
 	"  - .gitattributes",
 	"  - .gitignore",
 	"",

@@ -185,6 +185,7 @@ ignore:
   - MODULES.md
   - CURSEFORGE.md
   - RELEASE.md
+  - CLAUDE.md
   - .gitattributes
   - .gitignore
 
