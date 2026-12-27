@@ -30,4 +30,5 @@ generators that read installed addons: those take `"D:/World of Warcraft/_foreve
 
 See the "Generated files" table in ../CLAUDE.md. Twink data: `tools/twink/` (own CLAUDE.md).
 `gen_itemuses.py` and `gen_skilling.py` need a datamine dump (SpellReagents, SkillLineAbility, SkillLine,
-SpellEffect, ItemSparse) made with Starhall's `tools/datamine.py`.
+SpellEffect, ItemSparse): `python -I fdm.py dump --preset professions` in `c:/Users/0/code/forever-datamine`,
+then pass `$(python -I ../forever-datamine/fdm.py latest)`.
