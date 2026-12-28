@@ -153,7 +153,12 @@ local function onColored(bar, r, g, b)
 if painting or not unitOf[bar] then
 return
 end
+local old = blizzardColor[bar]
+if old then
+old[1], old[2], old[3] = r, g, b
+else
 blizzardColor[bar] = { r, g, b }
+end
 paint(bar)
 end
 local function barOf(frame)

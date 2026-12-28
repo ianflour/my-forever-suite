@@ -260,8 +260,12 @@ end
 local db = module.db
 text:SetFont(path or STANDARD_TEXT_FONT, size, ns.Fonts.Flags(flags, db.outline, db.smooth))
 end
+-- The heading, width and field of view the marks were last placed for: standing still (or only
+-- walking straight), they stay where they are instead of being re-anchored on every frame.
+local marksAt, marksWidth, marksFov
 local function build()
 local db = module.db
+marksAt = nil
 for _, mark in ipairs(marks) do
 mark.region:Hide()
 end
@@ -674,6 +678,8 @@ end
 local function draw(heading, facing, sample)
 local db = module.db
 local width, half = db.width, db.fov / 2
+if heading ~= marksAt or width ~= marksWidth or db.fov ~= marksFov then
+marksAt, marksWidth, marksFov = heading, width, db.fov
 for _, mark in ipairs(marks) do
 local delta = wrap(mark.angle - heading)
 local region = mark.region
@@ -685,6 +691,7 @@ region:ClearAllPoints()
 region:SetPoint("CENTER", strip, "LEFT", x, 0)
 region:SetAlpha(1)
 region:Show()
+end
 end
 end
 used = 0

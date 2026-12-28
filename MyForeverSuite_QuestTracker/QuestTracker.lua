@@ -1028,7 +1028,7 @@ end
 return next(mapNames) == nil or mapNames[header:lower()] or ns.Instances.ByName(header) ~= nil
 end
 local ZONE_MAP = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3
-local function zoneMap(mapID)
+local function findZone(mapID)
 local info = mapID and mapID ~= 0 and C_Map.GetMapInfo(mapID)
 while info and info.mapType and info.mapType > ZONE_MAP do
 local parent = info.parentMapID and info.parentMapID ~= 0 and C_Map.GetMapInfo(info.parentMapID)
@@ -1038,6 +1038,20 @@ end
 info = parent
 end
 return info and info.mapType == ZONE_MAP and info.mapID or nil
+end
+-- A map's zone, kept: maps don't move, and every C_Map.GetMapInfo call makes a new table (a quest's
+-- sources can have hundreds of spawns).
+local zoneOf = {}
+local function zoneMap(mapID)
+if type(mapID) ~= "number" then
+return findZone(mapID)
+end
+local zone = zoneOf[mapID]
+if zone == nil then
+zone = findZone(mapID) or false
+zoneOf[mapID] = zone
+end
+return zone or nil
 end
 -- The zones a quest takes you to, from QuestieDB: its own zone, and where its work is (what to
 -- kill, use or loot, and extra objective spots) or, once complete, who takes it in. Nil when
@@ -1052,9 +1066,13 @@ local quest = QuestieDB.Quest(questID)
 if not quest then
 return nil
 end
-local zones = {}
+local zones, seen = {}, {}
 local function addMap(mapID)
-local zone = mapID and zoneMap(mapID)
+if not mapID or seen[mapID] then
+return
+end
+seen[mapID] = true
+local zone = zoneMap(mapID)
 if zone then
 zones[zone] = true
 end

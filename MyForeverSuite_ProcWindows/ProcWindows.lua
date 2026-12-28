@@ -106,6 +106,8 @@ icons[i]:Hide()
 end
 end
 local elapsed = 0
+-- What's usable now, refilled ten times a second instead of made anew.
+local usableNow = {}
 local function look(_, step)
 elapsed = elapsed + step
 if elapsed < 0.1 then
@@ -115,7 +117,10 @@ elapsed = 0
 if sampling then
 return
 end
-local list, opened = {}, false
+local list, opened = usableNow, false
+for i = #list, 1, -1 do
+list[i] = nil
+end
 for _, spell in ipairs(tracked) do
 local now = (not spell.lowHealth or targetLow()) and usable(spell.name)
 if now then

@@ -70,7 +70,7 @@ end
 end
 function internal.updateDurability()
 local on = module.enabled and module.db.durability ~= "off"
-if on and not container and _G.PaperDollItemsFrame then
+if on and not container and _G.PaperDollItemsFrame and internal.Opened() then
 build()
 end
 if container then

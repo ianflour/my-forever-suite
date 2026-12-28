@@ -62,8 +62,11 @@ end
 internal.ART, internal.RANK = ART, RANK
 local MAX_DROPS = 30
 
--- QuestieDB entities, read once.
-local cache = { Quest = {}, Npc = {}, Object = {}, Item = {} }
+-- QuestieDB entities, read once and kept while in use: weak, so the quests, NPCs and items of every map
+-- looked at don't pile up for the whole session (each is a big table; reading one again is cheap).
+local WEAK = { __mode = "v" }
+local cache = { Quest = setmetatable({}, WEAK), Npc = setmetatable({}, WEAK), Object = setmetatable({}, WEAK),
+Item = setmetatable({}, WEAK) }
 local function get(kind, entityID)
 local known = cache[kind][entityID]
 if known == nil then

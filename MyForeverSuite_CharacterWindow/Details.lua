@@ -145,7 +145,7 @@ updateInspect()
 end
 function internal.updateDetails()
 local shown = on()
-if shown and not playerHolder and _G.PaperDollItemsFrame then
+if shown and not playerHolder and _G.PaperDollItemsFrame and internal.Opened() then
 playerHolder = CreateFrame("Frame", nil, _G.PaperDollItemsFrame)
 playerHolder:SetAllPoints()
 playerHolder:SetScript("OnShow", updatePlayer)

@@ -96,14 +96,39 @@ end
 local function bucketOf(entry)
 return entry.kind or "legacy"
 end
+-- What pruning and counting need from a saved entry (its bucket, when it was last seen and since
+-- when it's vouched for), read in place: Unpack makes a table and nine strings per entry, and these
+-- run over every saved player at login. Nil for what Unpack can't read either.
+local function peek(saved)
+if type(saved) ~= "string" then
+return nil
+end
+local kind, since
+local v1, v2, rest = match(saved, "^[^;,]*;[^;,]*;()[^;,]*();()")
+if v1 then
+kind = strfind(saved, "^%a%-?%d+;", v1) and KIND_OF[sub(saved, v1, v1)]
+if kind then
+since = EPOCH + tonumber(sub(saved, v1 + 1, v2 - 1)) * 60
+else
+kind = "other"
+end
+else
+rest = match(saved, "^[^;,]*;[^;,]*;()") or 1
+end
+local m1, m2 = match(saved, "^[^,]*,%d*,()%-?%d+(),[^,]*,", rest)
+if not m1 then
+return nil
+end
+return kind or "legacy", EPOCH + tonumber(sub(saved, m1, m2 - 1)) * 60, since
+end
+Players.Peek = peek
 local function countAll(all)
 local n = emptyCounts()
 for _, realm in pairs(all) do
 if type(realm) == "table" then
 for _, value in pairs(realm) do
-local entry = Players.Unpack(value)
-if entry then
-local bucket = bucketOf(entry)
+local bucket = peek(value)
+if bucket then
 n[bucket] = n[bucket] + 1
 end
 end
@@ -121,25 +146,48 @@ return
 end
 local now = time()
 local oldest, unvouched = now - MAX_AGE, now - KIND_AGE
-local buckets = { friend = {}, guild = {}, group = {}, other = {}, legacy = {} }
+-- First pass: drop the stale, demote the no longer vouched for, count. The lists to sort are only
+-- made (a second pass) when a bucket is over its limit.
+local n = emptyCounts()
 for realmID, realm in pairs(all) do
 if type(realm) ~= "table" then
 all[realmID] = nil
 else
 for key, value in pairs(realm) do
-local entry = Players.Unpack(value)
-if not entry or entry.seen < oldest then
+local bucket, seen, since = peek(value)
+if not bucket or seen < oldest then
 realm[key] = nil
 else
-local bucket = bucketOf(entry)
-if LETTER[bucket] and entry.since < unvouched then
+if LETTER[bucket] and since < unvouched then
+local entry = Players.Unpack(value)
 entry.kind, entry.since, bucket = "other", nil, "other"
 realm[key] = Players.Pack(entry)
 end
+n[bucket] = n[bucket] + 1
+end
+end
+end
+end
+local over = false
+for _, bucket in ipairs(BUCKETS) do
+local limit = limits and limits[bucket] or LIMITS[bucket]
+over = over or (limit and n[bucket] > limit) or false
+end
+if not over then
+counts = n
+for realmID, realm in pairs(all) do
+if next(realm) == nil then
+all[realmID] = nil
+end
+end
+return
+end
+local buckets = { friend = {}, guild = {}, group = {}, other = {}, legacy = {} }
+for _, realm in pairs(all) do
+for key, value in pairs(realm) do
+local bucket, seen, since = peek(value)
 local list = buckets[bucket]
-list[#list + 1] = { realm, key, entry.since or entry.seen, entry.seen }
-end
-end
+list[#list + 1] = { realm, key, since or seen, seen }
 end
 end
 counts = emptyCounts()
@@ -302,11 +350,11 @@ return "other"
 end
 local function store(all, byName, key, entry)
 counts = counts or countAll(all)
-local was = Players.Unpack(byName[key])
+local was = peek(byName[key])
 local bucket = bucketOf(entry)
-if not was or bucketOf(was) ~= bucket then
+if was ~= bucket then
 if was then
-counts[bucketOf(was)] = counts[bucketOf(was)] - 1
+counts[was] = counts[was] - 1
 end
 counts[bucket] = counts[bucket] + 1
 end

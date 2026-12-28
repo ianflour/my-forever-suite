@@ -1,5 +1,5 @@
 local _, ns = ...
-local ipairs, pairs, find, min = ipairs, pairs, string.find, math.min
+local ipairs, pairs, find, min, type, concat = ipairs, pairs, string.find, math.min, type, table.concat
 local InCombatLockdown, debugprofilestop = InCombatLockdown, debugprofilestop
 local QuestieDB = ns.QuestieDB
 local Data = ns.Data
@@ -7,11 +7,18 @@ local module = ns.modules.Townsfolk
 local internal = module.internal
 local PER_STEP = 20
 local BUDGET = 4
+-- byMap[uiMapID] = { entry, x, y, entry, x, y, ... }: three slots a spot, not a table each (thousands of spots).
+-- An entry is a list (smaller than named fields): { kinds, name, title, friendly ("A", "H", "AH"), class token,
+-- profession skill line, true for an object }.
 internal.byMap = {}
 internal.ready = false
 local timer = ns.Frames.Timer(module)
 local npcIDs, objectIDs, position
 local flags
+local SERVICES = { "innkeeper", "banker", "auctioneer", "stable", "battlemaster", "repair" }
+-- NPCs with the same kinds share one kinds table.
+local kindsOf = {}
+local found, foundCount = {}, 0
 local function hasWord(text, words)
 for _, word in ipairs(words) do
 if find(text, word, 1, true) then
@@ -35,13 +42,14 @@ end
 local function has(mask, name)
 return QuestieDB.HasFlag(mask, flags[name])
 end
-local function classify(npcID, mask)
-local kinds, class, line
 local function add(key)
-kinds = kinds or {}
-kinds[key] = true
+foundCount = foundCount + 1
+found[foundCount] = key
 end
-for _, key in ipairs({ "innkeeper", "banker", "auctioneer", "stable", "battlemaster", "repair" }) do
+local function classify(npcID, mask)
+local class, line
+foundCount = 0
+for _, key in ipairs(SERVICES) do
 if has(mask, key) then
 add(key)
 end
@@ -73,17 +81,61 @@ end
 end
 end
 end
+if foundCount == 0 then
+return nil
+end
+for i = #found, foundCount + 1, -1 do
+found[i] = nil
+end
+local signature = concat(found, " ")
+local kinds = kindsOf[signature]
+if not kinds then
+kinds = {}
+for _, key in ipairs(found) do
+kinds[key] = true
+end
+kindsOf[signature] = kinds
+end
 return kinds, class, line
 end
-local function addSpots(entry, spawns)
-for _, spawn in ipairs(spawns) do
-local list = internal.byMap[spawn.uiMapID]
+-- Spawns as QuestieDB stores them ({ [areaID] = { { x, y }, ... } }, 0-100, -1/-1 inside an instance), read
+-- straight into byMap: QuestieDB.Npc would build a whole NPC (quests, levels, a table per spawn) to throw away.
+-- makeEntry runs once, at the first spot on a known map.
+local function addSpots(spawns, makeEntry, ...)
+if type(spawns) ~= "table" then
+return
+end
+local entry
+local byMap = internal.byMap
+for area, points in pairs(spawns) do
+local map = type(area) == "number" and type(points) == "table" and QuestieDB.UiMapID(area)
+if map then
+for _, point in ipairs(points) do
+local x, y
+if type(point) == "table" then
+x, y = point[1], point[2]
+end
+if type(x) == "number" and type(y) == "number" and not (x == -1 and y == -1) then
+entry = entry or makeEntry(...)
+local list = byMap[map]
 if not list then
 list = {}
-internal.byMap[spawn.uiMapID] = list
+byMap[map] = list
 end
-list[#list + 1] = { entry = entry, x = spawn.x, y = spawn.y }
+local n = #list
+list[n + 1], list[n + 2], list[n + 3] = entry, x / 100, y / 100
 end
+end
+end
+end
+end
+local function text(value)
+return type(value) == "string" and value or nil
+end
+local function npcEntry(npcID, kinds, class, line)
+local friendly = QuestieDB.Field("Npc", npcID, "friendlyToFaction")
+return { kinds, text(QuestieDB.Field("Npc", npcID, "name")), text(QuestieDB.Field("Npc", npcID, "subName")),
+(friendly == "A" or friendly == "H" or friendly == "AH") and friendly or nil, class, line }
 end
 local function indexNpc(npcID)
 local mask = QuestieDB.NpcFlags(npcID)
@@ -91,24 +143,17 @@ if mask == 0 then
 return
 end
 local kinds, class, line = classify(npcID, mask)
-if not kinds then
-return
+if kinds then
+addSpots(QuestieDB.Field("Npc", npcID, "spawns"), npcEntry, npcID, kinds, class, line)
 end
-local npc = QuestieDB.Npc(npcID)
-if not npc or #npc.spawns == 0 then
-return
-end
-addSpots({ kinds = kinds, name = npc.name, title = npc.subName, friendly = npc.friendlyTo,
-class = class, line = line }, npc.spawns)
 end
 local MAILBOX = { mailbox = true }
-local function indexObject(objectID)
-if QuestieDB.English("Object", objectID, "name") ~= "Mailbox" then
-return
+local function mailboxEntry(objectID)
+return { MAILBOX, text(QuestieDB.Field("Object", objectID, "name")), nil, nil, nil, nil, true }
 end
-local object = QuestieDB.Object(objectID)
-if object and #object.spawns > 0 then
-addSpots({ kinds = MAILBOX, name = object.name, object = true }, object.spawns)
+local function indexObject(objectID)
+if QuestieDB.English("Object", objectID, "name") == "Mailbox" then
+addSpots(QuestieDB.Field("Object", objectID, "spawns"), mailboxEntry, objectID)
 end
 end
 local function step()
@@ -133,7 +178,7 @@ end
 position = position + (last - first + 1)
 until position > #npcIDs + #objectIDs or debugprofilestop() - started >= BUDGET
 if position > #npcIDs + #objectIDs then
-npcIDs, objectIDs = nil, nil
+npcIDs, objectIDs, kindsOf = nil, nil, {}
 internal.ready = true
 internal.Changed()
 else

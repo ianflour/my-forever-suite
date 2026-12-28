@@ -164,7 +164,9 @@ end },
 }
 local listening
 local function syncCombatLog()
-local want = not ns.CombatLogRestricted()
+-- Without CombatLogGetCurrentEventInfo (missing on this client) the handler can't read a line:
+-- don't take the combat log's hundreds of events a second just to drop them.
+local want = _G.CombatLogGetCurrentEventInfo ~= nil and not ns.CombatLogRestricted()
 if want == (listening == true) then
 return
 end

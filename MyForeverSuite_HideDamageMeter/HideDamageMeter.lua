@@ -1,5 +1,5 @@
 local _, ns = ...
-local _G, ipairs, setmetatable = _G, ipairs, setmetatable
+local _G, setmetatable = _G, setmetatable
 local InCombatLockdown = InCombatLockdown
 local L = ns.L
 local module = ns.NewModule("HideDamageMeter", L.HIDEDAMAGEMETER_DESC, {
@@ -40,8 +40,11 @@ if alpha ~= value then
 set(value)
 end
 end
-local function mouseOver(frame)
-for _, window in ipairs({ frame:GetChildren() }) do
+-- Walks GetChildren()'s results without packing them into a new table ten times a second.
+local function anyOver(window, ...)
+if window == nil then
+return false
+end
 if window:IsVisible() and window:IsMouseOver() then
 return true
 end
@@ -49,8 +52,10 @@ local source = window.SourceWindow
 if source and source.IsVisible and source:IsVisible() and source:IsMouseOver() then
 return true
 end
+return anyOver(...)
 end
-return false
+local function mouseOver(frame)
+return anyOver(frame:GetChildren())
 end
 local function wanted(frame)
 return ns.EditMode.BlizzardActive() or ns.Gamepad.On()

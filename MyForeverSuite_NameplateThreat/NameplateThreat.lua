@@ -57,9 +57,16 @@ return bar
 end
 return parts.name or frame
 end
+-- Where each label was last put: threat updates come many times a second per enemy, and the label
+-- is re-anchored only when its anchor, side or size changed.
+local placedAt, placedSide, placedSize = {}, {}, {}
 local function place(label, frame)
 local anchor = anchorOf(frame)
-local side = module.db.side
+local side, size = module.db.side, module.db.size
+if placedAt[label] == anchor and placedSide[label] == side and placedSize[label] == size then
+return
+end
+placedAt[label], placedSide[label], placedSize[label] = anchor, side, size
 label:ClearAllPoints()
 if side == "left" then
 label:SetPoint("RIGHT", anchor, "LEFT", -3, 0)
@@ -68,7 +75,7 @@ label:SetPoint("BOTTOM", anchor, "TOP", 0, 12)
 else
 label:SetPoint("LEFT", anchor, "RIGHT", 3, 0)
 end
-label:SetScale(module.db.size / 100)
+label:SetScale(size / 100)
 end
 local function show(unit, frame)
 local label = labels[frame]

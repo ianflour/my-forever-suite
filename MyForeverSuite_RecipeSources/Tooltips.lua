@@ -94,14 +94,14 @@ if vendorIndex then
 return
 end
 vendorIndex, trainerIndex = {}, {}
-for item, row in pairs(internal.items) do
+for item, row in internal.itemsEach() do
 for _, npc in ipairs(row[4]) do
 local list = vendorIndex[npc] or {}
 vendorIndex[npc] = list
 list[#list + 1] = item
 end
 end
-for spell, recipe in pairs(internal.spells) do
+for spell, recipe in internal.spellsEach() do
 local trainers = recipe[8]
 for i = 1, #trainers, 2 do
 local npc = trainers[i]

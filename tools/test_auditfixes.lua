@@ -189,5 +189,61 @@ local ok5 = pcall(function()
 end)
 check(ok5 and attrs.macrotext == "/targetexact Ann-Realm", "the macro targets the full Name-Realm: " .. tostring(attrs.macrotext))
 
+-- Work moved from login to first use.
+-- New Item: the packed id ranges unpack on first use and answer like the old table.
+local NI = ns.NewItems
+check(ns.TableData.newItems == nil and type(ns.TableData.newItemsPacked) == "string", "new item ranges stay packed until used")
+check(NI.Has(5290) and not NI.Has(5289) and not NI.Has(5291), "a one-item range")
+check(NI.Has(34085) and NI.Has(34086) and NI.Has(34087) and not NI.Has(34088), "a longer range")
+check(NI.Has(291874) and NI.Has(999999) and not NI.Has(1) and not NI.Has("5290"), "the last range, newer ids, bad ids")
+check(type(ns.TableData.newItems) == "table" and ns.TableData.newItemsPacked == nil, "unpacked once")
+
+-- Group Finder Filters: the panel waits for the Group Finder to open.
+do
+  local shown, onShow = false, {}
+  LFGBrowseSearchEntry_Update = false
+  LFGBrowseFrame = {
+    UpdateResults = function() end,
+    IsVisible = function() return shown end,
+    GetRight = function() return nil end,
+    GetEffectiveScale = function() return 1 end,
+    HookScript = function(_, script, fn) if script == "OnShow" then onShow[#onShow + 1] = fn end end,
+  }
+  LFGParentFrame = LFGBrowseFrame
+  rawset(gff, "enabled", true)
+  GF.setup()
+  check(GF.panel() == nil, "no panel while the Group Finder is closed")
+  GF.setup()
+  check(#onShow == 2, "the open hook is added once: " .. #onShow)
+  shown = true
+  for _, fn in ipairs(onShow) do fn() end
+  check(GF.panel() ~= nil, "the panel is built when the Group Finder opens")
+  rawset(gff, "enabled", false)
+  LFGBrowseFrame, LFGParentFrame = false, false
+end
+
+-- Character Window: tabs, durability bars and item level marks wait for the window to open.
+do
+  local cw, CW = load("CharacterWindow")
+  local hooks = {}
+  CharacterFrame = {
+    IsShown = function() return false end,
+    HookScript = function(_, script, fn) hooks[#hooks + 1] = { script, fn } end,
+  }
+  PaperDollSidebarTabs = false -- start() itself needs the real window: leave it out
+  rawset(cw, "enabled", true)
+  CW.updateDetails = function() end
+  CW.updateWeaponSkills = function() end
+  CW.updateDurability = function() end
+  ns.AddOns.WhenLoaded = function(_, fn) fn() end
+  cw:OnEnable()
+  check(not CW.Opened(), "not built before the window opens")
+  check(#hooks == 1 and hooks[1][1] == "OnShow", "waits for the window's OnShow")
+  CW.onOpen()
+  check(CW.Opened(), "built when the window opens")
+  rawset(cw, "enabled", false)
+  CharacterFrame = false
+end
+
 print(("%d checks, %d failing"):format(checks, fails))
 os.exit(fails == 0 and 0 or 1)

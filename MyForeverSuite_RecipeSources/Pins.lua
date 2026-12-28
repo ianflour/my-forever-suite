@@ -1,5 +1,5 @@
 local _, ns = ...
-local format, ipairs, pairs, sort = string.format, ipairs, pairs, table.sort
+local format, ipairs, pairs, sort, match, tonumber = string.format, ipairs, pairs, table.sort, string.match, tonumber
 local C_Map, Enum = C_Map, Enum
 local L = ns.L
 local MapPins, MapTooltip = ns.MapPins, ns.MapTooltip
@@ -24,10 +24,12 @@ return
 end
 local db = module.db
 local perNpc = {}
-for item, row in pairs(internal.items) do
-local spell = row[1]
+-- only the rows that make pins are read (the first number of a row is its recipe spell)
+for item, text in internal.itemsEach(true) do
+local spell = tonumber(match(text, "^%d+"))
 local state = internal.State(guid, entry, spell)
 if state == "now" or (db.pinsSoon and state == "soon") then
+local row = internal.items[item]
 for _, npc in ipairs(row[4]) do
 local list = perNpc[npc] or {}
 perNpc[npc] = list

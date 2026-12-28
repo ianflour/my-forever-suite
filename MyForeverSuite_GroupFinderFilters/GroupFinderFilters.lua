@@ -791,8 +791,26 @@ countMatches()
 end)
 place()
 end
-local hooked, listHooked = false, false
+local hooked, listHooked, panelHooked = false, false, false
 local refreshSoon = ns.Frames.Coalesce(function() refreshList() end, 0.1, module)
+-- The panel is built the first time the Group Finder opens, not when its addon loads at login.
+local function showPanel()
+if not module.enabled then
+return
+end
+local built = not panel
+if built then
+makePanel()
+end
+if panel then
+panel:Show()
+if built then
+countMatches()
+end
+end
+end
+internal.showPanel = showPanel
+internal.panel = function() return panel end
 local function setup()
 if not hooked and _G.LFGBrowseSearchEntry_Update then
 hooked = true
@@ -808,13 +826,15 @@ listHooked = true
 hooksecurefunc(browse, "UpdateResults", refreshSoon)
 browse:HookScript("OnShow", refreshSoon)
 end
-if not panel then
-makePanel()
+if not panelHooked and browse then
+panelHooked = true
+browse:HookScript("OnShow", showPanel)
 end
-if panel then
-panel:Show()
+if panel or (browse and browse:IsVisible()) then
+showPanel()
 end
 end
+internal.setup = setup
 local function slash()
 local toggle = _G.ToggleLFGParentFrame or _G.PVEFrame_ToggleFrame
 if toggle then

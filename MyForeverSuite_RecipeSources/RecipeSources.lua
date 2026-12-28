@@ -270,7 +270,7 @@ local made
 function internal.MadeBy(item)
 if not made then
 made = {}
-for spell, recipe in pairs(internal.spells) do
+for spell, recipe in internal.spellsEach() do
 local product = recipe[3]
 if product > 0 then
 local list = made[product] or {}
@@ -603,8 +603,9 @@ if not internal.spells then
 return false
 end
 internal.lines = {}
-for _, recipe in pairs(internal.spells) do
-internal.lines[recipe[1]] = true
+-- the first number of a row is its skill line: no need to read every row at login
+for _, text in internal.spellsEach(true) do
+internal.lines[tonumber(text:match("^%d+"))] = true
 end
 return true
 end
@@ -617,7 +618,7 @@ local found = {}
 if text == "" then
 return found
 end
-for spell, recipe in pairs(internal.spells) do
+for spell, recipe in internal.spellsEach() do
 local name = internal.SpellName(spell)
 local product = recipe[3] > 0 and itemName(recipe[3])
 if (name and name:lower():find(text, 1, true)) or (product and product:lower():find(text, 1, true)) then

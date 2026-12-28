@@ -85,7 +85,7 @@ end
 
 -- data ------------------------------------------------------------------------
 local n = 0
-for _ in pairs(I.spells) do n = n + 1 end
+for _ in I.spellsEach() do n = n + 1 end
 check("recipe spells loaded", n > 2000, n)
 local bag = I.spells[18405]
 check("Runecloth Bag: tailoring 215", bag and bag[1] == 197 and bag[2] == 215, bag and bag[2])

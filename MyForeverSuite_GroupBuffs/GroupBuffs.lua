@@ -225,8 +225,16 @@ frame:Hide()
 end
 local queue = ns.Frames.Coalesce(draw, 0.5, module)
 -- Only you, your party and your raid: not every nameplate and target around.
+-- A lookup instead of two pattern matches: UNIT_AURA comes for every nameplate too, many times a second.
+local GROUP_UNITS = { player = true }
+for i = 1, 4 do
+GROUP_UNITS["party" .. i] = true
+end
+for i = 1, 40 do
+GROUP_UNITS["raid" .. i] = true
+end
 local function onAura(_, unit)
-if ns.IsText(unit) and (unit == "player" or unit:find("^party%d+$") or unit:find("^raid%d+$")) then
+if ns.IsText(unit) and GROUP_UNITS[unit] then
 queue()
 end
 end

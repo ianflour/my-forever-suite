@@ -376,6 +376,31 @@ internal.updateDurability()
 internal.updateDetails()
 internal.updateWeaponSkills()
 end
+-- The side tabs, durability bars and item level marks are built the first time the character
+-- window opens, not at login.
+local opened
+function internal.Opened()
+return opened == true
+end
+local function onOpen()
+if opened then
+return
+end
+opened = true
+load()
+end
+internal.onOpen = onOpen
+local function prepare()
+local frame = _G.CharacterFrame
+if frame and not frame:IsShown() then
+module:HookScript(frame, "OnShow", onOpen)
+-- Inspected players' marks and the skills tab don't wait for your own window.
+internal.updateDetails()
+internal.updateWeaponSkills()
+else
+onOpen()
+end
+end
 function module:OnEnable()
 internal.enableDurability()
 internal.enableWeaponSkills()
@@ -385,9 +410,6 @@ self:OnUnit("UNIT_PORTRAIT_UPDATE", { "pet" }, onPortrait)
 self:On("PORTRAITS_UPDATED", onPortrait)
 self:On("KNOWN_TITLES_UPDATE", onTabsChanged)
 self:On("EQUIPMENT_SETS_CHANGED", onTabsChanged)
-if _G.CharacterFrame then
-start()
-end
 if started then
 applyHeader()
 refreshTabs()
@@ -396,12 +418,15 @@ updateLevelLine()
 internal.updateDurability()
 internal.updateDetails()
 internal.updateWeaponSkills()
-else
+elseif opened then
 ns.AddOns.WhenLoaded(ADDON, load)
+else
+ns.AddOns.WhenLoaded(ADDON, prepare)
 end
 end
 function module:OnDisable()
 ns.AddOns.Cancel(ADDON, load)
+ns.AddOns.Cancel(ADDON, prepare)
 internal.updateDurability()
 internal.updateDetails()
 internal.updateWeaponSkills()

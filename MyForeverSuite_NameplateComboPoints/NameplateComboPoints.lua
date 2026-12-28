@@ -274,8 +274,16 @@ name = L.NAMEPLATECOMBO_PRINT, button = L.NAMEPLATECOMBO_PRINT_BUTTON,
 description = L.NAMEPLATECOMBO_PRINT_DESC, section = L.DEBUG_SECTION_DIAGNOSTICS, fn = printPoints,
 },
 }
+-- Every plate that comes into view: only the target's needs the points (re-attaching and dressing
+-- them for each one cost atlas lookups per plate in crowded places). A secret answer: attach anyway.
+local function onAdded(unit)
+local same = unit == nil or UnitIsUnit(unit, "target")
+if not ns.IsReadable(same) or same then
+attach()
+end
+end
 local handlers = {
-OnAdded = attach,
+OnAdded = onAdded,
 OnRemoved = function(_, frame)
 if holder and holder:GetParent() == frame then
 holder:Hide()

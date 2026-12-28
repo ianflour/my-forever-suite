@@ -310,6 +310,11 @@ if event == "UNIT_FLAGS" and spec.Skip then
 self.onFaction(event, unit)
 end
 if self.records[unit] then
+-- Health matters only when the bar shows while hurt: in the other modes a health tick
+-- (constant in groups and cities) changes nothing.
+if (event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH") and module.db.healthBar ~= "hurt" then
+return
+end
 if event == "UNIT_NAME_UPDATE" or event == "UNIT_LEVEL" then
 self:Layout(unit)
 end

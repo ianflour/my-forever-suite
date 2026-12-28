@@ -191,7 +191,7 @@ local recipeOfItem
 local function recipeSpell(itemID)
 if not recipeOfItem then
 recipeOfItem = {}
-for _, recipe in pairs(professions.internal.recipes or {}) do
+for _, recipe in professions.internal.recipesEach() do
 if recipe[5] and recipe[4] then
 recipeOfItem[recipe[5]] = recipe[4]
 end

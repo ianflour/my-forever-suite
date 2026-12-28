@@ -371,6 +371,17 @@ WARLOCK = { "Affliction", "Demonology", "Destruction" },
 DRUID = { "Balance", "Feral Combat", "Restoration" },
 }
 local WEAKENED_SOUL = 6788
+local WEAKENED = { WEAKENED_SOUL }
+-- { id } lists for steps that check their own spell's aura: made once, not on every check.
+local singles = {}
+local function single(id)
+local list = singles[id]
+if not list then
+list = { id }
+singles[id] = list
+end
+return list
+end
 
 local function spellName(id)
 local C = _G.C_Spell
@@ -559,10 +570,10 @@ end
 if not selfCast(e) and not hostileTarget() then
 return false
 end
-if e.buff and not missing("player", e.buff == true and { id } or e.buff, "HELPFUL", now, e.refresh) then
+if e.buff and not missing("player", e.buff == true and single(id) or e.buff, "HELPFUL", now, e.refresh) then
 return false
 end
-if e.weakened and not missing("player", { WEAKENED_SOUL }, "HARMFUL", now) then
+if e.weakened and not missing("player", WEAKENED, "HARMFUL", now) then
 return false
 end
 if e.debuff then
@@ -573,7 +584,7 @@ local found, ends, count = aura("target", name or "", filter)
 if found and (readable(count) or 0) >= e.stacks and not (ns.IsNumber(ends) and ends > 0 and ends - now < 3) then
 return false
 end
-elseif not missing("target", e.debuff == true and { id } or e.debuff, filter, now) then
+elseif not missing("target", e.debuff == true and single(id) or e.debuff, filter, now) then
 return false
 end
 end
@@ -851,7 +862,19 @@ r:SetScript("OnLeave", function() GameTooltip:Hide() end)
 rows[i] = r
 return r
 end
+-- Re-anchoring every row ten times a second costs layout passes: only when its place changes.
+local laidOut = {}
 local function layout(r, i, size, compact, width)
+local was = laidOut[r]
+if not was then
+was = {}
+laidOut[r] = was
+end
+compact = compact and true or false
+if was[1] == i and was[2] == size and was[3] == compact and was[4] == width then
+return
+end
+was[1], was[2], was[3], was[4] = i, size, compact, width
 r:ClearAllPoints()
 r.icon:ClearAllPoints()
 r.name:ClearAllPoints()

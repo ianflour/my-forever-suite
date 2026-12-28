@@ -1,6 +1,6 @@
 local _, ns = ...
 local ipairs, pairs, type, setmetatable, floor, pcall = ipairs, pairs, type, setmetatable, math.floor, pcall
-local sort, huge = table.sort, math.huge
+local sort, huge, wipe = table.sort, math.huge, wipe
 local GetCVarBool = C_CVar and C_CVar.GetCVarBool or GetCVarBool
 local C_UnitAuras = C_UnitAuras
 local L = ns.L
@@ -175,6 +175,7 @@ Frames.SetPoints(button, points)
 placed[button] = i ~= own and i or nil
 end
 end
+local occupant = {}
 local function arrange(frames, target)
 if not chained then
 for i, button in ipairs(frames) do
@@ -182,7 +183,8 @@ place(button, target[button] or i, i)
 end
 return
 end
-local occupant, changed = {}, false
+wipe(occupant)
+local changed = false
 for i, button in ipairs(frames) do
 local slot = target[button] or i
 occupant[slot] = button
@@ -276,12 +278,13 @@ end
 end
 return any
 end
+local NO_TARGET = {}
 local function unsort()
 local frames = BuffFrame and BuffFrame.auraFrames or {}
 for _, button in ipairs(frames) do
 unhide(button)
 end
-arrange(frames, {})
+arrange(frames, NO_TARGET)
 showArrow(true)
 end
 local function endsAt(info)
@@ -294,6 +297,14 @@ return huge
 end
 return expires
 end
+-- Reused on every aura change (the buff frame redraws on each one): no new tables each time.
+local all, ends, order, tracked, list, rest, target = {}, {}, {}, {}, {}, {}, {}
+local function byEnd(a, b)
+if ends[a] ~= ends[b] then
+return ends[a] < ends[b]
+end
+return order[a] < order[b]
+end
 local function layout()
 local frames = BuffFrame and BuffFrame.auraFrames
 local container = BuffFrame and BuffFrame.AuraContainer
@@ -303,7 +314,10 @@ if not (frames and container) or not (sorting or hiding) then
 unsort()
 return
 end
-local all, ends, order, tracked = {}, {}, {}, {}
+wipe(all)
+wipe(ends)
+wipe(order)
+wipe(tracked)
 for i, button in ipairs(frames) do
 if not button.hasValidInfo or button.isExample then
 break
@@ -322,7 +336,8 @@ if not (sorting or hiding) then
 unsort()
 return
 end
-local list, rest = {}, {}
+wipe(list)
+wipe(rest)
 for _, button in ipairs(all) do
 if hiding and tracked[button] then
 rest[#rest + 1] = button
@@ -333,12 +348,7 @@ unhide(button)
 end
 end
 if sorting then
-sort(list, function(a, b)
-if ends[a] ~= ends[b] then
-return ends[a] < ends[b]
-end
-return order[a] < order[b]
-end)
+sort(list, byEnd)
 end
 local leftFirst
 if container.isHorizontal then
@@ -348,7 +358,7 @@ leftFirst = not container.addIconsToTop
 end
 local n = #list
 local reverse = sorting and (side == "left") ~= leftFirst
-local target = {}
+wipe(target)
 for k, button in ipairs(list) do
 target[button] = reverse and n + 1 - k or k
 end

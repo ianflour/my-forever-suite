@@ -94,6 +94,12 @@ function module:OnDisable() ns.Slash.Remove("KEY", "/cmd") end
 
 After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_itemuses + skilling.
 
+Big data tables are stored compact (`tools/compact_rows.lua`, run by those generators): each row is a string,
+turned into a table on first lookup (weak cache). Read rows with `internal.X[id]`, walk them with `internal.XEach()`;
+rows are read-only. Professions' `recipes` has no generator: its rows are hand-edited tab-separated strings.
+`Lib/Generated/QuestHidden.lua` is text unpacked on first read. Login work belongs at first use (window open,
+first tooltip), not in OnEnable.
+
 ## Things that went wrong before
 
 - A module folder without an AddOns junction can't be turned on in game.

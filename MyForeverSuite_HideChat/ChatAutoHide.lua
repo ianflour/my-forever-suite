@@ -137,8 +137,15 @@ hooksecurefunc(ChatFrame1EditBox, "SetAlpha", function(self)
 if not applying then KeepInputOpaque(self) end
 end)
 end
+-- The mouse and timer checks walk every chat element: ten times a second is enough, except right
+-- when an input box opens or closes (then at once, so typing shows the chat without a lag).
+local TICK = 0.1
+local tickAcc = TICK
 local function Tick(dt)
 local active = ActiveEditBox()
+tickAcc = tickAcc + dt
+if active == lastActiveEditBox and tickAcc < TICK then return end
+tickAcc = 0
 if active ~= lastActiveEditBox then
 lastActiveEditBox = active
 for _, u in pairs(units) do Apply(u) end
@@ -341,6 +348,16 @@ local function UnitOfChatFrame(cf)
 if cf.isDocked or cf == ChatFrame1 then return units.native end
 return units["float:" .. cf:GetName()]
 end
+-- <name>ButtonFrame looked up once per chat frame (no name .. "ButtonFrame" on every check).
+local buttonFrames = setmetatable({}, { __mode = "k" })
+local function buttonFrameOf(f, name)
+local b = buttonFrames[f]
+if b == nil then
+b = _G[name .. "ButtonFrame"]
+if b then buttonFrames[f] = b end
+end
+return b
+end
 local function NativeOver(u)
 if TypingWakes() and ActiveEditBox() then return "typing" end
 if u == units.native and GeneralDockManager:IsMouseOver() then return "mouse over tabs" end
@@ -348,7 +365,7 @@ for _, f in ipairs(u.frames) do
 if f ~= GeneralDockManager and f:IsShown() then
 local name = f:GetName() or "chat element"
 if f:IsMouseOver() then return "mouse over " .. name end
-local buttons = f.buttonFrame or _G[name .. "ButtonFrame"]
+local buttons = f.buttonFrame or buttonFrameOf(f, name)
 if buttons and buttons:IsMouseOver() then return "mouse over " .. name .. "ButtonFrame" end
 end
 end

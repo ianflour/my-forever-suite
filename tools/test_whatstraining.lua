@@ -19,7 +19,13 @@ local H = Harness(core)
 local ns = H.ns
 for _, rel in ipairs(H.tocFiles(core .. "/MyForeverSuite.toc")) do H.run(core, rel, "MyForeverSuite", ns) end
 MyForeverSuite_Private = ns
+-- TrainerData.lua builds only the player's class: load it as mage first and check, then with no class
+-- (every class) for the checks that switch classes.
+assert(loadfile(addons .. "/MyForeverSuite_WhatsTraining/TrainerData.lua"))(nil, ns)
+local onlyMage = ns.TrainerData.MAGE and not ns.TrainerData.PRIEST
+UnitClass = function() end
 assert(H.loadAddon(addons, "MyForeverSuite_WhatsTraining"))
+UnitClass = function() return "Mage", W.class end
 ns.Spellbook.IsKnown = function() return false end
 local m = ns.modules.WhatsTraining
 local db = {}
@@ -37,6 +43,7 @@ check(ns.TrainerData and ns.TrainerData.MAGE and #ns.TrainerData.MAGE.spells > 1
 local count = 0
 for _ in pairs(ns.TrainerData) do count = count + 1 end
 check(count == 9, "nine classes: " .. count)
+check(onlyMage, "a mage gets only the mage's class data")
 
 -- Level 12 mage knowing Fireball rank 1 (133) only.
 W.known = { [133] = true }

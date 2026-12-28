@@ -1,10 +1,31 @@
 local _, ns = ...
-local type, floor = type, math.floor
+local type, floor, tonumber, gmatch = type, math.floor, tonumber, string.gmatch
 local NewItems = {}
 ns.NewItems = NewItems
+-- The id ranges as a flat list { low1, high1, low2, high2, ... }, unpacked from the packed string
+-- on first use: a table of thousands of numbers would cost load time and memory at every login.
+local function unpackRuns(data)
+local packed = data.newItemsPacked
+if type(packed) ~= "string" then
+return nil
+end
+local runs, n, last, low = {}, 0, 0, nil
+for token in gmatch(packed, "%w+") do
+local value = tonumber(token, 36)
+if low then
+n = n + 2
+runs[n - 1], runs[n] = low, low + value
+last, low = low + value, nil
+else
+low = last + value
+end
+end
+data.newItems, data.newItemsPacked = runs, nil
+return runs
+end
 function NewItems.Has(itemID)
 local data = ns.TableData
-local runs = data and data.newItems
+local runs = data and (data.newItems or unpackRuns(data))
 if type(itemID) ~= "number" or not runs then
 return false
 end

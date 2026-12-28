@@ -79,23 +79,23 @@ return kind.found
 end
 local function forPlayer(entry, key, db)
 if key == "class" then
-return entry.class == select(2, UnitClass("player"))
+return entry[5] == select(2, UnitClass("player"))
 end
 if key == "profession" then
-return db.allProfessions or ns.Professions.Rank(entry.line) ~= nil
+return db.allProfessions or ns.Professions.Rank(entry[6]) ~= nil
 end
 return true
 end
 local function kindOf(entry, db)
 for _, kind in ipairs(KINDS) do
-if entry.kinds[kind.key] and db[kind.key] and forPlayer(entry, kind.key, db) then
+if entry[1][kind.key] and db[kind.key] and forPlayer(entry, kind.key, db) then
 return kind
 end
 end
 end
 local function friendly(entry, side)
-local to = entry.friendly
-if entry.object then
+local to = entry[4]
+if entry[7] then
 return true
 end
 return to ~= nil and (to == "AH" or to == side)
@@ -117,15 +117,16 @@ local db = module.db
 local side = ns.WorldMap.PlayerSide()
 local size = PIXELS * db.size / 100
 for _, zone in ipairs(mapsFor(mapID, db)) do
-for _, spot in ipairs(internal.byMap[zone] or {}) do
-local entry = spot.entry
+local spots = internal.byMap[zone] or {}
+for i = 1, #spots, 3 do
+local entry = spots[i]
 local kind = friendly(entry, side) and kindOf(entry, db)
-local x, y = spot.x, spot.y
+local x, y = spots[i + 1], spots[i + 2]
 if kind and zone ~= mapID then
 x, y = MapPins.Translate(zone, mapID, x, y)
 end
 if kind and x then
-local name, title = entry.name or kind.name, entry.title
+local name, title = entry[2] or kind.name, entry[3]
 add(x, y, {
 atlas = atlasOf(kind), size = size, title = name,
 kind = name ~= kind.name and kind.name or nil,

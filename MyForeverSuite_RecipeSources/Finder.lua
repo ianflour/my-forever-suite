@@ -67,7 +67,7 @@ for _, spell in ipairs(internal.Search(text)) do
 byText[spell] = true
 end
 end
-for spell, recipe in pairs(internal.spells) do
+for spell, recipe in internal.spellsEach() do
 local line = recipe[1]
 local inLine = state.line == ALL_LINES and (byText or entry.skills[line]) or line == state.line
 if inLine and (not byText or byText[spell]) then

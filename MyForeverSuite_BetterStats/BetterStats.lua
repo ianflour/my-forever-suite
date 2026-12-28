@@ -209,7 +209,11 @@ local pane = _G.CharacterStatsPaneScrollBox
 return pane ~= nil and pane.UpdateStats ~= nil
 end
 function module:OnEnable()
-if ns.Setup then
+local pane = _G.CharacterStatsPaneScrollBox
+if ns.Setup and pane and pane.IsVisible and not pane:IsVisible() then
+-- The expanded list is built the first time the stats pane shows, not at login.
+self:HookScript(pane, "OnShow", ns.Setup)
+elseif ns.Setup then
 ns.Setup()
 end
 if ns.UpdateMode then

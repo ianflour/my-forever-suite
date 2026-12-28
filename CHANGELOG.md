@@ -1,5 +1,16 @@
 # My Forever Suite
 
+## 1.44.0
+
+Performance update: less memory, less work at login and during play. Nothing should look different.
+
+- **Core:** the hidden and holiday quest lists, the settings search text and the saved player list no longer build big tables at every login; the shared timer and combat log handling create far less garbage.
+- **Less memory:** Recipe Sources (about half), Attunements, Professions, Item Uses, Profession Leveling (about a third), What's Training (only your class's trainer data is built), Townsfolk's map index, and Item Tooltips' New Item list keep their data compact and unpack what they need when they need it.
+- **Built on first use instead of at login:** Group Finder Filters' panel, the Character Window's tabs, durability bars and item levels, and Expanded Stats' list.
+- **Less work during play:** Hide Chat (no more check every frame), Threat Meter (redraws at most 10 times a second), Rotation, Compass Bar, Nameplate Threat, Nameplate Combo Points, friendly nameplates, Buff Timers, Group Buffs, Alt Items' tooltips, Proc Windows, Trinket Menu, Druid Mana Bar, Hide Unit Frames and Hide Damage Meter.
+- **Quest Pins and Quest Tracker:** no longer keep every map's quest data for the whole session.
+- Data regenerated from today's ForeverDB (a few drop chances and recipe sources changed).
+
 ## 1.43.0
 
 - **New module, Nameplate Threat** (off by default): your threat on each enemy as a percent beside its Blizzard nameplate, while you're on its threat list. 100% means you pull it or hold it; gray below the tank, yellow about to pull, orange losing it, red holding it. Text side and size can be changed.

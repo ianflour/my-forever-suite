@@ -373,6 +373,9 @@ fh:write(table.concat(out, "\n"), "\n")
 fh:close()
 -- repeated lists become one shared table each (saves about 800 KB in game)
 dofile((arg[0]:gsub("[^/\\]+$", "")) .. "share_lists.lua")(path)
+-- every row a string, read on use (about 1.6 MB less in game than a table per row)
+dofile((arg[0]:gsub("[^/\\]+$", "")) .. "compact_rows.lua")(path, { "internal.spells", "internal.items", "internal.npcs",
+	"internal.objects", "internal.quests" })
 local n = function(t) local c = 0 for _ in pairs(t) do c = c + 1 end return c end
 print(string.format("spells %d, recipe items %d, npcs %d, objects %d, quests %d -> %s", n(spellsOut), n(itemsOut),
 	npcCount, n(objectsUsed), n(questsUsed), path))

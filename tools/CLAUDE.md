@@ -40,6 +40,11 @@ generators that read installed addons: those take `"D:/World of Warcraft/_foreve
 ## Data generators
 
 See the "Generated files" table in ../CLAUDE.md. Twink data: `tools/twink/` (own CLAUDE.md).
+- `compact_rows.lua <file> <table>...`: turns one-line rows (`[id]={...}`) of a generated table into strings
+  read on first use (weak cache); module code then walks it with `internal.<table>Each()` instead of `pairs`.
+  Used by gen_recipes, gen_attunements, gen_itemuses, and once on Professions' hand-kept `recipes` (rows there
+  are now tab-separated strings). Profession Leveling keeps a text per profession (gen_skilling.py), What's
+  Training's TrainerData.lua builds only the player's class. Measured: about half to two thirds less memory.
 `gen_itemuses.py` and `gen_skilling.py` need a datamine dump (SpellReagents, SkillLineAbility, SkillLine,
 SpellEffect, ItemSparse): `python -I fdm.py dump --preset professions` in `c:/Users/0/code/forever-datamine`,
 then pass `$(python -I ../forever-datamine/fdm.py latest)`.

@@ -517,7 +517,12 @@ local function onColored(widget, r, g, b)
 if painting or not tracked[widget] then
 return
 end
+local old = blizzardColor[widget]
+if old then
+old[1], old[2], old[3] = r, g, b
+else
 blizzardColor[widget] = { r, g, b }
+end
 paintColor(widget)
 end
 local function coloredParts(frame)

@@ -1225,6 +1225,10 @@ text:SetText(Groups.Name(key))
 return label
 end
 local function searchModules(text)
+-- The search text is gathered when the modules page is first drawn, not at login.
+if next(searchText) == nil then
+S.collectSearchText()
+end
 local list = {}
 for word in strlower(text or ""):gmatch("%S+") do
 list[#list + 1] = word
@@ -1495,7 +1499,6 @@ if not ns.modules[name].alwaysOn then
 listed[#listed + 1] = name
 end
 end
-S.collectSearchText()
 local category = Settings.RegisterCanvasLayoutCategory(canvasFrame(buildModules), ns.title)
 modulesCategory = category
 if not subpages then
@@ -1522,6 +1525,9 @@ end
 function ns.OpenSettings(name)
 if name and pages[name] and pageShown(name) then
 return open(pages[name])
+end
+if name and next(searchText) == nil then
+S.collectSearchText()
 end
 if name and searchText[name] then
 if page then

@@ -150,6 +150,9 @@ pack = os.path.join(addons, "MyForeverSuite_ItemUses")
 open(os.path.join(pack, "Data.lua"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 # repeated lists become one shared table each
 subprocess.run(["luajit", os.path.join(here, "share_lists.lua"), os.path.join(pack, "Data.lua")], check=True)
+# every row a string, read on use (a table per row costs several times more memory in game)
+subprocess.run(["luajit", os.path.join(here, "compact_rows.lua"), os.path.join(pack, "Data.lua"), "internal.recipes",
+                "internal.spells", "internal.writs", "internal.crates", "internal.reps"], check=True)
 shutil.copyfile(os.path.join(wc, "LICENSE-CrateOMatic.txt"), os.path.join(pack, "LICENSE-CrateOMatic.txt"))
 shutil.copyfile(os.path.join(fdb, "LICENSE-GPL.txt"), os.path.join(pack, "LICENSE-ForeverDB.txt"))
 print("%d reagents in recipes, %d in spells, %d writ items, %d crate items, %d reputation items, %d skills"

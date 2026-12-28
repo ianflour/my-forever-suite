@@ -137,7 +137,10 @@ end
 function ns.On(event, fn)
 local list = handlers[event]
 if not list then
-if event == "COMBAT_LOG_EVENT_UNFILTERED" and ns.CombatLogRestricted() then
+-- The combat log: not while it's restricted, and not without its getter (missing on this client),
+-- since a handler can't read a line then and every line would be passed on for nothing.
+if event == "COMBAT_LOG_EVENT_UNFILTERED"
+and (type(rawget(_G, "CombatLogGetCurrentEventInfo")) ~= "function" or ns.CombatLogRestricted()) then
 return
 end
 -- An event this client doesn't have (renamed or removed): nothing to wait for.

@@ -57,8 +57,9 @@ end
 return units
 end
 -- Who to read threat on: your target if it's an enemy, else your target's target.
+local MOB_UNITS = { "target", "targettarget", "focus" }
 function module.Mob()
-for _, unit in ipairs({ "target", "targettarget", "focus" }) do
+for _, unit in ipairs(MOB_UNITS) do
 if ns.IsTrue(UnitExists(unit)) and ns.IsTrue(UnitCanAttack("player", unit)) and not ns.IsTrue(UnitIsDead(unit)) then
 return unit
 end
@@ -67,6 +68,12 @@ end
 -- The threat list: { unit, name, value, percent, tanking, class }, highest first. `percent` is
 -- the share of the tank's threat (100 = the tank). Second result: true when the game hides threat
 -- here (secret values), so the list can say so instead of looking empty.
+local function byThreat(a, b)
+if a.value ~= b.value then
+return a.value > b.value
+end
+return a.unit < b.unit
+end
 function module.List(mob, units)
 local list, seen, tank, hidden = {}, {}, 0, false
 local detailed = _G.UnitDetailedThreatSituation
@@ -95,12 +102,7 @@ end
 end
 end
 end
-table.sort(list, function(a, b)
-if a.value ~= b.value then
-return a.value > b.value
-end
-return a.unit < b.unit
-end)
+table.sort(list, byThreat)
 if tank == 0 and list[1] then
 tank = list[1].value
 end
@@ -175,6 +177,10 @@ end
 r = CreateFrame("StatusBar", nil, frame)
 r:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
 r:SetHeight(ROW - 1)
+-- Row i always sits in the same place: anchored once, not on every draw.
+r:SetPoint("TOPLEFT", 4, -20 - (i - 1) * ROW)
+r:SetPoint("TOPRIGHT", -4, -20 - (i - 1) * ROW)
+r:SetMinMaxValues(0, 100)
 r.back = r:CreateTexture(nil, "BACKGROUND")
 r.back:SetAllPoints()
 r.back:SetColorTexture(0, 0, 0, 0.4)
@@ -239,10 +245,6 @@ local mine
 for i = 1, shown do
 local e = list[i]
 local r = row(i)
-r:ClearAllPoints()
-r:SetPoint("TOPLEFT", 4, -20 - (i - 1) * ROW)
-r:SetPoint("TOPRIGHT", -4, -20 - (i - 1) * ROW)
-r:SetMinMaxValues(0, 100)
 r:SetValue(min(100, e.percent))
 r:SetStatusBarColor(classColor(e.class))
 r.name:SetText((e.tanking and "|TInterface\\GroupFrame\\UI-Group-MainTankIcon:12|t " or "") .. (e.name or "?"))
@@ -311,6 +313,9 @@ rows = {}
 frame:Hide()
 end
 local ticker
+-- UNIT_THREAT_LIST_UPDATE fires for every mob in the fight, many times a second in a group:
+-- one redraw per burst is enough (the ticker redraws every 0.5 s anyway).
+local drawSoon = ns.Frames.Coalesce(function() draw() end, 0.1, module)
 function module:OnEnable()
 if not frame then
 build()
@@ -322,7 +327,7 @@ draw()
 end
 end)
 self:On("PLAYER_TARGET_CHANGED", draw)
-self:On("UNIT_THREAT_LIST_UPDATE", draw)
+self:On("UNIT_THREAT_LIST_UPDATE", drawSoon)
 self:On("PLAYER_REGEN_DISABLED", draw)
 self:On("PLAYER_REGEN_ENABLED", function()
 warned = false

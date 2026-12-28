@@ -361,15 +361,29 @@ end
 end
 local Timer = {}
 Timer.__index = Timer
-function Timer:Start(seconds, fn)
-self:Cancel()
-local handle
-local owner = self.module
-handle = C_Timer.NewTimer(seconds, function()
-if self.handle == handle then
-self.handle = nil
+local function now()
+local get = _G.GetTime
+local t = type(get) == "function" and get()
+return type(t) == "number" and t or nil
 end
-if owner and not owner.enabled then
+-- One callback per timer, made once: restarting (modules do it on frequent events) makes no new closure.
+local function runner(self)
+local run = self.run
+if run then
+return run
+end
+run = function()
+self.handle = nil
+-- Restarted for later while this one was pending: wait the rest of the way.
+local due, fires = self.due, self.fires
+if due and fires and due > fires then
+self.fires = due
+self.handle = C_Timer.NewTimer(due - fires, run)
+return
+end
+local fn, owner = self.fn, self.module
+self.fn, self.due, self.fires = nil, nil, nil
+if not fn or owner and not owner.enabled then
 return
 end
 local profiler = ns.Profiler
@@ -378,14 +392,29 @@ profiler.CallFrom(owner, profiler.SOURCE_TIMER, fn)
 else
 fn()
 end
-end)
-self.handle = handle
+end
+self.run = run
+return run
+end
+-- Runs fn once, seconds from now; starting again replaces both. A restart for no earlier than the
+-- pending timer keeps that timer and only moves the deadline, instead of making a new one.
+function Timer:Start(seconds, fn)
+local t = now()
+local due = t and t + seconds
+if self.handle and due and self.fires and due >= self.fires then
+self.fn, self.due = fn, due
+return
+end
+self:Cancel()
+self.fn, self.due, self.fires = fn, due, due
+self.handle = C_Timer.NewTimer(seconds, runner(self))
 end
 function Timer:Cancel()
 if self.handle then
 self.handle:Cancel()
 self.handle = nil
 end
+self.fn, self.due, self.fires = nil, nil, nil
 end
 function Timer:IsPending()
 return self.handle ~= nil

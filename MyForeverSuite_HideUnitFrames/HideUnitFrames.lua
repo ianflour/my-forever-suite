@@ -44,25 +44,30 @@ end
 local function over(region)
 return region and region.IsVisible and region:IsVisible() and ns.IsTrue(region:IsMouseOver())
 end
+-- Over any of the given frames: walks GetChildren()'s results without packing them into a new
+-- table ten times a second.
+local function anyOver(child, ...)
+if child == nil then
+return false
+end
+if over(child) then
+return true
+end
+return anyOver(...)
+end
 local function mouseOver(entry, frame)
 if ns.IsTrue(frame:IsMouseOver()) then
 return true
 end
-for _, child in ipairs({ frame:GetChildren() }) do
-if over(child) then
+if anyOver(frame:GetChildren()) then
 return true
-end
 end
 if entry.key == "target" then
 local content = frame.TargetFrameContent
 local contextual = content and content.TargetFrameContentContextual
 local auras = contextual and contextual.Auras
-if auras and auras.GetChildren and auras:IsVisible() then
-for _, aura in ipairs({ auras:GetChildren() }) do
-if over(aura) then
+if auras and auras.GetChildren and auras:IsVisible() and anyOver(auras:GetChildren()) then
 return true
-end
-end
 end
 end
 return false

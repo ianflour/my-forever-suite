@@ -174,23 +174,30 @@ char.mail = mail
 end
 
 -- Who has an item: { { key, class, bags, bank, mail, worn, total } }, most first.
+-- Runs on every item tooltip: a table only for characters that hold the item.
+local PLACES = { "bags", "bank", "mail", "worn" }
+local function heldIn(char, place, item)
+local items = char[place]
+return items and items[item] or 0
+end
+local function byTotal(a, b)
+return a.total > b.total
+end
 function internal.Holders(item, skipCurrent)
 local list = {}
 local me = charKey()
 for key, char in pairs(module.db.chars) do
 if not (skipCurrent and key == me) then
-local entry = { key = key, class = char.class, total = 0 }
-for _, place in ipairs({ "bags", "bank", "mail", "worn" }) do
-local count = char[place] and char[place][item] or 0
-entry[place] = count
-entry.total = entry.total + count
-end
-if entry.total > 0 then
-list[#list + 1] = entry
+local bags, bank, mail, worn = heldIn(char, "bags", item), heldIn(char, "bank", item),
+heldIn(char, "mail", item), heldIn(char, "worn", item)
+local total = bags + bank + mail + worn
+if total > 0 then
+list[#list + 1] = { key = key, class = char.class, total = total, bags = bags, bank = bank, mail = mail,
+worn = worn }
 end
 end
 end
-sort(list, function(a, b) return a.total > b.total end)
+sort(list, byTotal)
 return list
 end
 local function colored(key, class)
@@ -200,7 +207,7 @@ return color and color.WrapTextInColorCode and color:WrapTextInColorCode(name) o
 end
 function internal.Where(entry)
 local parts = {}
-for _, place in ipairs({ "bags", "bank", "mail", "worn" }) do
+for _, place in ipairs(PLACES) do
 if entry[place] > 0 then
 parts[#parts + 1] = format("%s %d", L["ALTITEMS_" .. place:upper()], entry[place])
 end

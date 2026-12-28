@@ -244,7 +244,9 @@ end
 scrollBox:SetDataProvider(CreateDataProvider(list), ScrollBoxConstants.RetainScrollPosition)
 end
 function ns.RequestRefresh()
-if refreshQueued then return end
+-- Nothing to redraw while the list isn't built or hidden (its OnShow asks again); a failed
+-- list still goes through Refresh, which retries it.
+if refreshQueued or not holder or not (failed or holder:IsVisible()) then return end
 refreshQueued = true
 G.After(0, function()
 refreshQueued = false

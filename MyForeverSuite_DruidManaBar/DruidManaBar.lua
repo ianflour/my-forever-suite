@@ -59,15 +59,17 @@ end
 local power = UnitPowerType("player")
 return module.db.everyForm or (ns.IsNumber(power) and power ~= Enum.PowerType.Mana)
 end
-local function setNumber(text, format, value, max)
-local short = AbbreviateLargeNumbers
-if not (short and pcall(function()
+-- Named, not a closure: this runs on every mana tick while the numbers are secret.
+local function setShort(text, format, short, value, max)
 if max then
 text:SetFormattedText(format, short(value), short(max))
 else
 text:SetFormattedText(format, short(value))
 end
-end)) then
+end
+local function setNumber(text, format, value, max)
+local short = AbbreviateLargeNumbers
+if not (short and pcall(setShort, text, format, short, value, max)) then
 if max then
 text:SetFormattedText(format, value, max)
 else
