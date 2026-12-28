@@ -107,7 +107,7 @@ local t0 = os.time()
 QH.Scan()
 check(QH.queues[1] and math.abs(QH.queues[1].since - (t0 - 90)) <= 1, "queued: waited from the game's count")
 local l = QH.Lines()[1]
-check(l and l:find("game says 5:00", 1, true), "the game's estimate: " .. tostring(l))
+check(l and l:find("est. 5:00", 1, true), "the game's estimate: " .. tostring(l))
 status = "confirm"
 QH.Scan()
 check(played[1] == 8459 and played[2] == "flash", "ready: sound and taskbar flash")

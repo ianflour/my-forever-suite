@@ -141,7 +141,7 @@ local usual = internal.Usual(q.name)
 if usual then
 parts[#parts + 1] = format(L.QUEUEHELPER_USUAL, clock(usual))
 end
-out[#out + 1] = format("|cffffd200%s|r  %s", q.name or "?", table.concat(parts, "  ·  "))
+out[#out + 1] = format("|cffffd200%s|r  %s", q.name or "?", table.concat(parts, " · "))
 elseif q and q.status == "confirm" then
 local okX, left = pcall(_G.GetBattlefieldPortExpiration, i)
 left = okX and ns.IsNumber(left) and left or nil

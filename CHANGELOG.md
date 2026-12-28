@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.45.9
+
+- **Queue Helper:** shorter queue line: "Alterac Valley 0:02 · est. 6:58 · usual 7:05".
+
 ## 1.45.8
 
 - **Battleground Reputation:** more compact window: a shorter summary line, one line per battleground (rep and
