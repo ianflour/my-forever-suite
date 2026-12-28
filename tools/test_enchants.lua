@@ -139,5 +139,16 @@ check(names() == "1", "materials filter: all on this character")
 S.have = "chars"
 check(names() == "1,3", "materials filter: across my characters")
 S.have = "any"
+
+-- Shift-click: missing materials onto an Auctionator shopping list, added up over clicks.
+local made = {}
+Auctionator = { API = { v1 = {
+  ConvertToSearchString = function(_, t) return t.searchString .. ";" .. t.quantity end,
+  CreateShoppingList = function(_, name, terms) made.name, made.terms = name, terms end } } }
+ns.Print = function() end
+check(I.AddToShopping(e[2]) and made.terms[1] == "Test Dust;2", "weapon: 4 dust needed, 2 held, 2 to buy")
+check(I.AddToShopping(e[3]) and #made.terms == 2 and made.terms[2] == "Test Leather;3", "kit: leather added to the same list")
+check(I.AddToShopping(e[2]) and made.terms[1] == "Test Dust;4", "clicking again adds up")
+check(not I.AddToShopping(e[1]), "bracer: nothing missing, list unchanged")
 print(checks .. " checks, " .. fails .. " failing")
 os.exit(fails == 0 and 0 or 1)

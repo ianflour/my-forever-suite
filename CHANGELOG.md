@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.45.3
+
+- **Enchants:** shift-click an enchant to put the materials you're still missing on Auctionator's shopping list "Enchants - MFS". More shift-clicks add to the same list, so you can shop for several enchants at once.
+
 ## 1.45.2
 
 - **Enchants:** every material now shows your count, also when it's 0, so you can see the counts are read. Other characters' counts come from Syndicator (Baganator) first, and from Alt Items only when Syndicator isn't installed.

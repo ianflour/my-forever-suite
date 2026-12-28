@@ -394,6 +394,60 @@ GameTooltip:AddLine("    " .. concat(parts, ", "), 0.6, 0.6, 0.6)
 end
 internal.HaveText = haveText
 
+-- Shift-click: the materials you're missing go onto an Auctionator shopping list, added up over clicks.
+local SHOPPING_LIST = "Enchants - MFS"
+local shopping = { order = {}, count = {} }
+internal.shopping = shopping
+local function auctionatorAPI()
+local api = _G.Auctionator and _G.Auctionator.API and _G.Auctionator.API.v1
+return api and api.CreateShoppingList and api.ConvertToSearchString and api or nil
+end
+internal.AuctionatorAPI = auctionatorAPI
+function internal.AddToShopping(e)
+local api = auctionatorAPI()
+if not api then
+ns.Print(L.ENCHANTS_NO_AUCTIONATOR)
+return false
+end
+local wanted = {}
+local r = e.reagents
+for i = 1, #r, 2 do
+wanted[#wanted + 1] = { r[i], r[i + 1] }
+end
+if #wanted == 0 and e.item then
+wanted[1] = { e.item, 1 }
+end
+local added = 0
+for _, w in ipairs(wanted) do
+local missing = w[2] - internal.Have(w[1]).mine
+if missing > 0 then
+local id = w[1]
+if not shopping.count[id] then
+shopping.order[#shopping.order + 1] = id
+end
+shopping.count[id] = (shopping.count[id] or 0) + missing
+added = added + 1
+end
+end
+if added == 0 then
+ns.Print(format(L.ENCHANTS_SHOPPING_NOTHING, e.name))
+return false
+end
+local terms = {}
+for _, id in ipairs(shopping.order) do
+local ok, term = pcall(api.ConvertToSearchString, "MyForeverSuite",
+{ searchString = itemName(id), isExact = true, quantity = shopping.count[id] })
+if ok and type(term) == "string" then
+terms[#terms + 1] = term
+end
+end
+local ok = pcall(api.CreateShoppingList, "MyForeverSuite", SHOPPING_LIST, terms)
+if ok then
+ns.Print(format(L.ENCHANTS_SHOPPING_ADDED, e.name, SHOPPING_LIST))
+end
+return ok
+end
+
 local function tooltip(owner, e)
 GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
 GameTooltip:AddLine(e.name)
@@ -470,6 +524,11 @@ row:SetScript("OnEnter", function(self)
 tooltip(self, self.data)
 end)
 row:SetScript("OnLeave", GameTooltip_Hide)
+row:SetScript("OnClick", function(self)
+if _G.IsShiftKeyDown() then
+internal.AddToShopping(self.data)
+end
+end)
 end
 row.data = e
 local mine = myLevel()
@@ -630,7 +689,8 @@ local shown = internal.Collect()
 window.box:SetDataProvider(CreateDataProvider(shown), ScrollBoxConstants.RetainScrollPosition)
 window.count:SetText(format(L.ENCHANTS_COUNT, #shown))
 window.empty:SetShown(#shown == 0)
-window.note:SetText(ns.Prices.Available() and "" or L.ENCHANTS_NO_PRICES)
+window.note:SetText(not ns.Prices.Available() and L.ENCHANTS_NO_PRICES
+or auctionatorAPI() and L.ENCHANTS_SHOPPING_HINT or "")
 end
 internal.Refresh = function()
 refresh()
