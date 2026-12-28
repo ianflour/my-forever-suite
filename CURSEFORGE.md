@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**171 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**172 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -116,7 +116,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (171)
+## Every module (172)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -185,7 +185,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **WoWSims Export**: Copy this character for the WoWSims Forever simulator (/wowsims): race, level, talents, professions and equipped gear with enchants, in the format the sim's Import > Addon box reads (the same as the WoWSims Exporter addon). It names the sim page for your spec.
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
-### Units (22)
+### Units (23)
 
 - **Battleground Timers**: A small panel in battlegrounds: the countdown to the spirit healer's next resurrection while you're dead, the time left on each base, tower or graveyard being captured, when the Warsong Gulch flags come back, and in Arathi Basin who wins at the current pace and with what score.
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
@@ -200,6 +200,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Mob Type Nameplate Colors**: Color the health bar of an enemy NPC's nameplate by what it is: a boss, a rare, an elite, or a caster, each in a color you pick.
 - **NPC Nameplates**: Always show friendly NPCs' names, with their title. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
 - **Nameplate Combo Points**: Show your combo points on your target's nameplate, one dot for each point and nothing with none. For Rogues, and Druids in Cat Form.
+- **Nameplate Threat**: Your threat on each enemy as a percent beside its Blizzard nameplate, while you're on its threat list: 100% means you pull it or hold it. Gray below the tank, yellow about to pull, orange losing it, red holding it.
 - **Party Frames**: Options for Blizzard's own party frames, the regular ones with portraits: the size of the text on their health and mana bars.
 - **Player Nameplates**: Always show friendly players' names, with their guild. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
 - **Queue Helper**: Battleground queues on screen: how long you've waited, the game's estimate and your own usual wait. When a battleground is ready: a sound, even with game sounds off, the taskbar icon flashing, and a countdown until the invite runs out, with a warning before it does.

@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.43.0
+
+- **New module, Nameplate Threat** (off by default): your threat on each enemy as a percent beside its Blizzard nameplate, while you're on its threat list. 100% means you pull it or hold it; gray below the tank, yellow about to pull, orange losing it, red holding it. Text side and size can be changed.
+
 ## 1.42.1
 
 - **Hide Elite Border:** rebuilt to do one thing: the target, focus and boss frames show the normal border for elite and rare units. It hides only the dragon over the portrait and swaps an elite or rare border for the normal one; no other art is touched. The per-frame options are gone.

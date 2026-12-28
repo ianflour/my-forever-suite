@@ -115,6 +115,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_MuteSounds: MyForeverSuite_MuteSounds
   MyForeverSuite/MyForeverSuite_NameplateColors: MyForeverSuite_NameplateColors
   MyForeverSuite/MyForeverSuite_NameplateComboPoints: MyForeverSuite_NameplateComboPoints
+  MyForeverSuite/MyForeverSuite_NameplateThreat: MyForeverSuite_NameplateThreat
   MyForeverSuite/MyForeverSuite_NetWorth: MyForeverSuite_NetWorth
   MyForeverSuite/MyForeverSuite_NpcNameplates: MyForeverSuite_NpcNameplates
   MyForeverSuite/MyForeverSuite_PartyFrames: MyForeverSuite_PartyFrames
