@@ -120,7 +120,7 @@ GameTooltip.NumLines = function() return 2 end
 GameTooltip.Show = function() end
 added = {}
 I.OnUnit(GameTooltip)
-check(#added == 0 and GameTooltipTextRight2.t == ns.L.QUESTPLATES_DROPS_UNKNOWN, "objective line gets the chance, no extra line")
+check(#added == 0 and GameTooltipTextLeft2.t == " - 2/5 Wolf Pelt |cffffffff(" .. ns.L.QUESTPLATES_DROPS_UNKNOWN .. ")|r", "objective line gets the chance, no extra line")
 GameTooltip.NumLines = function() return 1 end
 db.dropTooltip = false
 added = {}

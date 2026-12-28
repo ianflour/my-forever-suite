@@ -361,8 +361,8 @@ local lines = npcID and internal.DropLines(npcID)
 if not lines then
 return
 end
--- The game already lists the quest objective ("- 3/6 Grizzled Bear Heart"): put the chance on the right of
--- that line. Only when no such line is there does the item get a line of its own.
+-- The game already lists the quest objective ("- 3/6 Grizzled Bear Heart"): add the chance to that line.
+-- Only when no such line is there does the item get a line of its own.
 local prefix = tooltip.GetName and tooltip:GetName()
 local count = tooltip.NumLines and tooltip:NumLines() or 0
 local changed = false
@@ -370,14 +370,13 @@ for _, line in ipairs(lines) do
 local placed = false
 if line[3] and prefix then
 for i = 2, count do
-local left, right = _G[prefix .. "TextLeft" .. i], _G[prefix .. "TextRight" .. i]
+local left = _G[prefix .. "TextLeft" .. i]
 local text = left and left:GetText()
-if right and ns.IsText(text) and text:find(line[3], 1, true) then
-local other = right:IsShown() and right:GetText()
-if not (ns.IsText(other) and other ~= "") then
-right:SetText(line[2])
-right:SetTextColor(1, 1, 1)
-right:Show()
+if ns.IsText(text) and text:find(line[3], 1, true) then
+-- Appended to the line's own text: a right-hand text on a line the game added as a single line isn't
+-- laid out and covered the objective.
+if not text:find(line[2], 1, true) then
+left:SetText(text .. " |cffffffff(" .. line[2] .. ")|r")
 changed = true
 end
 placed = true

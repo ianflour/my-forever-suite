@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.45.4
+
+- **Quest Nameplates:** the drop chance in a mob's tooltip is now added in brackets to the end of the quest objective line, instead of on its right where it could cover the item name.
+
 ## 1.45.3
 
 - **Enchants:** shift-click an enchant to put the materials you're still missing on Auctionator's shopping list "Enchants - MFS". More shift-clicks add to the same list, so you can shop for several enchants at once.
