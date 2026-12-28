@@ -119,5 +119,25 @@ cost, unknown = I.Cost(e[2])
 check(cost == 0 and unknown, "unknown material price is flagged")
 S.sort = "cost"
 check(#I.Collect() == 4, "sort by cost works")
+
+-- Materials on hand: this character's count from the game, other characters' from Syndicator.
+S.sort = "slot"
+local bags = { [900] = 2, [901] = 1 }
+C_Item = { GetItemCount = function(id) return bags[id] or 0 end }
+UnitName = function() return "Me" end
+local alts = { [902] = { { character = "Alt", bags = 2, bank = 1 }, { character = "Me", bags = 9 } } }
+Syndicator = { API = { GetInventoryInfoByItemID = function(id) return { characters = alts[id] or {} } end } }
+I.ForgetHave()
+check(I.Ready(e[1]) == "mine", "bracer: 2 dust and the rod are in my bags")
+check(I.Ready(e[2]) == nil, "weapon: 4 dust needed, 2 held")
+check(I.Ready(e[3]) == "alts", "kit: 3 leather on an alt")
+local h = I.Have(902)
+check(h.mine == 0 and h.alts == 3 and h.list[1][1] == "Alt", "my own Syndicator entry isn't counted as an alt")
+check(I.HaveText(902, 3):find("0 + 3", 1, true) ~= nil, "material line says what alts hold")
+S.have = "mine"
+check(names() == "1", "materials filter: all on this character")
+S.have = "chars"
+check(names() == "1,3", "materials filter: across my characters")
+S.have = "any"
 print(checks .. " checks, " .. fails .. " failing")
 os.exit(fails == 0 and 0 or 1)

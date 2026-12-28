@@ -17,8 +17,11 @@ module.added = "1.45.0"
 module.internal = {}
 local internal = module.internal
 
+local haveText, altsLine
 local GREY, RED, GREEN, WHITE = "|cff999999", "|cffff4040", "|cff20ff20", "|cffffffff"
 local ROW_HEIGHT = 20
+local READY_MINE = "|TInterface\\RaidFrame\\ReadyCheck-Ready:12|t "
+local READY_ALTS = "|TInterface\\RaidFrame\\ReadyCheck-Waiting:12|t "
 
 -- Slot codes used by Data.lua.
 local SLOTS = {
@@ -119,9 +122,99 @@ local ok, rank = pcall(ns.Professions.Rank, line)
 return ok and ns.IsNumber(rank) and rank or nil
 end
 
+-- How many of an item you have (bags and bank) and your other characters have: from Alt Items when it's on,
+-- else Syndicator (Baganator). { mine, alts, list = { { name, count }, ... } }; cached per window refresh.
+local haveCache = {}
+function internal.ForgetHave()
+haveCache = {}
+end
+local function altsFromAltItems(id)
+local alt = ns.modules and ns.modules.AltItems
+if not (alt and alt.enabled and alt.internal and alt.internal.Holders) then
+return nil
+end
+local ok, holders = pcall(alt.internal.Holders, id, true)
+if not ok or type(holders) ~= "table" then
+return nil
+end
+local list = {}
+for _, h in ipairs(holders) do
+list[#list + 1] = { (h.key or "?"):match("^([^%-]+%-?[^%-]*)") or h.key, h.total or 0 }
+end
+return list
+end
+local function altsFromSyndicator(id)
+local api = _G.Syndicator and _G.Syndicator.API
+if not (api and api.GetInventoryInfoByItemID) then
+return nil
+end
+local ok, info = pcall(api.GetInventoryInfoByItemID, id, true, false)
+if not ok or type(info) ~= "table" or type(info.characters) ~= "table" then
+return nil
+end
+local me = _G.UnitName("player")
+local list = {}
+for _, c in ipairs(info.characters) do
+local total = (c.bags or 0) + (c.bank or 0) + (c.mail or 0)
+if total > 0 and c.character ~= me then
+list[#list + 1] = { c.character, total }
+end
+end
+return list
+end
+function internal.Have(id)
+local cached = haveCache[id]
+if cached then
+return cached
+end
+local count = 0
+local getCount = _G.C_Item and _G.C_Item.GetItemCount
+if getCount then
+local ok, n = pcall(getCount, id, true, false, true, true)
+count = ok and ns.IsNumber(n) and n or 0
+end
+local list = altsFromAltItems(id) or altsFromSyndicator(id) or {}
+sort(list, function(a, b) return a[2] > b[2] end)
+local alts = 0
+for _, entry in ipairs(list) do
+alts = alts + entry[2]
+end
+cached = { mine = count, alts = alts, list = list }
+haveCache[id] = cached
+return cached
+end
+-- Whether you have everything for an enchant: "mine" on this character, "alts" with your other characters
+-- added, or nil. Having the finished item (an armor kit, a scope) counts too.
+function internal.Ready(e)
+if e.item then
+local h = internal.Have(e.item)
+if h.mine > 0 then
+return "mine"
+end
+end
+local r = e.reagents
+if #r == 0 then
+if e.item and internal.Have(e.item).alts > 0 then
+return "alts"
+end
+return nil
+end
+local onMe = true
+for i = 1, #r, 2 do
+local h = internal.Have(r[i])
+if h.mine < r[i + 1] then
+onMe = false
+if h.mine + h.alts < r[i + 1] then
+return nil
+end
+end
+end
+return onMe and "mine" or "alts"
+end
+
 -- Filters; levels and item levels are upper limits ("up to"), 0 = any.
 local state = { slot = 0, source = "all", kind = "permanent", level = 0, ilvl = 0, skill = "any", sort = "slot",
-text = "" }
+text = "", have = "any" }
 internal.state = state
 
 function internal.Passes(e, mine)
@@ -147,6 +240,12 @@ return false
 end
 if state.ilvl > 0 and e.ilvl > state.ilvl then
 return false
+end
+if state.have ~= "any" then
+local ready = internal.Ready(e)
+if not ready or state.have == "mine" and ready ~= "mine" then
+return false
+end
 end
 if state.skill == "mine" and e.line ~= 0 then
 local rank = myRank(e.line)
@@ -270,6 +369,34 @@ return left, right, where
 end
 internal.PriceLine = priceLine
 
+-- "(have 3)" after a material: green when you carry enough, yellow when your characters together do.
+haveText = function(id, need)
+local h = internal.Have(id)
+if h.mine == 0 and h.alts == 0 then
+return ""
+end
+local color = h.mine >= need and GREEN or h.mine + h.alts >= need and "|cffffd100" or GREY
+if h.alts > 0 then
+return " " .. color .. format(L.ENCHANTS_HAVE_ALTS, h.mine, h.alts) .. "|r"
+end
+return " " .. color .. format(L.ENCHANTS_HAVE, h.mine) .. "|r"
+end
+altsLine = function(id)
+local list = internal.Have(id).list
+if #list == 0 then
+return
+end
+local parts = {}
+for i = 1, math.min(3, #list) do
+parts[#parts + 1] = format("%s %d", list[i][1], list[i][2])
+end
+if #list > 3 then
+parts[#parts + 1] = "..."
+end
+GameTooltip:AddLine("    " .. concat(parts, ", "), 0.6, 0.6, 0.6)
+end
+internal.HaveText = haveText
+
 local function tooltip(owner, e)
 GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
 GameTooltip:AddLine(e.name)
@@ -295,13 +422,16 @@ GameTooltip:AddLine(" ")
 GameTooltip:AddLine(L.ENCHANTS_MATERIALS)
 for i = 1, #r, 2 do
 local left, right, where = priceLine(r[i], r[i + 1])
-GameTooltip:AddDoubleLine(left, right, 1, 1, 1, where == "vendor" and 0.2 or 1, 1, where == "vendor" and 0.2 or 1)
+GameTooltip:AddDoubleLine(left .. haveText(r[i], r[i + 1]), right, 1, 1, 1, where == "vendor" and 0.2 or 1, 1,
+where == "vendor" and 0.2 or 1)
+altsLine(r[i])
 end
 end
 if e.item then
 GameTooltip:AddLine(" ")
 local left, right = priceLine(e.item)
-GameTooltip:AddDoubleLine(format(L.ENCHANTS_BUY_ITEM, left), right, 1, 0.82, 0, 1, 1, 1)
+GameTooltip:AddDoubleLine(format(L.ENCHANTS_BUY_ITEM, left) .. haveText(e.item, 1), right, 1, 0.82, 0, 1, 1, 1)
+altsLine(e.item)
 end
 local cost, unknown, bought = internal.Cost(e)
 if cost then
@@ -352,7 +482,8 @@ row.name:SetText((e.item and "|cffffd100" or WHITE) .. e.name .. "|r"
 row.effect:SetText(e.effect)
 row.slot:SetText(GREY .. slotsText(e) .. "|r")
 row.source:SetText(sourceText(e))
-row.cost:SetText(costText(e))
+local ready = internal.Ready(e)
+row.cost:SetText((ready == "mine" and READY_MINE or ready == "alts" and READY_ALTS or "") .. costText(e))
 end
 
 -- Dropdowns.
@@ -382,6 +513,10 @@ local function setupFilters(_, root)
 radio(root, L.ENCHANTS_PERMANENT, "kind", "permanent")
 radio(root, L.ENCHANTS_TEMPORARY_ONLY, "kind", "temporary")
 radio(root, L.ENCHANTS_BOTH, "kind", "both")
+local have = root:CreateButton(L.ENCHANTS_MATERIALS_HAVE)
+radio(have, L.ENCHANTS_ANY, "have", "any")
+radio(have, L.ENCHANTS_HAVE_MINE, "have", "mine")
+radio(have, L.ENCHANTS_HAVE_CHARS, "have", "chars")
 local level = root:CreateButton(L.ENCHANTS_CHAR_LEVEL)
 radio(level, L.ENCHANTS_ANY, "level", 0)
 radio(level, L.ENCHANTS_MY_LEVEL, "level", -1)
@@ -493,6 +628,7 @@ end
 for _, dropdown in ipairs(window.dropdowns) do
 dropdown:GenerateMenu()
 end
+internal.ForgetHave()
 local shown = internal.Collect()
 window.box:SetDataProvider(CreateDataProvider(shown), ScrollBoxConstants.RetainScrollPosition)
 window.count:SetText(format(L.ENCHANTS_COUNT, #shown))
@@ -519,7 +655,13 @@ end
 window:SetShown(not window:IsShown())
 end
 
+local function onBags()
+if window and window:IsShown() then
+refresh()
+end
+end
 function module:OnEnable()
+self:On("BAG_UPDATE_DELAYED", onBags)
 ns.Slash.Add("MFSENCHANTS", "/enchants", internal.Open, L.ENCHANTS_SLASH_HELP)
 if not internal.listening then
 internal.listening = true

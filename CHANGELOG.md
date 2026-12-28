@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.45.1
+
+- **Enchants:** each material shows how many you have, and how many your other characters have (from Alt Items when it's on, otherwise Syndicator/Baganator), with their names. A check mark on a row means you carry everything for it; a waiting mark means your characters have it together. New filter: Materials on Hand (all on this character, or across your characters).
+
 ## 1.45.0
 
 - **Enchants (new, off by default):** a window of every enchant by gear slot: Enchanting recipes, armor kits, scopes, shield spikes, arcanums, Zul'Gurub and Naxxramas shoulder enchants, sharpening stones, weightstones and oils. Filter by slot, profession, permanent or temporary, character level, item level and profession skill ("what I can make"), search by name, stat or material, and sort by cost. Each enchant shows its materials with auction and vendor prices and the total, and whether buying the finished item is cheaper. `/enchants` opens it.
