@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.40.0
+
+- **Quest Nameplates:** a mob's tooltip now lists each item it drops that your quests still need, with your progress and its drop chance from that mob (QuestieDB's Wowhead and CMaNGOS drop rates). New option "Drop Chances in Tooltip", on by default; it works even with the quest mob icons off.
+
 ## 1.39.0
 
 - **Twink Helper:** talent specs for every class and every talent tree at levels 29, 39, 49 and 59, plus new level 19 specs. damagemeters.com's level 19 and 49 builds were added; the rest are built from Forever's own talent trees around foreverupgrade.com's key PvP talents, and every build is checked against those trees.

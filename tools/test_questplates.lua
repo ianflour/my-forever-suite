@@ -97,6 +97,29 @@ check(markOf(303) == nil, "its quest is already in your log: no mark")
 check(markOf(999) == nil and markOf(nil) == nil, "unknown NPC or no GUID: nothing")
 guids.nameplate1 = "Player-1-0000"
 check(I.MarkFor("nameplate1") == nil, "players get nothing")
+Q.DropRates = function(item) if item == 500 then return { [101] = 23.4567, [100] = 0.5 } end end
+local lines = I.DropLines(101)
+check(lines and #lines == 1 and lines[1][1] == "Wolf Pelt 2/5" and lines[1][2] == "23%", "tooltip: item, progress and 23%")
+lines = I.DropLines(100)
+check(lines and lines[1][2] == "0.50%", "tooltip: small chances keep decimals")
+check(I.DropLines(300) == nil, "tooltip: nothing for a giver")
+check(I.Percent(2.25) == "2.3%" or I.Percent(2.25) == "2.2%", "tooltip: 1-10% has one decimal")
+Q.DropRates = function() return nil end
+check(I.DropLines(101)[1][2] == ns.L.QUESTPLATES_DROPS_UNKNOWN, "tooltip: no rate known")
+local added = {}
+GameTooltip = { GetUnit = function() return "Wolf", "mouseover" end,
+  AddDoubleLine = function(_, l, r) added[#added + 1] = l .. "|" .. r end }
+guids.mouseover = creature(101)
+I.OnUnit(GameTooltip)
+check(#added == 1, "tooltip hook adds one line")
+db.dropTooltip = false
+added = {}
+I.OnUnit(GameTooltip)
+check(#added == 0, "tooltip option off: no line")
+db.dropTooltip, db.objectives = true, false
+I.Build()
+check(markOf(101) == nil and I.DropLines(101) ~= nil, "icons off: tooltip still lists drops")
+db.objectives = true
 db.lowLevel = true
 I.Build()
 m = markOf(301)

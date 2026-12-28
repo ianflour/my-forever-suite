@@ -2,7 +2,8 @@ local _, ns = ...
 -- Quest Nameplates: from QuestieDB and your quest log, an icon on the nameplate of every mob or NPC
 -- your quests care about: a ? on who takes in a finished quest, a skull or a bag (with your
 -- progress, like 3/8) on what you still have to kill or loot, and a ! on who has a quest for you.
-local pairs, ipairs, type, min, wipe = pairs, ipairs, type, math.min, wipe
+-- On a mob's tooltip: each item it drops that your quests still need, with its drop chance.
+local pairs, ipairs, type, min, wipe, format = pairs, ipairs, type, math.min, wipe, string.format
 local CreateFrame, C_QuestLog, UnitGUID, C_CVar = CreateFrame, C_QuestLog, UnitGUID, C_CVar
 local L = ns.L
 local QuestieDB = ns.QuestieDB
@@ -13,6 +14,7 @@ progress = true,
 turnIns = true,
 givers = true,
 lowLevel = false,
+dropTooltip = true,
 size = 20,
 side = "left",
 })
@@ -29,6 +31,7 @@ requires = "objectives" },
 { key = "turnIns", name = L.QUESTPLATES_TURNINS, description = L.QUESTPLATES_TURNINS_DESC },
 { key = "givers", name = L.QUESTPLATES_GIVERS, description = L.QUESTPLATES_GIVERS_DESC },
 { key = "lowLevel", name = L.QUESTPLATES_LOWLEVEL, description = L.QUESTPLATES_LOWLEVEL_DESC, requires = "givers" },
+{ key = "dropTooltip", name = L.QUESTPLATES_DROPS, description = L.QUESTPLATES_DROPS_DESC },
 { key = "size", name = L.QUESTPLATES_SIZE, description = L.QUESTPLATES_SIZE_DESC, min = 12, max = 36, step = 2,
 format = L.ICONMARK_PIXELS },
 { key = "side", name = L.QUESTPLATES_SIDE, description = L.QUESTPLATES_SIDE_DESC, choices = {
@@ -36,7 +39,7 @@ format = L.ICONMARK_PIXELS },
 } },
 }
 for _, option in ipairs(module.options) do
-option.added = "1.12.0"
+option.added = option.key == "dropTooltip" and "1.40.0" or "1.12.0"
 end
 -- The icons sit on nameplates, so they need the game's NPC and enemy nameplates shown. Both are
 -- the game's own settings (Options > Nameplates), switched here too.
@@ -79,6 +82,8 @@ local MAX_DROPS = 40
 
 -- Built from the quest log: npc id -> the best mark, with progress text for objectives.
 local marks = {}
+-- npc id -> { { item, name, text }, ... }: what it drops that your quests still need.
+local loots = {}
 local giverCache = {}
 local inLog = {}
 local cache = {}
@@ -119,6 +124,7 @@ end
 end
 function internal.Build()
 wipe(marks)
+wipe(loots)
 wipe(giverCache)
 wipe(inLog)
 local db = module.db
@@ -139,11 +145,18 @@ for _, npcID in ipairs(data.finishers and data.finishers.npcs or {}) do
 mark(npcID, "turnin", questID)
 end
 end
-elseif db.objectives then
+elseif db.objectives or db.dropTooltip then
 local rows, state = objectiveRows(questID, data)
 for n, objective in ipairs(rows) do
 local finished, text = state(n)
-if not finished then
+if not finished and not db.objectives then
+if objective.kind == "item" then
+local item = QuestieDB.Item(objective.id)
+for _, npcID in ipairs(item and item.npcDrops or {}) do
+internal.AddLoot(npcID, objective.id, item.name, text)
+end
+end
+elseif not finished then
 if objective.kind == "npc" then
 mark(objective.id, "slay", questID, text)
 elseif objective.kind == "killCredit" then
@@ -156,6 +169,9 @@ local drops = item and item.npcDrops or {}
 for d = 1, min(#drops, MAX_DROPS) do
 mark(drops[d], "loot", questID, text)
 end
+if db.dropTooltip then
+for _, npcID in ipairs(drops) do
+internal.AddLoot(npcID, objective.id, item.name, text)
 end
 end
 end
@@ -164,6 +180,49 @@ end
 end
 end
 end
+end
+end
+function internal.AddLoot(npcID, itemID, name, text)
+local list = loots[npcID]
+if not list then
+list = {}
+loots[npcID] = list
+end
+for _, entry in ipairs(list) do
+if entry.item == itemID then
+return
+end
+end
+list[#list + 1] = { item = itemID, name = name, text = text }
+end
+
+-- Tooltip lines for one NPC: { left, right } pairs, nil when it drops nothing you need.
+local function percent(chance)
+if chance >= 10 or chance == math.floor(chance) then
+return format("%d%%", math.floor(chance + 0.5))
+end
+return format(chance < 1 and "%.2f%%" or "%.1f%%", chance)
+end
+internal.Percent = percent
+function internal.DropLines(npcID)
+local list = loots[npcID]
+if not list then
+return nil
+end
+local lines = {}
+for _, entry in ipairs(list) do
+local rates = QuestieDB.DropRates(entry.item)
+local chance = rates and rates[npcID]
+local name = entry.name or ("item " .. entry.item)
+local progress = progressOf(entry.text)
+if progress then
+name = name .. " " .. progress
+end
+lines[#lines + 1] = { name, chance and chance > 0 and percent(chance) or L.QUESTPLATES_DROPS_UNKNOWN }
+end
+return lines
+end
+
 -- Whether an NPC has a quest for you now: "available", "repeatable", "low" or nil.
 function internal.Giver(npcID)
 local known = giverCache[npcID]
@@ -287,7 +346,32 @@ internal.Build()
 refreshAll()
 end
 end, 0.3, module)
+local UNIT = Enum and Enum.TooltipDataType and Enum.TooltipDataType.Unit
+local function onUnit(tooltip)
+if tooltip ~= _G.GameTooltip or not module.enabled or not module.db.dropTooltip then
+return
+end
+local ok, _, unit = pcall(tooltip.GetUnit, tooltip)
+if not (ok and ns.IsText(unit)) then
+return
+end
+local guid = UnitGUID(unit)
+local npcID = ns.IsText(guid) and ns.Units.NpcID(guid)
+local lines = npcID and internal.DropLines(npcID)
+if not lines then
+return
+end
+for _, line in ipairs(lines) do
+tooltip:AddDoubleLine(line[1], line[2], 1, 0.82, 0, 1, 1, 1)
+end
+end
+internal.OnUnit = onUnit
+local hooked = false
 function module:OnEnable()
+if not hooked and UNIT and _G.TooltipDataProcessor and _G.TooltipDataProcessor.AddTooltipPostCall then
+hooked = true
+_G.TooltipDataProcessor.AddTooltipPostCall(UNIT, onUnit)
+end
 internal.Build()
 ns.Nameplates.Register(module, { OnAdded = show, OnRemoved = hide })
 for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN",
