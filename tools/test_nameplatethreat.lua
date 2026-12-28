@@ -28,6 +28,7 @@ local function check(ok, what)
   if not ok then fails = fails + 1 end
 end
 local M = ns.modules.NameplateThreat
+M.db = M.db or {}
 local I = M.internal
 threat.nameplate1 = { false, 1, 87.6 }
 threat.nameplate2 = { true, 3, 100 }
@@ -44,6 +45,21 @@ local hidden = { "secret" }
 secrets[hidden] = true
 threat.nameplate4 = { false, hidden, hidden }
 p, c = I.Threat("nameplate4")
-check(p == hidden and c[1] == 0.8, "secret percent kept for display, neutral color")
+check(p == hidden and c[1] == 0.9, "secret percent kept for display, neutral color")
+threat.nameplate6 = { false, 0, 196 }
+check(I.Threat("nameplate6") == 100, "over 100: capped at 100")
+M.db.minimum = 90
+check(I.Threat("nameplate1") == nil and I.Threat("nameplate2") == 100, "hide below 90%")
+check(I.Threat("nameplate4") == hidden, "secret percent still shown with a minimum")
+M.db.minimum = 0
+IsInGroup = function() return false end
+IsInInstance = function() return false end
+M.db.show = "group"
+check(I.Threat("nameplate2") == nil, "only in a group: hidden when solo")
+M.db.show = "instance"
+check(I.Threat("nameplate2") == nil, "only in instances: hidden outside")
+IsInInstance = function() return true, "party" end
+check(I.Threat("nameplate2") == 100, "only in instances: shown inside")
+M.db.show = "always"
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

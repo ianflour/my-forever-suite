@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.44.2
+
+- **Nameplate Threat:** new options to move the percent sideways and up or down, an outline (on by default) so it stays readable, show it everywhere, only in a group or only in dungeons and raids, and hide it below a chosen threat percent. Percents over 100 are shown as 100.
+
 ## 1.44.1
 
 - **Quest Nameplates:** the drop chance now sits on the right of the quest objective line the game already shows in a mob's tooltip, instead of repeating the item on a line of its own.
