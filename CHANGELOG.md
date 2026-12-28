@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.45.7
+
+- **Battleground Reputation:** after a match the window lists only that battleground's faction (and any other
+  faction that gained rep), so it stays small. Opened by hand it still lists them all.
+
 ## 1.45.6
 
 - **Battleground Reputation:** the match summary and each faction's "to go" line no longer wrap into the next row;

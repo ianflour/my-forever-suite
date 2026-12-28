@@ -384,12 +384,15 @@ window.summary:SetText(format(L.BATTLEGROUNDREP_TODAY, today.matches, signed(tot
 end
 local y = -48
 local shown = 0
+local where = match and module.Where(match)
 -- Every line stays on one line; the window grows to the widest of them (see the end).
 local widest = 12 + ns.Text.Width(window.summary)
 for _, id in ipairs(tracked()) do
 local now = info(id)
 local gain = match and match.gains and match.gains[id]
-if now and (gain or not match or MARK_OF[id]) then
+-- After a match only that battleground's faction (and any other that gained) is listed, which keeps
+-- the window small; opened by hand it lists them all.
+if now and (gain or not match or BG_OF[id] == where) then
 shown = shown + 1
 local row = rows[shown] or newFactionRow(window.content)
 rows[shown] = row
