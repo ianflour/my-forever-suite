@@ -168,3 +168,4 @@ PetEncyclopedia
 AIExport
 WoWSimsExport
 GoldFarms
+AuctionQuestItems

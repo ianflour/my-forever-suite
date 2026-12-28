@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.41.0
+
+- **New module, Quest Items at Auction** (off by default): a Quest Items category in the auction house lists the items your quests still need that can be traded, how many you're missing (what you hold counts once across quests) and their auction price. Click it to search the auction house for all of them. Needs QuestieDB.
+- **Waylaid Crates:** its auction house category now shares the suite's category rows, so it and Quest Items stack instead of covering each other.
+
 ## 1.40.0
 
 - **Quest Nameplates:** a mob's tooltip now lists each item it drops that your quests still need, with your progress and its drop chance from that mob (QuestieDB's Wowhead and CMaNGOS drop rates). New option "Drop Chances in Tooltip", on by default; it works even with the quest mob icons off.

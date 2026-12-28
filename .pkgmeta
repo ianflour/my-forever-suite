@@ -13,6 +13,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_AltItems: MyForeverSuite_AltItems
   MyForeverSuite/MyForeverSuite_AppearanceIcons: MyForeverSuite_AppearanceIcons
   MyForeverSuite/MyForeverSuite_Attunements: MyForeverSuite_Attunements
+  MyForeverSuite/MyForeverSuite_AuctionQuestItems: MyForeverSuite_AuctionQuestItems
   MyForeverSuite/MyForeverSuite_AuctionTotals: MyForeverSuite_AuctionTotals
   MyForeverSuite/MyForeverSuite_AutoAccept: MyForeverSuite_AutoAccept
   MyForeverSuite/MyForeverSuite_AutoConfirm: MyForeverSuite_AutoConfirm

@@ -96,6 +96,7 @@ Lib\ActionButtons.lua
 Lib\Spellbook.lua
 Lib\Quests.lua
 Lib\QuestieDB.lua
+Lib\AuctionCategory.lua
 Lib\Plugins.lua
 Lib\Taxi.lua
 Lib\Generated\TaxiRoutes.lua
