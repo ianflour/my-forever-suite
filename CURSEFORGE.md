@@ -35,7 +35,10 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
 - **Secrets and World Events:** WoW Forever's hidden quest chains, plus how to make the most of
   the Darkmoon Faire, Winter Veil, Hallow's End and the other holidays.
 - **Library Books:** all 32 books, which you've handed in and where the rest are.
-- **Quest Tracker, Quest Nameplates, Quest Log Guide, Quest Automation** and more.
+- **Quest Nameplates:** a mark on every mob and NPC your quests need, and on a mob's tooltip the
+  quest items it drops with their drop chance.
+- **Quest Items at Auction:** an auction house category with the quest items you can buy instead of farm.
+- **Quest Tracker, Quest Log Guide, Quest Automation** and more.
 
 **Your character**
 - **Rotation:** what to press next for your class, spec and level.
@@ -44,8 +47,9 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
   profession gear when you gather, your fishing gear while you fish. It always puts your own
   gear back afterwards.
 - **Action Bar Saver:** separate action bars for each spec.
-- **Twink Helper:** best gear, enchants, consumables and talents for the 19, 29 and 39 PvP brackets,
-  with where each item comes from (quest, dungeon, Auction House) and your XP kept in check.
+- **Twink Helper:** best gear, enchants, consumables and talents for every class and spec in the 19 to 59
+  PvP brackets, with where each item comes from (quest, dungeon, Auction House) and your XP kept in check.
+  Its Wuber tab has guides for a level 20 summoning Warlock and a Wuber Eats Mage.
 - **Hunter pets:** Pet Tooltip shows any beast's family, attack speed and taught abilities as you point at
   it; Pet Encyclopedia (`/pets`) lists every tameable beast and pet ability rank. Twink Helper adds the best
   pet and training plan for your bracket.
@@ -53,7 +57,17 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
   another assistant (`/aiexport`), or for the WoWSims Forever simulator (`/wowsims`).
 - **Hunters, priests, mages and druids:** Auto Shot timer, a Feed Pet button, a group buff list.
 
+**Battlegrounds and groups**
+- **Battleground Timers:** base, tower and graveyard captures, flag returns, the spirit healer's
+  next wave, and a predicted Arathi Basin score.
+- **Flag Carriers, Queue Helper** (sound and countdown when your battleground is ready),
+  **Battleground Reputation** (reputation and honor per match and per hour).
+- **Gear Score:** other players' gear score and item level, in tooltips, the Group Finder and for your group.
+- **Group Finder Filters:** only the groups and players you want, by role and class.
+
 **Items and gold**
+- **Gold Farms:** good gold farms for your class, spec and level.
+- **Profession Leveling:** the cheapest way to level a crafting profession, with what the crafts sell back for.
 - **Farm:** time, gold and loot value per hour, and the instance limit with a reset button.
 - **Sell or Keep:** beside the auction house, every item in your bags marked Sell, Vendor or Keep,
   with the reason.
@@ -63,6 +77,9 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
 **Map and interface**
 - **Compact Minimap** with every addon's minimap button in one drawer, **Map Points**, **Map
   Reveal**, **Transport Timers** for boats and zeppelins, **Flight Times**, **Waypoints**.
+- **Range Text:** whether your target is in melee or ranged reach, and about how many yards away.
+- **Quick Fix** (`/fix`) for a stuck camera, missing textures or a frozen combat log; **Settings
+  Backup** for key bindings, macros and chat windows; **Mute Sounds**.
 - **Hide Clutter, Movable Menu and Bag Bars, Tooltip Tweaks, Chat Tweaks** and many small fixes.
 
 ## Getting started
@@ -83,6 +100,7 @@ new folders.
   secrets, nameplate marks. **Questie itself doesn't need to be running**; the suite brings
   Questie's lists of hidden and holiday quests along.
 - **Auctionator** prices are used when it's installed; otherwise the suite scans what it needs.
+- **ElvUI and EllesmereUI:** modules find their frames, and step aside where those UIs already do the same job.
 
 ## Bugs and ideas
 
@@ -146,11 +164,11 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Feed Pet Button**: Hunters: one button, with a key if you like, that feeds your pet food from your bags. It learns which food each kind of pet eats and skips the rest; its ring shows how happy the pet is. Place it in Edit Mode.
 - **Fishing Log**: Log your fishing for all your characters: casts, catches and fish that got away by zone and pool, skill-ups, and the best spot for each catch. Fish tooltips show where they bite best; /fishlog opens the log.
 - **Five Second Rule**: Show a small bar for mana regeneration: it runs down for the five seconds after you spend mana, when Spirit regenerates nothing, and can then show when the next regeneration tick lands. Place it in Edit Mode.
-- **GOLDFARMS_OPEN**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
+- **Gold Farms**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
 - **Group Buffs**: Priests, mages and druids: a small list of who in your party or raid is missing your Fortitude, Divine Spirit, Shadow Protection, Arcane Intellect or Mark of the Wild, or has it running out. Click a name to buff them; right-click for the group version. Place it in Edit Mode.
 - **Macro Icon Search**: Add a search box to the macro window's icon picker. Type part of a spell's or item's name to see the icons of your spells and of the items you carry or wear that match.
 - **Macros**: Macros My Forever Suite makes in your general macros and keeps up to date, each with its own checkbox, deleted when you turn it off. Drag one from the Macros window (/macro) or use its Pick Up button.
-- **PETENCYCLOPEDIA_OPEN**: A window of every tameable beast and every pet ability rank (/pets). Pick a family, search for a beast, area or ability, or show only what you can tame at your level. Each beast shows its level, attack speed, area and what it teaches; each ability rank its pet level, training point cost and the beasts that teach it. From Petopia's WoW Forever pages.
+- **Pet Encyclopedia**: A window of every tameable beast and every pet ability rank (/pets). Pick a family, search for a beast, area or ability, or show only what you can tame at your level. Each beast shows its level, attack speed, area and what it teaches; each ability rank its pet level, training point cost and the beasts that teach it. From Petopia's WoW Forever pages.
 - **Proc Windows**: Show an icon while Overpower, Revenge, Riposte, Counterattack or Mongoose Bite can be used, and Execute while the target is under 20% health (when the game shows addons its health), for the ones you know. Place it in Edit Mode.
 - **Profession Cooldowns**: Tell you when a crafting cooldown, like a Transmute or Mooncloth, is ready again. It learns them as you craft or open a profession window, and keeps them for every character on your account.
 - **Profession Leveling**: The cheapest way to level a crafting profession, from your skill to its cap or from 1 to 300: which recipe to craft at each skill and how many, what the materials cost at auction or a vendor, and what the crafts sell back for. A recipe that sells well, like a tailor's bags, is used where selling it makes it the cheaper skill-up. Open it with /skillup.

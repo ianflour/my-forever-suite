@@ -48,6 +48,23 @@ for key, text in pairs(enUS) do
     table.insert(keysOf[text], key)
   end
 end
+-- Keys the core's own locale files define (loaded even while a module's pack isn't).
+local coreKeys = {}
+do
+  local toc = io.open(core .. "/MyForeverSuite.toc")
+  for entry in toc:lines() do
+    local rel = entry:gsub("\r$", ""):match("^Locales[\\/]enUS[\\/].+%.lua$")
+    local f = rel and io.open(core .. "/" .. rel:gsub("\\", "/"))
+    if f then
+      for line in f:lines() do
+        local key = line:match("^L%.([%w_]+)%s*=")
+        if key then coreKeys[key] = true end
+      end
+      f:close()
+    end
+  end
+  toc:close()
+end
 -- A text two modules share ("Party Frames") gets the module's own key, MODULENAME_..., when it has
 -- one: another module's key may live in a pack that isn't loaded.
 local function ownKey(s, name)
@@ -83,8 +100,25 @@ local lines = {
 }
 for _, name in ipairs(ns.order) do
   local m = ns.modules[name]
-  local text = function(s) return s and (ownKey(s, name) or keyOf[s] or s) or nil end
-  local e = { title = text(m.title), description = text(m.description), pageTitle = text(m.pageTitle),
+  -- A key from the core's locale files first: a module's own Strings.lua isn't loaded while it's off,
+  -- so a key only defined there (a button named like the module) would show as the raw key.
+  -- Among core keys: NAME_TITLE / NAME_DESC, then the module's own prefix, then any.
+  local text = function(s, standard)
+    if not s then return nil end
+    local prefix = name:upper() .. "_"
+    local own = standard and prefix .. standard
+    if own and coreKeys[own] and enUS[own] == s then return own end
+    local keys = keysOf[s] or {}
+    table.sort(keys)
+    for _, key in ipairs(keys) do
+      if coreKeys[key] and key:sub(1, #prefix) == prefix then return key end
+    end
+    for _, key in ipairs(keys) do
+      if coreKeys[key] then return key end
+    end
+    return ownKey(s, name) or keyOf[s] or s
+  end
+  local e = { title = text(m.title, "TITLE"), description = text(m.description, "DESC"), pageTitle = text(m.pageTitle),
     category = m.category, added = m.added, quickToggle = m.quickToggle, page = m.BuildPage and true or nil,
     presets = m.presets, perProfile = m.perProfile, perCharacter = m.perCharacter,
     loadWhen = m.loadWhen, loadSlash = m.loadSlash,

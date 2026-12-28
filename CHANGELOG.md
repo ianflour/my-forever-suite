@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.41.1
+
+- **Settings:** Gold Farms and Pet Encyclopedia showed a raw text key (like GOLDFARMS_OPEN) as their name while turned off. They show their names again.
+- **CurseForge description:** updated with the battleground modules, Gold Farms, Profession Leveling, Twink Helper's brackets up to 59 and Wuber guides, quest drop chances, Quest Items at Auction, and ElvUI/EllesmereUI support.
+
 ## 1.41.0
 
 - **New module, Quest Items at Auction** (off by default): a Quest Items category in the auction house lists the items your quests still need that can be traded, how many you're missing (what you hold counts once across quests) and their auction price. Click it to search the auction house for all of them. Needs QuestieDB.

@@ -35,7 +35,10 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
 - **Secrets and World Events:** WoW Forever's hidden quest chains, plus how to make the most of
   the Darkmoon Faire, Winter Veil, Hallow's End and the other holidays.
 - **Library Books:** all 32 books, which you've handed in and where the rest are.
-- **Quest Tracker, Quest Nameplates, Quest Log Guide, Quest Automation** and more.
+- **Quest Nameplates:** a mark on every mob and NPC your quests need, and on a mob's tooltip the
+  quest items it drops with their drop chance.
+- **Quest Items at Auction:** an auction house category with the quest items you can buy instead of farm.
+- **Quest Tracker, Quest Log Guide, Quest Automation** and more.
 
 **Your character**
 - **Rotation:** what to press next for your class, spec and level.
@@ -44,8 +47,9 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
   profession gear when you gather, your fishing gear while you fish. It always puts your own
   gear back afterwards.
 - **Action Bar Saver:** separate action bars for each spec.
-- **Twink Helper:** best gear, enchants, consumables and talents for the 19, 29 and 39 PvP brackets,
-  with where each item comes from (quest, dungeon, Auction House) and your XP kept in check.
+- **Twink Helper:** best gear, enchants, consumables and talents for every class and spec in the 19 to 59
+  PvP brackets, with where each item comes from (quest, dungeon, Auction House) and your XP kept in check.
+  Its Wuber tab has guides for a level 20 summoning Warlock and a Wuber Eats Mage.
 - **Hunter pets:** Pet Tooltip shows any beast's family, attack speed and taught abilities as you point at
   it; Pet Encyclopedia (`/pets`) lists every tameable beast and pet ability rank. Twink Helper adds the best
   pet and training plan for your bracket.
@@ -53,7 +57,17 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
   another assistant (`/aiexport`), or for the WoWSims Forever simulator (`/wowsims`).
 - **Hunters, priests, mages and druids:** Auto Shot timer, a Feed Pet button, a group buff list.
 
+**Battlegrounds and groups**
+- **Battleground Timers:** base, tower and graveyard captures, flag returns, the spirit healer's
+  next wave, and a predicted Arathi Basin score.
+- **Flag Carriers, Queue Helper** (sound and countdown when your battleground is ready),
+  **Battleground Reputation** (reputation and honor per match and per hour).
+- **Gear Score:** other players' gear score and item level, in tooltips, the Group Finder and for your group.
+- **Group Finder Filters:** only the groups and players you want, by role and class.
+
 **Items and gold**
+- **Gold Farms:** good gold farms for your class, spec and level.
+- **Profession Leveling:** the cheapest way to level a crafting profession, with what the crafts sell back for.
 - **Farm:** time, gold and loot value per hour, and the instance limit with a reset button.
 - **Sell or Keep:** beside the auction house, every item in your bags marked Sell, Vendor or Keep,
   with the reason.
@@ -63,6 +77,9 @@ the vendor. Pick the ones you like in one settings window and leave the rest off
 **Map and interface**
 - **Compact Minimap** with every addon's minimap button in one drawer, **Map Points**, **Map
   Reveal**, **Transport Timers** for boats and zeppelins, **Flight Times**, **Waypoints**.
+- **Range Text:** whether your target is in melee or ranged reach, and about how many yards away.
+- **Quick Fix** (`/fix`) for a stuck camera, missing textures or a frozen combat log; **Settings
+  Backup** for key bindings, macros and chat windows; **Mute Sounds**.
 - **Hide Clutter, Movable Menu and Bag Bars, Tooltip Tweaks, Chat Tweaks** and many small fixes.
 
 ## Getting started
@@ -83,6 +100,7 @@ new folders.
   secrets, nameplate marks. **Questie itself doesn't need to be running**; the suite brings
   Questie's lists of hidden and holiday quests along.
 - **Auctionator** prices are used when it's installed; otherwise the suite scans what it needs.
+- **ElvUI and EllesmereUI:** modules find their frames, and step aside where those UIs already do the same job.
 
 ## Bugs and ideas
 
