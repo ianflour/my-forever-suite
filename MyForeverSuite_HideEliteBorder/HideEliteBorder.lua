@@ -28,9 +28,12 @@ key = entry.key, name = entry.label, description = L.HIDEELITEBORDER_FRAME_DESC,
 }
 end
 local PLAIN_BORDER = "Interface\\TargetingFrame\\UI-TargetingFrame"
+-- The classic-style frame draws its dragon as the whole frame art: swap it for the plain one (same size).
+local PLAIN_ATLAS = "hud-TargetingFrame"
 local hidden = setmetatable({}, { __mode = "k" })
--- Borders swapped for the plain one: their own file, put back when the frame is turned off.
+-- Borders swapped for the plain one: their own file or atlas, put back when the frame is turned off.
 local swapped = setmetatable({}, { __mode = "k" })
+local swappedAtlas = setmetatable({}, { __mode = "k" })
 local function isDragon(texture)
 local key = texture.GetParentKey and texture:GetParentKey()
 if ns.IsText(key, true) and key:find("BossPortrait") then
@@ -38,9 +41,17 @@ return "alpha"
 end
 -- Only the portrait dragons: "...PortraitOn-Boss-Gold", "-Boss-Rare-Silver", "...-Elite", "...-Rare"
 -- at the end of the name. A looser match also hid unrelated art.
+-- Forever's own art adds "-c60" (and "-2x") to the names; the quest boss icon and the icon ring
+-- share the "portraiton-boss" name but aren't dragons.
 local atlas = texture.GetAtlas and texture:GetAtlas()
 if ns.IsText(atlas, true) then
-local lower = atlas:lower()
+local lower = atlas:lower():gsub("%-2x$", ""):gsub("%-c60$", "")
+if lower:find("portraiton%-boss%-quest") or lower:find("portraiton%-boss%-iconring") then
+return nil
+end
+if lower:find("^hud%-targetingframe%-") then
+return "atlas"
+end
 if lower:find("portraiton%-boss") or lower:find("portrait.*%-elite$") or lower:find("portrait.*%-rare$")
 or lower:find("unitframe.*%-elite$") or lower:find("unitframe.*%-rare$") then
 return "alpha"
@@ -81,6 +92,10 @@ if swapped[texture] then
 texture:SetTexture(swapped[texture])
 swapped[texture] = nil
 end
+if swappedAtlas[texture] then
+texture:SetAtlas(swappedAtlas[texture], false)
+swappedAtlas[texture] = nil
+end
 return
 end
 local kind = hidden[texture] and "alpha" or isDragon(texture)
@@ -91,6 +106,9 @@ if texture:GetAlpha() ~= 0 then
 texture:SetAlpha(0)
 end
 hidden[texture] = true
+elseif kind == "atlas" then
+swappedAtlas[texture] = texture:GetAtlas()
+texture:SetAtlas(PLAIN_ATLAS, false)
 elseif kind == "border" then
 swapped[texture] = texture:GetTexture()
 texture:SetTexture(PLAIN_BORDER)

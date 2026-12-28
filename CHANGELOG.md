@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.42.0
+
+- **Loot Rolls:** the roll window shows each player's choice and rolled number as soon as the game's loot history has them, instead of waiting for the chat lines, and settles the roll when the history names the winner.
+- **Hide Elite Border:** the quest boss icon and icon ring on the target's portrait are no longer hidden with the dragon, and Forever's own dragon art is matched by name. On the classic-style target frame the elite, rare and rare elite dragon is now swapped for the plain frame.
+
 ## 1.41.1
 
 - **Settings:** Gold Farms and Pet Encyclopedia showed a raw text key (like GOLDFARMS_OPEN) as their name while turned off. They show their names again.

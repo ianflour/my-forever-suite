@@ -1190,6 +1190,78 @@ return
 end
 end
 end
+-- The game's loot history has each player's choice and roll as the server sends them, before the
+-- chat lines about the roll arrive: fill the window from it.
+local function windowChoice(state)
+local states = Enum and Enum.EncounterLootDropRollState or {}
+if state == (states.NeedMainSpec or 0) or state == (states.NeedOffSpec or 1) then
+return 1
+elseif state == (states.Greed or 3) or state == (states.Transmog or 2) then
+return 2
+elseif state == (states.Pass or 5) then
+return 0
+elseif states.Disenchant and state == states.Disenchant then
+return 3
+end
+end
+local function historyRow(key, itemID)
+for _, id in ipairs(order) do
+local r = rows[id]
+if r.dropKey == key then
+return r
+end
+end
+for _, id in ipairs(order) do
+local r = rows[id]
+if r.itemID == itemID and not r.dropKey and not r.ended and not r.preview then
+return r
+end
+end
+end
+local function onHistoryDrop(_, encounterID, lootListKey)
+if not (windowOn() and #order > 0 and C_LootHistory and C_LootHistory.GetSortedInfoForDrop) then
+return
+end
+local drop = C_LootHistory.GetSortedInfoForDrop(encounterID, lootListKey)
+local link = type(drop) == "table" and drop.itemHyperlink
+if not (readable(link) and type(link) == "string") then
+return
+end
+local key = tostring(encounterID) .. ":" .. tostring(lootListKey)
+local r = historyRow(key, tonumber(link:match("item:(%d+)")))
+local infos = r and drop.rollInfos
+if not (readable(infos) and type(infos) == "table") then
+return
+end
+r.dropKey = key
+for _, info in ipairs(infos) do
+local name, state, rolled = info.playerName, info.state, info.roll
+if readable(name) and type(name) == "string" and readable(state) then
+local choice = windowChoice(state)
+rolled = readable(rolled) and type(rolled) == "number" and rolled > 0 and rolled or nil
+if choice or rolled then
+note(r, shortName(name), choice, rolled)
+end
+if choice and readable(info.isSelf) and info.isSelf and r.mine == nil then
+r.mine = choice
+fillButtons(r)
+end
+end
+end
+local winner = drop.winner
+if not r.ended and readable(winner) and type(winner) == "table" and readable(winner.playerName) then
+r.winner = shortName(winner.playerName)
+settle(r)
+elseif not r.ended and readable(drop.allPassed) and drop.allPassed == true then
+r.allPassed = true
+settle(r)
+end
+end
+module.internal = module.internal or {}
+module.internal.OnHistoryDrop = onHistoryDrop
+module.internal.Row = function(rollID)
+return rows[rollID]
+end
 local elapsed = 0
 function onWindowUpdate(_, step)
 elapsed = elapsed + step
@@ -1352,6 +1424,7 @@ onPadRolls()
 self:On("START_LOOT_ROLL", onStartRollWindow)
 self:On("CANCEL_LOOT_ROLL", onCancelRoll)
 self:On("CHAT_MSG_LOOT", onLootChat)
+self:On("LOOT_HISTORY_UPDATE_DROP", onHistoryDrop)
 apply()
 refreshRolls()
 end

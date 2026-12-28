@@ -93,6 +93,28 @@ check("open rolls take the slots", set[3] and set[4] and set[5] and set[6] and s
   table.concat(shown, ","))
 check("still five", #shown == 5 and window.h == height)
 check("more count updated", window.more.text == "+3 more rolls", window.more.text)
+-- Rolls from the loot history fill the window before any chat line.
+local drop = { itemHyperlink = GetLootRollItemLink(3), rollInfos = {
+  { playerName = "Anna-Realm", state = 0, roll = 87, isSelf = false },
+  { playerName = "Bob", state = 3, roll = 12, isSelf = true },
+  { playerName = "Cid", state = 5 },
+}, allPassed = false }
+rawset(Enum, "EncounterLootDropRollState", { NeedMainSpec = 0, NeedOffSpec = 1, Transmog = 2, Greed = 3, NoRoll = 4, Pass = 5 })
+C_LootHistory = { GetSortedInfoForDrop = function() return drop end }
+fire("LOOT_HISTORY_UPDATE_DROP", 1, 1)
+local r3 = m.internal.Row(3)
+check("history: need roll shown at once", r3 and r3.players.Anna and r3.players.Anna.roll == 87 and r3.players.Anna.choice == 1)
+check("history: greed roll and pass", r3 and r3.players.Bob.roll == 12 and r3.players.Bob.choice == 2 and r3.players.Cid.choice == 0
+  and r3.players.Cid.roll == nil)
+check("history: your own choice marks your buttons", r3 and r3.mine == 2)
+check("history: not settled before a winner", r3 and not r3.ended)
+drop.winner = drop.rollInfos[1]
+fire("LOOT_HISTORY_UPDATE_DROP", 1, 1)
+check("history: winner settles the roll", r3.ended and r3.winner == "Anna")
+local r4 = m.internal.Row(4)
+drop = { itemHyperlink = GetLootRollItemLink(3), rollInfos = { { playerName = "Dan", state = 0, roll = 50 } } }
+fire("LOOT_HISTORY_UPDATE_DROP", 1, 1)
+check("history: a finished drop key keeps its row", r3.players.Dan and not (r4 and r4.players.Dan))
 -- Players Listed sets the slot height.
 db.listMax = 2
 m:OnOptionChanged("listMax")

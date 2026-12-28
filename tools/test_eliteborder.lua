@@ -20,6 +20,7 @@ local function T(atlas, file, key)
     SetAlpha = function(self, a) self.alpha = a end,
     GetAlpha = function(self) return self.alpha end,
     SetTexture = function(self, f) self.file = f end,
+    SetAtlas = function(self, a) self.atlas = a end,
   } })
 end
 local function F(regions, children)
@@ -33,8 +34,12 @@ local dragon = T("UI-HUD-UnitFrame-Target-PortraitOn-Boss-Gold", nil, "BossPortr
 local rare = T("UI-HUD-UnitFrame-Target-PortraitOn-Boss-Rare-Silver")
 local health = T("UI-HUD-UnitFrame-Target-PortraitOn-Bar-Health")
 local flare = T("UI-HUD-ActionBar-Flare")
+local foreverDragon = T("ui-hud-unitframe-target-portraiton-boss-gold-c60")
+local questIcon = T("ui-hud-unitframe-target-portraiton-boss-quest")
+local ring = T("ui-hud-unitframe-target-portraiton-boss-iconring")
+local classic = T("hud-TargetingFrame-rare-elite")
 local playerDragon = T("UI-HUD-UnitFrame-Player-PortraitOn-Elite")
-TargetFrame = F({}, { F({ dragon, rare, health, flare }) })
+TargetFrame = F({}, { F({ dragon, rare, health, flare, foreverDragon, questIcon, ring, classic }) })
 PlayerFrame = F({}, { F({ playerDragon }) })
 MyForeverSuiteDB, MyForeverSuiteCharDB = {}, { known = true }
 local core = addons .. "/MyForeverSuite"
@@ -59,12 +64,16 @@ check(ok, "enables: " .. tostring(err))
 check(dragon.alpha == 0 and rare.alpha == 0, "target dragons hidden")
 check(playerDragon.alpha == 0, "your own frame's dragon hidden")
 check(health.alpha == 1 and flare.alpha == 1, "other art left alone")
+check(foreverDragon.alpha == 0, "Forever's -c60 dragon hidden")
+check(questIcon.alpha == 1 and ring.alpha == 1, "quest boss icon and icon ring left alone")
+check(classic.atlas == "hud-TargetingFrame" and classic.alpha == 1, "classic frame: dragon art swapped for the plain frame")
 check(methodHooks == 0, "no Blizzard frame method hooked")
 db.player = false
 m:OnOptionChanged("player")
 check(playerDragon.alpha == 1 and dragon.alpha == 0, "per frame: player back, target still hidden")
 rawset(m, "enabled", false)
 m:OnDisable()
-check(dragon.alpha == 1 and rare.alpha == 1, "dragons back when off")
+check(dragon.alpha == 1 and rare.alpha == 1 and foreverDragon.alpha == 1, "dragons back when off")
+check(classic.atlas == "hud-TargetingFrame-rare-elite", "classic frame art back when off")
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
