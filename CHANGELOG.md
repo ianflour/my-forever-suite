@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.45.6
+
+- **Battleground Reputation:** the match summary and each faction's "to go" line no longer wrap into the next row;
+  the window grows to the longest line (up to 600 px) so nothing is cut off.
+
 ## 1.45.5
 
 - **Queue Helper:** the box now fits the length of its text instead of a fixed width.

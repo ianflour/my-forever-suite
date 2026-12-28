@@ -261,7 +261,7 @@ end
 -- The window.
 local window, rows, recentRows, perRows
 -- the window grows from WIDTH to fit its longest line, up to MAX_WIDTH; past that lines end in "..."
-local ROW, WIDTH, MAX_WIDTH = 46, 340, 480
+local ROW, WIDTH, MAX_WIDTH = 46, 340, 600
 local function savePosition()
 local x, y = window:GetCenter()
 local ux, uy = UIParent:GetCenter()
@@ -302,6 +302,7 @@ row.note:SetTextColor(0.8, 0.8, 0.8)
 row.note:SetPoint("TOPLEFT", row.bar, "BOTTOMLEFT", 0, -2)
 row.note:SetPoint("RIGHT", row, "RIGHT", 0, 0)
 row.note:SetJustifyH("LEFT")
+row.note:SetWordWrap(false)
 return row
 end
 local function makeWindow()
@@ -336,6 +337,7 @@ f.summary = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.summary:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
 f.summary:SetPoint("RIGHT", -12, 0)
 f.summary:SetJustifyH("LEFT")
+f.summary:SetWordWrap(false)
 f.recentTitle = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 f.recentTitle:SetText(L.BATTLEGROUNDREP_RECENT)
 f.marks = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -382,6 +384,8 @@ window.summary:SetText(format(L.BATTLEGROUNDREP_TODAY, today.matches, signed(tot
 end
 local y = -48
 local shown = 0
+-- Every line stays on one line; the window grows to the widest of them (see the end).
+local widest = 12 + ns.Text.Width(window.summary)
 for _, id in ipairs(tracked()) do
 local now = info(id)
 local gain = match and match.gains and match.gains[id]
@@ -413,6 +417,9 @@ parts[#parts + 1] = format(L.BATTLEGROUNDREP_HOURS, hours)
 end
 end
 row.note:SetText(table.concat(parts, "  ·  "))
+-- the note starts after the 32 px icon and its 6 px gap, inside the 12 px window margin
+widest = max(widest, 12 + 38 + ns.Text.Width(row.note), 12 + 38 + ns.Text.Width(row.name) + 6
++ ns.Text.Width(row.gain))
 row:Show()
 y = y - ROW - 4
 end
@@ -432,7 +439,7 @@ window.marks:SetPoint("TOPLEFT", 12, y - 2)
 window.marks:SetPoint("TOPRIGHT", -12, y - 2)
 window.marks:SetWordWrap(false)
 window.marks:SetText(L.BATTLEGROUNDREP_MARKS .. "  " .. table.concat(counts, "   "))
-local widest = 12 + ns.Text.Width(window.marks)
+widest = max(widest, 12 + ns.Text.Width(window.marks))
 y = y - 22
 -- Reputation per battleground.
 local per = module.ByBattleground(history)
