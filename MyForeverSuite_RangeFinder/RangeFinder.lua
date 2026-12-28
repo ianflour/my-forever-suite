@@ -1,5 +1,6 @@
 local _, ns = ... local ADDON = "MyForeverSuite"
 local ESF = ns.ESF
+local L = ns.L
 local DOT_GAP_ABOVE = -20
 local DOT_TEXTURE = "Interface\\AddOns\\" .. ADDON .. "\\Textures\\Dot.tga"
 local RADIUS_DEFAULT, RADIUS_MIN, RADIUS_MAX = 4, 2, 14
@@ -253,7 +254,7 @@ tinsert(UISpecialFrames, "MyForeverSuiteSpellPicker")
 panel:HookScript("OnHide", function() f:Hide() end)
 local label = f:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
 label:SetPoint("TOPLEFT", 16, -12)
-label:SetText("Search")
+label:SetText(L.RANGEFINDER_SEARCH)
 local eb = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
 eb:SetSize(236, 20)
 eb:SetPoint("TOPLEFT", 20, -26)
@@ -279,6 +280,7 @@ r.text = r:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
 r.text:SetPoint("LEFT", r.icon, "RIGHT", 4, 0)
 r.text:SetPoint("RIGHT", r, "RIGHT", -2, 0)
 r.text:SetJustifyH("LEFT")
+r.text:SetWordWrap(false)
 r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
 r:SetScript("OnClick", function(self)
 local cb = f.callback
@@ -388,7 +390,7 @@ create = function(row)
 local btn = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
 btn:SetSize(200, 22)
 btn:SetPoint("LEFT", row, "CENTER", -80, 0)
-btn:SetText("Reset Position and Size")
+btn:SetText(L.RANGEFINDER_RESET)
 btn:SetScript("OnClick", ResetDot)
 return btn
 end,

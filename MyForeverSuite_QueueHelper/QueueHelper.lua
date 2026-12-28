@@ -1,5 +1,6 @@
 local _, ns = ...
 local _G, ipairs, next, type, format, floor, max, time = _G, ipairs, next, type, string.format, math.floor, math.max, time
+local ceil = math.ceil
 local CreateFrame, UIParent, InCombatLockdown = CreateFrame, UIParent, InCombatLockdown
 local L = ns.L
 -- Battleground queues: how long you've waited, what the game expects and what your own last
@@ -170,6 +171,7 @@ if not frame then
 return
 end
 local out = module.db.show and internal.Lines() or {}
+local width = 0
 for i, text in ipairs(out) do
 local line = lines[i]
 if not line then
@@ -180,11 +182,13 @@ lines[i] = line
 end
 line:SetText(text)
 line:Show()
+width = max(width, line:GetStringWidth() or 0)
 end
 for i = #out + 1, #lines do
 lines[i]:Hide()
 end
-frame:SetHeight(max(24, 12 + #out * 16))
+-- The box follows the longest line, so it never cuts text off or leaves empty space.
+frame:SetSize(max(120, ceil(width) + 14), max(24, 12 + #out * 16))
 frame.box:SetShown(#out > 0)
 end
 internal.draw = draw

@@ -704,7 +704,17 @@ cards[i] = c
 end
 return c
 end
+-- The heading stays on one line inside the window (nav, gaps and the scroll bar take NAV_WIDTH + 52):
+-- the title takes what it needs, the line after it gets the rest and ends in "...".
+local function fitHead()
+local room = window:GetWidth() - NAV_WIDTH - 52
+local head, sub = window.head, window.headSub
+head:SetWidth(max(1, min(ns.Text.Width(head) + 1, room)))
+sub:SetWidth(max(1, min(ns.Text.Width(sub) + 1, room - head:GetWidth() - 10)))
+end
 local function layoutCards(list)
+-- every detail page ends here, right after its heading is set
+fitHead()
 local y, width = 0, max(200, window.child:GetWidth() or 200)
 for i, entry in ipairs(list) do
 local c = card(i)
@@ -853,6 +863,8 @@ window.head = window:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 window.head:SetPoint("TOPLEFT", window.navInset, "TOPRIGHT", 12, -2)
 window.headSub = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 window.headSub:SetPoint("LEFT", window.head, "RIGHT", 10, 0)
+window.head:SetWordWrap(false)
+window.headSub:SetWordWrap(false)
 local scroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
 scroll:SetPoint("TOPLEFT", window.navInset, "TOPRIGHT", 8, -26)
 scroll:SetPoint("BOTTOMRIGHT", -30, 34)
@@ -873,6 +885,13 @@ function(v) view.showDone = v end)
 window.showDone:SetPoint("BOTTOMLEFT", window.navInset, "BOTTOMRIGHT", 8, -28)
 window.source = window:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 window.source:SetPoint("BOTTOMRIGHT", -24, 12)
+-- at narrow widths the note ends in "..." instead of running over the checkbox's label
+local doneLabel = window.showDone.Text or window.showDone.text
+if doneLabel then
+window.source:SetPoint("LEFT", doneLabel, "RIGHT", 12, 0)
+end
+window.source:SetJustifyH("RIGHT")
+window.source:SetWordWrap(false)
 window:SetScript("OnShow", function()
 window.source:SetText(questieDB() and L.ATTUNEMENTS_WITH_QUESTIE or L.ATTUNEMENTS_NO_QUESTIE)
 redraw()

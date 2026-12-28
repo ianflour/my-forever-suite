@@ -210,6 +210,8 @@ part.addons = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 part.addons:SetPoint("LEFT", line, "RIGHT", 14, 0)
 part.addons:SetWidth(DROPDOWN_WIDTH)
 part.addons:SetJustifyH("LEFT")
+-- One line: a long add-on list would otherwise wrap over the next row.
+part.addons:SetWordWrap(false)
 local save = Kit.NewButton(frame, L.CONTROLLERMODE_ADDONS_SAVE, 130, function()
 module.db.modes[mode.key].addons = AddOns.States()
 refresh()

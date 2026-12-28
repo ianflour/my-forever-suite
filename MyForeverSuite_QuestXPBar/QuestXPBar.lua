@@ -123,8 +123,12 @@ local holder = CreateFrame("Frame", nil, bar)
 holder:SetAllPoints(bar.StatusBar)
 holder:SetFrameLevel((bar.OverlayFrame and bar.OverlayFrame:GetFrameLevel() or frame:GetFrameLevel()) + 2)
 local label = holder:CreateFontString(nil, "OVERLAY", "TextStatusBarText")
+-- Kept to the right half of the bar: a long label ends in "..." instead of running into the
+-- bar's own centered XP text.
 label:SetPoint("RIGHT", holder, "RIGHT", -6, 0)
+label:SetPoint("LEFT", holder, "CENTER", 0, 0)
 label:SetJustifyH("RIGHT")
+label:SetWordWrap(false)
 label:Hide()
 return { frame = frame, ready = ready, label = label, nowMark = nowMark, readyMark = readyMark }
 end

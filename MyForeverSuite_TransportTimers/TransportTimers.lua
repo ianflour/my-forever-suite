@@ -1184,9 +1184,13 @@ row:SetHeight(16)
 row.left = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 row.left:SetPoint("LEFT")
 row.left:SetJustifyH("LEFT")
+row.left:SetWordWrap(false)
 row.right = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 row.right:SetPoint("RIGHT")
 row.right:SetJustifyH("RIGHT")
+row.right:SetWordWrap(false)
+-- the route name ends in "..." before it reaches the arrival text (only when the window is at its widest)
+row.left:SetPoint("RIGHT", row.right, "LEFT", -8, 0)
 windowRows[i] = row
 end
 return row
@@ -1196,7 +1200,7 @@ if not (window and window:IsShown()) then
 return
 end
 local mine = factionNumber()
-local n, yOff = 0, -30
+local n, yOff, widest = 0, -30, 0
 for _, cat in ipairs(CATEGORIES) do
 local list = {}
 for _, t in ipairs(data().Transports) do
@@ -1252,6 +1256,7 @@ elseif age and age >= FRESH then
 text = text .. " |cfff6ad55" .. format(L.TRANSPORTTIMERS_AGE, floor(age / 60)) .. "|r"
 end
 row.right:SetText(text)
+widest = max(widest, ns.Text.Width(row.left) + ns.Text.Width(row.right))
 row:Show()
 yOff = yOff - 16
 end
@@ -1263,6 +1268,8 @@ for i = n + 1, #windowRows do
 windowRows[i]:Hide()
 end
 window:SetHeight(-yOff + 10)
+-- grow to fit route + arrival text side by side (22 + 14 padding, 16 gap), up to a cap
+window:SetWidth(min(700, max(380, widest + 52)))
 end
 onTimetable = function()
 if window and window:IsShown() then

@@ -1,6 +1,7 @@
 local _, ns = ...
 local _G, ipairs, pairs, type, format, floor, max, min, tonumber = _G, ipairs, pairs, type, string.format,
 math.floor, math.max, math.min, tonumber
+local ceil = math.ceil
 local CreateFrame, UIParent, InCombatLockdown = CreateFrame, UIParent, InCombatLockdown
 local L = ns.L
 -- A small panel in a battleground: the countdown to the spirit healer's next resurrection while
@@ -323,6 +324,7 @@ if not frame then
 return
 end
 local out = internal.Lines()
+local widest = 0
 for i, text in ipairs(out) do
 local line = lines[i]
 if not line then
@@ -333,11 +335,14 @@ lines[i] = line
 end
 line:SetText(text)
 line:Show()
+widest = max(widest, ns.Text.Width(line))
 end
 for i = #out + 1, #lines do
 lines[i]:Hide()
 end
-frame:SetHeight(max(24, 12 + #out * 16))
+-- Wider for long base names or other languages; 230 stays the smallest width, and rounding
+-- up to 10 keeps the box from twitching as the timers count down.
+frame:SetSize(max(230, ceil((widest + 12) / 10) * 10), max(24, 12 + #out * 16))
 frame.box:SetShown(#out > 0)
 end
 internal.draw = draw

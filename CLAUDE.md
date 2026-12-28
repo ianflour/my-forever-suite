@@ -34,6 +34,8 @@ function module:OnDisable() ns.Slash.Remove("KEY", "/cmd") end
 ```
 - `module.db` = its saved settings; `module.enabled`; `module.locked` when a rival addon runs (`Lib/Rivals.lua`).
 - Optional `module.loadWhen` ("merchant", "auction", "battleground", "groupfinder") + `module.loadSlash`.
+- Text sizing: `ns.Text.Width(fontString)` (unbounded width; size boxes to their text), long single-line labels
+  get `SetWidth` + `SetWordWrap(false)` so they end in "..." instead of spilling.
 - Helpers: `ns.Frames` (PortraitWindow, Inset, Button, Coalesce, Timer, Watcher), `ns.Menus.SetupDropdown`,
   `ns.Slash` (Add/Remove/MacroAction), `ns.Colors`, `ns.Money`, `ns.Prices`, `ns.QuestieDB`, `ns.WorldMap`,
   `ns.Confirm`, `ns.Talents`, `ns.Spellbook`, `ns.Professions`, `ns.CombatLogRestricted()`.
@@ -113,7 +115,7 @@ first tooltip), not in OnEnable.
   addon's blocked action recorded by BugTracker (e.g. RXPGuides' level-up emote).
 - Rival addons lock modules (`Lib/Rivals.lua`): ForeverTwink → TwinkHelper, What's Training → WhatsTraining,
   Leatrix Plus, ForeverRecipes → RecipeSources, etc. `/mfs blocked` lists them in game.
-- Helpers that **don't exist** (sessions invented them): `ns.Text`, `ns.IsSecret` (use `ns.IsReadable`),
+- Helpers that **don't exist** (sessions invented them): `ns.IsSecret` (use `ns.IsReadable`),
   `ns.EditMode.Active` (it's `IsActive`), option key `values` (it's `choices`). Grep `MyForeverSuite/` before using one.
 - Hooking a Blizzard mixin on every update (RecipeSources on the recipe view) stacked hooks until a C stack
   overflow: hook once, guarded by a flag.

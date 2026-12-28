@@ -256,6 +256,18 @@ end
 local function keyButton(parent, width)
 local b = ns.Frames.Button(parent, "", width)
 b:SetHeight(20)
+-- Key names ("c-NUMPAD1") are wider than the narrow column buttons: a small font, and the text
+-- bounded to the button so a long one ends in "..." instead of spilling onto its neighbour.
+if width < 40 and b.SetNormalFontObject then
+b:SetNormalFontObject("GameFontNormalSmall")
+b:SetHighlightFontObject("GameFontHighlightSmall")
+b:SetDisabledFontObject("GameFontDisableSmall")
+end
+local fs = b.GetFontString and b:GetFontString()
+if fs then
+fs:SetWidth(width - 6)
+fs:SetWordWrap(false)
+end
 b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 b:SetScript("OnClick", function(self, button)
 if button == "RightButton" then

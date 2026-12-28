@@ -1,5 +1,5 @@
 local _, ns = ...
-local format, floor = string.format, math.floor
+local format, floor, ceil, max = string.format, math.floor, math.ceil, math.max
 local CreateFrame, UIParent, C_Timer = CreateFrame, UIParent, C_Timer
 local GetServerTime, GetTime = GetServerTime, GetTime
 local L = ns.L
@@ -304,9 +304,24 @@ end
 -- The badge: a small movable "recording" box while the log runs.
 local badge
 local sampling = false
+-- The badge widens for long text ("Logging 1:23:45 (stopping)", other languages) but keeps
+-- 130 as its smallest size; rounded up to 10 so the ticking clock doesn't make it twitch.
+local BADGE_WIDTH, BADGE_HEIGHT = 130, 24
+local badgeWidth = BADGE_WIDTH
+local function sizeBadge()
+local scale = module.db.scale / 100
+badge:SetSize(badgeWidth * scale, BADGE_HEIGHT * scale)
+end
+local function fitBadge()
+local width = max(BADGE_WIDTH, ceil((ns.Text.Width(badge.text) + 32) / 10) * 10)
+if width ~= badgeWidth then
+badgeWidth = width
+sizeBadge()
+end
+end
 local function newBadge()
 local f = CreateFrame("Button", nil, UIParent)
-f:SetSize(130, 24)
+f:SetSize(BADGE_WIDTH, BADGE_HEIGHT)
 f:SetFrameStrata("MEDIUM")
 f:SetClampedToScreen(true)
 f.inner = CreateFrame("Frame", nil, f)
@@ -322,6 +337,7 @@ f.text = f.inner:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.text:SetPoint("LEFT", f.dot, "RIGHT", 6, 0)
 f.text:SetPoint("RIGHT", -6, 0)
 f.text:SetJustifyH("LEFT")
+f.text:SetWordWrap(false)
 f:RegisterForClicks("LeftButtonUp")
 f:SetScript("OnClick", function()
 if not ns.EditMode.IsActive() then
@@ -356,6 +372,7 @@ return
 end
 if sampling then
 badge.text:SetText(format(L.COMBATLOGGING_BADGE_TEXT, "1:23:45"))
+fitBadge()
 badge.dot:SetAlpha(1)
 badge:Show()
 return
@@ -371,6 +388,7 @@ if stopTimer then
 text = text .. " |cffffd200" .. L.COMBATLOGGING_BADGE_STOPPING .. "|r"
 end
 badge.text:SetText(text)
+fitBadge()
 blink = blink + 1
 badge.dot:SetAlpha(blink % 2 == 0 and 1 or 0.35)
 badge:Show()
@@ -393,7 +411,7 @@ updateBadge()
 end)
 local function place()
 badge.inner:SetScale(module.db.scale / 100)
-badge:SetSize(130 * module.db.scale / 100, 24 * module.db.scale / 100)
+sizeBadge()
 badge:ClearAllPoints()
 badge:SetPoint("CENTER", UIParent, "CENTER", module.db.x, module.db.y)
 end

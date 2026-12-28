@@ -1,5 +1,21 @@
 # My Forever Suite
 
+## 1.45.5
+
+- **Queue Helper:** the box now fits the length of its text instead of a fixed width.
+- **Long texts no longer spill out or overlap.** Boxes now grow to fit their text: Farm panel and its buttons,
+  Combat Logging badge, Battleground Timers, Battleground Reputation, Transport Timers' timetable and Rotation's
+  empty note. Single-line labels that can't grow end in "..." instead of wrapping into the next row: Threat Meter,
+  Flag Carriers, Quest XP Bar, GearScore, Sell or Keep, Recipe Sources, Rep Planner, Controller Mode, Upgrade
+  Arrows, Range Finder, Auction Totals, and the headings of Quest Lines, Attunements and Rep Planner.
+- **Edit Mode settings:** option names no longer cover their sliders and dropdowns; the dialog widens for long
+  names. The "Click to edit" hint stays inside small frames.
+- **Twink Helper:** the class, bracket and build pickers cut long build names off instead of running over each
+  other, and their menus open at the button.
+- **Waypoints, Wishlist:** long quest titles and name lists wrap to at most two lines. Wishlist no longer stores
+  its label on the game's loot roll frames.
+- **Stance Keybinds:** key names fit their small buttons. **Feed Pet Button:** long key names stay on the icon.
+
 ## 1.45.4
 
 - **Quest Nameplates:** the drop chance in a mob's tooltip is now added in brackets to the end of the quest objective line, instead of on its right where it could cover the item name.

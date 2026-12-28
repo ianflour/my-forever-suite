@@ -1015,7 +1015,9 @@ rows[i]:Hide()
 end
 frame.empty:SetShown(#b.items == 0)
 if compact then
-frame:SetSize(max(150, 16 + n * (size + 4)), 28 + size + (#b.items == 0 and 14 or 0))
+-- wide enough for the "nothing learned" line when there are no icons to size it
+local minWidth = #b.items == 0 and max(150, ns.Text.Width(frame.empty) + 16) or 150
+frame:SetSize(max(minWidth, 16 + n * (size + 4)), 28 + size + (#b.items == 0 and 14 or 0))
 else
 frame:SetSize(width, 26 + max(n, 1) * (size + 4) + (#b.items == 0 and 6 or 0))
 end

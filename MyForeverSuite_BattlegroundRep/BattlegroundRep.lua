@@ -1,5 +1,5 @@
 local _, ns = ...
-local ipairs, pairs, type, format, floor, max = ipairs, pairs, type, string.format, math.floor, math.max
+local ipairs, pairs, type, format, floor, max, min = ipairs, pairs, type, string.format, math.floor, math.max, math.min
 local tinsert, tremove, date, time = table.insert, table.remove, date, time
 local CreateFrame, UIParent, GameTooltip = CreateFrame, UIParent, GameTooltip
 local L = ns.L
@@ -260,7 +260,8 @@ end
 
 -- The window.
 local window, rows, recentRows, perRows
-local ROW, WIDTH = 46, 340
+-- the window grows from WIDTH to fit its longest line, up to MAX_WIDTH; past that lines end in "..."
+local ROW, WIDTH, MAX_WIDTH = 46, 340, 480
 local function savePosition()
 local x, y = window:GetCenter()
 local ux, uy = UIParent:GetCenter()
@@ -281,6 +282,10 @@ row.name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 6, 0)
 row.gain = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 row.gain:SetPoint("TOPRIGHT", 0, -2)
+-- a long faction name ends in "..." before the gain instead of running under it
+row.name:SetPoint("TOPRIGHT", row.gain, "TOPLEFT", -6, 0)
+row.name:SetJustifyH("LEFT")
+row.name:SetWordWrap(false)
 row.bar = CreateFrame("StatusBar", nil, row)
 row.bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
 row.bar:SetStatusBarColor(0, 0.6, 0.1)
@@ -322,6 +327,9 @@ f.content:SetAllPoints()
 f.content:SetFrameLevel(f.box:GetFrameLevel() + 1)
 f.title = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 f.title:SetPoint("TOPLEFT", 12, -10)
+f.title:SetPoint("TOPRIGHT", -28, -10)
+f.title:SetJustifyH("LEFT")
+f.title:SetWordWrap(false)
 f.close = CreateFrame("Button", nil, f.content, "UIPanelCloseButton")
 f.close:SetPoint("TOPRIGHT", 2, 2)
 f.summary = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -421,7 +429,10 @@ counts[#counts + 1] = format("|T%s:14|t %d", itemIcon(item), ns.IsNumber(count) 
 end
 window.marks:ClearAllPoints()
 window.marks:SetPoint("TOPLEFT", 12, y - 2)
+window.marks:SetPoint("TOPRIGHT", -12, y - 2)
+window.marks:SetWordWrap(false)
 window.marks:SetText(L.BATTLEGROUNDREP_MARKS .. "  " .. table.concat(counts, "   "))
+local widest = 12 + ns.Text.Width(window.marks)
 y = y - 22
 -- Reputation per battleground.
 local per = module.ByBattleground(history)
@@ -438,7 +449,11 @@ local line = perRows[used] or window.content:CreateFontString(nil, "OVERLAY", "G
 perRows[used] = line
 line:ClearAllPoints()
 line:SetPoint("TOPLEFT", indent, y)
+line:SetPoint("TOPRIGHT", -12, y)
+line:SetJustifyH("LEFT")
+line:SetWordWrap(false)
 line:SetText(text)
+widest = max(widest, indent + ns.Text.Width(line))
 line:Show()
 y = y - 14
 end
@@ -467,9 +482,13 @@ local line = recentRows[recent] or window.content:CreateFontString(nil, "OVERLAY
 recentRows[recent] = line
 line:ClearAllPoints()
 line:SetPoint("TOPLEFT", 16, y)
+line:SetPoint("TOPRIGHT", -12, y)
+line:SetJustifyH("LEFT")
+line:SetWordWrap(false)
 line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), module.Where(m),
 resultText(m.result), clock(m.seconds or 0), signed(total(m.gains)))
 .. (m.honor and format(L.BATTLEGROUNDREP_RECENT_HONOR, number(m.honor)) or ""))
+widest = max(widest, 16 + ns.Text.Width(line))
 line:Show()
 y = y - 14
 end
@@ -478,6 +497,11 @@ recentRows[i]:Hide()
 end
 window.recentTitle:SetShown(recent > 0)
 window:SetHeight(-y + 12)
+local width = min(MAX_WIDTH, max(WIDTH, widest + 12))
+window:SetWidth(width)
+for i = 1, shown do
+rows[i]:SetWidth(width - 24)
+end
 window:ClearAllPoints()
 window:SetPoint("CENTER", UIParent, "CENTER", module.db.x or 0, module.db.y or 120)
 window:Show()

@@ -191,13 +191,22 @@ return list
 end
 -- A button that opens a menu of choices: { { text, value } }.
 local function picker(parent, width, choices, get, set, label)
-local button = ns.Frames.Button(parent, "", width, function(self)
-ns.Menus.Open(self, function(_, root)
+-- ns.Frames.Button calls onClick without the button, so the menu owner comes from this local.
+local button
+button = ns.Frames.Button(parent, "", width, function()
+ns.Menus.Open(button, function(_, root)
 for _, c in ipairs(choices()) do
 root:CreateRadio(c[1], function() return get() == c[2] end, function() set(c[2]) end)
 end
 end)
 end)
+-- Long build names ("... (forevertwinking.com)") end in "..." inside the button instead of
+-- spilling over the next picker; the menu still lists them in full.
+local fs = button:GetFontString()
+if fs then
+fs:SetWidth(width - 16)
+fs:SetWordWrap(false)
+end
 button.Refresh = function(self)
 local current = get()
 local text = ""

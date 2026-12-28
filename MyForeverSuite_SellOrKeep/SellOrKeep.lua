@@ -319,6 +319,8 @@ panel.summary = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 panel.summary:SetPoint("TOPLEFT", 12, -32)
 panel.summary:SetPoint("RIGHT", -12, 0)
 panel.summary:SetJustifyH("LEFT")
+-- One line: a wrapped second line would run over the list below it.
+panel.summary:SetWordWrap(false)
 panel.list = CreateFrame("Frame", nil, panel)
 panel.list:SetPoint("TOPLEFT", 10, -54)
 panel.list:SetPoint("BOTTOMRIGHT", -10, 28)

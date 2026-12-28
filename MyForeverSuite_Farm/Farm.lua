@@ -394,6 +394,8 @@ right = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"),
 row.left:SetPoint("TOPLEFT", 10, -8 - (i - 1) * 15)
 row.right:SetPoint("TOPRIGHT", i == 1 and -26 or -10, -8 - (i - 1) * 15) -- the first line leaves room for the close button
 row.right:SetJustifyH("RIGHT")
+row.left:SetWordWrap(false)
+row.right:SetWordWrap(false)
 lines[i] = row
 end
 return row
@@ -426,17 +428,28 @@ end
 return row
 end
 local WIDTH = 276
+-- Buttons grow to their label (other languages, "Pause" vs "Start") but never below their old size.
+local function fit(b)
+local fs = b.GetFontString and b:GetFontString()
+if fs then
+b:SetWidth(max(b.minWidth, ns.Text.Width(fs) + 20))
+end
+end
 function internal.Draw()
 if not panel then
 return
 end
 local list = internal.Lines()
+-- The panel widens to its widest line (long zone names, "5/5 next in 45:12 3 today") so the
+-- left and right columns never run into each other.
+local width = WIDTH
 for i, entry in ipairs(list) do
 local row = line(i)
 row.left:SetText(entry[1])
 row.right:SetText(entry[2])
 row.left:Show()
 row.right:Show()
+width = max(width, 10 + ns.Text.Width(row.left) + 12 + ns.Text.Width(row.right) + (i == 1 and 26 or 10))
 end
 local y = 8 + #list * 15 + 4
 local top = internal.Top(module.db.topItems or 0)
@@ -458,9 +471,11 @@ for i = #top + 1, #itemRows do
 itemRows[i]:Hide()
 end
 panel.start:SetText(internal.Running() and L.FARM_PAUSE or L.FARM_START)
+fit(panel.start)
 panel.start:ClearAllPoints()
 panel.start:SetPoint("TOPLEFT", 8, -y - 4)
-panel:SetSize(WIDTH, y + 32)
+width = max(width, 8 + panel.start:GetWidth() + 4 + panel.new:GetWidth() + 4 + panel.reset:GetWidth() + 8)
+panel:SetSize(width, y + 32)
 end
 local function menu(_, root)
 root:CreateTitle(L.FARM_TITLE)
@@ -496,6 +511,8 @@ b:SetScript("OnLeave", function() GameTooltip:Hide() end)
 end
 b:SetText(label)
 b:SetScript("OnClick", fn)
+b.minWidth = width or 74
+fit(b)
 return b
 end
 local function makePanel()

@@ -336,6 +336,8 @@ local need = pane:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 need:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
 need:SetPoint("RIGHT", -8, 0)
 need:SetJustifyH("LEFT")
+-- One line: "who" sits under the icon at a fixed height, so a second line would overlap it.
+need:SetWordWrap(false)
 pane.need = need
 local who = pane:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 who:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", 0, -6)

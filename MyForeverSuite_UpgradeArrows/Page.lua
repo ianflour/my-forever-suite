@@ -167,6 +167,7 @@ local name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 name:SetPoint("LEFT", 8, 0)
 name:SetWidth(NAME_WIDTH - 12)
 name:SetJustifyH("LEFT")
+name:SetWordWrap(false)
 name:SetText(statName(stat))
 if internal.DERIVED[stat] then
 local hit = CreateFrame("Frame", nil, row)

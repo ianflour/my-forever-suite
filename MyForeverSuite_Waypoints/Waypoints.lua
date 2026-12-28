@@ -290,6 +290,9 @@ f.distance = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 f.distance:SetPoint("TOP", f, "BOTTOM", 0, 4)
 f.quest = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.quest:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
+-- long quest titles wrap onto a second line and then end in "..."
+f.quest:SetWidth(220)
+f.quest:SetMaxLines(2)
 f:Hide()
 return f
 end
@@ -350,6 +353,8 @@ f.distance = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 f.distance:SetPoint("TOP", f.icon, "BOTTOM", 0, -8)
 f.note = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.note:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
+f.note:SetWidth(220)
+f.note:SetMaxLines(2)
 f.kind = false
 f.yards, f.seconds, f.title = nil, nil, nil
 f:SetAlpha(0)

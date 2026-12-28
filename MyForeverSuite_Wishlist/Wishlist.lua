@@ -24,6 +24,8 @@ module.options = {
 local ROW_HEIGHT, TAB_GAP, TABS_LEFT, TABS_TOP = 24, 4, 60, -24
 local window, selected
 local refresh
+-- our labels on GroupLootFrameN, kept here so no field is written on Blizzard's frames
+local wishLabels = setmetatable({}, { __mode = "k" })
 local function me()
 return UnitGUID("player")
 end
@@ -559,14 +561,19 @@ local frame = _G["GroupLootFrame" .. i]
 if frame then
 local names = frame:IsShown() and frame.rollID and GetLootRollItemLink
 and wantedBy(GetLootRollItemLink(frame.rollID))
-if names and not frame.mfsWish then
-frame.mfsWish = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-frame.mfsWish:SetPoint("BOTTOM", frame, "TOP", 0, 2)
-frame.mfsWish:SetTextColor(1, 0.5, 1)
+local label = wishLabels[frame]
+if names and not label then
+label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+label:SetPoint("BOTTOM", frame, "TOP", 0, 2)
+-- many names wrap to a second line instead of running past the roll frame
+label:SetWidth(frame:GetWidth())
+label:SetMaxLines(2)
+label:SetTextColor(1, 0.5, 1)
+wishLabels[frame] = label
 end
-if frame.mfsWish then
-frame.mfsWish:SetText(names and format(L.WISHLIST_TOOLTIP_LINE, table.concat(names, ", ")) or "")
-frame.mfsWish:SetShown(names ~= nil)
+if label then
+label:SetText(names and format(L.WISHLIST_TOOLTIP_LINE, table.concat(names, ", ")) or "")
+label:SetShown(names ~= nil)
 end
 end
 end

@@ -467,6 +467,7 @@ row:SetPoint("RIGHT", -2, 0)
 row.name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 row.name:SetPoint("LEFT", 4, 0)
 row.name:SetJustifyH("LEFT")
+row.name:SetWordWrap(false)
 row.standing = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 row.standing:SetPoint("RIGHT", -4, 0)
 row.name:SetPoint("RIGHT", row.standing, "LEFT", -4, 0)
@@ -582,6 +583,14 @@ detailRows[i] = row
 end
 return row
 end
+-- The heading stays on one line inside the window (nav, gaps and the scroll bar take NAV_WIDTH + 52):
+-- the title takes what it needs, the line after it gets the rest and ends in "...".
+local function fitHead()
+local room = window:GetWidth() - NAV_WIDTH - 52
+local head, sub = window.head, window.headSub
+head:SetWidth(max(1, min(ns.Text.Width(head) + 1, room)))
+sub:SetWidth(max(1, min(ns.Text.Width(sub) + 1, room - head:GetWidth() - 10)))
+end
 local function drawDetail()
 local info = selectedFaction()
 local width = (window.child:GetWidth() or 400) - 8
@@ -626,6 +635,7 @@ else
 window.head:SetText(L.REPPLANNER_TITLE)
 window.headSub:SetText("")
 end
+fitHead()
 for i = count + 1, #detailRows do
 detailRows[i]:Hide()
 detailRows[i].item = nil
@@ -678,6 +688,8 @@ window.head = window:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 window.head:SetPoint("TOPLEFT", window.navInset, "TOPRIGHT", 12, -2)
 window.headSub = window:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 window.headSub:SetPoint("LEFT", window.head, "RIGHT", 10, 0)
+window.head:SetWordWrap(false)
+window.headSub:SetWordWrap(false)
 local scroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
 scroll:SetPoint("TOPLEFT", window.navInset, "TOPRIGHT", 8, -26)
 scroll:SetPoint("BOTTOMRIGHT", -30, 34)

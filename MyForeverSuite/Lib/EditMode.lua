@@ -1,6 +1,6 @@
 local _, ns = ...
 local pairs, ipairs, type, pcall, setmetatable = pairs, ipairs, type, pcall, setmetatable
-local abs, min, max = math.abs, math.min, math.max
+local abs, min, max, ceil = math.abs, math.min, math.max, math.ceil
 local format = string.format
 local CreateFrame, UIParent = CreateFrame, UIParent
 local GetCursorPosition, Screenshot, wipe = GetCursorPosition, Screenshot, wipe
@@ -222,8 +222,15 @@ end
 return true
 end
 local function showHint(selection, isSelected)
-selection.hint:SetText(isSelected and selection.info.label or L.EDITMODE_CLICK_TO_EDIT)
-selection.hint:SetShown(selection.hovered or isSelected or false)
+local hint = selection.hint
+hint:SetText(isSelected and selection.info.label or L.EDITMODE_CLICK_TO_EDIT)
+-- Small frames get the small font; what still doesn't fit ends in "..." (the hint spans the frame).
+hint:SetFontObject("GameFontHighlightLarge")
+local room, need = selection:GetWidth(), ns.Text.Width(hint)
+if type(room) == "number" and type(need) == "number" and need > room - 4 then
+hint:SetFontObject("GameFontHighlightSmall")
+end
+hint:SetShown(selection.hovered or isSelected or false)
 end
 local function look(selection, isSelected)
 showHint(selection, isSelected)
@@ -293,7 +300,10 @@ selection:EnableMouse(true)
 selection:RegisterForDrag("LeftButton")
 selection.info = info
 selection.hint = selection:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
-selection.hint:SetPoint("CENTER")
+selection.hint:SetPoint("LEFT", 2, 0)
+selection.hint:SetPoint("RIGHT", -2, 0)
+selection.hint:SetJustifyH("CENTER")
+selection.hint:SetWordWrap(false)
 selection.tint = selection:CreateTexture(nil, "BACKGROUND")
 selection.tint:SetAllPoints()
 selection.tint:Hide()
@@ -404,6 +414,8 @@ wipe(downKeys)
 end)
 frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
 frame.title:SetPoint("TOP", 0, -15)
+frame.title:SetWidth(380 - 70)
+frame.title:SetWordWrap(false)
 local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
 close:SetPoint("TOPRIGHT", 0, 0)
 close:SetScript("OnClick", function() deselect() end)
@@ -412,7 +424,6 @@ frame.scaleLabel:SetPoint("TOPLEFT", 20, -50)
 frame.scaleLabel:SetText(L.EDITMODE_SCALE)
 frame.slider = newSlider(frame)
 if frame.slider then
-frame.slider:SetPoint("LEFT", frame.scaleLabel, "LEFT", 90, 0)
 frame.slider:SetWidth(200)
 frame.slider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged,
 function(_, value)
@@ -436,6 +447,7 @@ return frame
 end
 local settingRows = {}
 local ROW_HEIGHT, ROW_STEP = 30, 36
+local DIALOG_WIDTH, LABEL_COLUMN, MAX_LABEL_COLUMN = 380, 90, 200
 local function sliderLabels(setting)
 local formatter = CreateMinimalSliderFormatter and MinimalSliderWithSteppersMixin.Label
 and CreateMinimalSliderFormatter(MinimalSliderWithSteppersMixin.Label.Right,
@@ -452,6 +464,9 @@ box:SetSize(28, 28)
 box:SetPoint("LEFT", -4, 0)
 local text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 text:SetPoint("LEFT", box, "RIGHT", 2, 0)
+text:SetPoint("RIGHT", row, "RIGHT", 0, 0)
+text:SetJustifyH("LEFT")
+text:SetWordWrap(false)
 text:SetText(setting.name)
 box:SetScript("OnClick", function(self)
 adjust(setting.set, self:GetChecked() and true or false)
@@ -461,12 +476,15 @@ return row
 end
 local label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 label:SetPoint("LEFT")
+label:SetJustifyH("LEFT")
+label:SetWordWrap(false)
 label:SetText(setting.name)
+row.label = label
 if setting.kind == "dropdown" then
 local ok, dropdown = pcall(CreateFrame, "DropdownButton", nil, row, "WowStyle1DropdownTemplate")
 if ok and dropdown and dropdown.SetupMenu then
 dropdown:SetWidth(200)
-dropdown:SetPoint("LEFT", label, "LEFT", 90, 0)
+row.control = dropdown
 ns.Menus.SetupDropdown(dropdown, function(_, root)
 for _, choice in ipairs(setting.choices) do
 root:CreateRadio(choice[2], function() return setting.get() == choice[1] end, function()
@@ -480,8 +498,8 @@ return row
 end
 local slider = newSlider(row)
 if slider then
-slider:SetPoint("LEFT", label, "LEFT", 90, 0)
 slider:SetWidth(200)
+row.control = slider
 slider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
 if not dialog.refreshing then
 adjust(setting.set, value)
@@ -508,6 +526,51 @@ return
 end
 dialog = dialog or newDialog()
 dialog.title:SetText(info.label)
+-- Controls start where the widest label of this dialog ends (at least 90, at most 200 in);
+-- the dialog widens to match, so long labels ("Background Opacity") never sit under a control.
+local labels = {}
+if info.scale and dialog.slider then
+labels[#labels + 1] = dialog.scaleLabel
+end
+if info.settings then
+info.rows = info.rows or {}
+for i, setting in ipairs(info.settings) do
+local row = info.rows[i]
+if not row then
+row = newSettingRow(setting)
+info.rows[i] = row
+settingRows[#settingRows + 1] = row
+end
+if row.label then
+labels[#labels + 1] = row.label
+end
+end
+end
+local column = LABEL_COLUMN
+for _, label in ipairs(labels) do
+label:SetWidth(0)
+local need = ns.Text.Width(label)
+if type(need) == "number" then
+column = max(column, min(MAX_LABEL_COLUMN, ceil(need) + 8))
+end
+end
+dialog:SetWidth(DIALOG_WIDTH + column - LABEL_COLUMN)
+dialog.title:SetWidth(DIALOG_WIDTH + column - LABEL_COLUMN - 70)
+dialog.scaleLabel:SetWidth(column - 4)
+if dialog.slider then
+dialog.slider:ClearAllPoints()
+dialog.slider:SetPoint("LEFT", dialog.scaleLabel, "LEFT", column, 0)
+end
+for _, row in ipairs(info.rows or {}) do
+row:SetWidth(340 + column - LABEL_COLUMN)
+if row.label then
+row.label:SetWidth(column - 4)
+end
+if row.control then
+row.control:ClearAllPoints()
+row.control:SetPoint("LEFT", row.label, "LEFT", column, 0)
+end
+end
 local height = 50
 local scale = info.scale
 local showSlider = scale and dialog.slider

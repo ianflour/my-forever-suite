@@ -58,6 +58,10 @@ holder:SetSize(1, 1)
 holder:SetPoint("RIGHT", button, "LEFT", -GAP, 0)
 label = holder:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 label:SetPoint("RIGHT")
+-- the money frame sits at the bottom left of the Auction House: stop well short of it and end in "..."
+label:SetWidth(360)
+label:SetJustifyH("RIGHT")
+label:SetWordWrap(false)
 end
 local function onLoaded()
 build()
