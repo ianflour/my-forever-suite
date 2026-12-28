@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.45.8
+
+- **Battleground Reputation:** more compact window: a shorter summary line, one line per battleground (rep and
+  honor per hour, wins), the last 5 matches instead of 8 (today's with the time, older ones with the date), and
+  no repeat of today's gain under the faction after a match.
+
 ## 1.45.7
 
 - **Battleground Reputation:** after a match the window lists only that battleground's faction (and any other

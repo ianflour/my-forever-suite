@@ -407,7 +407,7 @@ row.bar:SetValue(max(0, now.value - from))
 row.bar.text:SetText(format("%s / %s", number(now.value - from), number(to - from)))
 local left, matches, hours = module.Outlook(id, now.value, now.to, history, today)
 local parts = {}
-if today.gains[id] then
+if today.gains[id] and not match then
 parts[#parts + 1] = format(L.BATTLEGROUNDREP_TODAY_GAIN, signed(today.gains[id]))
 end
 if left then
@@ -467,12 +467,10 @@ widest = max(widest, indent + ns.Text.Width(line))
 line:Show()
 y = y - 14
 end
+-- one line per battleground: rep and honor per hour, wins
 for _, entry in ipairs(per) do
-perLine(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.matches, entry.wins,
-signed(entry.matches > 0 and entry.rep / entry.matches or 0)), 16)
-if entry.honorPerHour then
-perLine(format(L.BATTLEGROUNDREP_PER_HONOR, number(entry.honorPerHour), entry.hks), 28)
-end
+perLine(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.wins, entry.matches)
+.. (entry.honorPerHour and format(L.BATTLEGROUNDREP_PER_HONOR, number(entry.honorPerHour)) or ""), 16)
 end
 for i = used + 1, #perRows do
 perRows[i]:Hide()
@@ -485,7 +483,9 @@ window.recentTitle:ClearAllPoints()
 window.recentTitle:SetPoint("TOPLEFT", 12, y)
 y = y - 16
 local recent = 0
-for i = #history, max(1, #history - 7), -1 do
+-- the last 5; today's show the time, older ones the date
+local todayKey = date("%d.%m.")
+for i = #history, max(1, #history - 4), -1 do
 local m = history[i]
 recent = recent + 1
 local line = recentRows[recent] or window.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -495,7 +495,8 @@ line:SetPoint("TOPLEFT", 16, y)
 line:SetPoint("TOPRIGHT", -12, y)
 line:SetJustifyH("LEFT")
 line:SetWordWrap(false)
-line:SetText(format("%s  %s  %s  %s  %s", date("%d.%m. %H:%M", m.start or 0), module.Where(m),
+local day = date("%d.%m.", m.start or 0)
+line:SetText(format("%s  %s  %s  %s  %s", day == todayKey and date("%H:%M", m.start or 0) or day, module.Where(m),
 resultText(m.result), clock(m.seconds or 0), signed(total(m.gains)))
 .. (m.honor and format(L.BATTLEGROUNDREP_RECENT_HONOR, number(m.honor)) or ""))
 widest = max(widest, 16 + ns.Text.Width(line))
