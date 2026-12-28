@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.45.2
+
+- **Enchants:** every material now shows your count, also when it's 0, so you can see the counts are read. Other characters' counts come from Syndicator (Baganator) first, and from Alt Items only when Syndicator isn't installed.
+
 ## 1.45.1
 
 - **Enchants:** each material shows how many you have, and how many your other characters have (from Alt Items when it's on, otherwise Syndicator/Baganator), with their names. A check mark on a row means you carry everything for it; a waiting mark means your characters have it together. New filter: Materials on Hand (all on this character, or across your characters).

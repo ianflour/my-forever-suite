@@ -122,8 +122,8 @@ local ok, rank = pcall(ns.Professions.Rank, line)
 return ok and ns.IsNumber(rank) and rank or nil
 end
 
--- How many of an item you have (bags and bank) and your other characters have: from Alt Items when it's on,
--- else Syndicator (Baganator). { mine, alts, list = { { name, count }, ... } }; cached per window refresh.
+-- How many of an item you have (bags and bank) and your other characters have: from Syndicator (Baganator)
+-- when it's installed, else Alt Items when it's on. { mine, alts, list = { { name, count }, ... } }; cached per window refresh.
 local haveCache = {}
 function internal.ForgetHave()
 haveCache = {}
@@ -173,7 +173,7 @@ if getCount then
 local ok, n = pcall(getCount, id, true, false, true, true)
 count = ok and ns.IsNumber(n) and n or 0
 end
-local list = altsFromAltItems(id) or altsFromSyndicator(id) or {}
+local list = altsFromSyndicator(id) or altsFromAltItems(id) or {}
 sort(list, function(a, b) return a[2] > b[2] end)
 local alts = 0
 for _, entry in ipairs(list) do
@@ -372,9 +372,6 @@ internal.PriceLine = priceLine
 -- "(have 3)" after a material: green when you carry enough, yellow when your characters together do.
 haveText = function(id, need)
 local h = internal.Have(id)
-if h.mine == 0 and h.alts == 0 then
-return ""
-end
 local color = h.mine >= need and GREEN or h.mine + h.alts >= need and "|cffffd100" or GREY
 if h.alts > 0 then
 return " " .. color .. format(L.ENCHANTS_HAVE_ALTS, h.mine, h.alts) .. "|r"
