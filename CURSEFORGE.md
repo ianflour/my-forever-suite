@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**172 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**173 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -116,7 +116,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (172)
+## Every module (173)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -211,7 +211,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.
 - **Totem Timers**: Move and size the totem timers under the player frame in Edit Mode. Hunters' hawks show there too.
 
-### Items (29)
+### Items (30)
 
 - **Already Known**: Mark recipes, mounts, pets, toys, and other items you already know or have with a green check on their icon.
 - **Alt Items**: Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs.
@@ -223,6 +223,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Bulk Buy**: Shift+click an item at a merchant for a bigger buying popup: type how many, or pick a stack or the most you can afford and carry, and buy more than one stack at a time.
 - **Disenchant Button**: For an Enchanter: a Disenchant button beside the bags' Clean Up Bags button, or at the top of a bag addon's window. Click it, then the item to disenchant.
 - **Disenchant Icons**: Mark the items you can disenchant with the Disenchant icon: green, blue, and purple weapons and armor, as the game decides, less any whose tooltip says it can't be disenchanted.
+- **Enchants**: A window of every enchant by gear slot (Enchanting, armor kits, scopes, spikes, arcanums, stones and oils), filtered by profession skill, character level and item level, with the materials, their auction and vendor prices and the total cost. /enchants opens it.
 - **Equipment Set Bags**: Add your Equipment Manager sets to a bag's Assign To menu, so each set's gear is kept in its own bag: after Clean Up Bags, and as your bags change, a set's items are moved into its bag. Works with bag addons too; there, use Assign Sets below.
 - **Farm**: A small panel for farming sessions: time, gold and items looted with what they're worth (auction house or vendor), all per hour, kills, and the instances you've entered against WoW Forever's limit of 5 an hour, with a reset button. Starts in instances by itself; the last sessions are kept. /farm
 - **Gathering Skill Tooltips**: Show the skill a herb, ore, skinnable creature, or locked box or chest needs, colored by how hard it is for you, like recipes at a trainer.

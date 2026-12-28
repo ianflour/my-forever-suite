@@ -90,9 +90,10 @@ function module:OnDisable() ns.Slash.Remove("KEY", "/cmd") end
 | `MyForeverSuite_WaylaidCrates` data | `tools/gen_writs.lua`, `tools/gen_waylaid.lua` | Crate-O-Matic, CommerceAuthority (MIT) |
 | `MyForeverSuite_MapReveal/Overlays.lua` | `python -I tools/gen_overlays.py <dump> MyForeverSuite_MapReveal/Overlays.lua` | datamine dump (WorldMapOverlay, WorldMapOverlayTile) |
 | `MyForeverSuite_MuteSounds/SoundData.lua` | `python -I tools/gen_sounddata.py <dump>` | datamine dump (Mount, MountXDisplay, CreatureDisplayInfo, CreatureModelData, CreatureSoundData, SoundKitEntry) |
+| `MyForeverSuite_Enchants/Data.lua` | `python -I tools/gen_enchants.py <AddOns> <dump>` | datamine dump (SpellEffect, SpellItemEnchantment, SpellEquippedItems, SpellName) + ForeverDB |
 | `MyForeverSuite/Lib/Generated/QuestHidden.lua` | `tools/gen_questhidden.lua` | Questie's correction lists |
 
-After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_itemuses + skilling.
+After a **ForeverDB update** rerun gen_twink, gen_recipes, gen_attunements, gen_itemuses + skilling, gen_enchants.
 
 Big data tables are stored compact (`tools/compact_rows.lua`, run by those generators): each row is a string,
 turned into a table on first lookup (weak cache). Read rows with `internal.X[id]`, walk them with `internal.XEach()`;

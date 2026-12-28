@@ -60,6 +60,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_DungeonNameplates: MyForeverSuite_DungeonNameplates
   MyForeverSuite/MyForeverSuite_DurabilityWarning: MyForeverSuite_DurabilityWarning
   MyForeverSuite/MyForeverSuite_EditModeGlow: MyForeverSuite_EditModeGlow
+  MyForeverSuite/MyForeverSuite_Enchants: MyForeverSuite_Enchants
   MyForeverSuite/MyForeverSuite_ExpandLFGWindow: MyForeverSuite_ExpandLFGWindow
   MyForeverSuite/MyForeverSuite_Farm: MyForeverSuite_Farm
   MyForeverSuite/MyForeverSuite_FeedPetButton: MyForeverSuite_FeedPetButton

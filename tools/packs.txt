@@ -169,4 +169,5 @@ AIExport
 WoWSimsExport
 GoldFarms
 AuctionQuestItems
+Enchants
 NameplateThreat

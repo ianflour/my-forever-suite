@@ -174,5 +174,6 @@ ns.Packs.Define({
 { "WoWSimsExport", "MyForeverSuite_WoWSimsExport", added = "1.37.0", category = "character", description = "WOWSIMSEXPORT_DESC", title = "WOWSIMSEXPORT_TITLE" },
 { "GoldFarms", "MyForeverSuite_GoldFarms", added = "1.37.0", category = "character", description = "GOLDFARMS_DESC", title = "GOLDFARMS_TITLE" },
 { "AuctionQuestItems", "MyForeverSuite_AuctionQuestItems", added = "1.41.0", category = "items", description = "AUCTIONQUESTITEMS_DESC", loadWhen = "auction", title = "AUCTIONQUESTITEMS_TITLE" },
+{ "Enchants", "MyForeverSuite_Enchants", added = "1.45.0", category = "items", description = "ENCHANTS_DESC", title = "ENCHANTS_TITLE" },
 { "NameplateThreat", "MyForeverSuite_NameplateThreat", added = "1.43.0", category = "units", description = "NAMEPLATETHREAT_DESC", title = "NAMEPLATETHREAT_TITLE" },
 })
