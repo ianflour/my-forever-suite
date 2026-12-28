@@ -1,6 +1,6 @@
 local _, ns = ...
 local ipairs, floor, format, min = ipairs, math.floor, string.format, math.min
-local CreateFrame, GetTime, UnitLevel = CreateFrame, GetTime, UnitLevel
+local CreateFrame, UnitLevel, time = CreateFrame, UnitLevel, time
 local UnitXP, UnitXPMax, GetXPExhaustion = UnitXP, UnitXPMax, GetXPExhaustion
 local C_QuestLog = C_QuestLog
 local L = ns.L
@@ -174,28 +174,98 @@ end
 end
 questXP = (which == "all" and allXP) or (which == "complete" and readyXP) or 0
 end
-local session = {}
+-- XP per hour. Every gain is logged per character with the clock time, so the rate survives
+-- /reload and logging out. The rate is the XP of your newest gains over the play time they took:
+-- each gain costs the time since the one before; a gap over BREAK is time away (AFK, a break, logged
+-- out) and counts as your usual gap instead. Only the newest WINDOW of such play time counts, so the
+-- rate follows what you do now (a new zone, rested XP running out) rather than the whole evening.
+local WINDOW, BREAK, DEFAULT_GAP, KEEP = 3600, 600, 60, 500
+local MIN_PLAY, MIN_GAINS = 300, 3
+module.internal = module.internal or {}
+local function median(list)
+if #list == 0 then
+return nil
+end
+table.sort(list)
+local mid = (#list + 1) / 2
+return (list[floor(mid)] + list[math.ceil(mid)]) / 2
+end
+-- log: { {t, xp}, ... } oldest first. Returns XP per hour, or nil without enough play.
+function module.internal.Rate(log, now)
+local n = #log
+if n < MIN_GAINS then
+return nil
+end
+local gaps = {}
+for i = 2, n do
+local g = log[i][1] - log[i - 1][1]
+if g >= 0 and g <= BREAK then
+gaps[#gaps + 1] = g
+end
+end
+local usual = median(gaps) or DEFAULT_GAP
+local xp, played = 0, 0
+-- the time since the newest gain counts while you're still at it
+local since = now - log[n][1]
+if since > 0 and since <= BREAK then
+played = since
+end
+for i = n, 1, -1 do
+local g = i > 1 and log[i][1] - log[i - 1][1] or nil
+if not g or g < 0 or g > BREAK then
+g = usual
+end
+xp, played = xp + log[i][2], played + g
+if played >= WINDOW then
+break
+end
+end
+if played < MIN_PLAY or xp <= 0 then
+return nil
+end
+return xp / played * 3600
+end
+local last = {}
+local function xpLog()
+local char = ns.charDB
+if type(char) ~= "table" then
+return {}
+end
+char.xpLog = type(char.xpLog) == "table" and char.xpLog or {}
+return char.xpLog
+end
 local function trackXP()
 local xp, max, level = UnitXP("player"), UnitXPMax("player"), UnitLevel("player")
 if not (readable(xp) and readable(max) and readable(level) and type(xp) == "number"
 and type(max) == "number" and type(level) == "number") then
 return
 end
-if not session.xp then
-session.start, session.gained = GetTime(), 0
-elseif level > session.level then
-session.gained = session.gained + (session.max - session.xp) + xp
-elseif xp > session.xp then
-session.gained = session.gained + (xp - session.xp)
+local gained = 0
+if last.xp then
+if level == last.level + 1 then
+gained = (last.max - last.xp) + xp
+elseif level == last.level and xp > last.xp then
+gained = xp - last.xp
 end
-session.xp, session.max, session.level = xp, max, level
+end
+last.xp, last.max, last.level = xp, max, level
+if gained > 0 then
+local log = xpLog()
+log[#log + 1] = { time(), gained }
+-- keep the newest KEEP gains and nothing older than a day
+local cutoff = time() - 86400
+while #log > KEEP or (log[1] and log[1][1] < cutoff) do
+table.remove(log, 1)
+end
+end
 end
 local function xpPerHour()
-local elapsed = session.start and GetTime() - session.start or 0
-if elapsed < 60 or session.gained <= 0 then
-return nil
+return module.internal.Rate(xpLog(), time())
 end
-return session.gained / elapsed * 3600
+-- Time to level: what's left after the quests you can turn in now, at the current rate.
+local function timeToLevel(current, max, rate)
+local left = math.max(0, max - current - (readyXP or 0))
+return left / rate * 3600
 end
 local function addTooltip()
 if not module.db.tooltip then
@@ -228,7 +298,7 @@ end
 local rate = xpPerHour()
 if rate then
 line(L.XPBARTEXT_TIP_RATE, number(floor(rate)))
-line(L.XPBARTEXT_TIP_TIME, ns.Text.Clock((max - current) / rate * 3600))
+line(L.XPBARTEXT_TIP_TIME, ns.Text.Clock(timeToLevel(current, max, rate)))
 end
 local twink = twinkState()
 if twink then
@@ -271,7 +341,7 @@ end
 local rate = module.db.rate and xpPerHour()
 if rate then
 text = text .. "    " .. format(L.XPBARTEXT_RATE_TEXT, number(floor(rate)),
-ns.Text.Clock((max - current) / rate * 3600))
+ns.Text.Clock(timeToLevel(current, max, rate)))
 end
 local twink = twinkState()
 if twink then
@@ -428,7 +498,7 @@ ns.StatusBars.Refresh()
 end
 function module:OnEnable()
 ns.AddOns.WhenLoaded(ADDON, setUp)
-session = {}
+last = {}
 trackXP()
 self:On("PLAYER_XP_UPDATE", function()
 trackXP()

@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.46.1
+
+- **XP Bar Text: realistic XP per hour.** The rate now counts your last hour of play, not everything since you
+  logged in: time away (AFK, a break, logged out) no longer drags it down, and a new zone or running out of
+  rested XP shows within the hour. It carries over a reload or relog. Time to level now subtracts the quests you
+  can turn in right away.
+
 ## 1.46.0
 
 - **Battleground Reputation: realistic per-hour rates.** Rep and honor per hour now count the whole time a match
