@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.44.1
+
+- **Quest Nameplates:** the drop chance now sits on the right of the quest objective line the game already shows in a mob's tooltip, instead of repeating the item on a line of its own.
+
 ## 1.44.0
 
 Performance update: less memory, less work at login and during play. Nothing should look different.

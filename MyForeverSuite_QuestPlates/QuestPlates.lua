@@ -218,7 +218,7 @@ local progress = progressOf(entry.text)
 if progress then
 name = name .. " " .. progress
 end
-lines[#lines + 1] = { name, chance and chance > 0 and percent(chance) or L.QUESTPLATES_DROPS_UNKNOWN }
+lines[#lines + 1] = { name, chance and chance > 0 and percent(chance) or L.QUESTPLATES_DROPS_UNKNOWN, entry.name }
 end
 return lines
 end
@@ -361,8 +361,36 @@ local lines = npcID and internal.DropLines(npcID)
 if not lines then
 return
 end
+-- The game already lists the quest objective ("- 3/6 Grizzled Bear Heart"): put the chance on the right of
+-- that line. Only when no such line is there does the item get a line of its own.
+local prefix = tooltip.GetName and tooltip:GetName()
+local count = tooltip.NumLines and tooltip:NumLines() or 0
+local changed = false
 for _, line in ipairs(lines) do
+local placed = false
+if line[3] and prefix then
+for i = 2, count do
+local left, right = _G[prefix .. "TextLeft" .. i], _G[prefix .. "TextRight" .. i]
+local text = left and left:GetText()
+if right and ns.IsText(text) and text:find(line[3], 1, true) then
+local other = right:IsShown() and right:GetText()
+if not (ns.IsText(other) and other ~= "") then
+right:SetText(line[2])
+right:SetTextColor(1, 1, 1)
+right:Show()
+changed = true
+end
+placed = true
+break
+end
+end
+end
+if not placed then
 tooltip:AddDoubleLine(line[1], line[2], 1, 0.82, 0, 1, 1, 1)
+end
+end
+if changed then
+tooltip:Show()
 end
 end
 internal.OnUnit = onUnit

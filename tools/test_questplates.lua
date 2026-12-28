@@ -112,6 +112,16 @@ GameTooltip = { GetUnit = function() return "Wolf", "mouseover" end,
 guids.mouseover = creature(101)
 I.OnUnit(GameTooltip)
 check(#added == 1, "tooltip hook adds one line")
+local function fs(t) return { t = t, shown = t ~= nil, GetText = function(f) return f.t end, SetText = function(f, v) f.t = v end,
+  SetTextColor = function() end, Show = function(f) f.shown = true end, IsShown = function(f) return f.shown end } end
+GameTooltipTextLeft2, GameTooltipTextRight2 = fs(" - 2/5 Wolf Pelt"), fs(nil)
+GameTooltip.GetName = function() return "GameTooltip" end
+GameTooltip.NumLines = function() return 2 end
+GameTooltip.Show = function() end
+added = {}
+I.OnUnit(GameTooltip)
+check(#added == 0 and GameTooltipTextRight2.t == ns.L.QUESTPLATES_DROPS_UNKNOWN, "objective line gets the chance, no extra line")
+GameTooltip.NumLines = function() return 1 end
 db.dropTooltip = false
 added = {}
 I.OnUnit(GameTooltip)
