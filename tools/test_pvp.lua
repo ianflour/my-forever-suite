@@ -142,7 +142,8 @@ local per = br.ByBattleground({
   { zone = "Alterac Valley", bg = true, seconds = 1800, result = "win", gains = { [729] = 900 }, honor = 600, hks = 20 },
   { zone = "Alterac Valley", bg = true, seconds = 1800, result = "loss", gains = { [729] = 300 } },
 })
-check(per[1].honorPerHour == 1200 and per[1].hks == 20, "honor per hour only over matches that recorded it")
+-- 600 honor over the 30 min match plus the default 2 min before it
+check(per[1].honorPerHour == 1125 and per[1].hks == 20, "honor per hour only over matches that recorded it")
 
 print(("%d checks, %d failing"):format(checks, fails))
 os.exit(fails == 0 and 0 or 1)

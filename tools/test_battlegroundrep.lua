@@ -44,7 +44,11 @@ local left, matches, hours = m.Outlook(890, 2700, 3000, history, today)
 check(left == 300, "rep left")
 -- average over the matches that gave rep: (999+100+200)/3 = 433 → 1 match
 check(matches == 1, "matches left: " .. tostring(matches))
-check(hours and math.abs(hours - 1) < 0.001, "hours at today's pace: " .. tostring(hours))
+-- hours from the faction's full-cost rate: 1299 rep over 900+1800+1800 s plus 3 x 2 min between matches
+check(hours and math.abs(hours - 300 / (1299 / (4860 / 3600))) < 0.001, "hours from the faction rate: " .. tostring(hours))
+-- no saved match gave the faction rep: today's pace
+local _, _, paced = m.Outlook(890, 2700, 3000, {}, today)
+check(paced and math.abs(paced - 1) < 0.001, "hours at today's pace without history: " .. tostring(paced))
 check(m.Outlook(890, 3000, 3000, history, today) == nil, "nothing left at the top")
 
 local pattern = m.gainPattern()
@@ -110,9 +114,40 @@ check(m.Where(old[4]) == "Warsong Gulch", "a new match keeps its battleground")
 check(m.Where(old[3]) ~= "Orgrimmar", "no rep, no guess: not the city")
 local per = m.ByBattleground(old)
 check(per[1].name == "Alterac Valley" and per[1].matches == 2 and per[1].wins == 1, "Alterac Valley first")
-check(math.floor(per[1].perHour + 0.5) == 4400, "rep per hour: " .. tostring(per[1].perHour))
-check(per[2].name == "Warsong Gulch" and math.floor(per[2].perHour + 0.5) == 800, "then Warsong Gulch")
+-- no start times: each match also costs the default 2 minutes before it
+check(math.floor(per[1].perHour + 0.5) == 3882, "rep per hour with time between matches: " .. tostring(per[1].perHour))
+check(per[2].name == "Warsong Gulch" and math.floor(per[2].perHour + 0.5) == 750, "then Warsong Gulch")
 check(per[3].perHour == 0, "matches without rep last")
+-- Measured gaps: 5 min and 7 min between matches, a 3 h break ignored (gets the median 6 min).
+local t = 1000000
+local timed = {
+  { zone = "Alterac Valley", bg = true, start = t, seconds = 1200, result = "win", gains = { [729] = 1200 } },
+  { zone = "Alterac Valley", bg = true, start = t + 1200 + 300, seconds = 1200, result = "win", gains = { [729] = 1200 } },
+  { zone = "Alterac Valley", bg = true, start = t + 2700 + 420, seconds = 1200, result = "loss", gains = { [729] = 600 } },
+  { zone = "Alterac Valley", bg = true, start = t + 4320 + 3 * 3600, seconds = 1200, result = "win", gains = { [729] = 1200 } },
+  { zone = "Alterac Valley", bg = true, start = t + 20000, seconds = 30, result = "loss", gains = {} },
+}
+per = m.ByBattleground(timed)
+check(per[1].matches == 4, "a match under a minute isn't counted: " .. per[1].matches)
+-- 4200 rep over 4 x 20 min + 5 + 7 + 6 (+ the first match's median 6) = 104 min
+check(math.floor(per[1].perHour + 0.5) == 2423, "measured gaps: " .. tostring(per[1].perHour))
+check(per[1].gap == 360, "typical gap: " .. tostring(per[1].gap))
+local rate, n = m.FactionRate(729, timed)
+check(n == 4 and math.floor(rate + 0.5) == 2423, "faction rate: " .. tostring(rate))
+local left, _, hours = m.Outlook(729, 5000, 6000, timed, { gains = {}, seconds = 0 })
+check(left == 1000 and hours and math.abs(hours - 1000 / rate) < 1e-9, "hours from the faction rate")
+-- Experience
+check(m.XPGained({ level = 30, xp = 1000, max = 5000 }, { level = 30, xp = 3500, max = 5000 }) == 2500, "xp in one level")
+check(m.XPGained({ level = 30, xp = 4000, max = 5000 }, { level = 31, xp = 700, max = 5400 }) == 1700, "xp across a level-up")
+check(m.XPGained({ level = 30, xp = 4000, max = 5000 }, { level = 33, xp = 0, max = 6000 }) == nil, "two levels: unknown")
+check(m.XPGained(nil, { level = 30, xp = 1, max = 2 }) == nil, "no start: unknown")
+timed[1].xp, timed[2].xp, timed[3].xp = 3000, 3000, 1500
+per = m.ByBattleground(timed)
+-- 7500 XP over the first three matches' full cost: 1560 + 1500 + 1620 s = 78 min
+check(math.floor(per[1].xpPerHour + 0.5) == 5769, "xp per hour: " .. tostring(per[1].xpPerHour))
+local xl, xm, xh = m.XPOutlook({ level = 30, xp = 1000, max = 11000 }, timed)
+check(xl == 10000 and xm == 4 and math.abs(xh - 10000 / per[1].xpPerHour) < 1e-9, "next level: " .. tostring(xm) .. " " .. tostring(xh))
+check(select(2, m.XPOutlook({ level = 30, xp = 0, max = 100 }, old)) == nil, "no xp saved: no estimate")
 m:OnDisable()
 
 print(("%d checks, %d failing"):format(checks, fails))

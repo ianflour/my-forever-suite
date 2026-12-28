@@ -202,41 +202,153 @@ end
 return best or L.BATTLEGROUNDREP_UNKNOWN
 end
 -- Per battleground: matches, wins, time and reputation, the best reputation per hour first.
-function module.ByBattleground(history)
-local by, list = {}, {}
-for _, m in ipairs(history) do
-local name = module.Where(m)
-local entry = by[name]
-if not entry then
-entry = { name = name, matches = 0, wins = 0, seconds = 0, rep = 0, honor = 0, hks = 0, honorSeconds = 0 }
-by[name] = entry
-list[#list + 1] = entry
+-- Rates count the whole time a match costs, not just the time inside: the match plus the time
+-- until you entered it (queue, travel, loading). That gap is measured from your own history, from
+-- the end of one match to the start of the next; a gap over GAP_MAX is a break, and a match without
+-- a usable gap gets the median gap seen in that battleground (else in any, else DEFAULT_GAP).
+-- Only the newest RECENT matches of each battleground count, so the rate follows hotfixes and
+-- your current premade or win rate instead of the whole saved history.
+local RECENT, GAP_MAX, DEFAULT_GAP, MIN_SECONDS = 20, 20 * 60, 120, 60
+local function median(list)
+if #list == 0 then
+return nil
 end
+table.sort(list)
+local mid = (#list + 1) / 2
+return (list[floor(mid)] + list[math.ceil(mid)]) / 2
+end
+-- Each usable match with its battleground name and the gap before it (nil: not measured).
+local function cycles(history)
+local out, prevEnd = {}, nil
+for _, m in ipairs(history) do
+local seconds = m.seconds or 0
+-- a match left in under a minute (deserter, crash) says nothing about the rate
+if seconds >= MIN_SECONDS then
+local gap
+if m.start and prevEnd then
+local g = m.start - prevEnd
+if g >= 0 and g <= GAP_MAX then
+gap = g
+end
+end
+out[#out + 1] = { match = m, name = module.Where(m), seconds = seconds, gap = gap }
+end
+-- without a start time the next gap can't be measured
+prevEnd = m.start and m.start + seconds or nil
+end
+return out
+end
+-- The typical gap per battleground name, and over all of them.
+local function typicalGaps(list)
+local byName, all = {}, {}
+for _, c in ipairs(list) do
+if c.gap then
+byName[c.name] = byName[c.name] or {}
+tinsert(byName[c.name], c.gap)
+all[#all + 1] = c.gap
+end
+end
+local out = {}
+for name, gaps in pairs(byName) do
+out[name] = median(gaps)
+end
+return out, median(all) or DEFAULT_GAP
+end
+local function cost(c, gaps, fallback)
+return c.seconds + (c.gap or gaps[c.name] or fallback)
+end
+function module.ByBattleground(history)
+local list = cycles(history)
+local gaps, fallback = typicalGaps(list)
+local by, out = {}, {}
+-- newest first, so each battleground keeps its RECENT newest matches
+for i = #list, 1, -1 do
+local c = list[i]
+local entry = by[c.name]
+if not entry then
+entry = { name = c.name, matches = 0, wins = 0, seconds = 0, matchSeconds = 0, rep = 0, honor = 0, hks = 0,
+honorSeconds = 0, xp = 0, xpSeconds = 0 }
+by[c.name] = entry
+out[#out + 1] = entry
+end
+if entry.matches < RECENT then
+local m, spent = c.match, cost(c, gaps, fallback)
 entry.matches = entry.matches + 1
 entry.wins = entry.wins + (m.result == "win" and 1 or 0)
-entry.seconds = entry.seconds + (m.seconds or 0)
+entry.seconds = entry.seconds + spent
+entry.matchSeconds = entry.matchSeconds + c.seconds
 entry.rep = entry.rep + total(m.gains)
 -- Matches saved before honor was recorded don't count toward its rate.
 if m.honor then
 entry.honor = entry.honor + m.honor
 entry.hks = entry.hks + (m.hks or 0)
-entry.honorSeconds = entry.honorSeconds + (m.seconds or 0)
+entry.honorSeconds = entry.honorSeconds + spent
+end
+if m.xp then
+entry.xp = entry.xp + m.xp
+entry.xpSeconds = entry.xpSeconds + spent
 end
 end
-for _, entry in ipairs(list) do
+end
+for _, entry in ipairs(out) do
 entry.perHour = entry.seconds > 0 and entry.rep / (entry.seconds / 3600) or 0
 entry.honorPerHour = entry.honorSeconds > 0 and entry.honor / (entry.honorSeconds / 3600) or nil
+entry.xpPerHour = entry.xpSeconds > 0 and entry.xp / (entry.xpSeconds / 3600) or nil
+entry.gap = gaps[entry.name] or fallback
 end
-table.sort(list, function(a, b)
+table.sort(out, function(a, b)
 if a.perHour ~= b.perHour then
 return a.perHour > b.perHour
 end
 return a.name < b.name
 end)
-return list
+return out
+end
+-- One faction's rep per hour, over the newest RECENT matches that gave it rep, with the same
+-- full-cost time as above. nil without such matches.
+function module.FactionRate(id, history)
+local list = cycles(history)
+local gaps, fallback = typicalGaps(list)
+local rep, seconds, count = 0, 0, 0
+for i = #list, 1, -1 do
+local c = list[i]
+local amount = c.match.gains and c.match.gains[id]
+if amount and amount > 0 then
+rep, seconds, count = rep + amount, seconds + cost(c, gaps, fallback), count + 1
+if count >= RECENT then
+break
+end
+end
+end
+return seconds > 0 and rep / (seconds / 3600) or nil, count
+end
+-- XP still needed to the next level, and roughly how many matches (average XP of the last matches
+-- that gave XP) and hours (full-cost XP rate over the newest RECENT of them).
+function module.XPOutlook(now, history)
+if not now then
+return nil
+end
+local left = now.max - now.xp
+local list = cycles(history)
+local gaps, fallback = typicalGaps(list)
+local xp, seconds, count = 0, 0, 0
+for i = #list, 1, -1 do
+local c = list[i]
+if c.match.xp then
+xp, seconds, count = xp + c.match.xp, seconds + cost(c, gaps, fallback), count + 1
+if count >= RECENT then
+break
+end
+end
+end
+if count == 0 or xp <= 0 then
+return left
+end
+return left, math.ceil(left / (xp / count)), left / (xp / (seconds / 3600))
 end
 -- What a faction still needs to its next standing, and roughly how many matches (from the
--- average gain of the last matches that gave it rep) and hours (from today's rate) that is.
+-- average gain of the last matches that gave it rep) and hours (from its full-cost rate; today's
+-- in-match pace only when no saved match gave it rep).
 function module.Outlook(id, value, to, history, today)
 if not (value and to) or value >= to then
 return nil
@@ -251,9 +363,14 @@ end
 end
 local matches = count > 0 and sum > 0 and math.ceil(left / (sum / count)) or nil
 local hours
+local rate = module.FactionRate(id, history)
+if rate and rate > 0 then
+hours = left / rate
+else
 local gained = today and today.gains[id]
 if gained and gained > 0 and today.seconds > 0 then
 hours = left / (gained / (today.seconds / 3600))
+end
 end
 return left, matches, hours
 end
@@ -345,6 +462,9 @@ f.marks:SetJustifyH("LEFT")
 f:Hide()
 table.insert(_G.UISpecialFrames, "MyForeverSuiteBattlegroundRep")
 f.perTitle = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+f.level = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+f.level:SetJustifyH("LEFT")
+f.level:SetWordWrap(false)
 f.perTitle:SetText(L.BATTLEGROUNDREP_PER_BG)
 rows, recentRows, perRows = {}, {}, {}
 return f
@@ -444,6 +564,17 @@ window.marks:SetWordWrap(false)
 window.marks:SetText(L.BATTLEGROUNDREP_MARKS .. "  " .. table.concat(counts, "   "))
 widest = max(widest, 12 + ns.Text.Width(window.marks))
 y = y - 22
+-- The next level, once matches with XP are saved (module.xpNow: defined further down).
+local xpLeft, xpMatches, xpHours = module.XPOutlook(module.xpNow and module.xpNow(), history)
+window.level:SetShown(xpMatches ~= nil)
+if xpMatches then
+window.level:ClearAllPoints()
+window.level:SetPoint("TOPLEFT", 12, y + 4)
+window.level:SetPoint("TOPRIGHT", -12, y + 4)
+window.level:SetText(format(L.BATTLEGROUNDREP_LEVEL, number(xpLeft), xpMatches, xpHours))
+widest = max(widest, 12 + ns.Text.Width(window.level))
+y = y - 16
+end
 -- Reputation per battleground.
 local per = module.ByBattleground(history)
 window.perTitle:ClearAllPoints()
@@ -470,7 +601,8 @@ end
 -- one line per battleground: rep and honor per hour, wins
 for _, entry in ipairs(per) do
 perLine(format(L.BATTLEGROUNDREP_PER_LINE, entry.name, number(entry.perHour), entry.wins, entry.matches)
-.. (entry.honorPerHour and format(L.BATTLEGROUNDREP_PER_HONOR, number(entry.honorPerHour)) or ""), 16)
+.. (entry.honorPerHour and format(L.BATTLEGROUNDREP_PER_HONOR, number(entry.honorPerHour)) or "")
+.. (entry.xpPerHour and format(L.BATTLEGROUNDREP_PER_XP, number(entry.xpPerHour)) or ""), 16)
 end
 for i = used + 1, #perRows do
 perRows[i]:Hide()
@@ -566,6 +698,30 @@ hks = board.hks or hks
 end
 return honor, hks
 end
+-- Experience: level, XP and the level's XP need, read at the start and end of a match.
+local function xpNow()
+local UnitLevel, UnitXP, UnitXPMax = api("UnitLevel"), api("UnitXP"), api("UnitXPMax")
+if not (UnitLevel and UnitXP and UnitXPMax) then
+return nil
+end
+local level, xp, need = UnitLevel("player"), UnitXP("player"), UnitXPMax("player")
+if ns.IsNumber(level) and ns.IsNumber(xp) and ns.IsNumber(need) and need > 0 then
+return { level = level, xp = xp, max = need }
+end
+end
+module.xpNow = xpNow
+-- XP earned between two snapshots, across at most one level-up; nil when it can't be told.
+function module.XPGained(before, after)
+if not (before and after) then
+return nil
+end
+if after.level == before.level and after.xp >= before.xp then
+return after.xp - before.xp
+end
+if after.level == before.level + 1 then
+return before.max - before.xp + after.xp
+end
+end
 -- Matches.
 local match
 local function inBattleground()
@@ -624,6 +780,11 @@ local honor, hks = module.HonorGained(match.honorBefore, sessionHonor(), scorebo
 if honor then
 record.honor, record.hks = honor, hks
 end
+-- XP only when some was earned: twinks with XP off and level 60 have nothing to rate
+local xp = module.XPGained(match.xpBefore, xpNow())
+if xp and xp > 0 then
+record.xp = xp
+end
 local sum = total(record.gains)
 local changed = not match.shown or sum ~= match.total
 match.total = sum
@@ -653,7 +814,8 @@ end
 local function onWorld()
 if inBattleground() then
 if not match then
-match = { zone = battlegroundName(), start = time(), before = snapshot(tracked()), honorBefore = sessionHonor() }
+match = { zone = battlegroundName(), start = time(), before = snapshot(tracked()), honorBefore = sessionHonor(),
+xpBefore = xpNow() }
 else
 match.zone = battlegroundName() or match.zone
 end

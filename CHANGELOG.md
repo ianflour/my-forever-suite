@@ -1,5 +1,18 @@
 # My Forever Suite
 
+## 1.46.0
+
+- **Battleground Reputation: realistic per-hour rates.** Rep and honor per hour now count the whole time a match
+  costs: the match plus the queue and loading before it, measured from your own history (the time from one match's
+  end to the next one's start; a gap over 20 minutes counts as a break and gets your usual gap instead). Only the
+  last 20 matches of each battleground count, and matches left within a minute are ignored. Your Alterac Valley
+  rate drops from about 3,770 to about 2,350 rep/h, which is what an evening of queueing really gives.
+- **Battleground Reputation: hours to the next standing** now come from that faction's own full-cost rate instead
+  of today's in-match pace.
+- **Battleground Reputation: XP.** Each match now saves the XP it gave (across a level-up too). The window shows XP
+  per hour per battleground, with the same math, and "Next level: X XP · ~N matches · ~H h". Characters that earn
+  no XP (twinks, level 60) don't show it.
+
 ## 1.45.9
 
 - **Queue Helper:** shorter queue line: "Alterac Valley 0:02 · est. 6:58 · usual 7:05".
