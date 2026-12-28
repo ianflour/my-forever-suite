@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.44.3
+
+- **Compact Minimap:** the clock now draws over the minimap and the addon buttons on its edge, so they no longer cover it.
+
 ## 1.44.2
 
 - **Nameplate Threat:** new options to move the percent sideways and up or down, an outline (on by default) so it stays readable, show it everywhere, only in a group or only in dungeons and raids, and hide it below a chosen threat percent. Percents over 100 are shown as 100.

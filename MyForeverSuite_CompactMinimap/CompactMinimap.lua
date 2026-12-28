@@ -164,7 +164,26 @@ local CORNER_ICONS = {
 }
 local INSET = { TOPLEFT = { 1, -1 }, TOPRIGHT = { -1, -1 }, BOTTOMLEFT = { 1, 1 }, BOTTOMRIGHT = { -1, 1 },
 BOTTOM = { 0, 1 } }
+local BUTTON_STRATA, DRAWER_LEVEL, BUTTON_LEVEL = "MEDIUM", 4, 8
+-- The clock draws over the minimap and the addon buttons on its edge (they sit in MEDIUM strata).
+local clockLayer
+local function raiseClock(on)
+local clock = global("TimeManagerClockButton")
+if type(clock) ~= "table" or not clock.SetFrameStrata then
+return
+end
+if on then
+clockLayer = clockLayer or { clock:GetFrameStrata(), clock:GetFrameLevel() }
+clock:SetFrameStrata("MEDIUM")
+clock:SetFrameLevel(BUTTON_LEVEL + 12)
+elseif clockLayer then
+clock:SetFrameStrata(clockLayer[1])
+clock:SetFrameLevel(clockLayer[2])
+clockLayer = nil
+end
+end
 local function placeCorners(on)
+raiseClock(on)
 for _, entry in ipairs(CORNER_ICONS) do
 local frame = global(entry[1])
 if type(frame) == "table" and frame.SetPoint then
@@ -653,7 +672,6 @@ return width >= 16 and width <= 42 and height >= 16 and height <= 42
 end
 local function noop()
 end
-local BUTTON_STRATA, DRAWER_LEVEL, BUTTON_LEVEL = "MEDIUM", 4, 8
 local hookedButtons = setmetatable({}, { __mode = "k" })
 local layout
 -- LibDBIcon locks its buttons' layer (SetFixedFrameStrata/Level), so a plain SetFrameStrata did
