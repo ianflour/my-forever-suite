@@ -93,7 +93,7 @@ L.TARGETMARKERS_DESC = "Hold a key and a ring of the raid icons opens at your mo
 .. "go to place a world marker instead. Works in combat."
 L.TARGETMARKERS_BIND = "Key Bindings"
 L.HIDEELITEBORDER_TITLE = "Hide Elite Border"
-L.HIDEELITEBORDER_DESC = "Take the gold elite or silver rare dragon off the portraits of the unit frames you pick."
+L.HIDEELITEBORDER_DESC = "Show the normal border on the target, focus and boss frames for elite and rare units, without the gold or silver dragon."
 L.THREATMETER_TITLE = "Threat Meter"
 L.THREATMETER_DESC = "A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode."
 L.BATTLEGROUNDTIMERS_TITLE = "Battleground Timers"

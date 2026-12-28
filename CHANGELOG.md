@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.42.1
+
+- **Hide Elite Border:** rebuilt to do one thing: the target, focus and boss frames show the normal border for elite and rare units. It hides only the dragon over the portrait and swaps an elite or rare border for the normal one; no other art is touched. The per-frame options are gone.
+
 ## 1.42.0
 
 - **Loot Rolls:** the roll window shows each player's choice and rolled number as soon as the game's loot history has them, instead of waiting for the chat lines, and settles the roll when the history names the winner.

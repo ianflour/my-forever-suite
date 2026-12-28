@@ -78,7 +78,7 @@ Every module of My Forever Suite (171), by the category it has in the settings w
 - **Druid Mana Bar**: Show your mana under the energy or rage bar on the player frame while in Cat or Bear Form, in the frame's own slot for a third bar. Its text follows the game's Status Text setting, like the other bars.
 - **Flag Carriers**: Warsong Gulch: who carries each flag, in their class color, with their health when the game shows them to you. Click a name to target the carrier. During combat a new carrier's name shows at once, but the click follows them only after combat, a rule of the game.
 - **Gear Score**: Other players' Gear Score and average item level, to check people for a raid: in their tooltip, next to Group Finder listings, and for your whole group with /gs. The game only lets an addon inspect a player within about 28 yards, so players are inspected as you point at them and as your group's members come close, and every score is remembered.
-- **Hide Elite Border**: Take the gold elite or silver rare dragon off the portraits of the unit frames you pick.
+- **Hide Elite Border**: Show the normal border on the target, focus and boss frames for elite and rare units, without the gold or silver dragon.
 - **Hide Player and Target Frames**: Hide Blizzard's player and target frames until the mouse is over them. A hidden frame can still be clicked, and both show in Edit Mode.
 - **Hunter Pet Tooltip**: For hunters: point at a beast to see it as a pet. Its family and attack speed, whether it's rare or elite, the pet ability ranks you learn by taming it, its family's ability and damage, armor and health bonus, and the level you need to tame it.
 - **Minimal Status Text**: Health and power bars show only the current value
