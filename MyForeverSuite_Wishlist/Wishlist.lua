@@ -67,6 +67,78 @@ end
 local classColor = entry.class and C_ClassColor and C_ClassColor.GetClassColor(entry.class)
 return classColor and classColor:WrapTextInColorCode(entry.name) or entry.name
 end
+-- Item names the game hasn't seen yet: atlas1000's data addon (loot items, loaded on demand) has
+-- them; it's read once, into a lower-case name index, the first time a name isn't known.
+local nameIndex
+local function namesData()
+if nameIndex then
+return nameIndex
+end
+nameIndex = { exact = {}, list = {} }
+local C = _G.C_AddOns
+local data = rawget(_G, "Atlas1000Data")
+if not (data and data.Items) and C and C.LoadAddOn then
+pcall(C.LoadAddOn, "atlas1000_Data")
+data = rawget(_G, "Atlas1000Data")
+end
+local items = type(data) == "table" and data.Items
+if type(items) ~= "table" then
+return nameIndex
+end
+for id, row in pairs(items) do
+-- rows are "quality:itemLevel:reqLevel:name"
+local quality, level, name
+if type(row) == "string" then
+quality, level, name = row:match("^(%d+):(%d+):%d+:(.+)$")
+end
+if name then
+local key = name:lower()
+local best = nameIndex.exact[key]
+quality, level = tonumber(quality), tonumber(level)
+-- same name twice: the better copy (the one players roll on)
+if not best or quality > best.quality or (quality == best.quality and level > best.level) then
+nameIndex.exact[key] = { id = id, quality = quality, level = level, name = name }
+end
+end
+end
+for key, entry in pairs(nameIndex.exact) do
+nameIndex.list[#nameIndex.list + 1] = { key = key, entry = entry }
+end
+return nameIndex
+end
+module.internal = module.internal or {}
+module.internal.ResetNames = function()
+nameIndex = nil
+end
+-- An item ID from a name: an exact name (any case), else the only name that contains the text.
+-- Returns nil plus up to MAX_MATCHES names when several match.
+local MAX_MATCHES = 3
+local function idByName(text)
+local data = namesData()
+local key = text:lower()
+local exact = data.exact[key]
+if exact then
+return exact.id
+end
+local found = {}
+for _, row in ipairs(data.list) do
+if row.key:find(key, 1, true) then
+found[#found + 1] = row.entry
+end
+end
+if #found == 1 then
+return found[1].id
+end
+sort(found, function(a, b)
+return a.name < b.name
+end)
+local names = {}
+for i = 1, math.min(MAX_MATCHES, #found) do
+names[i] = found[i].name
+end
+return nil, #found, names
+end
+module.internal.IdByName = idByName
 local function itemIDFrom(text)
 if type(text) == "number" then
 return text
@@ -76,13 +148,17 @@ if text == "" then
 return
 end
 local id = tonumber(text:match("item:(%d+)") or text:match("^#?(%d+)$"))
-if not id and C_Item.GetItemInfoInstant then
-id = C_Item.GetItemInfoInstant(text)
-end
-if id and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(id) then
+if id then
 return id
 end
+-- the game knows names of items it has seen; others come from atlas1000's names
+id = C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(text)
+if id then
+return id
 end
+return idByName(text:gsub("^%[(.-)%]$", "%1"))
+end
+module.internal.ItemIDFrom = itemIDFrom
 -- Tells other addons (the API's WISHLIST_CHANGED) that a list changed.
 local function changed()
 if ns.API and ns.API.Fire then
@@ -99,9 +175,14 @@ end
 -- Adds an item (link, ID, name, or itemID) to a character's list. Returns true when added.
 local function add(guid, what)
 local entry = module.db.characters[guid]
-local id = itemIDFrom(what)
+local id, count, names = itemIDFrom(what)
 if not (entry and id) then
+if count and count > 1 then
+Frames.ErrorMessage(format(L.WISHLIST_SEVERAL, count, table.concat(names, ", ")
+.. (count > #names and ", ..." or "")))
+else
 Frames.ErrorMessage(L.WISHLIST_UNKNOWN)
+end
 return false
 end
 if has(entry, id) then

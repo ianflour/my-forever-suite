@@ -40,4 +40,31 @@ local who = M.WantedBy(rolls[7])
 check(who and #who == 2, "two characters want it")
 check(M.WantedBy(rolls[8]) == nil, "nobody wants linen")
 check(M.WantedBy(19019) ~= nil, "by item ID")
+-- Item names: the game's cache knows none here, atlas1000's data (loaded on demand) does.
+local loadedData = 0
+C_AddOns.LoadAddOn = function(name)
+  if name == "atlas1000_Data" then
+    loadedData = loadedData + 1
+    Atlas1000Data = { Items = {
+      [19019] = "5:80:60:Thunderfury, Blessed Blade of the Windseeker",
+      [2589] = "1:5:0:Linen Cloth",
+      [100] = "2:20:15:Ring of Testing", [101] = "3:40:35:Ring of Testing",
+      [102] = "2:25:20:Band of Testing", [103] = "2:25:20:Band of the Owl",
+    } }
+    return true
+  end
+  return false
+end
+C_Item.GetItemInfoInstant = function() return nil end
+local I = M.internal
+I.ResetNames()
+check(I.ItemIDFrom("linen cloth") == 2589, "a name in any case")
+check(I.ItemIDFrom("[Linen Cloth]") == 2589, "a name in brackets")
+check(I.ItemIDFrom("thunderfury") == 19019, "the only name that contains the text")
+check(I.ItemIDFrom("Ring of Testing") == 101, "same name twice: the better copy")
+local id, count, names = I.ItemIDFrom("band of")
+check(id == nil and count == 2 and names[1] == "Band of Testing", "several matches listed: " .. tostring(count))
+check(I.ItemIDFrom("Nothing Like This") == nil, "no match")
+check(I.ItemIDFrom("12345") == 12345 and I.ItemIDFrom("#7") == 7, "IDs still work")
+check(loadedData == 1, "the names are loaded once: " .. loadedData)
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))

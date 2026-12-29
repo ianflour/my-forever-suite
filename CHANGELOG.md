@@ -2,6 +2,13 @@
 
 ## 1.46.2
 
+- **Wishlist: add items by name.** Type an item's name (any case, with or without brackets) even if your game
+  hasn't seen the item yet: names come from atlas1000's item data when it's installed (loaded only the first time
+  it's needed). Part of a name works when only one item matches; with several, the error lists the first ones.
+  Shift-clicking an item and typing an ID work as before.
+
+## 1.46.2
+
 - **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2026-12-28.
 
 ## 1.46.1
