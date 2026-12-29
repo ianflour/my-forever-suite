@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.47.0
+
+- **Attunements: step rewards.** Every step now shows what the quest gives: XP, money and reputation on one line
+  with the items you always get (like the Seal of Ascension or the Drakefire Amulet), and the items you choose from
+  on a second line.
+- **Attunements:** data rebuilt from ForeverDB 2026-12-28.
+
 ## 1.46.3
 
 - **Wishlist: add items by name.** Type an item's name (any case, with or without brackets) even if your game

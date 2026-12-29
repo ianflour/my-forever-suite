@@ -289,6 +289,65 @@ local C = _G.C_Item
 local name = C and C.GetItemNameByID and C.GetItemNameByID(id)
 return ns.IsText(name) and name or info and info[1] or ("#" .. id)
 end
+-- A faction's name in the game's language; rewards keyed by name (no ID known) keep it.
+local function factionName(key)
+if type(key) == "string" then
+return key
+end
+local R = _G.C_Reputation
+if R and R.GetFactionDataByID then
+local data = R.GetFactionDataByID(key)
+if type(data) == "table" and ns.IsText(data.name, true) then
+return data.name
+end
+end
+local GetFactionInfoByID = _G.GetFactionInfoByID
+local name = GetFactionInfoByID and GetFactionInfoByID(key)
+return ns.IsText(name, true) and name or format(L.ATTUNEMENTS_FACTION, key)
+end
+-- What a quest gives: XP, money and reputation on one line, items you get, items to choose from.
+function internal.RewardLines(q)
+local lines = {}
+local parts = {}
+if q.xp then
+parts[#parts + 1] = format(L.ATTUNEMENTS_XP, ns.Text.Number(q.xp))
+end
+local money = q.m and ns.MoneyShort(q.m)
+if type(money) == "string" then
+parts[#parts + 1] = money
+end
+if q.f then
+local keys = {}
+for key in pairs(q.f) do
+keys[#keys + 1] = key
+end
+table.sort(keys, function(a, b)
+return tostring(a) < tostring(b)
+end)
+for _, key in ipairs(keys) do
+local amount = q.f[key]
+parts[#parts + 1] = format("%s%d %s", amount >= 0 and "+" or "", amount, factionName(key))
+end
+end
+local items = {}
+for _, id in ipairs(q.r or {}) do
+items[#items + 1] = itemName(id)
+end
+if #items > 0 then
+parts[#parts + 1] = concat(items, ", ")
+end
+if #parts > 0 then
+lines[#lines + 1] = { L.ATTUNEMENTS_REWARD, concat(parts, gray(" · ")) }
+end
+local choices = {}
+for _, id in ipairs(q.c or {}) do
+choices[#choices + 1] = itemName(id)
+end
+if #choices > 0 then
+lines[#lines + 1] = { L.ATTUNEMENTS_CHOICE, concat(choices, gray(L.ATTUNEMENTS_OR)) }
+end
+return lines
+end
 local function chanceText(chance)
 if not chance or chance <= 0 then
 return ""
@@ -369,6 +428,9 @@ if q.x then
 add(L.ATTUNEMENTS_GO, format("%s (%.1f, %.1f)", q.x[4], q.x[2], q.x[3]))
 end
 add(L.ATTUNEMENTS_ENDER, people(q.e))
+for _, line in ipairs(internal.RewardLines(q)) do
+add(line[1], line[2])
+end
 -- Where a click goes: the giver before you have it, the work while you do it, the ender after.
 local target
 if state == "active" then

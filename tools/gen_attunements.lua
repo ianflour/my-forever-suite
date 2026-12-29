@@ -164,6 +164,18 @@ local function questInfo(id)
   end
   local from = startedBy[id]
   if from and item(from) then q.s = from end
+  -- Rewards: qrw[id] = { money (copper), XP, { items to choose from }, { items you always get } },
+  -- qrep[id] = { [faction] = reputation }.
+  local rw = D.qrw and D.qrw[id]
+  if rw then
+    if (rw[1] or 0) > 0 then q.m = rw[1] end
+    if (rw[2] or 0) > 0 then q.xp = rw[2] end
+    q.c, q.r = {}, {}
+    for _, it in ipairs(rw[3] or {}) do if item(it) then q.c[#q.c + 1] = it end end
+    for _, it in ipairs(rw[4] or {}) do if item(it) then q.r[#q.r + 1] = it end end
+  end
+  local rep = D.qrep and D.qrep[id]
+  if type(rep) == "table" and next(rep) then q.f = rep end
   quests[id] = q
 end
 
@@ -281,7 +293,8 @@ local function num(v)
   return (string.format("%.1f", v):gsub("%.0$", ""))
 end
 out[#out + 1] = "-- [quest] = { lvl, g = givers, e = enders, k = kill, u = use / interact, i = items to collect,"
-out[#out + 1] = "-- x = { uiMap, x, y, zone } a place to go, s = the item it starts from }"
+out[#out + 1] = "-- x = { uiMap, x, y, zone } a place to go, s = the item it starts from, m = money (copper), xp,"
+out[#out + 1] = "-- r = items you get, c = items to choose from, f = { [faction] = reputation } }"
 out[#out + 1] = "internal.quests = {"
 for _, id in ipairs(sortedKeys(quests)) do
   local q = quests[id]
@@ -293,6 +306,22 @@ for _, id in ipairs(sortedKeys(quests)) do
     parts[#parts + 1] = string.format("x = { %d, %s, %s, %q }", q.x[1], num(q.x[2]), num(q.x[3]), q.x[4] or "?")
   end
   if q.s then parts[#parts + 1] = "s = " .. q.s end
+  if q.m then parts[#parts + 1] = "m = " .. q.m end
+  if q.xp then parts[#parts + 1] = "xp = " .. q.xp end
+  for _, f in ipairs({ "r", "c" }) do
+    if q[f] and #q[f] > 0 then parts[#parts + 1] = f .. " = " .. strList(q[f]) end
+  end
+  if q.f then
+    local reps = {}
+    -- keyed by faction ID, or by the faction's name where ForeverDB has no ID
+    local keys = {}
+    for k in pairs(q.f) do keys[#keys + 1] = k end
+    table.sort(keys, function(x, y) return tostring(x) < tostring(y) end)
+    for _, k in ipairs(keys) do
+      reps[#reps + 1] = string.format(type(k) == "number" and "[%d] = %d" or "[%q] = %d", k, q.f[k])
+    end
+    parts[#parts + 1] = "f = { " .. table.concat(reps, ", ") .. " }"
+  end
   out[#out + 1] = string.format("[%d] = { %s },", id, table.concat(parts, ", "))
 end
 out[#out + 1] = "}"

@@ -221,5 +221,29 @@ keyQuests[6893].questRewards = {}
 check(I.KeyCards(6893)[2].title:find("doesn't know", 1, true), "unknown source said so")
 db.view.selected = "k:6893"
 
+-- Rewards (made-up quest rows, so ForeverDB updates don't break this).
+C_Item = C_Item or {}
+C_Item.GetItemNameByID = function(id) return ({ [900001] = "Shiny Key", [900002] = "Sword", [900003] = "Shield" })[id] end
+C_Reputation = C_Reputation or {}
+C_Reputation.GetFactionDataByID = function(id) return id == 529 and { name = "Argent Dawn" } or nil end
+-- the harness's BreakUpLargeNumbers is a mock: group digits here
+ns.Text.Number = function(n) return (tostring(n):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")) end
+local L = ns.L
+local rl = I.RewardLines({ xp = 9950, m = 12500, f = { [529] = 200, ["Undercity"] = 25 }, r = { 900001 }, c = { 900002, 900003 } })
+local plain = rl[1] and rl[1][2]:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+check(#rl == 2 and rl[1][1] == L.ATTUNEMENTS_REWARD, "a reward line and a choice line")
+check(plain and plain:find("9,950 XP", 1, true) and plain:find("+200 Argent Dawn", 1, true)
+  and plain:find("+25 Undercity", 1, true) and plain:find("Shiny Key", 1, true), "reward: " .. tostring(plain))
+check(rl[2] and rl[2][1] == L.ATTUNEMENTS_CHOICE and rl[2][2]:find("Sword", 1, true) and rl[2][2]:find("Shield", 1, true), "choices")
+check(#I.RewardLines({}) == 0, "no rewards: no lines")
+-- Real data: every attunement quest's reward rows read.
+local bad = 0
+for _, a in ipairs(I.attunements) do
+  for _, step in ipairs(a.steps or {}) do
+    local ok = pcall(I.RewardLines, I.quests[step[1]] or {})
+    if not ok then bad = bad + 1 end
+  end
+end
+check(bad == 0, "reward lines for every step: " .. bad .. " failed")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)
