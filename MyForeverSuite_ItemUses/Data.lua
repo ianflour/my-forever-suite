@@ -4,13 +4,17 @@
 -- see LICENSE-CrateOMatic.txt. Reputation turn-ins: ForeverDB (GPL-3.0), see LICENSE-ForeverDB.txt.
 local _, ns = ...
 -- Rows are strings, read into a table the first time they're used: fields are tab-separated, "{" starts a
--- number list, "'" a text, anything else is a number. X, XEach = Rows(t): X[id] reads a row, XEach() walks them
+-- number list, "'" a text, anything else is a number; a row that starts with "=" is a Lua table. X, XEach = Rows(t): X[id] reads a row, XEach() walks them
 -- (XEach(true) gives the strings: for loops that only need the first number, without reading every row).
 local Rows
 do
 local byte, sub, gmatch, tonumber, next, setmetatable = string.byte, string.sub, string.gmatch, tonumber, next, setmetatable
+local loadstring, setfenv = loadstring, setfenv
 local EMPTY = {}
 local function read(s)
+if byte(s, 1) == 61 then
+return setfenv(loadstring("return " .. sub(s, 2)), EMPTY)()
+end
 local row, n = {}, 0
 for field in gmatch(s .. "\t", "([^\t]*)\t") do
 n = n + 1
@@ -1301,10 +1305,6 @@ internal.reps, internal.repsEach = Rows({
 [20253]="576	4",
 [20254]="576	4",
 [20310]="67	3",
-[20422]="609	4",
-[20451]="609	6",
-[20601]="609	4",
-[20602]="609	6",
 [20732]="609	4",
 [20733]="609	5",
 [20756]="270	5",
@@ -1424,7 +1424,6 @@ internal.reps, internal.repsEach = Rows({
 [250993]="2586	5	2587	5",
 [250994]="2586	5	2587	5",
 [250995]="2586	5	2587	5",
-[250996]="2586	4	2587	4",
 [250997]="2586	4	2587	4",
 [250998]="2586	5	2587	5",
 [251355]="2586	3	2587	3",
@@ -1800,16 +1799,27 @@ internal.reps, internal.repsEach = Rows({
 [272108]="2798	7",
 [272957]="2799	7",
 [272958]="2798	7",
+[274020]="2765	4",
 [274021]="470	6",
 [274022]="21	6",
 [274023]="369	6",
 [274024]="577	6",
 [274025]="2765	7",
+[274277]="2765	4",
+[274278]="2765	4",
+[274279]="2765	4",
+[274280]="2765	4",
 [274379]="2765	6",
+[274389]="2765	4",
+[274390]="2765	4",
+[274391]="2765	4",
+[274392]="2765	4",
 [274393]="2586	5	2587	5",
 [274394]="2586	5	2587	5",
+[274395]="2765	4",
 [274398]="2586	5	2587	5",
 [274399]="2586	5	2587	5",
+[274400]="2765	4",
 [274401]="2586	5	2587	5",
 [274415]="2747	4",
 [274417]="2747	6",
@@ -1842,11 +1852,11 @@ internal.reps, internal.repsEach = Rows({
 [274760]="577	5",
 [274761]="577	5",
 [274799]="68	7",
-[275291]="2747	3",
-[275293]="2747	3",
-[275296]="2747	3",
-[275390]="2747	3",
-[275434]="2747	3",
+[275291]="2747	4",
+[275293]="2747	4",
+[275296]="2747	4",
+[275390]="2747	4",
+[275434]="2747	4",
 [275580]="609	4",
 [275581]="609	5",
 [275582]="609	5",

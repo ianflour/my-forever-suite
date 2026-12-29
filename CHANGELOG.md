@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.46.2
+
+- **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2026-12-28.
+
 ## 1.46.1
 
 - **XP Bar Text: realistic XP per hour.** The rate now counts your last hour of play, not everything since you
