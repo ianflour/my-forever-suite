@@ -1,6 +1,6 @@
 # My Forever Suite
 
-## 1.46.2
+## 1.46.3
 
 - **Wishlist: add items by name.** Type an item's name (any case, with or without brackets) even if your game
   hasn't seen the item yet: names come from atlas1000's item data when it's installed (loaded only the first time
