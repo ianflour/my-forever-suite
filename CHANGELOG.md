@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.49.2
+
+- **Battleground Timers:** posting captures in instance chat is now done by clicking the capture's
+  line on the panel (option "Click a Capture to Post It"). The game blocked the automatic post from
+  1.49.0 (ADDON_ACTION_BLOCKED): addons may only send chat on a click or key press.
+
 ## 1.49.1
 
 - **Profession Leveling:** no longer freezes the game. Each recipe and item price is worked out once
