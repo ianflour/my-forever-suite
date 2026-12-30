@@ -76,7 +76,21 @@ player.guid = "Player-98-0006"
 local own = login(db, {}, true)
 check(own ~= nil and own ~= id and db.newCharacters == nil, "a missing chosen profile falls back to Own Profile")
 
+
+-- Positions and listed keys survive a login: settings without a default used to be wiped
+-- (layout positions of Rotation, Group Buffs, Farm..., Action Bar Saver's backup).
+do
+  local sdb, schar = { characters = {} }, {}
+  login(sdb, schar, true)
+  local defaults = { enabled = false, size = 10 }
+  local m = ns.Store.Load(sdb, schar, "Mover", defaults, nil, nil, nil, { backup = true })
+  m.x, m.y, m.scale, m.backup, m.stale = 120, -40, 90, { 1, 2 }, "old"
+  m = ns.Store.Load(sdb, schar, "Mover", defaults, nil, nil, nil, { backup = true })
+  check(m.x == 120 and m.y == -40 and m.scale == 90, "layout position and scale kept after login")
+  check(type(m.backup) == "table" and m.backup[2] == 2, "a listed key is kept after login")
+  check(m.stale == nil, "an unknown old key is still cleaned up")
+end
+
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
-
 os.exit(fails == 0 and 0 or 1)

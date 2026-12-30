@@ -193,7 +193,11 @@ target[key] = value
 end
 end
 end
-function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
+-- Saved keys a module has no default for but keeps anyway: the position and size the suite's layout
+-- mode saves for every module (x, y, scale), plus those a module lists in module.keep.
+local ALWAYS_KEEP = { x = true, y = true, scale = true }
+function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile, keep)
+keep = keep or {}
 perCharacter = perCharacter or {}
 linked = linked or {}
 perProfile = perProfile or {}
@@ -220,7 +224,7 @@ end
 for _, root in ipairs(Store.Roots(db)) do
 local settings = type(root.settings) == "table" and root.settings[name]
 for key, value in pairs(type(settings) == "table" and settings or {}) do
-if defaults[key] == nil or isData(defaults, key) or linked[key]
+if (defaults[key] == nil and not ALWAYS_KEEP[key] and not keep[key]) or isData(defaults, key) or linked[key]
 or (loose and root == db and value == defaults[key]) then
 settings[key] = nil
 end

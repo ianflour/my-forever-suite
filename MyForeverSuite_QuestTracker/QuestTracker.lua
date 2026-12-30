@@ -48,6 +48,8 @@ state = {},
 folded = {},
 })
 module.title = L.QUESTTRACKER_TITLE
+-- Saved without a default: kept when settings are loaded.
+module.keep = { "listRight", "listTop" }
 module.category = "quests"
 module.presets = { developer = { options = {
 sort = "low", completed = true, count = true, dimOpacity = 80, progress = true, tooltip = true, zones = true,

@@ -16,6 +16,8 @@ spec = nil,
 backup = nil,
 })
 module.title = L.ACTIONBARSAVER_TITLE
+-- Saved without a default: kept when settings are loaded.
+module.keep = { "backup", "spec" }
 module.category = "interface"
 module.added = "1.12.0"
 module.perCharacter = { layouts = true, spec = true, backup = true }

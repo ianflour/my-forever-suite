@@ -849,8 +849,12 @@ return
 end
 ns.Sounds.AddVolumes(module)
 local name = module.name
+local keep = {}
+for _, key in ipairs(type(module.keep) == "table" and module.keep or {}) do
+keep[key] = true
+end
 module.db = ns.Store.Load(ns.db, ns.charDB, name, module.defaults, module.perCharacter,
-cvarOptions(module), module.perProfile)
+cvarOptions(module), module.perProfile, keep)
 for _, part in ipairs(module.parts or {}) do
 part.db = module.db
 end

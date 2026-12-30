@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.48.5
+
+- **Fix: layout not kept after logging off.** Loading settings at login removed every saved value a
+  module had no default for, which wiped positions and sizes set in the suite's layout mode for Feed Pet
+  Button, Group Buffs, Rotation, Farm and the Suite Bar, a moved Compact Minimap, the Quest Tracker list's
+  position, Action Bar Saver's backup and Profession Leveling's chosen profession. They're kept now.
+
 ## 1.48.4
 
 - **Settings:** a module's description is no longer cut off after four lines: the space grows with the

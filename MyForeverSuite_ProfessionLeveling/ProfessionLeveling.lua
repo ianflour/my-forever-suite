@@ -20,6 +20,8 @@ fromOne = false,
 window = {},
 })
 module.title = L.PROFLEVEL_TITLE
+-- Saved without a default: kept when settings are loaded.
+module.keep = { "line" }
 module.category = "character"
 module.added = "1.25.0"
 module.perCharacter = { known = true, line = true }

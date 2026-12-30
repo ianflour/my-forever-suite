@@ -27,6 +27,8 @@ autoClose = false,
 closeOnClick = true,
 })
 module.title = L.COMPACTMINIMAP_TITLE
+-- Saved without a default: kept when settings are loaded.
+module.keep = { "mapX", "mapY" }
 module.category = "interface"
 module.added = "1.12.0"
 local LOOK, BUTTONS = L.COMPACTMINIMAP_SECTION_LOOK, L.COMPACTMINIMAP_SECTION_BUTTONS
