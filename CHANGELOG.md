@@ -1,5 +1,15 @@
 # My Forever Suite
 
+## 1.49.1
+
+- **Profession Leveling:** no longer freezes the game. Each recipe and item price is worked out once
+  per plan (it was looked up again at every skill point, hundreds of thousands of Auctionator calls),
+  the plan is reused until something it depends on changes, and bursts of events (item names loading,
+  the recipe list updating while you craft) cause one redraw instead of one each.
+- **Battleground Reputation, Battleground Timers, Queue Helper, Mail Characters:** the window's
+  background could draw over its text after the game brought the window to the front, so it looked
+  empty. The text now sits inside the background frame.
+
 ## 1.49.0
 
 - **Battleground Timers:** new option "Post Captures in Instance Chat" (off by default). When a tower,

@@ -79,5 +79,20 @@ for _, r in ipairs(I.recipes[197]) do if r[F.SOURCE] == 3 then dropOnly = r brea
 check(dropOnly and I.LearnCost(dropOnly, nil, false) == nil, "an auction pattern is off without the option")
 check(I.LearnCost(dropOnly, { [dropOnly[F.SPELL]] = true }, false) == 0, "a recipe you know costs nothing to learn")
 
+-- Speed: a full 1-300 plan asks for each price once, not at every skill point.
+local asked, realAuction = 0, ns.Prices.Auction
+ns.Prices.Auction = function(id) asked = asked + 1 return realAuction(id) end
+M.db.line, M.db.fromOne, M.db.sellBack = 197, true, true
+I.Stale()
+I.currentPlan(197)
+local first = asked
+check(first > 0 and first <= 801, "1-300 with selling back: each of the 801 items priced once (" .. first .. ")")
+I.currentPlan(197)
+check(asked == first, "drawing again without changes reuses the plan")
+I.Stale()
+I.currentPlan(197)
+check(asked == 2 * first, "after a change it plans again")
+ns.Prices.Auction = realAuction
+
 print(checks .. " checks, " .. fails .. " failing")
 os.exit(fails == 0 and 0 or 1)

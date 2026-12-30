@@ -438,11 +438,11 @@ end)
 f.box = ns.Frames.StyledBox(f)
 f.box:SetAllPoints()
 ns.Frames.StyleBox(f.box, true, 92)
--- Everything shown goes on a layer above the box: the box is a child frame, so it would draw over
--- the window's own texts and dim them.
-f.content = CreateFrame("Frame", nil, f)
-f.content:SetAllPoints()
-f.content:SetFrameLevel(f.box:GetFrameLevel() + 1)
+-- Everything shown goes on a frame inside the box, so it always draws above the box's background. (A
+-- sibling one level up lost that when the game re-leveled the window on raising it: the background
+-- then covered every text and the window looked empty.)
+f.content = CreateFrame("Frame", nil, f.box)
+f.content:SetAllPoints(f)
 f.title = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 f.title:SetPoint("TOPLEFT", 12, -10)
 f.title:SetPoint("TOPRIGHT", -28, -10)

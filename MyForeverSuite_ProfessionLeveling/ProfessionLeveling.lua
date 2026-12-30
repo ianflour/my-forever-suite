@@ -48,8 +48,20 @@ internal.F = { SPELL = SPELL, ITEM = ITEM, YIELD = YIELD, LEARN = LEARN, YELLOW 
 SOURCE = SOURCE, EXTRA = EXTRA, REAGENTS = REAGENTS }
 
 -- Prices: buy at the cheaper of auction and vendor; sell at auction after the cut, or to a vendor.
+local priceCache
+local function auctionPrice(item)
+if not priceCache then
+return ns.Prices.Auction(item)
+end
+local p = priceCache[item]
+if p == nil then
+p = ns.Prices.Auction(item)
+priceCache[item] = ns.IsNumber(p) and p or false
+end
+return p or nil
+end
 local function buyPrice(item)
-local auction = ns.Prices.Auction(item)
+local auction = auctionPrice(item)
 local vendor = internal.vendor[item]
 if not ns.IsNumber(auction) then
 auction = nil
@@ -66,7 +78,7 @@ return 0
 end
 local vendor = ns.Prices.Vendor(item)
 vendor = ns.IsNumber(vendor) and vendor or 0
-local auction = ns.Prices.Auction(item)
+local auction = auctionPrice(item)
 if ns.IsNumber(auction) then
 return max(ns.Prices.AfterCut(auction), vendor)
 end
@@ -108,7 +120,7 @@ return r[EXTRA]
 elseif source == 2 then
 return internal.vendor[r[EXTRA]] or 0
 elseif source == 3 and auctionPatterns then
-local p = ns.Prices.Auction(r[EXTRA])
+local p = auctionPrice(r[EXTRA])
 return ns.IsNumber(p) and p or nil
 end
 return nil
@@ -120,17 +132,25 @@ local SPREAD = 5
 function internal.Plan(line, from, to, known, sellBack, auctionPatterns)
 local list = internal.recipes[line] or {}
 local plan = { steps = {}, mats = 0, sells = 0, learn = 0, unpriced = 0 }
+-- Costs don't change with skill: work them out once per recipe (each price is an Auctionator lookup).
+local costs, learns, learnsAny = {}, {}, {}
+for i, r in ipairs(list) do
+local mats, sells, net = internal.CraftCost(r, sellBack)
+costs[i] = net and { mats, sells, net } or false
+learns[i] = internal.LearnCost(r, known, auctionPatterns) or false
+learnsAny[i] = learns[i] or internal.LearnCost(r, known, true) or false
+end
 local learned = {}
 local step
 for skill = from, to - 1 do
 local best, bestCost, bestMats, bestSells, bestChance, bestLearn
-for _, r in ipairs(list) do
-if skill >= r[LEARN] then
+for i, r in ipairs(list) do
+if skill >= r[LEARN] and costs[i] then
 local chance = internal.Chance(r, skill)
-local learn = chance > 0 and (learned[r[SPELL]] and 0 or internal.LearnCost(r, known, auctionPatterns))
+local learn = chance > 0 and (learned[r[SPELL]] and 0 or learns[i])
 if learn then
-local mats, sells, net = internal.CraftCost(r, sellBack)
-if net then
+local mats, sells, net = costs[i][1], costs[i][2], costs[i][3]
+do
 local cost = net / chance + learn / SPREAD
 if not best or cost < bestCost then
 best, bestCost, bestMats, bestSells, bestChance, bestLearn = r, cost, mats, sells, chance, learn
@@ -141,9 +161,9 @@ end
 end
 if not best then
 -- Nothing priced: the surest recipe you can use, without a cost.
-for _, r in ipairs(list) do
+for i, r in ipairs(list) do
 local chance = skill >= r[LEARN] and internal.Chance(r, skill) or 0
-if chance > 0 and internal.LearnCost(r, known, true) and (not best or chance > bestChance) then
+if chance > 0 and learnsAny[i] and (not best or chance > bestChance) then
 best, bestChance, bestMats, bestSells, bestLearn = r, chance, nil, nil, 0
 end
 end
@@ -298,6 +318,7 @@ r:SetScript("OnLeave", function() GameTooltip:Hide() end)
 rows[i] = r
 return r
 end
+local planKey, planCache
 local function currentPlan(line)
 local skills = internal.Skills()
 local mine = skills[line]
@@ -305,9 +326,20 @@ local from = (module.db.fromOne or not mine) and 1 or mine.rank
 local to = (module.db.fromOne or not mine) and CAP or max(mine.max, mine.rank + 1)
 to = min(to, CAP)
 local known = module.db.known[line]
+local key = table.concat({ line, from, to, tostring(module.db.sellBack), tostring(module.db.auctionPatterns) }, ":")
+if planCache and planKey == key then
+return planCache[1], planCache[2], from, to
+end
+priceCache = {}
 local plan = internal.Plan(line, from, to, known, module.db.sellBack, module.db.auctionPatterns)
 local without = module.db.sellBack and internal.Plan(line, from, to, known, false, module.db.auctionPatterns)
+priceCache = nil
+planKey, planCache = key, { plan, without }
 return plan, without, from, to
+end
+-- Prices, known recipes or settings changed: plan again on the next draw.
+function internal.Stale()
+planCache = nil
 end
 internal.currentPlan = currentPlan
 local function defaultLine()
@@ -367,6 +399,32 @@ end
 window.summary:SetText(table.concat(lines, "\n"))
 end
 internal.redraw = function() redraw() end
+-- Many events come in bursts (item names loading, the recipe list updating while crafting): draw once
+-- after a burst instead of for each event.
+local pending, stalePending, learnPending
+local function soon(stale, learn)
+stalePending = stalePending or stale
+learnPending = learnPending or learn
+if pending then
+return
+end
+pending = true
+_G.C_Timer.After(0.3, function()
+pending = false
+if not module.enabled then
+return
+end
+if learnPending then
+internal.LearnKnown()
+end
+if stalePending or learnPending then
+internal.Stale()
+end
+stalePending, learnPending = false, false
+redraw()
+end)
+end
+internal.soon = soon
 local function makeWindow()
 window = ns.Frames.PortraitWindow("MyForeverSuiteProfessionLeveling", L.PROFLEVEL_TITLE, {
 width = 560, height = 520, resize = { 520, 300, 900, 1100 },
@@ -378,6 +436,7 @@ local previous
 for _, line in ipairs(LINES) do
 local b = ns.Frames.Button(window, LINE_NAME[line], 64, function()
 module.db.line = line
+internal.Stale()
 redraw()
 end)
 if previous then
@@ -390,6 +449,7 @@ previous = b
 end
 window.fromButton = ns.Frames.Button(window, L.PROFLEVEL_FROM_SKILL, 140, function()
 module.db.fromOne = not module.db.fromOne
+internal.Stale()
 redraw()
 end)
 window.fromButton:SetPoint("TOPLEFT", 14, -84)
@@ -425,7 +485,10 @@ if ns.IsNumber(width) then
 window.child:SetWidth(width)
 end
 end)
-window:SetScript("OnShow", redraw)
+window:SetScript("OnShow", function()
+internal.Stale()
+redraw()
+end)
 window:Hide()
 end
 function module.Toggle()
@@ -440,21 +503,20 @@ fn = function() module.Toggle() end },
 ns.Slash.MacroAction(L.PROFLEVEL_MACRO_WHAT, "ProfLeveling - MFS", "INV_Misc_Note_01", "/skillup"),
 }
 function module:OnEnable()
-self:On("TRADE_SKILL_LIST_UPDATE", function()
-internal.LearnKnown()
-redraw()
+-- Known recipes only matter for the plan: read them in batches, and only once per burst.
+self:On("TRADE_SKILL_LIST_UPDATE", function() soon(true, true) end)
+self:On("TRADE_SKILL_SHOW", function() soon(true, true) end)
+self:On("SKILL_LINES_CHANGED", function() soon(true) end)
+self:On("GET_ITEM_INFO_RECEIVED", function()
+if window and window:IsShown() then
+soon(false)
+end
 end)
-self:On("TRADE_SKILL_SHOW", function()
-internal.LearnKnown()
-redraw()
-end)
-self:On("SKILL_LINES_CHANGED", function() redraw() end)
-self:On("GET_ITEM_INFO_RECEIVED", function() redraw() end)
 if not internal.listening then
 internal.listening = true
 ns.Prices.OnChanged(function()
-if module.enabled then
-redraw()
+if module.enabled and window and window:IsShown() then
+soon(true)
 end
 end)
 end
