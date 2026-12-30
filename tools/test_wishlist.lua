@@ -68,3 +68,5 @@ check(I.ItemIDFrom("Nothing Like This") == nil, "no match")
 check(I.ItemIDFrom("12345") == 12345 and I.ItemIDFrom("#7") == 7, "IDs still work")
 check(loadedData == 1, "the names are loaded once: " .. loadedData)
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

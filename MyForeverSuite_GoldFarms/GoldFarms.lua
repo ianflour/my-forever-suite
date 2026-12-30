@@ -12,7 +12,7 @@ enabled = false,
 layout = {},
 })
 module.title = L.GOLDFARMS_TITLE
-module.category = "character"
+module.category = "items"
 module.added = "1.37.0"
 module.internal = { D = {} }
 local internal = module.internal

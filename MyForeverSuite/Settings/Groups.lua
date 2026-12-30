@@ -16,7 +16,7 @@ automation = {
 },
 character = {
 { "buffs", { "BuffReminders", "BuffTimers", "ProcWindows", "FiveSecondRule", "GroupBuffs", "AutoShotTimer", "FeedPetButton", "PetTooltip", "PetEncyclopedia", "Rotation", "DurabilityWarning" } },
-{ "charwindow", { "CharacterWindow", "BetterStats", "TrinketMenu" } },
+{ "charwindow", { "CharacterWindow", "BetterStats", "TrinketMenu", "AIExport", "WoWSimsExport" } },
 { "spells", { "SpellRanks", "WhatsTraining", "TalentPlanner", "Macros", "MacroIconSearch" } },
 { "professions", { "Professions", "ProfessionLeveling", "ProfessionCooldowns", "RecipeSources", "FishingLog" } },
 { "xpbars", { "XPBarText", "RepBarText", "QuestXPBar", "BattlegroundRep", "TwinkHelper" } },
@@ -57,7 +57,7 @@ units = {
 "NameplateComboPoints", "TargetMarkers" } },
 { "unitframes", { "HideUnitFrames", "PartyFrames", "ClassColors", "HideEliteBorder", "MinimalStatusText",
 "DruidManaBar", "TotemTimers", "RangeFinder" } },
-{ "combat", { "ThreatMeter", "DangerAlerts", "GearScore", "RangeText", "AIExport", "WoWSimsExport" } },
+{ "combat", { "ThreatMeter", "DangerAlerts", "GearScore", "RangeText" } },
 { "pvp", { "QueueHelper", "BattlegroundTimers", "FlagCarriers" } },
 },
 }

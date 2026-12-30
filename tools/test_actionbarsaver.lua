@@ -200,3 +200,5 @@ I.ApplyPreset("fury")
 runTimers()
 check(bars[73] == nil, "the Fury preset does nothing for a mage")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

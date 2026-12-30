@@ -97,3 +97,5 @@ check(not S.optionHit("CompactMinimap", "hide the clock"), "blank search highlig
 
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

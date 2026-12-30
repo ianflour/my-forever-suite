@@ -156,3 +156,5 @@ C_Item = { GetItemNameByID = function(id) return id == 277203 and "Scholarly Pen
   RequestLoadItemDataByID = function() end }
 check(I.ItemName(277203) == "Scholarly Pendant" and I.ItemName(1) == "#1", "reward names from the game")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

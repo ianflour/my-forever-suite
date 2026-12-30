@@ -78,3 +78,5 @@ check(own ~= nil and own ~= id and db.newCharacters == nil, "a missing chosen pr
 
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

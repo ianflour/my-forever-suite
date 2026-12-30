@@ -6,6 +6,7 @@ local addons = arg[1]
 local here = (arg[0]:gsub("[^/\\]+$", ""))
 dofile(here .. "harness.lua")
 issecretvalue = function() return false end
+C_Secrets = { ShouldAurasBeSecret = function() return false end }
 securecallfunction = function(fn, ...) return fn(...) end
 MyForeverSuiteDB, MyForeverSuiteCharDB = {}, { known = true }
 local now = 1000
@@ -101,3 +102,5 @@ check(#wanted == 2, "group version running out (50 s) listed too")
 IsInGroup = function() return false end
 check(#G.Wanted(0) == 0, "alone: nothing unless asked")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

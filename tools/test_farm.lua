@@ -158,3 +158,5 @@ check(db.session.money == 0, "new session empty")
 for i = 1, 25 do I.OnLoot("CHAT_MSG_MONEY", "You loot 1 Copper") I.New() end
 check(#db.history == 20, "history capped")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

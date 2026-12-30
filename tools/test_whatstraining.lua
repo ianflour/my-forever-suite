@@ -232,3 +232,5 @@ check(ok and type(lines) == "table" and #lines > 0, "profession lines: " .. tost
 check(#H.errors == 0, table.concat(H.errors, " | "))
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

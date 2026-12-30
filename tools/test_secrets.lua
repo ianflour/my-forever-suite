@@ -131,3 +131,5 @@ check(I.Short("Metzen. Free him at the camp.") == "Metzen. Free him at the camp.
 check(I.Short("Horde: the burnt tower south of the big camp; the next one is on a board.") == "Horde: the burnt tower south of the big camp", "short: up to a semicolon, without it")
 check(#I.Short(string.rep("word ", 60)) <= 105, "short: long text cut")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
+
+os.exit(fails == 0 and 0 or 1)

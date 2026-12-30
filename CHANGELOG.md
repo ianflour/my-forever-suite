@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.48.4
+
+- **Settings:** a module's description is no longer cut off after four lines: the space grows with the
+  text (up to ten lines), e.g. Battleground Timers'.
+- **Settings:** AI Export and WoWSims Export are listed under Character > Character window; Pet Tooltip
+  is listed with the other hunter pet modules; Gold Farms with Farm under Items > Loot.
+
 ## 1.48.3
 
 - **Compact Minimap:** a mail icon in the minimap's top-right corner while you have unread mail. The

@@ -49,8 +49,8 @@ Every module of My Forever Suite (173), by the category it has in the settings w
 - **Feed Pet Button**: Hunters: one button, with a key if you like, that feeds your pet food from your bags. It learns which food each kind of pet eats and skips the rest; its ring shows how happy the pet is. Place it in Edit Mode.
 - **Fishing Log**: Log your fishing for all your characters: casts, catches and fish that got away by zone and pool, skill-ups, and the best spot for each catch. Fish tooltips show where they bite best; /fishlog opens the log.
 - **Five Second Rule**: Show a small bar for mana regeneration: it runs down for the five seconds after you spend mana, when Spirit regenerates nothing, and can then show when the next regeneration tick lands. Place it in Edit Mode.
-- **Gold Farms**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
 - **Group Buffs**: Priests, mages and druids: a small list of who in your party or raid is missing your Fortitude, Divine Spirit, Shadow Protection, Arcane Intellect or Mark of the Wild, or has it running out. Click a name to buff them; right-click for the group version. Place it in Edit Mode.
+- **Hunter Pet Tooltip**: For hunters: point at a beast to see it as a pet. Its family and attack speed, whether it's rare or elite, the pet ability ranks you learn by taming it, its family's ability and damage, armor and health bonus, and the level you need to tame it.
 - **Macro Icon Search**: Add a search box to the macro window's icon picker. Type part of a spell's or item's name to see the icons of your spells and of the items you carry or wear that match.
 - **Macros**: Macros My Forever Suite makes in your general macros and keeps up to date, each with its own checkbox, deleted when you turn it off. Drag one from the Macros window (/macro) or use its Pick Up button.
 - **Pet Encyclopedia**: A window of every tameable beast and every pet ability rank (/pets). Pick a family, search for a beast, area or ability, or show only what you can tame at your level. Each beast shows its level, attack speed, area and what it teaches; each ability rank its pet level, training point cost and the beasts that teach it. From Petopia's WoW Forever pages.
@@ -70,7 +70,7 @@ Every module of My Forever Suite (173), by the category it has in the settings w
 - **WoWSims Export**: Copy this character for the WoWSims Forever simulator (/wowsims): race, level, talents, professions and equipped gear with enchants, in the format the sim's Import > Addon box reads (the same as the WoWSims Exporter addon). It names the sim page for your spec.
 - **XP Bar Text**: Show your experience on the experience bar all the time, with the percent, your rested XP in yellow, and the XP your quests will give in purple, green once turning them in would level you.
 
-## Units (23)
+## Units (22)
 
 - **Battleground Timers**: A small panel in battlegrounds: the countdown to the spirit healer's next resurrection while you're dead, the time left on each base, tower or graveyard being captured, when the Warsong Gulch flags come back, and in Arathi Basin who wins at the current pace and with what score.
 - **Class Colors**: Show players' health bars and names in their class color on the player, target, focus, party, and target-of-target frames, NPCs' bars by reaction, and names in the friends and who lists.
@@ -80,7 +80,6 @@ Every module of My Forever Suite (173), by the category it has in the settings w
 - **Gear Score**: Other players' Gear Score and average item level, to check people for a raid: in their tooltip, next to Group Finder listings, and for your whole group with /gs. The game only lets an addon inspect a player within about 28 yards, so players are inspected as you point at them and as your group's members come close, and every score is remembered.
 - **Hide Elite Border**: Show the normal border on the target, focus and boss frames for elite and rare units, without the gold or silver dragon.
 - **Hide Player and Target Frames**: Hide Blizzard's player and target frames until the mouse is over them. A hidden frame can still be clicked, and both show in Edit Mode.
-- **Hunter Pet Tooltip**: For hunters: point at a beast to see it as a pet. Its family and attack speed, whether it's rare or elite, the pet ability ranks you learn by taming it, its family's ability and damage, armor and health bonus, and the level you need to tame it.
 - **Minimal Status Text**: Health and power bars show only the current value
 - **Mob Type Nameplate Colors**: Color the health bar of an enemy NPC's nameplate by what it is: a boss, a rare, an elite, or a caster, each in a color you pick.
 - **NPC Nameplates**: Always show friendly NPCs' names, with their title. Their health bar appears only when they're hurt or in combat, unless you change Health Bar.
@@ -96,7 +95,7 @@ Every module of My Forever Suite (173), by the category it has in the settings w
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.
 - **Totem Timers**: Move and size the totem timers under the player frame in Edit Mode. Hunters' hawks show there too.
 
-## Items (30)
+## Items (31)
 
 - **Already Known**: Mark recipes, mounts, pets, toys, and other items you already know or have with a green check on their icon.
 - **Alt Items**: Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs.
@@ -112,6 +111,7 @@ Every module of My Forever Suite (173), by the category it has in the settings w
 - **Equipment Set Bags**: Add your Equipment Manager sets to a bag's Assign To menu, so each set's gear is kept in its own bag: after Clean Up Bags, and as your bags change, a set's items are moved into its bag. Works with bag addons too; there, use Assign Sets below.
 - **Farm**: A small panel for farming sessions: time, gold and items looted with what they're worth (auction house or vendor), all per hour, kills, and the instances you've entered against WoW Forever's limit of 5 an hour, with a reset button. Starts in instances by itself; the last sessions are kept. /farm
 - **Gathering Skill Tooltips**: Show the skill a herb, ore, skinnable creature, or locked box or chest needs, colored by how hard it is for you, like recipes at a trainer.
+- **Gold Farms**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
 - **Item Levels**: Show the level of weapons and armor on their icons, in the color of their quality. Shirts and tabards aren't marked.
 - **Item Lock**: Lock items in your bags so an absent-minded click can't sell, destroy, or disenchant them. Right-click an item with the modifier below to lock or unlock it; a padlock marks it, in Blizzard's bags and in bag addons.
 - **Item Tooltips**: Add to item tooltips: the stack's sell price, the repair cost of damaged gear, how many you own, what disenchanting gives, and the lowest auction buyout, color each stat, and compare crafted gear. Each has its own checkbox.

@@ -69,3 +69,5 @@ do
   check(table.concat(lines, "\n"):find("modules loaded", 1, true), "loaded count shown")
 end
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

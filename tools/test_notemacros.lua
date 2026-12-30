@@ -66,3 +66,5 @@ check(W.errors[2] and W.errors[2]:find("Note - MFS", 1, true), "says so when the
 check(#H.errors == 0, table.concat(H.errors, " | "))
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

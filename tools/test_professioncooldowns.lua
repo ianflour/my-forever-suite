@@ -139,3 +139,5 @@ timers[1]()
 check(count(spells) == 0, "announced cooldowns dropped after a few days (" .. count(spells) .. " left)")
 print(("%d checks, %d failed"):format(checks, fails))
 print(fails == 0 and "ALL PASSED" or "FAILURES")
+
+os.exit(fails == 0 and 0 or 1)

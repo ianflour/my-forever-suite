@@ -13,7 +13,7 @@ allClasses = false,
 familyInfo = true,
 })
 module.title = L.PETTOOLTIP_TITLE
-module.category = "units"
+module.category = "character"
 module.added = "1.35.0"
 module.options = {
 { key = "familyInfo", name = L.PETTOOLTIP_FAMILY_INFO, description = L.PETTOOLTIP_FAMILY_INFO_DESC },

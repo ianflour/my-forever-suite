@@ -310,7 +310,7 @@ local LIST_WIDTH = 186
 local ROW_HEIGHT = 26
 local INDENT = 10
 local CONTROL_LEFT = 165
-local DESCRIPTION_LINES = 4
+local DESCRIPTION_LINES = 10
 local listed = {}
 local searchText = {}
 local headerText = {}
@@ -959,13 +959,17 @@ description:SetPoint("TOPLEFT", group, "BOTTOMLEFT", 0, -10)
 description:SetWidth(width - 12)
 description:SetJustifyH("LEFT")
 description:SetJustifyV("TOP")
+-- As tall as the text (at least one line, at most DESCRIPTION_LINES): long descriptions aren't cut off.
+description:SetText("X")
+local line = description:GetStringHeight() or 12
 description:SetText(("X\n"):rep(DESCRIPTION_LINES - 1) .. "X")
-local height = description:GetStringHeight()
-description:SetHeight(height)
+local most = description:GetStringHeight() or line * DESCRIPTION_LINES
 if description.SetMaxLines then
 description:SetMaxLines(DESCRIPTION_LINES)
 end
 description:SetText(module.description or "")
+local height = math.max(line, math.min(most, description:GetStringHeight() or most))
+description:SetHeight(height)
 if description.IsTruncated then
 local hit = CreateFrame("Frame", nil, view)
 hit:SetAllPoints(description)
