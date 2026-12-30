@@ -65,6 +65,7 @@ end
 internal.clock = clock
 
 -- Captures under way: node (lower case) -> { name, side, ends, started }.
+local frame, lines = nil, {}
 local captures, flagsBack = {}, nil
 internal.captures = captures
 local function captureTime()
@@ -175,6 +176,74 @@ end
 send(text)
 end
 internal.announce = announce
+-- The Post button: a secure macro button, so pressing it sends "/i ..." like a macro you made,
+-- which works while the game blocks addon chat (all through a battleground). Its text can only
+-- change out of combat, so it names when each capture falls (server time), not a countdown.
+local MAX_POSTED = 3
+function internal.PostText(t)
+t = t or now()
+local list = {}
+for _, capture in pairs(captures) do
+if capture.ends - capture.started >= ANNOUNCE_MIN and capture.ends - t >= 10 then
+list[#list + 1] = capture
+end
+end
+table.sort(list, function(a, b) return a.ends < b.ends end)
+local out = {}
+for i = 1, min(#list, MAX_POSTED) do
+local capture = list[i]
+local side = capture.side == "Alliance" and _G.FACTION_ALLIANCE or capture.side == "Horde" and _G.FACTION_HORDE
+side = ns.IsText(side, true) and side or capture.side or "?"
+local at = serverClock(capture.ends - t)
+out[#out + 1] = "/i " .. (at and format(L.BATTLEGROUNDTIMERS_POST_LINE, capture.name, side, at)
+or internal.AnnounceText(capture, t))
+end
+return table.concat(out, "\n"), list
+end
+local post, postText
+local function refreshPost()
+if not post or InCombatLockdown() then
+return
+end
+local text = module.db.announce and internal.PostText() or ""
+if text ~= postText then
+postText = text
+post:SetAttribute("macrotext", text)
+end
+end
+internal.refreshPost = refreshPost
+-- Shown in a battleground while posting is on; placed by the panel, out of combat only.
+local function placePost()
+if not post or InCombatLockdown() then
+return
+end
+local show = module.enabled and module.db.announce and battleground() and frame and frame:IsShown()
+if show and frame:GetLeft() then
+local scale = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
+post:ClearAllPoints()
+post:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", frame:GetLeft() * scale, frame:GetTop() * scale + 2)
+end
+post:SetShown(show and true or false)
+refreshPost()
+end
+internal.placePost = placePost
+local function buildPost()
+post = CreateFrame("Button", "MyForeverSuiteBattlegroundTimersPost", UIParent,
+"SecureActionButtonTemplate,UIPanelButtonTemplate")
+post:SetSize(60, 20)
+post:SetText(L.BATTLEGROUNDTIMERS_POST)
+post:SetAttribute("type", "macro")
+post:SetAttribute("macrotext", "")
+post:RegisterForClicks("AnyUp", "AnyDown")
+post:SetFrameStrata("MEDIUM")
+post:HookScript("PostClick", function()
+local _, list = internal.PostText()
+for _, capture in ipairs(list) do
+capture.announced = true
+end
+end)
+post:Hide()
+end
 local function startCapture(node, side)
 local key = node:lower()
 local t = now()
@@ -434,7 +503,6 @@ end
 internal.learnRates = learnRates
 
 -- The panel.
-local frame, lines = nil, {}
 local function spiritLeft()
 if not (_G.UnitIsDeadOrGhost and _G.UnitIsDeadOrGhost("player")) then
 return nil
@@ -523,6 +591,7 @@ end
 -- up to 10 keeps the box from twitching as the timers count down.
 frame:SetSize(max(230, ceil((widest + 12) / 10) * 10), max(24, 12 + #out * 16))
 frame.box:SetShown(#out > 0)
+refreshPost()
 end
 internal.draw = draw
 local function layout()
@@ -531,6 +600,7 @@ return
 end
 frame:SetScale(module.db.scale / 100)
 ns.EditMode.Place(frame, module.db.x, module.db.y)
+placePost()
 end
 local function build()
 frame = CreateFrame("Frame", "MyForeverSuiteBattlegroundTimers", UIParent)
@@ -544,7 +614,9 @@ ns.Frames.StyleBox(frame.box, true, 70)
 frame.content = CreateFrame("Frame", nil, frame.box)
 frame.content:SetAllPoints(frame)
 frame:SetScript("OnUpdate", ns.Frames.Throttled(0.2, draw))
+buildPost()
 end
+internal.build = build
 
 -- Someone posted in instance chat: note which capture they named, so it isn't posted twice.
 local function onInstanceChat(_, text)
@@ -564,6 +636,7 @@ internal.Message(text, side)
 draw()
 end
 local function onWorld()
+ns.AfterCombat(placePost)
 mapState = nil
 if battleground() then
 mapTimers()
@@ -587,6 +660,7 @@ self:On("CHAT_MSG_INSTANCE_CHAT_LEADER", onInstanceChat)
 self:On("AREA_POIS_UPDATED", mapTimers)
 self:On("PLAYER_ENTERING_WORLD", onWorld)
 self:On("ZONE_CHANGED_NEW_AREA", onWorld)
+self:On("PLAYER_REGEN_ENABLED", placePost)
 ns.AfterCombat(function()
 if not module.enabled then
 return
@@ -604,10 +678,12 @@ function module:OnDisable()
 ns.AfterCombat(function()
 if frame and not module.enabled then
 frame:Hide()
+placePost()
 ns.EditMode.Unregister(frame)
 end
 end)
 end
 function module:OnOptionChanged()
 draw()
+ns.AfterCombat(placePost)
 end

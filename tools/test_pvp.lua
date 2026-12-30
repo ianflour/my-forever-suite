@@ -123,12 +123,16 @@ check(#sent == 2, "a click posts it again")
 icons[10] = 999
 BT.mapTimers()
 -- chat locked: nothing sent, a click shows the line to copy
+local okEnable, errEnable = pcall(BT.build)
+check(okEnable, "panel builds: " .. tostring(errEnable))
 lockdown = true
 icons[10] = 1391
 BT.mapTimers()
 check(#sent == 2, "chat locked: not posted")
 BT.announce("stonehearth bunker", true)
 check(#sent == 2 and BT.copyLine() == "/i Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "chat locked: a click shows the line to copy")
+local postText = BT.PostText()
+check(postText == "/i Stonehearth Bunker: Horde capture, falls ~21:36", "Post button macro: the fall time, not a countdown: " .. postText)
 lockdown = false
 icons[10] = 999
 BT.mapTimers()

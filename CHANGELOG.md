@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.50.1
+
+- **Battleground Timers:** a **Post** button above the panel sends the running captures to instance chat ("Stonehearth Bunker: Horde capture, falls ~21:36"). It's a secure macro button, so it works all through a battleground, where the game blocks addon chat; its text updates out of combat.
+- **Battleground Timers:** fixed the copy box never showing when a capture was clicked while chat was blocked.
+
 ## 1.50.0
 
 - **New: Instance Limit** (off by default): counts the dungeons and raids you've entered against WoW Forever's limit of 5 an hour, for all your characters together, on a small panel: how many count, when the next frees up, and each run with its countdown. Works like Nova Instance Tracker: a run's hour counts from when you leave it, and going back into the same copy of a dungeon doesn't count again (read from the creatures you target, mouse over or see). Warns in chat at the 4th and 5th.
