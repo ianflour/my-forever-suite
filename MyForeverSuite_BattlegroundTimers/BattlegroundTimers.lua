@@ -36,7 +36,8 @@ module.internal = {}
 local internal = module.internal
 
 -- Usual capture times, in seconds, until a capture has been measured.
-local DEFAULT_CAPTURE = { ["Alterac Valley"] = 240 }
+-- Alterac Valley takes about 301 seconds on Forever (Capping measures the same).
+local DEFAULT_CAPTURE = { ["Alterac Valley"] = 301 }
 local CAPTURE = 60
 -- Warsong Gulch: the flags come back this long after a capture.
 local FLAG_RESPAWN = 23
@@ -147,14 +148,33 @@ return "flagsback"
 end
 end
 internal.flagsBack = function() return flagsBack end
--- Timers the map gives (Alterac Valley times the nodes being captured): they replace ours, and a
--- node being captured that no message told us about (you came in late, or missed it) is added.
+-- Alterac Valley's map icons: a tower, bunker or graveyard being captured shows its "In Conflict"
+-- icon (one per node and side, from the client's AreaPOI table). The capture timer starts when a
+-- node's icon turns to one of these, and ends when it turns back.
+local CONFLICT = {
+[1353] = "Alliance", [1354] = "Horde", [1356] = "Alliance", [1357] = "Horde", -- Dun Baldar bunkers
+[1381] = "Alliance", [1382] = "Horde", [1390] = "Alliance", [1391] = "Horde", -- Icewing, Stonehearth Bunker
+[1378] = "Horde", [1379] = "Alliance", [1406] = "Horde", [1407] = "Alliance", -- Iceblood Tower, Tower Point
+[1529] = "Horde", [1530] = "Alliance", [1363] = "Alliance", [1364] = "Horde", -- Frostwolf towers
+[1396] = "Alliance", [1397] = "Horde", [1399] = "Alliance", [1400] = "Horde", -- Stormpike Aid Station, Graveyard
+[1393] = "Alliance", [1394] = "Horde", [1387] = "Horde", [1388] = "Alliance", -- Stonehearth, Snowfall Graveyard
+[1375] = "Alliance", [1376] = "Horde", [1369] = "Alliance", [1370] = "Horde", -- Iceblood, Frostwolf Graveyard
+[1372] = "Horde", [1373] = "Alliance", -- Frostwolf Relief Hut
+}
+internal.CONFLICT = CONFLICT
+-- node (lower case) -> side capturing it as the map showed it last; nil until the map was read once
+-- in this battleground (a capture already running then has no known start: it gets no timer).
+local mapState
+local function nodeKey(name)
+return (name:gsub("^[Tt]he ", "")):lower()
+end
 local function mapTimers()
 if not battleground() then
+mapState = nil
 return
 end
 local P, M = _G.C_AreaPoiInfo, _G.C_Map
-if not (P and P.GetAreaPOIForMap and P.GetAreaPOISecondsLeft and M and M.GetBestMapForUnit) then
+if not (P and P.GetAreaPOIForMap and P.GetAreaPOIInfo and M and M.GetBestMapForUnit) then
 return
 end
 local okMap, map = pcall(M.GetBestMapForUnit, "player")
@@ -165,20 +185,44 @@ local ok, pois = pcall(P.GetAreaPOIForMap, map)
 if not (ok and type(pois) == "table") then
 return
 end
+local first, seen = mapState == nil, {}
+mapState = mapState or {}
 for _, poi in ipairs(pois) do
-local okS, left = pcall(P.GetAreaPOISecondsLeft, poi)
-if okS and ns.IsNumber(left) and left > 0 then
 local okI, info = pcall(P.GetAreaPOIInfo, map, poi)
 local name = okI and type(info) == "table" and info.name
 if ns.IsText(name, true) then
-local key = (name:gsub("^[Tt]he ", "")):lower()
-local capture = captures[key] or captures[name:lower()]
+local key = nodeKey(name)
+local side = CONFLICT[ns.IsNumber(info.areaPoiID) and info.areaPoiID or poi]
+seen[key] = true
+local left
+if P.GetAreaPOISecondsLeft then
+local okS, value = pcall(P.GetAreaPOISecondsLeft, poi)
+left = okS and ns.IsNumber(value) and value > 0 and value <= 600 and value or nil
+end
+local capture = captures[key]
+if left then
+-- the map's own countdown, where the client gives one, beats ours
 if capture then
 capture.ends = now() + left
-elseif left <= 600 then
-captures[key] = { name = (name:gsub("^[Tt]he ", "")), started = now(), ends = now() + left, fromMap = true }
+else
+captures[key] = { name = (name:gsub("^[Tt]he ", "")), side = side, started = now(), ends = now() + left,
+fromMap = true }
+end
+elseif side and mapState[key] ~= side and not first then
+-- just turned to "In Conflict": a capture starts now (unless a message started it already)
+if not (capture and capture.side == side) then
+startCapture((name:gsub("^[Tt]he ", "")), side)
+end
+elseif not side and mapState[key] and capture then
+-- the icon turned back: taken or defended; the messages tell which, the timer ends either way
+captures[key] = nil
+end
+mapState[key] = side or false
 end
 end
+for key in pairs(mapState) do
+if not seen[key] then
+mapState[key] = nil
 end
 end
 end
@@ -387,6 +431,7 @@ internal.Message(text, side)
 draw()
 end
 local function onWorld()
+mapState = nil
 if battleground() then
 mapTimers()
 else

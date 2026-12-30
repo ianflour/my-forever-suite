@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.48.7
+
+- **Battleground Timers, Alterac Valley:** capture timers now start when a tower, bunker or graveyard's
+  map icon turns to "In Conflict", which is how Forever shows an attack (the herald messages and a map
+  countdown weren't there, so no timer showed). Capture time 301 s, as on Forever (was 4 minutes).
+
 ## 1.48.6
 
 - **Settings:** the "Reload (N off)" button no longer covers the module search box: the search box moves

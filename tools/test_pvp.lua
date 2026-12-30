@@ -47,7 +47,7 @@ check(not BT.captures.mine and bt.db.durations["Arathi Basin"] == 63, "defended:
 where = "Alterac Valley"
 BT.Message("Iceblood Tower is under attack!  If left unchecked, the Alliance will destroy it!", nil)
 c = BT.captures["iceblood tower"]
-check(c and c.side == "Alliance" and c.ends == 1063 + 240, "Alterac Valley: four minutes, side from the text")
+check(c and c.side == "Alliance" and c.ends == 1063 + 301, "Alterac Valley: 301 s on Forever, side from the text")
 BT.Message("Iceblood Tower was destroyed by the Alliance!", nil)
 check(not BT.captures["iceblood tower"], "destroyed: the timer ends")
 BT.Message("The Stormpike Aid Station is under attack!  If left unchecked, the Horde will capture it!", nil)
@@ -68,7 +68,7 @@ local pois = { [1] = { name = "Iceblood Graveyard", left = 100 }, [2] = { name =
 C_AreaPoiInfo = {
   GetAreaPOIForMap = function() return { 1, 2 } end,
   GetAreaPOISecondsLeft = function(id) return pois[id].left end,
-  GetAreaPOIInfo = function(_, id) return { name = pois[id].name } end,
+  GetAreaPOIInfo = function(_, id) return { name = pois[id].name, areaPoiID = id } end,
 }
 C_Map = C_Map or {}
 C_Map.GetBestMapForUnit = function() return 91 end
@@ -79,6 +79,29 @@ check(BT.captures["stormpike aid station"].ends == clockNow + 30, "map: a known 
 clockNow = clockNow + 100
 BT.Message("Iceblood Graveyard was taken by the Alliance!", nil)
 check(bt.db.durations["Alterac Valley"] == 245, "map-only capture: its time isn't learned")
+-- Forever: no countdown on the map, the node's icon turns to its "In Conflict" one.
+bt.db.durations["Alterac Valley"] = nil
+for k in pairs(BT.captures) do BT.captures[k] = nil end
+local icons = { [10] = 999, [11] = 998 } -- slot -> areaPoiID shown (999/998: normal icons)
+local names = { [10] = "Stonehearth Bunker", [11] = "Snowfall Graveyard" }
+C_AreaPoiInfo = {
+  GetAreaPOIForMap = function() return { 10, 11 } end,
+  GetAreaPOIInfo = function(_, slot) return { name = names[slot], areaPoiID = icons[slot] } end,
+}
+icons[11] = 1387 -- already contested when you arrive: start unknown, no timer
+GetInstanceInfo = function() return "Orgrimmar", "none" end
+BT.mapTimers() -- out of the battleground: the map's state is forgotten
+GetInstanceInfo = function() return where, "pvp" end
+BT.mapTimers()
+check(next(BT.captures) == nil, "first look at the map: nothing started")
+icons[10] = 1391 -- Horde starts on Stonehearth Bunker
+BT.mapTimers()
+c = BT.captures["stonehearth bunker"]
+check(c and c.side == "Horde" and c.ends == clockNow + 301, "icon turns In Conflict: 301 s timer, Horde")
+check(BT.captures["snowfall graveyard"] == nil, "a capture running on arrival gets no timer")
+icons[10] = 999
+BT.mapTimers()
+check(BT.captures["stonehearth bunker"] == nil, "icon back to normal: timer gone")
 C_AreaPoiInfo = nil
 where = "Warsong Gulch"
 check(BT.Message("Bob captured the Alliance flag!", "Horde") == "flag" and BT.flagsBack() == clockNow + 23, "flags back after a capture")
