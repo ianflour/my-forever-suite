@@ -74,11 +74,14 @@ local t = now()
 captures[key] = { name = node, side = side, started = t, ends = t + captureTime() }
 end
 -- A capture that went through: the time it took is the battleground's capture time from now on.
-local function finishCapture(node, taken)
+-- Only when the side that started it took it: a node the defenders win back ("X was taken by the
+-- Alliance" while the Horde was capturing it) ends sooner and says nothing about the capture time,
+-- nor does one only seen on the map (its start isn't known).
+local function finishCapture(node, taken, side)
 local key = node:lower()
 local capture = captures[key]
 captures[key] = nil
-if not (capture and taken) then
+if not (capture and taken and side and capture.side == side and not capture.fromMap) then
 return
 end
 local took = now() - capture.started
@@ -116,7 +119,7 @@ return "start"
 end
 node = lower:match("has taken the (.-)!")
 if node then
-finishCapture(node, true)
+finishCapture(node, true, sideWord(lower:match("^the (%a+) has taken")) or side)
 return "taken"
 end
 node = lower:match("has defended the (.-)!")
@@ -124,9 +127,13 @@ if node then
 finishCapture(node, false)
 return "defended"
 end
-what = text:match("^(.-) was taken by the %a+") or text:match("^(.-) was destroyed by the %a+")
+local by
+what, by = text:match("^(.-) was taken by the (%a+)")
+if not what then
+what, by = text:match("^(.-) was destroyed by the (%a+)")
+end
 if what then
-finishCapture((what:gsub("^[Tt]he ", "")), true)
+finishCapture((what:gsub("^[Tt]he ", "")), true, sideWord(by) or side)
 return "taken"
 end
 -- Warsong Gulch: a capture sends both flags back after a short while.
@@ -140,8 +147,12 @@ return "flagsback"
 end
 end
 internal.flagsBack = function() return flagsBack end
--- Timers the map gives (Forever's battlegrounds may time their nodes): they replace ours.
+-- Timers the map gives (Alterac Valley times the nodes being captured): they replace ours, and a
+-- node being captured that no message told us about (you came in late, or missed it) is added.
 local function mapTimers()
+if not battleground() then
+return
+end
 local P, M = _G.C_AreaPoiInfo, _G.C_Map
 if not (P and P.GetAreaPOIForMap and P.GetAreaPOISecondsLeft and M and M.GetBestMapForUnit) then
 return
@@ -160,9 +171,12 @@ if okS and ns.IsNumber(left) and left > 0 then
 local okI, info = pcall(P.GetAreaPOIInfo, map, poi)
 local name = okI and type(info) == "table" and info.name
 if ns.IsText(name, true) then
-local capture = captures[name:lower()]
+local key = (name:gsub("^[Tt]he ", "")):lower()
+local capture = captures[key] or captures[name:lower()]
 if capture then
 capture.ends = now() + left
+elseif left <= 600 then
+captures[key] = { name = (name:gsub("^[Tt]he ", "")), started = now(), ends = now() + left, fromMap = true }
 end
 end
 end
@@ -373,7 +387,9 @@ internal.Message(text, side)
 draw()
 end
 local function onWorld()
-if not battleground() then
+if battleground() then
+mapTimers()
+else
 for key in pairs(captures) do
 captures[key] = nil
 end
@@ -385,7 +401,7 @@ end
 end
 function module:OnEnable()
 for _, event in ipairs({ "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE", "CHAT_MSG_BG_SYSTEM_NEUTRAL",
-"CHAT_MSG_MONSTER_YELL" }) do
+"CHAT_MSG_MONSTER_YELL", "CHAT_MSG_RAID_BOSS_EMOTE" }) do
 self:On(event, onChat)
 end
 self:On("AREA_POIS_UPDATED", mapTimers)

@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.48.2
+
+- **Battleground Timers, Alterac Valley:** capture timers now also come from the map, so a tower or
+  graveyard being captured shows even when you came in late or missed the herald's message.
+- A tower or graveyard the defenders win back no longer counts as a finished capture, which made
+  later timers too short. Only a capture by the side that started it sets the capture time.
+
 ## 1.48.1
 
 - **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2026-12-29.

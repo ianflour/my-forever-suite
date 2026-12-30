@@ -52,8 +52,36 @@ BT.Message("Iceblood Tower was destroyed by the Alliance!", nil)
 check(not BT.captures["iceblood tower"], "destroyed: the timer ends")
 BT.Message("The Stormpike Aid Station is under attack!  If left unchecked, the Horde will capture it!", nil)
 check(BT.captures["stormpike aid station"] ~= nil, "\"The\" left off a graveyard's name")
+-- Defenders win a node back: the timer ends, but no capture time is learned from it.
+clockNow = 1100
+BT.Message("Stonehearth Bunker is under attack!  If left unchecked, the Horde will destroy it!", nil)
+clockNow = 1150
+BT.Message("Stonehearth Bunker was taken by the Alliance!", nil)
+check(not BT.captures["stonehearth bunker"] and bt.db.durations["Alterac Valley"] == nil, "retaken by the defenders: nothing learned")
+-- A real capture by the side that started it is learned.
+BT.Message("Frostwolf Graveyard is under attack!  If left unchecked, the Alliance will capture it!", nil)
+clockNow = 1150 + 245
+BT.Message("The Frostwolf Graveyard was taken by the Alliance!", nil)
+check(bt.db.durations["Alterac Valley"] == 245, "Alterac Valley: the real capture time is learned")
+-- The map's timers: a node being captured that no message named is added, a known one corrected.
+local pois = { [1] = { name = "Iceblood Graveyard", left = 100 }, [2] = { name = "The Stormpike Aid Station", left = 30 } }
+C_AreaPoiInfo = {
+  GetAreaPOIForMap = function() return { 1, 2 } end,
+  GetAreaPOISecondsLeft = function(id) return pois[id].left end,
+  GetAreaPOIInfo = function(_, id) return { name = pois[id].name } end,
+}
+C_Map = C_Map or {}
+C_Map.GetBestMapForUnit = function() return 91 end
+BT.mapTimers()
+c = BT.captures["iceblood graveyard"]
+check(c and c.ends == clockNow + 100 and c.fromMap, "map: a capture nobody announced is added")
+check(BT.captures["stormpike aid station"].ends == clockNow + 30, "map: a known capture gets the map's time")
+clockNow = clockNow + 100
+BT.Message("Iceblood Graveyard was taken by the Alliance!", nil)
+check(bt.db.durations["Alterac Valley"] == 245, "map-only capture: its time isn't learned")
+C_AreaPoiInfo = nil
 where = "Warsong Gulch"
-check(BT.Message("Bob captured the Alliance flag!", "Horde") == "flag" and BT.flagsBack() == 1063 + 23, "flags back after a capture")
+check(BT.Message("Bob captured the Alliance flag!", "Horde") == "flag" and BT.flagsBack() == clockNow + 23, "flags back after a capture")
 BT.Message("The flags are now placed at their bases.", nil)
 check(BT.flagsBack() == nil, "flags back: the timer ends")
 check(BT.Message("Hello there", nil) == nil, "other messages are ignored")
