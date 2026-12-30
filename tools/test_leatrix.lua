@@ -136,6 +136,47 @@ C_GossipInfo.GetActiveQuests = function() return {} end
 qa.db.trivial = false
 qa.handlers.GOSSIP_SHOW()
 check("gossip skips gray quest when asked", W.calls[#W.calls][1] == "SelectAvailable" and W.calls[#W.calls][2] == 10)
+-- Several repeatables at one NPC: learn what each asks for, pick only those you can hand in.
+local QI = qa.internal
+local bag = {}
+C_Item = C_Item or {}
+C_Item.GetItemCount = function(id) return bag[id] or 0 end
+ns.QuestieDB = { Quest = function(id) if id == 21 then return { objectives = { { kind = "item", id = 210 } } } end end }
+C_GossipInfo.GetAvailableQuests = function() return { { questID = 20, repeatable = true, title = "A" },
+  { questID = 21, repeatable = true, title = "B" } } end
+qa.handlers.GOSSIP_SHOW()
+check("repeatables: the first, nothing known yet", W.calls[#W.calls][2] == 20)
+-- its window: needs 10 of item 200, you have 3 -> learned, not handed in
+GetQuestID = function() return 20 end
+GetTitleText = function() return "A" end
+W.questItems = { 200 }
+GetQuestItemInfo = function(_, i) return "x", nil, 10, 1, true, W.questItems[i] end
+IsQuestCompletable = function() return false end
+bag[200] = 3
+local before = count("CompleteQuest")
+qa.handlers.QUEST_PROGRESS()
+check("learned: 10 of item 200", qa.db.needs[20] and qa.db.needs[20][200] == 10)
+check("not enough: not handed in", count("CompleteQuest") == before)
+local picks = count("SelectAvailable")
+qa.handlers.GOSSIP_SHOW()
+check("next time: nothing picked (A lacks items, B's item from Questie isn't in your bags)", count("SelectAvailable") == picks)
+bag[210] = 1
+qa.handlers.GOSSIP_SHOW()
+check("the second repeatable, once you have its item", W.calls[#W.calls][1] == "SelectAvailable" and W.calls[#W.calls][2] == 21)
+bag[200] = 25
+qa.handlers.GOSSIP_SHOW()
+check("enough for the first again: it comes first", W.calls[#W.calls][2] == 20)
+IsQuestCompletable = function() return true end
+before = count("CompleteQuest")
+W.questItems = { 51 } -- a trade good
+GetQuestItemInfo = function(_, i) return "x", nil, 10, 1, true, W.questItems[i] end
+qa.handlers.QUEST_PROGRESS()
+check("trade goods for a repeatable: left to you by default", count("CompleteQuest") == before)
+qa.db.repeatItems = true
+qa.handlers.GOSSIP_SHOW()
+qa.handlers.QUEST_PROGRESS()
+check("Hand In Items for Repeatables: handed in", count("CompleteQuest") == before + 1)
+qa.db.needs = {}
 -- AutoVendor ----------------------------------------------------------------------
 ns.modules.ItemLock = { enabled = true, db = { locked = { [2] = true } } }
 CanMerchantRepair = function() return true end

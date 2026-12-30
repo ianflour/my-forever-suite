@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.51.0
+
+- **Quest Automation, repeatable quests:** at an NPC with several repeatables, only those you have the items for are picked. What each one asks for (item and count) is learned the first time its window opens; before that, Questie's item list is used. The same one is handed in again while you have enough, then the next one.
+- **Quest Automation:** new option **Hand In Items for Repeatables** (off by default) for repeatables that take trade goods, like cloth donations.
+
 ## 1.50.1
 
 - **Battleground Timers:** a **Post** button above the panel sends the running captures to instance chat ("Stonehearth Bunker: Horde capture, falls ~21:36"). It's a secure macro button, so it works all through a battleground, where the game blocks addon chat; its text updates out of combat.
