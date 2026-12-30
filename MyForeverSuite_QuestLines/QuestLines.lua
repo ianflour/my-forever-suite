@@ -404,6 +404,7 @@ return {
 title = title,
 body = (state ~= "done" or showDone) and concat(lines, "\n") or nil,
 target = target,
+quest = questID,
 }
 end
 -- The cards of a zone: a heading per line, then its steps; single quests together at the end.
@@ -602,16 +603,27 @@ end
 end
 end
 local function onCardClick(c)
+if _G.IsAltKeyDown() and ns.Quests.ShowInCompletao(c.quest) then
+return
+end
 if c.target and not WorldMap.SetWaypoint(c.target[1], c.target[2], c.target[3], c.target[4]) then
 module:Print(L.QUESTLINES_NO_WAYPOINT)
 end
 end
 local function onCardEnter(c)
-if not c.target then
+local inCompletao = ns.Quests.InCompletao(c.quest)
+if not (c.target or inCompletao) then
 return
 end
 GameTooltip:SetOwner(c, "ANCHOR_CURSOR")
+if c.target then
 GameTooltip:SetText(format(L.QUESTLINES_CLICK_WAYPOINT, c.target[4] or "?"), 1, 1, 1, 1, true)
+else
+GameTooltip:SetText(L.QUESTS_ALT_COMPLETAO, 1, 1, 1, 1, true)
+end
+if c.target and inCompletao then
+GameTooltip:AddLine(L.QUESTS_ALT_COMPLETAO, 0.6, 0.6, 0.6, true)
+end
 GameTooltip:Show()
 end
 local function card(i)
@@ -661,7 +673,8 @@ local body = entry.body or ""
 c.body:SetText(body)
 c.body:SetShown(body ~= "")
 c.target = entry.target
-c:EnableMouse(entry.target and true or false)
+c.quest = entry.quest
+c:EnableMouse((entry.target or ns.Quests.InCompletao(entry.quest)) and true or false)
 local h = 8 + (c.title:GetStringHeight() or 12)
 if body ~= "" then
 h = h + (c.body:GetStringHeight() or 0) + 4

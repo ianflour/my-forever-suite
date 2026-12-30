@@ -3,6 +3,8 @@ local L = ns.NewLocale("enUS")
 if not L then
 return
 end
+L.QUESTS_SHOW_COMPLETAO = "Show in Completao!!"
+L.QUESTS_ALT_COMPLETAO = "Alt-click: show in Completao!!"
 L.QUESTPLATES_TITLE = "Quest Nameplates"
 L.QUESTPLATES_DESC = "From QuestieDB and your quest log, an icon on the nameplates your quests care about: a ? on "
 .. "who takes in a finished quest, a skull or a bag with your progress on what you still have to kill or loot, "

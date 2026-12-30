@@ -1,5 +1,5 @@
 local _, ns = ...
-local select, type, gsub = select, type, string.gsub
+local select, type, gsub, rawget, pcall, _G = select, type, string.gsub, rawget, pcall, _G
 local Quests = {}
 -- Opens a quest in your log. First the quest log's detail popup, shown directly: QuestLogPopupDetailFrame_Show
 -- and ToggleQuestLog go through ShowUIPanel, which, called from addon code, taints the panel manager (the world
@@ -52,6 +52,22 @@ end
 return true
 end
 ns.Quests = Quests
+-- Completao!! (another addon, optional) opens a quest in its chain tree through its public API.
+local function completao()
+local api = rawget(_G, "CompletaoAPI")
+return type(api) == "table" and type(api.HasQuest) == "function" and type(api.ShowQuest) == "function" and api or nil
+end
+function Quests.InCompletao(questID)
+local api = type(questID) == "number" and completao()
+return api and api.HasQuest(questID) and true or false
+end
+function Quests.ShowInCompletao(questID)
+if not Quests.InCompletao(questID) then
+return false
+end
+local ok, shown = pcall(completao().ShowQuest, questID)
+return ok and shown and true or false
+end
 function Quests.Selected()
 local track = C_SuperTrack
 if not (track and track.GetSuperTrackedQuestID) then

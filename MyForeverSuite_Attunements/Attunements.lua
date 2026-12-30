@@ -732,17 +732,28 @@ done = "|cff40ff40[x]|r", ready = "|cff40ff40[!]|r", active = "|cffffd200[>]|r",
 next = "|cffffd200[ ]|r", todo = "|cff808080[ ]|r",
 }
 local function onCardClick(c)
+if _G.IsAltKeyDown() and ns.Quests.ShowInCompletao(c.quest) then
+return
+end
 if c.target and not internal.GoTo(c.target) then
 module:Print(L.ATTUNEMENTS_NO_WAYPOINT)
 end
 end
 local function onCardEnter(c)
-if not c.target then
+local inCompletao = ns.Quests.InCompletao(c.quest)
+if not (c.target or inCompletao) then
 return
 end
-local name = type(c.target) == "table" and c.target[4] or (internal.Place(c.target) or {}).name
 GameTooltip:SetOwner(c, "ANCHOR_CURSOR")
+if c.target then
+local name = type(c.target) == "table" and c.target[4] or (internal.Place(c.target) or {}).name
 GameTooltip:SetText(format(L.ATTUNEMENTS_CLICK_WAYPOINT, name or "?"), 1, 1, 1, 1, true)
+else
+GameTooltip:SetText(L.QUESTS_ALT_COMPLETAO, 1, 1, 1, 1, true)
+end
+if c.target and inCompletao then
+GameTooltip:AddLine(L.QUESTS_ALT_COMPLETAO, 0.6, 0.6, 0.6, true)
+end
 GameTooltip:Show()
 end
 local function card(i)
@@ -788,6 +799,7 @@ local body = entry.body or ""
 c.body:SetText(body)
 c.body:SetShown(body ~= "")
 c.target = entry.target
+c.quest = entry.quest
 local h = 8 + (c.title:GetStringHeight() or 12)
 if body ~= "" then
 h = h + (c.body:GetStringHeight() or 0) + 4
@@ -814,7 +826,8 @@ local title = format("%s %d. %s %s", MARK[state], i, state == "done" and gray(st
 gray(format(L.ATTUNEMENTS_LEVEL, step[3])))
 -- Done steps fold to their title, unless shown in full.
 local body = (state ~= "done" or showDone) and concat(lines, "\n") or nil
-list[#list + 1] = { title = title, body = body, target = state ~= "done" and target or nil, state = state }
+list[#list + 1] = { title = title, body = body, target = state ~= "done" and target or nil, state = state,
+quest = type(step[1]) == "number" and step[1] or nil }
 end
 if a.item then
 list[#list + 1] = { title = format(L.ATTUNEMENTS_KEY_ITEM, itemName(a.item),

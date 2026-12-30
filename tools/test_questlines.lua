@@ -134,6 +134,19 @@ check(cards[2].title:find("%[x%]") and cards[2].body == nil, "done step folded")
 check(cards[4].title:find("in The Barrens"), "step from another zone is marked")
 check(cards[4].target and cards[4].target[4] == "Gruk", "open step has a waypoint to its giver")
 check(summary:find("1/4 quests done") and summary:find("0/2 lines"), "summary: " .. summary)
+check(cards[4].quest ~= nil, "step card knows its quest")
+-- Completao!! link: only when its API is there and knows the quest
+check(not ns.Quests.InCompletao(cards[4].quest), "no Completao: no link")
+local shown
+CompletaoAPI = { version = 1, HasQuest = function(id) return id == cards[4].quest end,
+  ShowQuest = function(id) shown = id return true end }
+check(ns.Quests.InCompletao(cards[4].quest), "Completao knows the quest")
+check(not ns.Quests.InCompletao(999999), "Completao doesn't know another quest")
+check(ns.Quests.ShowInCompletao(cards[4].quest) and shown == cards[4].quest, "opens it in Completao")
+check(not ns.Quests.ShowInCompletao(999999), "unknown quest isn't opened")
+CompletaoAPI.ShowQuest = function() error("boom") end
+check(not ns.Quests.ShowInCompletao(cards[4].quest), "an error in Completao is caught")
+CompletaoAPI = nil
 done[102], done[103], done[201], done[104] = true, true, true, true
 log[102] = nil
 cards = I.ZoneCards(durotar, db.view)

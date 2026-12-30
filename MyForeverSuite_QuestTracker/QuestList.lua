@@ -370,6 +370,9 @@ end
 if canShare(quest.id) then
 root:CreateButton(L.QUESTTRACKER_LIST_SHARE, function() share(quest.id) end)
 end
+if Quests.InCompletao(quest.id) then
+root:CreateButton(L.QUESTS_SHOW_COMPLETAO, function() Quests.ShowInCompletao(quest.id) end)
+end
 end)
 end
 local function insertLink(link)
@@ -394,6 +397,8 @@ elseif row.kind == "quest" or row.kind == "line" then
 local quest = data
 if button == "RightButton" then
 questMenu(row, quest)
+elseif _G.IsAltKeyDown() and Quests.ShowInCompletao(quest.id) then
+return
 elseif _G.IsShiftKeyDown() then
 if not insertLink(questLink(quest.id)) then
 setWatch(quest.id, not quest.watched)
@@ -427,6 +432,9 @@ GameTooltip:SetText(data.title)
 end
 GameTooltip:AddLine(row.kind == "quest" and L.QUESTTRACKER_LIST_QUEST_HINT or L.QUESTTRACKER_LIST_LINE_HINT,
 0.6, 0.6, 0.6, true)
+if Quests.InCompletao(data.id) then
+GameTooltip:AddLine(L.QUESTS_ALT_COMPLETAO, 0.6, 0.6, 0.6, true)
+end
 end
 GameTooltip:Show()
 end

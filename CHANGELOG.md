@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.48.0
+
+- **Works with Completao!!** (when it's installed): Alt-click a quest step in **Quest Lines** or
+  **Attunements**, or a quest in the **Quest Tracker** list, to open that quest in Completao's chain tree.
+  The Quest Tracker's right-click menu also gets "Show in Completao!!". Only shown for quests Completao knows.
+
 ## 1.47.0
 
 - **Attunements: step rewards.** Every step now shows what the quest gives: XP, money and reputation on one line
