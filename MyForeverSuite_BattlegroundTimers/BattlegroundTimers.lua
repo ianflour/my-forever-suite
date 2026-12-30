@@ -71,8 +71,8 @@ local function captureTime()
 local where = battleground() or ""
 return module.db.durations[where] or DEFAULT_CAPTURE[where] or CAPTURE
 end
--- Posting in instance chat: the game only lets an addon send chat on a click or key press (sent from a
--- timer it's blocked), so a capture is posted when you click its line on the panel.
+-- Posting in instance chat: the game blocks addons from sending chat in a battleground, even on a
+-- click. Clicking a capture's line puts it in your chat box after /i instead; Enter sends it.
 local function serverClock(seconds)
 local ok, hour, minute = pcall(_G.GetGameTime)
 if not (ok and ns.IsNumber(hour) and ns.IsNumber(minute)) then
@@ -90,11 +90,10 @@ ns.IsText(side, true) and side or capture.side or "?", clock(left))
 return at and (text .. format(L.BATTLEGROUNDTIMERS_ANNOUNCE_AT, at)) or text
 end
 local function send(text)
-local chat = _G.C_ChatInfo
-if chat and chat.SendChatMessage then
-return pcall(chat.SendChatMessage, text, "INSTANCE_CHAT")
-elseif _G.SendChatMessage then
-return pcall(_G.SendChatMessage, text, "INSTANCE_CHAT")
+local util = _G.ChatFrameUtil
+local open = util and util.OpenChat or _G.ChatFrame_OpenChat
+if open then
+return pcall(open, "/i " .. text)
 end
 end
 local function announce(key)

@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.49.4
+
+- **Battleground Timers:** clicking a capture now puts its line in your chat box after /i, and Enter
+  sends it. The game blocks addons from sending chat in a battleground even on a click
+  (ADDON_ACTION_BLOCKED in 1.49.2). Option renamed "Click a Capture for Instance Chat".
+
 ## 1.49.3
 
 - **Profession Leveling:** much less work while you craft. The game reports a recipe-list update for
