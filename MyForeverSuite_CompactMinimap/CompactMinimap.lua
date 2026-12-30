@@ -1088,6 +1088,43 @@ C_Timer.After(1, noteIcons)
 end
 end)
 end
+-- Unread mail: the game's own icon sits in its indicator frame, which can follow the hidden cluster
+-- out of sight. Ours shows in the top-right corner instead, only while there is unread mail and the
+-- game's own icon isn't visible.
+local MAIL_FRAMES = { "MiniMapMailFrame", "MinimapCluster.IndicatorFrame.MailFrame" }
+local mailIcon
+local function blizzardMailShown()
+for _, name in ipairs(MAIL_FRAMES) do
+local frame = global(name)
+if type(frame) == "table" and frame.IsVisible and frame:IsVisible() then
+return true
+end
+end
+return false
+end
+local function updateMail()
+local has = module.enabled and _G.HasNewMail and _G.HasNewMail()
+if has and not blizzardMailShown() then
+if not mailIcon then
+mailIcon = CreateFrame("Frame", nil, Minimap)
+mailIcon:SetSize(18, 18)
+mailIcon:SetPoint("TOPRIGHT", Minimap, "TOPRIGHT", -2, -2)
+local texture = mailIcon:CreateTexture(nil, "OVERLAY")
+texture:SetAllPoints()
+texture:SetTexture("Interface\\Minimap\\Tracking\\Mailbox")
+end
+mailIcon:SetFrameLevel(Minimap:GetFrameLevel() + BUTTON_LEVEL)
+mailIcon:Show()
+elseif mailIcon then
+mailIcon:Hide()
+end
+end
+module.internal = module.internal or {}
+module.internal.UpdateMail = updateMail
+module.internal.MailIcon = function() return mailIcon end
+local function updateMailSoon()
+C_Timer.After(0.5, updateMail)
+end
 local function placeClock()
 if module.enabled then
 applyLook()
@@ -1112,6 +1149,10 @@ end)
 applyLook()
 watchLibDBIcon()
 applyCollector()
+for _, event in ipairs({ "UPDATE_PENDING_MAIL", "MAIL_INBOX_UPDATE", "MAIL_CLOSED", "PLAYER_ENTERING_WORLD" }) do
+self:On(event, updateMailSoon)
+end
+updateMailSoon()
 -- The clock can load after this: place it when it does.
 ns.AddOns.WhenLoaded("Blizzard_TimeManager", placeClock)
 registerMover()
@@ -1124,9 +1165,11 @@ end
 ns.AddOns.Cancel("Blizzard_TimeManager", placeClock)
 applyLook()
 releaseAll()
+updateMail()
 end
 function module:OnOptionChanged(key)
 applyLook()
+updateMailSoon()
 if key == "collect" or key == "corner" or key == "columns" or key == "autoClose" then
 applyCollector()
 end

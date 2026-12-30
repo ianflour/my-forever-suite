@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.48.3
+
+- **Compact Minimap:** a mail icon in the minimap's top-right corner while you have unread mail. The
+  game's own icon could end up hidden with the rest of the minimap cluster; ours shows only when it isn't
+  visible, so you never get two.
+
 ## 1.48.2
 
 - **Battleground Timers, Alterac Valley:** capture timers now also come from the map, so a tower or

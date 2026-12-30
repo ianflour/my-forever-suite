@@ -8,6 +8,9 @@ securecallfunction = function(fn, ...) return fn(...) end
 InCombatLockdown = function() return false end
 local function noop() return MOCK end
 local methods = {
+  Show = function(self) self.shown = true end,
+  Hide = function(self) self.shown = false end,
+  IsShown = function(self) return self.shown == true end,
   GetChildren = function(self) return unpack(self.children) end,
   GetRegions = function(self) return unpack(self.regions) end,
   GetSize = function(self) return self.w, self.h end,
@@ -97,6 +100,22 @@ db.hideDayNight = false
 m:OnOptionChanged("hideDayNight")
 check("moon back when off", moon.parent == holder)
 check("bare texture back", bare.parent == Minimap)
+-- Unread mail: our icon only while there is mail and the game's own icon isn't visible.
+local mailOn = false
+HasNewMail = function() return mailOn end
+local I = m.internal
+I.UpdateMail()
+check("no mail: no icon", not (I.MailIcon() and I.MailIcon():IsShown()))
+mailOn = true
+I.UpdateMail()
+check("unread mail: icon shown", I.MailIcon() ~= nil and I.MailIcon():IsShown())
+MiniMapMailFrame = { IsVisible = function() return true end }
+I.UpdateMail()
+check("game's own icon visible: ours hidden", not I.MailIcon():IsShown())
+MiniMapMailFrame = nil
+mailOn = false
+I.UpdateMail()
+check("mail read: icon gone", not I.MailIcon():IsShown())
 local src = io.open(addons .. "/MyForeverSuite_CompactMinimap/CompactMinimap.lua"):read("*a")
 check("LFG Forever button not excluded", not src:find('"^LFG",', 1, true) and src:find('"^LFGMinimap"', 1, true))
 check("fade kept off in the drawer", src:find('hooksecurefunc(fade, "Play"', 1, true) ~= nil)
