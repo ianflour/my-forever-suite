@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.48.6
+
+- **Settings:** the "Reload (N off)" button no longer covers the module search box: the search box moves
+  left of it while it shows, and the button is as wide as its text.
+
 ## 1.48.5
 
 - **Fix: layout not kept after logging off.** Loading settings at login removed every saved value a

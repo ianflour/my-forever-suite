@@ -1355,13 +1355,27 @@ reload:SetScript("OnLeave", Kit.HideTooltip)
 local function updateReload()
 local n = ns.Packs.Freeable()
 reload:SetText(format(L.PACKS_RELOAD_BUTTON, n))
+local label = reload.GetFontString and reload:GetFontString()
+local textWidth = label and label.GetStringWidth and label:GetStringWidth()
+if type(textWidth) == "number" and textWidth > 0 then
+reload:SetWidth(math.max(80, math.ceil(textWidth) + 24))
+end
 reload:SetShown(n > 0)
+-- The search box (and the filters chained to it) sits left of the Reload button while it shows.
+local search = page.search
+if search then
+search:ClearAllPoints()
+search:SetPoint("RIGHT", n > 0 and reload or defaults, "LEFT", -12, 0)
+-- a little narrower then, so the filters left of it keep their room
+search:SetWidth(n > 0 and 160 or 200)
+end
 end
 for _, name in ipairs(listed) do
 bind(name, updateReload)
 end
 frame:HookScript("OnShow", updateReload)
 page.search = addSearchBox(frame, defaults, L.SETTINGS_SEARCH, searchModules)
+updateReload()
 local newBox = addNewOnly(frame, page.search or defaults)
 addBlockedOnly(frame, newBox or page.search or defaults)
 local empty = newEmptyRow(page.list, LIST_WIDTH)
