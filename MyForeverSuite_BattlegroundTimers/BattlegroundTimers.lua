@@ -71,9 +71,25 @@ local function captureTime()
 local where = battleground() or ""
 return module.db.durations[where] or DEFAULT_CAPTURE[where] or CAPTURE
 end
--- Posting in instance chat: in a battleground the game blocks any chat an addon sends, even on a click,
--- and even a line an addon put in your chat box. Only text you type or paste goes through, so clicking a
--- capture shows its line, selected, in a small box under the panel: Ctrl+C, then paste it in chat.
+-- Posting in instance chat, the way BigWigs does it: only while the game allows addon chat
+-- (C_ChatInfo.InChatMessagingLockdown says when it doesn't; sending then is blocked, and so is a line an
+-- addon puts in the chat box). Captures are posted on their own when allowed: long ones only (Alterac
+-- Valley's minutes, not Arathi Basin's one-minute assaults), once, a moment later and only if nobody
+-- posted that node already. Clicking a capture posts it too, or while chat is locked shows its line,
+-- selected, in a small box under the panel to copy and paste (text you paste counts as yours).
+local ANNOUNCE_MIN, ANNOUNCE_HEARD = 120, 20
+local heard = {} -- node (lower case) -> when someone's instance chat named it
+internal.heard = heard
+local function locked()
+local chat = _G.C_ChatInfo
+local check = chat and chat.InChatMessagingLockdown
+if not check then
+return false
+end
+local ok, yes = pcall(check)
+return not ok or yes and true or false
+end
+internal.locked = locked
 local function serverClock(seconds)
 local ok, hour, minute = pcall(_G.GetGameTime)
 if not (ok and ns.IsNumber(hour) and ns.IsNumber(minute)) then
@@ -90,8 +106,16 @@ local text = format(L.BATTLEGROUNDTIMERS_ANNOUNCE_LINE, capture.name,
 ns.IsText(side, true) and side or capture.side or "?", clock(left))
 return at and (text .. format(L.BATTLEGROUNDTIMERS_ANNOUNCE_AT, at)) or text
 end
-local copyBox
 local function send(text)
+if locked() then
+return false
+end
+local chat = _G.C_ChatInfo
+local fn = chat and chat.SendChatMessage or _G.SendChatMessage
+return fn and pcall(fn, text, "INSTANCE_CHAT") or false
+end
+local copyBox
+local function showCopy(text)
 if not frame then
 return
 end
@@ -125,19 +149,40 @@ copyBox:HighlightText()
 return true
 end
 internal.copyLine = function() return copyBox and copyBox:IsShown() and copyBox.line end
-local function announce(key)
+-- clicked: posted (or shown to copy while chat is locked) whatever its length and whoever posted it
+local function announce(key, clicked)
 local capture = captures[key]
 local t = now()
 if not (module.enabled and module.db.announce and capture and capture.ends > t) then
 return
 end
-send(internal.AnnounceText(capture, t))
+local text = internal.AnnounceText(capture, t)
+if clicked then
+capture.announced = true
+if not send(text) then
+showCopy(text)
+end
+return
+end
+if capture.announced or capture.ends - capture.started < ANNOUNCE_MIN or capture.ends - t < 10 then
+return
+end
+capture.announced = true
+local last = heard[key]
+if last and t - last < ANNOUNCE_HEARD then
+return
+end
+send(text)
 end
 internal.announce = announce
 local function startCapture(node, side)
 local key = node:lower()
 local t = now()
 captures[key] = { key = key, name = node, side = side, started = t, ends = t + captureTime() }
+if module.db.announce and _G.C_Timer then
+-- a short, random wait: of several players with this module, one posts and the others see it
+_G.C_Timer.After(1 + math.random() * 2, function() announce(key) end)
+end
 end
 -- A capture that went through: the time it took is the battleground's capture time from now on.
 -- Only when the side that started it took it: a node the defenders win back ("X was taken by the
@@ -460,7 +505,7 @@ line:SetHeight(16)
 line.text = line:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 line.text:SetPoint("LEFT")
 line.text:SetJustifyH("LEFT")
-line:SetScript("OnClick", function(self) announce(self.key) end)
+line:SetScript("OnClick", function(self) announce(self.key, true) end)
 lines[i] = line
 end
 line.text:SetText(text)
@@ -501,6 +546,18 @@ frame.content:SetAllPoints(frame)
 frame:SetScript("OnUpdate", ns.Frames.Throttled(0.2, draw))
 end
 
+-- Someone posted in instance chat: note which capture they named, so it isn't posted twice.
+local function onInstanceChat(_, text)
+if not ns.IsText(text, true) then
+return
+end
+local lower = text:lower()
+for key in pairs(captures) do
+if lower:find(key, 1, true) then
+heard[key] = now()
+end
+end
+end
 local function onChat(event, text)
 local side = event:find("ALLIANCE") and "Alliance" or event:find("HORDE") and "Horde" or nil
 internal.Message(text, side)
@@ -525,6 +582,8 @@ for _, event in ipairs({ "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORD
 "CHAT_MSG_MONSTER_YELL", "CHAT_MSG_RAID_BOSS_EMOTE" }) do
 self:On(event, onChat)
 end
+self:On("CHAT_MSG_INSTANCE_CHAT", onInstanceChat)
+self:On("CHAT_MSG_INSTANCE_CHAT_LEADER", onInstanceChat)
 self:On("AREA_POIS_UPDATED", mapTimers)
 self:On("PLAYER_ENTERING_WORLD", onWorld)
 self:On("ZONE_CHANGED_NEW_AREA", onWorld)

@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.49.6
+
+- **Battleground Timers:** "Post Captures in Instance Chat" posts on its own again, done the way
+  BigWigs does it: only while the game allows addon chat (C_ChatInfo.InChatMessagingLockdown). While
+  it doesn't, nothing is sent, so no more blocked-action errors. Long captures only, once, and not when
+  someone already posted it. Clicking a capture posts it, or while chat is locked shows the line to copy.
+
 ## 1.49.5
 
 - **Battleground Timers:** a clicked capture now shows its "/i ..." line selected in a small box under

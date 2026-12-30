@@ -102,28 +102,45 @@ check(BT.captures["snowfall graveyard"] == nil, "a capture running on arrival ge
 icons[10] = 999
 BT.mapTimers()
 check(BT.captures["stonehearth bunker"] == nil, "icon back to normal: timer gone")
--- Posting in instance chat: only on a click (the game blocks chat sent from a timer).
-local sent = {}
-local function copied() local line = BT.copyLine() if line then sent[#sent + 1] = line end end
+-- Posting in instance chat, like BigWigs: only while the game allows addon chat.
+local sent, lockdown = {}, false
+C_ChatInfo = {
+  SendChatMessage = function(text, kind) sent[#sent + 1] = kind .. ":" .. text end,
+  InChatMessagingLockdown = function() return lockdown end,
+}
+C_Timer = { After = function(_, fn) fn() end }
 GetGameTime = function() return 21, 30 end
 FACTION_HORDE, FACTION_ALLIANCE = "Horde", "Alliance"
 rawset(bt, "enabled", true)
 bt.db.announce = true
 icons[10] = 1391
 BT.mapTimers()
-check(#sent == 0, "nothing posted on its own")
-local out = BT.Lines()
-local at
-for n, key in pairs(out.keys or {}) do if key == "stonehearth bunker" then at = n end end
-check(at and out[at]:find("Stonehearth Bunker"), "the capture's line knows its node")
+check(#sent == 1 and sent[1] == "INSTANCE_CHAT:Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "posted on its own: " .. tostring(sent[1]))
 BT.announce("stonehearth bunker")
-copied()
-check(#sent == 1 and sent[1] == "/i Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "click shows the line to copy: " .. tostring(sent[1]))
-bt.db.announce = false
-BT.announce("stonehearth bunker")
-check(#sent == 1, "option off: a click posts nothing")
+check(#sent == 1, "posted once")
+BT.announce("stonehearth bunker", true)
+check(#sent == 2, "a click posts it again")
 icons[10] = 999
 BT.mapTimers()
+-- chat locked: nothing sent, a click shows the line to copy
+lockdown = true
+icons[10] = 1391
+BT.mapTimers()
+check(#sent == 2, "chat locked: not posted")
+BT.announce("stonehearth bunker", true)
+check(#sent == 2 and BT.copyLine() == "/i Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "chat locked: a click shows the line to copy")
+lockdown = false
+icons[10] = 999
+BT.mapTimers()
+-- someone else posted it already; a short Arathi Basin assault isn't posted
+BT.heard["iceblood tower"] = clockNow
+BT.Message("Iceblood Tower is under attack!  If left unchecked, the Horde will destroy it!", nil)
+check(#sent == 2, "someone posted it already: not posted again")
+where = "Arathi Basin"
+BT.Message("Bob has assaulted the stables!", "Horde")
+check(#sent == 2, "short Arathi Basin assault: not posted")
+where = "Alterac Valley"
+bt.db.announce = false
 C_AreaPoiInfo = nil
 where = "Warsong Gulch"
 check(BT.Message("Bob captured the Alliance flag!", "Horde") == "flag" and BT.flagsBack() == clockNow + 23, "flags back after a capture")
