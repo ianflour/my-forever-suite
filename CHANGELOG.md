@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.48.1
+
+- **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2026-12-29.
+
 ## 1.48.0
 
 - **Works with Completao!!** (when it's installed): Alt-click a quest step in **Quest Lines** or
