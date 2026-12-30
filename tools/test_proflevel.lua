@@ -94,5 +94,20 @@ I.currentPlan(197)
 check(asked == 2 * first, "after a change it plans again")
 ns.Prices.Auction = realAuction
 
+-- Known recipes: read on open, and again only when the number of recipes changes (one learned).
+local infoCalls, ids = 0, { 2963, 2964 }
+C_TradeSkillUI = {
+  GetAllRecipeIDs = function() return ids end,
+  GetRecipeInfo = function(id) infoCalls = infoCalls + 1 return { learned = id ~= 2964 } end,
+}
+M.db.known = {}
+check(I.LearnKnown("open") == true and M.db.known[197] and M.db.known[197][2963], "on open: a known tailoring recipe is noted")
+check(not M.db.known[197][2964], "an unlearned one isn't")
+local before = infoCalls
+check(I.LearnKnown(false) == false and infoCalls == before, "a craft (same recipe count): nothing read")
+ids = { 2963, 2964, 3914 }
+I.LearnKnown(false)
+check(infoCalls == before + 2, "one more recipe: only those not yet known are read (" .. (infoCalls - before) .. ")")
+
 print(checks .. " checks, " .. fails .. " failing")
 os.exit(fails == 0 and 0 or 1)

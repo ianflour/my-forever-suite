@@ -211,32 +211,49 @@ end
 end
 return out
 end
--- The recipes this character knows, seen when a professions window opens.
-function internal.LearnKnown()
+-- Which profession each recipe spell belongs to: made once, the first time recipes are read.
+local lineOf
+local function spellLines()
+if not lineOf then
+lineOf = {}
+for _, line in ipairs(LINES) do
+for _, r in ipairs(internal.recipes[line] or {}) do
+lineOf[r[SPELL]] = line
+end
+end
+end
+return lineOf
+end
+-- The recipes this character knows, seen when a professions window opens. The game sends a list update
+-- for every craft too: the recipes are read again only when their number changed (one learned).
+local lastCount
+function internal.LearnKnown(force)
 local T = _G.C_TradeSkillUI
 if not (T and T.GetAllRecipeIDs and T.GetRecipeInfo) then
-return
+return false
 end
 local ok, ids = pcall(T.GetAllRecipeIDs)
 if not (ok and type(ids) == "table") then
-return
+return false
 end
-local byLine = {}
+if not force and #ids == lastCount then
+return false
+end
+lastCount = #ids
+local lines, known, added = spellLines(), module.db.known, false
 for _, id in ipairs(ids) do
+local line = lines[id]
+-- only recipes the data has and not yet noted: those are the only ones that change the plan
+if line and not (known[line] and known[line][id]) then
 local info = T.GetRecipeInfo(id)
 if type(info) == "table" and info.learned then
-byLine[id] = true
-end
-end
--- File each known spell under the line the data has it in.
-for _, line in ipairs(LINES) do
-for _, r in ipairs(internal.recipes[line] or {}) do
-if byLine[r[SPELL]] then
-module.db.known[line] = module.db.known[line] or {}
-module.db.known[line][r[SPELL]] = true
+known[line] = known[line] or {}
+known[line][id] = true
+added = true
 end
 end
 end
+return added
 end
 
 -- Names, filled in as the game loads them.
@@ -327,6 +344,8 @@ local to = (module.db.fromOne or not mine) and CAP or max(mine.max, mine.rank + 
 to = min(to, CAP)
 local known = module.db.known[line]
 local key = table.concat({ line, from, to, tostring(module.db.sellBack), tostring(module.db.auctionPatterns) }, ":")
+-- hold this profession's parsed recipes (the data keeps them only while something uses them)
+internal.held = internal.recipes[line]
 if planCache and planKey == key then
 return planCache[1], planCache[2], from, to
 end
@@ -404,7 +423,11 @@ internal.redraw = function() redraw() end
 local pending, stalePending, learnPending
 local function soon(stale, learn)
 stalePending = stalePending or stale
-learnPending = learnPending or learn
+-- "open" (the professions window opened) reads all recipes; true only after a count change
+learnPending = (learn == "open" or learnPending == "open") and "open" or learnPending or learn
+if not (stale or learn or (window and window:IsShown())) then
+return
+end
 if pending then
 return
 end
@@ -414,10 +437,10 @@ pending = false
 if not module.enabled then
 return
 end
-if learnPending then
-internal.LearnKnown()
+if learnPending and internal.LearnKnown(learnPending == "open") then
+stalePending = true
 end
-if stalePending or learnPending then
+if stalePending then
 internal.Stale()
 end
 stalePending, learnPending = false, false
@@ -504,8 +527,8 @@ ns.Slash.MacroAction(L.PROFLEVEL_MACRO_WHAT, "ProfLeveling - MFS", "INV_Misc_Not
 }
 function module:OnEnable()
 -- Known recipes only matter for the plan: read them in batches, and only once per burst.
-self:On("TRADE_SKILL_LIST_UPDATE", function() soon(true, true) end)
-self:On("TRADE_SKILL_SHOW", function() soon(true, true) end)
+self:On("TRADE_SKILL_LIST_UPDATE", function() soon(false, true) end)
+self:On("TRADE_SKILL_SHOW", function() soon(false, "open") end)
 self:On("SKILL_LINES_CHANGED", function() soon(true) end)
 self:On("GET_ITEM_INFO_RECEIVED", function()
 if window and window:IsShown() then

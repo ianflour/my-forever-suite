@@ -1,5 +1,13 @@
 # My Forever Suite
 
+## 1.49.3
+
+- **Profession Leveling:** much less work while you craft. The game reports a recipe-list update for
+  every craft; the module read all recipes of the open profession and searched all 8 professions'
+  data each time. Now it reads them when the professions window opens and again only when the number
+  of recipes changes, and looks each one up in an index made once. The open profession's recipes
+  stay parsed instead of being rebuilt after every memory cleanup.
+
 ## 1.49.2
 
 - **Battleground Timers:** posting captures in instance chat is now done by clicking the capture's
