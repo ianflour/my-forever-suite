@@ -170,4 +170,5 @@ WoWSimsExport
 GoldFarms
 AuctionQuestItems
 Enchants
+InstanceLimit
 NameplateThreat

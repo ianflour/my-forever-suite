@@ -109,5 +109,22 @@ local found = false
 for _, option in ipairs(MB.options) do if option.key == "menuShows" then found = #option.choices == 3 end end
 check(found, "a Menu Shows setting with three choices")
 check(ns.L.MINIMAPBUTTON_GROUP_WINDOWS == "Suite Windows", "its texts")
+-- Commands without a macro: one short entry per module, by the module's category.
+ns.modules.Secrets = ns.modules.Secrets or { title = "Secrets", category = "quests" }
+local savedList = SlashCmdList
+SlashCmdList = {} -- the harness answers SLASH_* with any name: keep the "taken" check short
+Slash.Add("MFSSECRETS2", "/secrets2", function() end, "Open the secrets window", "Secrets")
+SlashCmdList = {}
+Slash.Add("MFSEVENTS2", "/events2", function() end, "Open the World Events guides", "Secrets")
+local entries, secrets = MB.internal.WindowEntries(), 0
+SlashCmdList = savedList
+for _, e in ipairs(entries) do
+  if e.label == "Secrets" then secrets = secrets + 1; check(e.category == "quests", "under the module's category") end
+end
+check(secrets == 1, "one entry per module, with its title")
+I.SetAll(false)
+check(#I.Shown() == 0, "Hide All hides every button")
+I.SetAll(true)
+check(#I.Shown() > 0, "Show All shows them again")
 print(fails == 0 and "ALL PASSED" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

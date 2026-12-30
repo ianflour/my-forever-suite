@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.50.0
+
+- **New: Instance Limit** (off by default): counts the dungeons and raids you've entered against WoW Forever's limit of 5 an hour, for all your characters together, on a small panel: how many count, when the next frees up, and each run with its countdown. Works like Nova Instance Tracker: a run's hour counts from when you leave it, and going back into the same copy of a dungeon doesn't count again (read from the creatures you target, mouse over or see). Warns in chat at the 4th and 5th.
+- **Minimap button menu:** the suite's windows and commands are grouped by category in submenus, one short entry per module (no more long command descriptions or duplicates).
+- **Suite Hotbar:** a **Buttons** option in its settings to choose which buttons the bar shows, with Show All and Hide All (the bar's right-click menu has the same list).
+
 ## 1.49.6
 
 - **Battleground Timers:** "Post Captures in Instance Chat" posts on its own again, done the way

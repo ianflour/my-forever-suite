@@ -175,5 +175,6 @@ ns.Packs.Define({
 { "GoldFarms", "MyForeverSuite_GoldFarms", added = "1.37.0", category = "items", description = "GOLDFARMS_DESC", title = "GOLDFARMS_TITLE" },
 { "AuctionQuestItems", "MyForeverSuite_AuctionQuestItems", added = "1.41.0", category = "items", description = "AUCTIONQUESTITEMS_DESC", loadWhen = "auction", title = "AUCTIONQUESTITEMS_TITLE" },
 { "Enchants", "MyForeverSuite_Enchants", added = "1.45.0", category = "items", description = "ENCHANTS_DESC", title = "ENCHANTS_TITLE" },
+{ "InstanceLimit", "MyForeverSuite_InstanceLimit", added = "1.50.0", category = "items", description = "INSTANCELIMIT_DESC", title = "INSTANCELIMIT_TITLE" },
 { "NameplateThreat", "MyForeverSuite_NameplateThreat", added = "1.43.0", category = "units", description = "NAMEPLATETHREAT_DESC", title = "NAMEPLATETHREAT_TITLE" },
 })

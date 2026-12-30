@@ -304,58 +304,63 @@ return stayOpen()
 end, id)
 end
 end
-local addCommands
--- The suite's windows and tools that have a macro, run straight from the menu.
-local function addWindows(root)
-local list = ns.Slash.Available()
-root:CreateTitle(GROUP_COLOR .. L.MINIMAPBUTTON_GROUP_WINDOWS .. "|r")
-if #list == 0 then
-root:CreateTitle(GROUP_COLOR .. L.MINIMAPBUTTON_NO_WINDOWS .. "|r")
-addCommands(root, list)
+-- The suite's windows and tools that have a macro, and slash commands without one, grouped by
+-- their module's category: one short entry per module.
+module.internal = module.internal or {}
+local internal = module.internal
+local NOTE_ICON = "Interface\\Icons\\INV_Misc_Note_01"
+function internal.WindowEntries()
+local entries, seen = {}, {}
+local function add(owner, label, icon, run)
+local key = owner or label
+if seen[key] then
 return
 end
-for _, entry in ipairs(list) do
-local item = root:CreateButton(format("|T%s:16:16:0:0:64:64:5:59:5:59|t  %s", entry.iconPath, entry.label), function()
-ns.Slash.Run(entry.body)
-return stayOpen()
-end)
-if item.SetTooltip then
-item:SetTooltip(function(tooltip)
-tooltip:SetText(entry.label, 1, 1, 1)
-tooltip:AddLine(entry.body, GREEN[1], GREEN[2], GREEN[3])
-end)
+seen[key] = true
+local other = owner and ns.modules[owner]
+entries[#entries + 1] = {
+label = label, icon = icon, run = run,
+category = other and Kit.CategoryOf(other) or "system",
+}
 end
-end
-addCommands(root, list)
-end
--- Slash commands without a macro (Events, Action Bar Saver...): in the menu too, so everything
--- the suite opens is there.
-function addCommands(root, list)
 local covered = {}
-for _, entry in ipairs(list) do
+for _, entry in ipairs(ns.Slash.Available()) do
 covered[(entry.body:match("^(%S+)") or ""):lower()] = true
+add(entry.owner, entry.label, entry.iconPath, entry.body)
 end
-local extra = {}
 for _, command in ipairs(ns.Slash.Commands and ns.Slash.Commands() or {}) do
 local slash = command.slash:lower()
 if not covered[slash] and slash ~= "/mfs" then
-local help = command.help
-local text = type(help) == "string" and help or type(help) == "table" and help.description or nil
-local label = text and (text:gsub("^%l", string.upper)) or command.slash
-extra[#extra + 1] = { slash = command.slash, label = label }
+local other = command.owner and ns.modules[command.owner]
+add(command.owner, other and other.title or command.slash, NOTE_ICON, command.slash)
 end
 end
-sort(extra, function(a, b) return a.label < b.label end)
-for _, entry in ipairs(extra) do
-local item = root:CreateButton(format("|TInterface\\Icons\\INV_Misc_Note_01:16:16:0:0:64:64:5:59:5:59|t  %s", entry.label), function()
-ns.Slash.Run(entry.slash)
+return entries
+end
+local function addWindows(root)
+root:CreateTitle(GROUP_COLOR .. L.MINIMAPBUTTON_GROUP_WINDOWS .. "|r")
+local byCategory, any = {}, false
+for _, entry in ipairs(internal.WindowEntries()) do
+local list = byCategory[entry.category] or {}
+byCategory[entry.category] = list
+list[#list + 1] = entry
+any = true
+end
+if not any then
+root:CreateTitle(GROUP_COLOR .. L.MINIMAPBUTTON_NO_WINDOWS .. "|r")
+return
+end
+for _, category in ipairs(Kit.CATEGORIES) do
+local list = byCategory[category[1]]
+if list then
+sort(list, function(a, b) return a.label < b.label end)
+local sub = root:CreateButton(category[2])
+for _, entry in ipairs(list) do
+sub:CreateButton(format("|T%s:16:16:0:0:64:64:5:59:5:59|t  %s", entry.icon, entry.label), function()
+ns.Slash.Run(entry.run)
 return stayOpen()
 end)
-if item.SetTooltip then
-item:SetTooltip(function(tooltip)
-tooltip:SetText(entry.label, 1, 1, 1)
-tooltip:AddLine(entry.slash, GREEN[1], GREEN[2], GREEN[3])
-end)
+end
 end
 end
 end

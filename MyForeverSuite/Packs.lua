@@ -278,7 +278,7 @@ end
 end
 end
 slashes[name] = slash
-ns.Slash.Add(slash[1], slash[2], run, slash[3] and L[slash[3]] or nil)
+ns.Slash.Add(slash[1], slash[2], run, slash[3] and L[slash[3]] or nil, name)
 end
 -- The modules that are on but wait for their situation: name -> situation.
 function Packs.Waiting()

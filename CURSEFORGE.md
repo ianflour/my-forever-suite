@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**173 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**174 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -116,7 +116,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (173)
+## Every module (174)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -210,7 +210,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.
 - **Totem Timers**: Move and size the totem timers under the player frame in Edit Mode. Hunters' hawks show there too.
 
-### Items (31)
+### Items (32)
 
 - **Already Known**: Mark recipes, mounts, pets, toys, and other items you already know or have with a green check on their icon.
 - **Alt Items**: Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs.
@@ -227,6 +227,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Farm**: A small panel for farming sessions: time, gold and items looted with what they're worth (auction house or vendor), all per hour, kills, and the instances you've entered against WoW Forever's limit of 5 an hour, with a reset button. Starts in instances by itself; the last sessions are kept. /farm
 - **Gathering Skill Tooltips**: Show the skill a herb, ore, skinnable creature, or locked box or chest needs, colored by how hard it is for you, like recipes at a trainer.
 - **Gold Farms**: A list of good gold farms on WoW Forever for every class and spec: solo mobs, dungeon solo runs, gathering, professions and services, filtered to your class, spec and level. Each shows the zone, route, what drops and sells, what you need, the risks, a rough gold per hour with its source, and what the key drops sell for right now. /goldfarms
+- **Instance Limit**: Counts the dungeons and raids you've entered against WoW Forever's limit of 5 an hour, for all your characters together, on a small panel: how many count, when the next one frees up, and each run with its own countdown. Like Nova Instance Tracker, a run's hour counts from when you leave it, and going back into the same copy of a dungeon doesn't count again (read from the creatures you target or see). Warns in chat at your 4th and 5th.
 - **Item Levels**: Show the level of weapons and armor on their icons, in the color of their quality. Shirts and tabards aren't marked.
 - **Item Lock**: Lock items in your bags so an absent-minded click can't sell, destroy, or disenchant them. Right-click an item with the modifier below to lock or unlock it; a padlock marks it, in Blizzard's bags and in bag addons.
 - **Item Tooltips**: Add to item tooltips: the stack's sell price, the repair cost of damaged gear, how many you own, what disenchanting gives, and the lowest auction buyout, color each stat, and compare crafted gear. Each has its own checkbox.

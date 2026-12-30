@@ -2,7 +2,7 @@ local _, ns = ...
 -- Suite Hotbar: a small bar with a button for each suite window or tool that has a macro
 -- (Attunements, Reputation Planner, Bugs, Transport...), so none of them takes an action bar slot.
 -- It fills itself from the modules you have on, and moves in Edit Mode.
-local ipairs, floor, max, min, ceil, format = ipairs, math.floor, math.max, math.min, math.ceil, string.format
+local _G, type, ipairs, floor, max, min, ceil, format = _G, type, ipairs, math.floor, math.max, math.min, math.ceil, string.format
 local CreateFrame, UIParent, C_Timer = CreateFrame, UIParent, C_Timer
 local L = ns.L
 local module = ns.NewModule("SuiteBar", L.SUITEBAR_DESC, {
@@ -53,15 +53,45 @@ end
 local function fadeSoon()
 C_Timer.After(0.15, fade)
 end
+-- Ticking a button doesn't close the menu.
+local function stayOpen()
+return _G.MenuResponse and _G.MenuResponse.Refresh
+end
+-- Show or hide every button at once.
+function internal.SetAll(shown)
+for _, entry in ipairs(ns.Slash.Available()) do
+module.db.hidden[entry.name] = (not shown) or nil
+end
+internal.Layout()
+end
+local function addChoices(root)
+for _, entry in ipairs(ns.Slash.Available()) do
+root:CreateCheckbox(format("|T%s:16:16:0:0:64:64:5:59:5:59|t  %s", entry.iconPath, entry.label),
+function() return not module.db.hidden[entry.name] end, function()
+module.db.hidden[entry.name] = (not module.db.hidden[entry.name]) or nil
+internal.Layout()
+return stayOpen()
+end)
+end
+root:CreateDivider()
+root:CreateButton(L.SUITEBAR_SHOW_ALL, function() internal.SetAll(true) return stayOpen() end)
+root:CreateButton(L.SUITEBAR_HIDE_ALL, function() internal.SetAll(false) return stayOpen() end)
+end
+local function choose(owner)
+owner = type(owner) == "table" and owner.GetObjectType and owner
+or (_G.GetMouseFoci and _G.GetMouseFoci()[1]) or UIParent
+ns.Menus.Open(owner, function(_, root)
+root:CreateTitle(L.SUITEBAR_BUTTONS)
+addChoices(root)
+end)
+end
+module.actions = {
+{ name = L.SUITEBAR_BUTTONS, button = L.SUITEBAR_BUTTONS_BUTTON, description = L.SUITEBAR_BUTTONS_DESC, fn = choose },
+}
 local function menu(owner)
 ns.Menus.Open(owner, function(_, root)
 root:CreateTitle(L.SUITEBAR_TITLE)
-for _, entry in ipairs(ns.Slash.Available()) do
-root:CreateCheckbox(entry.label, function() return not module.db.hidden[entry.name] end, function()
-module.db.hidden[entry.name] = (not module.db.hidden[entry.name]) or nil
-internal.Layout()
-end)
-end
+addChoices(root)
 root:CreateDivider()
 root:CreateCheckbox(L.SUITEBAR_MOUSEOVER, function() return module.db.mouseover end,
 function() ns.SetOption(module.name, "mouseover", not module.db.mouseover) end)

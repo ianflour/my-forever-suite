@@ -41,7 +41,13 @@ end
 end
 return false
 end
-function Slash.Add(key, slash, fn, help)
+-- The module whose file is calling (its pack folder's name), or nil for the core.
+local function caller()
+local stack = _G.debugstack and _G.debugstack(2, 12, 0)
+return type(stack) == "string" and stack:match("MyForeverSuite_(%w+)[/\\]") or nil
+end
+Slash.Caller = caller
+function Slash.Add(key, slash, fn, help, owner)
 if added[key] then
 return
 end
@@ -54,7 +60,7 @@ return
 end
 _G["SLASH_" .. key .. "1"] = slash
 SlashCmdList[key] = fn
-added[key] = { slash = slash, help = help }
+added[key] = { slash = slash, help = help, owner = owner or caller() }
 Slash.Changed()
 end
 function Slash.List()
@@ -75,7 +81,7 @@ end
 function Slash.Commands()
 local list = {}
 for _, command in pairs(added) do
-list[#list + 1] = { slash = command.slash, help = command.help }
+list[#list + 1] = { slash = command.slash, help = command.help, owner = command.owner }
 end
 sort(list, function(a, b) return a.slash < b.slash end)
 return list
@@ -150,7 +156,7 @@ for _, macro in ipairs(Slash.macros) do
 if Slash.Handler(macro.body) then
 local icon = macro.icon
 list[#list + 1] = {
-name = macro.name, icon = icon, body = macro.body, what = macro.what,
+name = macro.name, icon = icon, body = macro.body, what = macro.what, owner = macro.owner,
 label = (macro.name:gsub("%s*%-%s*MFS$", "")),
 iconPath = (type(icon) == "number" or tostring(icon):find("\\", 1, true)) and icon
 .. "" or ("Interface\\Icons\\" .. tostring(icon)),
@@ -179,7 +185,7 @@ known = macro
 end
 end
 if not known then
-Slash.macros[#Slash.macros + 1] = { name = name, icon = icon, body = body, what = what }
+Slash.macros[#Slash.macros + 1] = { name = name, icon = icon, body = body, what = what, owner = caller() }
 Slash.Changed()
 end
 return {
