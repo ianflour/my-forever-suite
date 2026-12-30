@@ -1,5 +1,11 @@
 # My Forever Suite
 
+## 1.49.5
+
+- **Battleground Timers:** a clicked capture now shows its "/i ..." line selected in a small box under
+  the panel, to copy (Ctrl+C) and paste in chat. In a battleground the game blocks every chat line an
+  addon sends or puts in the chat box, so 1.49.4's chat-box line was blocked on Enter too.
+
 ## 1.49.4
 
 - **Battleground Timers:** clicking a capture now puts its line in your chat box after /i, and Enter

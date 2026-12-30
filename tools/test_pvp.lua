@@ -104,7 +104,7 @@ BT.mapTimers()
 check(BT.captures["stonehearth bunker"] == nil, "icon back to normal: timer gone")
 -- Posting in instance chat: only on a click (the game blocks chat sent from a timer).
 local sent = {}
-ChatFrameUtil = { OpenChat = function(text) sent[#sent + 1] = text end }
+local function copied() local line = BT.copyLine() if line then sent[#sent + 1] = line end end
 GetGameTime = function() return 21, 30 end
 FACTION_HORDE, FACTION_ALLIANCE = "Horde", "Alliance"
 rawset(bt, "enabled", true)
@@ -117,7 +117,8 @@ local at
 for n, key in pairs(out.keys or {}) do if key == "stonehearth bunker" then at = n end end
 check(at and out[at]:find("Stonehearth Bunker"), "the capture's line knows its node")
 BT.announce("stonehearth bunker")
-check(#sent == 1 and sent[1] == "/i Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "click puts it in the chat box: " .. tostring(sent[1]))
+copied()
+check(#sent == 1 and sent[1] == "/i Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "click shows the line to copy: " .. tostring(sent[1]))
 bt.db.announce = false
 BT.announce("stonehearth bunker")
 check(#sent == 1, "option off: a click posts nothing")

@@ -71,8 +71,9 @@ local function captureTime()
 local where = battleground() or ""
 return module.db.durations[where] or DEFAULT_CAPTURE[where] or CAPTURE
 end
--- Posting in instance chat: the game blocks addons from sending chat in a battleground, even on a
--- click. Clicking a capture's line puts it in your chat box after /i instead; Enter sends it.
+-- Posting in instance chat: in a battleground the game blocks any chat an addon sends, even on a click,
+-- and even a line an addon put in your chat box. Only text you type or paste goes through, so clicking a
+-- capture shows its line, selected, in a small box under the panel: Ctrl+C, then paste it in chat.
 local function serverClock(seconds)
 local ok, hour, minute = pcall(_G.GetGameTime)
 if not (ok and ns.IsNumber(hour) and ns.IsNumber(minute)) then
@@ -89,13 +90,41 @@ local text = format(L.BATTLEGROUNDTIMERS_ANNOUNCE_LINE, capture.name,
 ns.IsText(side, true) and side or capture.side or "?", clock(left))
 return at and (text .. format(L.BATTLEGROUNDTIMERS_ANNOUNCE_AT, at)) or text
 end
+local copyBox
 local function send(text)
-local util = _G.ChatFrameUtil
-local open = util and util.OpenChat or _G.ChatFrame_OpenChat
-if open then
-return pcall(open, "/i " .. text)
+if not frame then
+return
 end
+if not copyBox then
+copyBox = CreateFrame("EditBox", nil, frame, "InputBoxTemplate")
+copyBox:SetHeight(20)
+copyBox:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 6, -2)
+copyBox:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", -2, -2)
+copyBox:SetAutoFocus(false)
+copyBox:SetFontObject(_G.ChatFontNormal)
+-- read-only: typing puts the line back; Escape, Enter or clicking elsewhere closes it
+copyBox:SetScript("OnTextChanged", function(self, user)
+if user then
+self:SetText(self.line or "")
+self:HighlightText()
 end
+end)
+local function close(self)
+self:ClearFocus()
+self:Hide()
+end
+copyBox:SetScript("OnEscapePressed", close)
+copyBox:SetScript("OnEnterPressed", close)
+copyBox:SetScript("OnEditFocusLost", function(self) self:Hide() end)
+end
+copyBox.line = "/i " .. text
+copyBox:SetText(copyBox.line)
+copyBox:Show()
+copyBox:SetFocus()
+copyBox:HighlightText()
+return true
+end
+internal.copyLine = function() return copyBox and copyBox:IsShown() and copyBox.line end
 local function announce(key)
 local capture = captures[key]
 local t = now()
