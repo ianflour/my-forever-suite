@@ -16,6 +16,7 @@ spirit = true,
 captures = true,
 predict = true,
 flags = true,
+announce = false,
 durations = {},
 rates = {},
 x = 260,
@@ -31,6 +32,7 @@ module.options = {
 { key = "captures", name = L.BATTLEGROUNDTIMERS_CAPTURES, description = L.BATTLEGROUNDTIMERS_CAPTURES_DESC },
 { key = "predict", name = L.BATTLEGROUNDTIMERS_PREDICT, description = L.BATTLEGROUNDTIMERS_PREDICT_DESC },
 { key = "flags", name = L.BATTLEGROUNDTIMERS_FLAGS, description = L.BATTLEGROUNDTIMERS_FLAGS_DESC },
+{ key = "announce", name = L.BATTLEGROUNDTIMERS_ANNOUNCE, description = L.BATTLEGROUNDTIMERS_ANNOUNCE_DESC },
 }
 module.internal = {}
 local internal = module.internal
@@ -69,10 +71,61 @@ local function captureTime()
 local where = battleground() or ""
 return module.db.durations[where] or DEFAULT_CAPTURE[where] or CAPTURE
 end
+-- Announcing in instance chat: long captures only (Alterac Valley's minutes, not Arathi Basin's
+-- one-minute assaults), once per capture, a moment later and only if nobody posted that node already.
+local ANNOUNCE_MIN, ANNOUNCE_HEARD = 120, 20
+local heard = {} -- node (lower case) -> when someone else's instance chat named it
+internal.heard = heard
+local function serverClock(seconds)
+local ok, hour, minute = pcall(_G.GetGameTime)
+if not (ok and ns.IsNumber(hour) and ns.IsNumber(minute)) then
+return nil
+end
+local total = (hour * 60 + minute + ceil(seconds / 60)) % (24 * 60)
+return format("%02d:%02d", floor(total / 60), total % 60)
+end
+function internal.AnnounceText(capture, t)
+local left = capture.ends - t
+local side = capture.side == "Alliance" and _G.FACTION_ALLIANCE or capture.side == "Horde" and _G.FACTION_HORDE
+local at = serverClock(left)
+local text = format(L.BATTLEGROUNDTIMERS_ANNOUNCE_LINE, capture.name,
+ns.IsText(side, true) and side or capture.side or "?", clock(left))
+return at and (text .. format(L.BATTLEGROUNDTIMERS_ANNOUNCE_AT, at)) or text
+end
+local function send(text)
+local chat = _G.C_ChatInfo
+if chat and chat.SendChatMessage then
+return pcall(chat.SendChatMessage, text, "INSTANCE_CHAT")
+elseif _G.SendChatMessage then
+return pcall(_G.SendChatMessage, text, "INSTANCE_CHAT")
+end
+end
+local function announce(key)
+local capture = captures[key]
+if not (module.enabled and module.db.announce and capture and not capture.announced) then
+return
+end
+local t = now()
+if capture.ends - capture.started < ANNOUNCE_MIN or capture.ends - t < 10 then
+return
+end
+local last = heard[key]
+if last and t - last < ANNOUNCE_HEARD then
+capture.announced = true
+return
+end
+capture.announced = true
+send(internal.AnnounceText(capture, t))
+end
+internal.announce = announce
 local function startCapture(node, side)
 local key = node:lower()
 local t = now()
 captures[key] = { name = node, side = side, started = t, ends = t + captureTime() }
+if module.db.announce and _G.C_Timer then
+-- a short, random wait: of several players with this module, one posts and the others see it
+_G.C_Timer.After(1 + math.random() * 2, function() announce(key) end)
+end
 end
 -- A capture that went through: the time it took is the battleground's capture time from now on.
 -- Only when the side that started it took it: a node the defenders win back ("X was taken by the
@@ -425,6 +478,18 @@ frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 1)
 frame:SetScript("OnUpdate", ns.Frames.Throttled(0.2, draw))
 end
 
+-- Someone posted in instance chat: note which capture they named, so it isn't posted twice.
+local function onInstanceChat(_, text)
+if not ns.IsText(text, true) then
+return
+end
+local lower = text:lower()
+for key in pairs(captures) do
+if lower:find(key, 1, true) then
+heard[key] = now()
+end
+end
+end
 local function onChat(event, text)
 local side = event:find("ALLIANCE") and "Alliance" or event:find("HORDE") and "Horde" or nil
 internal.Message(text, side)
@@ -450,6 +515,8 @@ for _, event in ipairs({ "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORD
 self:On(event, onChat)
 end
 self:On("AREA_POIS_UPDATED", mapTimers)
+self:On("CHAT_MSG_INSTANCE_CHAT", onInstanceChat)
+self:On("CHAT_MSG_INSTANCE_CHAT_LEADER", onInstanceChat)
 self:On("PLAYER_ENTERING_WORLD", onWorld)
 self:On("ZONE_CHANGED_NEW_AREA", onWorld)
 ns.AfterCombat(function()

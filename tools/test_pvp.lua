@@ -102,6 +102,29 @@ check(BT.captures["snowfall graveyard"] == nil, "a capture running on arrival ge
 icons[10] = 999
 BT.mapTimers()
 check(BT.captures["stonehearth bunker"] == nil, "icon back to normal: timer gone")
+-- Posting in instance chat: once, long captures only, not when someone posted it already.
+local sent = {}
+C_ChatInfo = { SendChatMessage = function(text, kind) sent[#sent + 1] = kind .. ":" .. text end }
+C_Timer = { After = function(_, fn) fn() end }
+GetGameTime = function() return 21, 30 end
+FACTION_HORDE, FACTION_ALLIANCE = "Horde", "Alliance"
+rawset(bt, "enabled", true)
+bt.db.announce = true
+icons[10] = 1391
+BT.mapTimers()
+check(#sent == 1 and sent[1] == "INSTANCE_CHAT:Stonehearth Bunker: Horde capture in 5:01 (falls ~21:36)", "posted: " .. tostring(sent[1]))
+BT.announce("stonehearth bunker")
+check(#sent == 1, "posted once")
+icons[10] = 999
+BT.mapTimers()
+BT.heard["iceblood tower"] = clockNow
+BT.Message("Iceblood Tower is under attack!  If left unchecked, the Horde will destroy it!", nil)
+check(#sent == 1, "someone posted it already: not posted again")
+where = "Arathi Basin"
+BT.Message("Bob has assaulted the stables!", "Horde")
+check(#sent == 1, "short Arathi Basin assault: not posted")
+where = "Alterac Valley"
+bt.db.announce = false
 C_AreaPoiInfo = nil
 where = "Warsong Gulch"
 check(BT.Message("Bob captured the Alliance flag!", "Horde") == "flag" and BT.flagsBack() == clockNow + 23, "flags back after a capture")

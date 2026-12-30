@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.49.0
+
+- **Battleground Timers:** new option "Post Captures in Instance Chat" (off by default). When a tower,
+  bunker or graveyard starts being captured, it posts once in /instance, e.g. "Stonehearth Bunker: Horde
+  capture in 5:01 (falls ~21:36)". Only long captures like Alterac Valley's, and not when someone already
+  posted that node, so several players with the suite don't repeat each other.
+
 ## 1.48.7
 
 - **Battleground Timers, Alterac Valley:** capture timers now start when a tower, bunker or graveyard's
