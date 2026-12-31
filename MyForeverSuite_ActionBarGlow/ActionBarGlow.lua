@@ -171,7 +171,7 @@ if not kind then
 return nil
 end
 names()
-if db.reagents and (IsConsumableAction(slot) or IsStackableAction(slot)) then
+if db.reagents and (ns.IsTrue(IsConsumableAction(slot)) or ns.IsTrue(IsStackableAction(slot))) then
 local count = GetActionCount(slot)
 if readable(count) and count and count <= db.low then
 return "reagent"
@@ -179,7 +179,11 @@ end
 end
 local spell = kind == "spell" and id or (kind == "macro" and readable(subType) and subType == "spell" and id)
 local name = spell and spellName(spell)
-if db.weapon and not weaponBuffed() then
+local buffed = internal.weaponNow
+if buffed == nil then
+buffed = weaponBuffed()
+end
+if db.weapon and not buffed then
 local itemName = kind == "item" and _G.C_Item.GetItemNameByID(id)
 if (name and weaponNames[name]) or internal.IsWeaponItem(itemName) then
 return "weapon"
@@ -247,11 +251,14 @@ return
 end
 local quiet = module.db.paused or (InCombatLockdown() and not module.db.combat)
 local any = false
+-- the weapon's coating is the same for every button: ask once
+internal.weaponNow = not module.db.weapon or weaponBuffed()
 ActionButtons.Each(function(button)
 local reason = not quiet and button:IsVisible() and internal.Reason(button) or nil
 any = any or reason == "ready"
 show(button, reason)
 end)
+internal.weaponNow = nil
 return any
 end
 internal.refresh = refresh

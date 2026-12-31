@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.51.2
+
+- **Action Bar Glow:** no error in combat from the reagent check when "Glow in Combat" is on (the game can
+  hide that answer in combat); your weapon's coating is checked once per refresh instead of once per button.
+
 ## 1.51.1
 
 - **Battleground Reputation:** the close button (X) closed only the window's text and left the background,
