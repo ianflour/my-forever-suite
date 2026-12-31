@@ -4,7 +4,7 @@ local CreateFrame = CreateFrame
 local L = ns.L
 -- Beside the Send Mail tab: your own characters of the side you're on, from the suite's list of
 -- characters you've logged into. Click one to address the letter to them. On Forever characters
--- share first names, so the letter gets the full name ("Ford-Bronco"); a character shows up once
+-- share first names, so the letter gets the full name ("Alt-Main"); a character shows up once
 -- you've logged into it with the suite (that is when its full name and side are saved).
 local module = ns.NewModule("MailCharacters", L.MAILCHARACTERS_DESC, {
 enabled = false,

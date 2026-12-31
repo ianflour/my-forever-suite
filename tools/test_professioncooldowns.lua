@@ -12,7 +12,7 @@ local combat = false
 InCombatLockdown = function() return combat end
 time = function() return now end
 UnitGUID = function() return "Player-1-0001" end
-UnitName = function() return "Ford" end
+UnitName = function() return "Alt" end
 GetRealmName = function() return "Realm" end
 local cooldowns = {}
 linked = false
@@ -61,7 +61,7 @@ local old = {}
 for id = 1257000, 1257299 do old[id] = { name = "Weave " .. id, ready = now + 86400, said = false } end
 old[18560] = { name = "Mooncloth", ready = now - 10 * 86400, said = true }
 old[11479] = { name = "Transmute", ready = now + 3600 * 20, said = false }
-db.characters = { ["Player-1-0001"] = { name = "Ford-Realm", spells = old } }
+db.characters = { ["Player-1-0001"] = { name = "Player-Realm", spells = old } }
 rawset(m, "db", db)
 rawset(m, "enabled", true)
 local ok, err = pcall(m.OnEnable, m)

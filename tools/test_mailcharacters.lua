@@ -7,8 +7,8 @@ dofile(here .. "harness.lua")
 issecretvalue = function() return false end
 securecallfunction = function(fn, ...) return fn(...) end
 UnitGUID = function() return "Player-1-AAA" end
-UnitName = function() return "Ford" end
-UnitFullName = function() return "Ford", "Bronco" end
+UnitName = function() return "Alt" end
+UnitFullName = function() return "Alt", "Main" end
 UnitFactionGroup = function() return "Horde" end
 UnitClass = function() return "Warrior", "WARRIOR" end
 UnitLevel = function() return 60 end
@@ -29,22 +29,22 @@ end
 -- The core saves the full name and side.
 ns.Profiles.Login(true)
 local me = ns.Profiles.Me()
-check(me and me.full == "Ford-Bronco" and me.faction == "Horde", "full name and side saved: " .. tostring(me and me.full))
+check(me and me.full == "Alt-Main" and me.faction == "Horde", "full name and side saved: " .. tostring(me and me.full))
 
 assert(H.loadAddon(addons, "MyForeverSuite_MailCharacters"))
 local m = ns.modules.MailCharacters
 local I = m.internal
 local chars = {
-  { full = "Ford-Bronco", class = "WARRIOR", level = 60, faction = "Horde", current = true },
-  { full = "Ford-Escape", class = "MAGE", level = 20, faction = "Horde" },
-  { full = "Ford-Fiesta", class = "PRIEST", level = 45, faction = "Horde" },
+  { full = "Alt-Main", class = "WARRIOR", level = 60, faction = "Horde", current = true },
+  { full = "Alt-Mage", class = "MAGE", level = 20, faction = "Horde" },
+  { full = "Alt-Priest", class = "PRIEST", level = 45, faction = "Horde" },
   { full = "Hans-Hagelsturm", class = "PALADIN", level = 30, faction = "Alliance" },
   { full = "Grilled-Cheese", class = "DRUID", level = 10 },
-  { name = "Ford", class = "SHAMAN", level = 1 },
+  { name = "Alt", class = "SHAMAN", level = 1 },
 }
 local list = I.List(chars, "Horde", false)
 check(#list == 3, "you, the other side and unnamed characters left out: " .. #list)
-check(list[1].full == "Ford-Fiesta" and list[2].full == "Ford-Escape" and list[3].full == "Grilled-Cheese",
+check(list[1].full == "Alt-Priest" and list[2].full == "Alt-Mage" and list[3].full == "Grilled-Cheese",
   "highest level first; side not known yet still listed")
 list = I.List(chars, "Horde", true)
 check(#list == 4 and list[4].full == "Hans-Hagelsturm" and list[4].other, "the other side last, marked, when asked")
@@ -52,7 +52,7 @@ check(I.Unnamed(chars) == 1, "characters known only by first name counted")
 local text, focused
 SendMailNameEditBox = { SetText = function(_, t) text = t end, SetCursorPosition = function() end }
 SendMailSubjectEditBox = { SetFocus = function() focused = true end }
-check(I.Address("Ford-Escape") and text == "Ford-Escape" and focused, "a click addresses the letter with the full name")
+check(I.Address("Alt-Mage") and text == "Alt-Mage" and focused, "a click addresses the letter with the full name")
 check(not I.Address(nil), "nothing to address")
 
 print(("%d checks, %d failing"):format(checks, fails))

@@ -13,13 +13,13 @@ local links = {
   [16] = "|cnIQ4:|Hitem:10002:1900:0:0:0:0:-12:0:20|h[Test Sword]|h|r",
 }
 UnitGUID = function() return "Player-1-0000ABCD" end
-GetPlayerInfoByGUID = function() return "Paladin", "PALADIN", "Human", "Human", 0, "Ford", "" end
-UnitFullName = function() return "Ford", "Bronco" end
+GetPlayerInfoByGUID = function() return "Paladin", "PALADIN", "Human", "Human", 0, "Alt", "" end
+UnitFullName = function() return "Alt", "Main" end
 GetRealmName = function() return "Forever" end
 UnitRace = function() return "Human", "Human" end
 UnitFactionGroup = function() return "Alliance" end
 UnitLevel = function() return 20 end
-UnitName = function() return "Ford" end
+UnitName = function() return "Alt" end
 UnitClass = function() return "Paladin", "PALADIN" end
 GetInventoryItemLink = function(_, slot) return links[slot] end
 GetProfessions = function() return 1, 2 end
@@ -59,7 +59,7 @@ local json = W.JSON(c)
 check(json:find('"flavor":"forever"', 1, true) and json:find('"talents":"--502"', 1, true), "JSON fields")
 check(json:find('"items":[{"id":10001},null,', 1, true) ~= nil, "items in sim slot order with nulls: " .. json:sub(1, 400))
 check(json:find('"professions":[{"level":150,"name":"Mining"},{"level":120,"name":"Blacksmithing"}]', 1, true) ~= nil, "professions")
-check(json:find('"name":"Ford Bronco"', 1, true) ~= nil, "Forever full name")
+check(json:find('"name":"Alt Main"', 1, true) ~= nil, "Forever full name")
 
 -- AI text.
 local db = {}

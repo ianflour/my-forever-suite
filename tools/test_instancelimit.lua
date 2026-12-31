@@ -27,7 +27,7 @@ local db = {}
 for k, v in pairs(m.defaults) do db[k] = type(v) == "table" and {} or v end
 rawset(m, "db", db)
 local I = m.internal
-local char = "Bronco"
+local char = "Main"
 UnitName = function() return char end
 
 check(I.Entered("Deadmines", 0) == true, "first run counts")
@@ -58,7 +58,7 @@ check(I.FromGuid("Creature-0-4372-36-123-639-0000ABCDEF", 36) == 123, "copy read
 check(I.FromGuid("Pet-0-4372-36-123-639-0000ABCDEF", 36) == nil, "pets don't count")
 check(I.FromGuid("Creature-0-4372-33-999-639-0000ABCDEF", 36) == nil, "another map's id doesn't count")
 db.runs = {}
-char = "Bronco"
+char = "Main"
 I.Entered("Deadmines", 10000)
 check(I.Copy(77, 10010) == nil, "one sighting changes nothing")
 check(I.Copy(77, 10020) == "set", "two agree: the run's copy is set")

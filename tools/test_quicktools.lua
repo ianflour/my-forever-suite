@@ -116,11 +116,11 @@ for i = 1, 3 do _G["ChatFrame" .. i] = { GetID = function() return i end, AddCha
 ChatFrame_RemoveAllMessageGroups = function(f) groups[f:GetID()] = {} end
 ChatFrame_AddMessageGroup = function(f, g) table.insert(groups[f:GetID()], g) end
 ChatFrame_RemoveAllChannels = function() end
-UnitName = function() return "Ford" end
-GetRealmName = function() return "Bronco" end
+UnitName = function() return "Alt" end
+GetRealmName = function() return "Main" end
 local SB, B = use("SettingsBackup")
 local b = B.Save()
-check(b and b.char == "Ford - Bronco" and b.binds.MOVEFORWARD and #b.binds.MOVEFORWARD == 2, "backup holds the key bindings")
+check(b and b.char == "Alt - Main" and b.binds.MOVEFORWARD and #b.binds.MOVEFORWARD == 2, "backup holds the key bindings")
 check(#b.macros == 2 and b.macros[2].char, "account and character macros")
 check(#b.chat == 3 and b.chat[3].channels[1] == "Trade", "chat windows with channels")
 check(#SB.db.backups == 1, "kept for the account")
