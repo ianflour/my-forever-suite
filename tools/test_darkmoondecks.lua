@@ -36,7 +36,7 @@ prices[10], prices[11] = 9000, 7000
 local r = I.Cost(entry, holder)
 check(r.how == "deck" and r.cost == 7000 and r.deckID == 11, "cheaper deck of the two beats 8 cards: " .. tostring(r.cost))
 
-owned[21], owned[22], owned[23] = "mine", "Ford-Fast", "mine"
+owned[21], owned[22], owned[23] = "mine", "Alt-One", "mine"
 r = I.Cost(entry, holder)
 check(r.how == "cards" and r.cost == 5000 and r.owned == 3 and #r.missing == 5, "owned cards are free: " .. tostring(r.cost))
 
@@ -47,10 +47,10 @@ prices[10], prices[11] = nil, nil
 r = I.Cost(entry, holder)
 check(r.cost == nil, "no deck price and an unknown card: no cost")
 
-owned[11] = "Ford-Bronco"
+owned[11] = "Alt-Two"
 r = I.Cost(entry, holder)
-check(r.how == "have" and r.cost == 0 and r.holder == "Ford-Bronco", "an alt's deck costs nothing")
-check(I.Note(r):find("Ford-Bronco", 1, true), "note names who has the deck")
+check(r.how == "have" and r.cost == 0 and r.holder == "Alt-Two", "an alt's deck costs nothing")
+check(I.Note(r):find("Alt-Two", 1, true), "note names who has the deck")
 owned[11] = nil
 prices[28] = 1000
 r = I.Cost(entry, holder)
