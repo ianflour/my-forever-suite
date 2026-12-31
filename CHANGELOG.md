@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.51.1
+
+- **Battleground Reputation:** the close button (X) closed only the window's text and left the background,
+  and the text never came back. It now closes the whole window, and opening it always shows the text.
+- **Battleground Reputation, Battleground Timers, Instance Limit, Mail Characters, Queue Helper:** the text
+  is kept well above the background, so the background can't cover it.
+
 ## 1.51.0
 
 - **Quest Automation, repeatable quests:** at an NPC with several repeatables, only those you have the items for are picked. What each one asks for (item and count) is learned the first time its window opens; before that, Questie's item list is used. The same one is handed in again while you have enough, then the next one.

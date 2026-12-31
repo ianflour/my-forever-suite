@@ -612,6 +612,7 @@ ns.Frames.StyleBox(frame.box, true, 70)
 -- The lines go on a layer above the box: drawn on the frame itself, the box covers them.
 -- inside the box, so the box's background never draws over it when the game re-levels the frame
 frame.content = CreateFrame("Frame", nil, frame.box)
+frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 10)
 frame.content:SetAllPoints(frame)
 frame:SetScript("OnUpdate", ns.Frames.Throttled(0.2, draw))
 buildPost()

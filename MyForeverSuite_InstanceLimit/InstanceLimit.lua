@@ -281,6 +281,7 @@ frame.box = ns.Frames.StyledBox(frame)
 frame.box:SetAllPoints()
 ns.Frames.StyleBox(frame.box, true, 70)
 frame.content = CreateFrame("Frame", nil, frame.box)
+frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 10)
 frame.content:SetAllPoints(frame)
 -- The countdowns tick once a second; nothing runs while no instance counts.
 frame:SetScript("OnUpdate", ns.Frames.Throttled(1, function()

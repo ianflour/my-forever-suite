@@ -133,6 +133,7 @@ panel.box:SetAllPoints()
 ns.Frames.StyleBox(panel.box, true, 92)
 -- inside the box, so the box's background never draws over it when the game re-levels the frame
 panel.content = CreateFrame("Frame", nil, panel.box)
+panel.content:SetFrameLevel(panel.box:GetFrameLevel() + 10)
 panel.content:SetAllPoints(panel)
 panel.title = panel.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 panel.title:SetPoint("TOPLEFT", 10, -10)

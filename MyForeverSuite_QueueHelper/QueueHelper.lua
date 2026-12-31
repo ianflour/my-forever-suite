@@ -208,6 +208,7 @@ frame.box:SetAllPoints()
 ns.Frames.StyleBox(frame.box, true, 70)
 -- inside the box, so the box's background never draws over it when the game re-levels the frame
 frame.content = CreateFrame("Frame", nil, frame.box)
+frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 10)
 frame.content:SetAllPoints(frame)
 end
 -- The clock only ticks while a queue is up; UPDATE_BATTLEFIELD_STATUS starts and stops it.

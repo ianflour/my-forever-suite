@@ -442,6 +442,7 @@ ns.Frames.StyleBox(f.box, true, 92)
 -- sibling one level up lost that when the game re-leveled the window on raising it: the background
 -- then covered every text and the window looked empty.)
 f.content = CreateFrame("Frame", nil, f.box)
+f.content:SetFrameLevel(f.box:GetFrameLevel() + 10)
 f.content:SetAllPoints(f)
 f.title = f.content:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 f.title:SetPoint("TOPLEFT", 12, -10)
@@ -450,6 +451,10 @@ f.title:SetJustifyH("LEFT")
 f.title:SetWordWrap(false)
 f.close = CreateFrame("Button", nil, f.content, "UIPanelCloseButton")
 f.close:SetPoint("TOPRIGHT", 2, 2)
+-- The game's close button hides its parent, which is the text layer here: close the whole window.
+f.close:SetScript("OnClick", function()
+f:Hide()
+end)
 f.summary = f.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 f.summary:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
 f.summary:SetPoint("RIGHT", -12, 0)
@@ -648,6 +653,10 @@ end
 window:ClearAllPoints()
 window:SetPoint("CENTER", UIParent, "CENTER", module.db.x or 0, module.db.y or 120)
 window:Show()
+window.content:Show()
+-- The background template has frames of its own (border, fill) that can share the text's frame level
+-- and then draw over it, leaving the window empty: keep the text well above them, each time it opens.
+window.content:SetFrameLevel(window.box:GetFrameLevel() + 10)
 end
 module.show = show
 
