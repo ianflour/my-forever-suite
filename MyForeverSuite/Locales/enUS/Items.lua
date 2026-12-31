@@ -76,6 +76,8 @@ L.WAYLAIDCRATES_DESC = "Help fill your Waylaid Crates: what each bundle a crate 
 L.WAYLAIDCRATES_CATEGORY = "Waylaid Crates"
 L.ENCHANTS_TITLE = "Enchants"
 L.ENCHANTS_DESC = "A window of every enchant by gear slot (Enchanting, armor kits, scopes, spikes, arcanums, stones and oils), filtered by profession skill, character level and item level, with the materials, their auction and vendor prices and the total cost. /enchants opens it."
+L.DARKMOONDECKS_TITLE = "Darkmoon Decks"
+L.DARKMOONDECKS_DESC = "Beside the auction house: what each Darkmoon Card trinket (Blue Dragon, Heroism, Maelstrom, Twisting Nether) costs you now, the cheaper of the finished deck or the cards you're missing. Cards and decks on any of your characters count. Click one to put what to buy on an Auctionator shopping list."
 L.AUCTIONQUESTITEMS_TITLE = "Quest Items at Auction"
 L.AUCTIONQUESTITEMS_DESC = "A Quest Items category in the auction house: the items your quests still need that can be "
 .. "traded, how many you're missing and their auction price. Click it to search for all of them. Needs QuestieDB."

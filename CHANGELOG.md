@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.52.0
+
+- **Darkmoon Decks (new, off by default):** a panel beside the auction house showing what each Darkmoon Card
+  trinket (Blue Dragon, Heroism, Maelstrom, Twisting Nether) costs you now: the cheaper of the finished deck or
+  the cards you're missing. Cards and decks on any of your characters count as free. Hover for each card's price
+  or who has it; click to put what to buy on an Auctionator shopping list.
+
 ## 1.51.2
 
 - **Action Bar Glow:** no error in combat from the reagent check when "Glow in Combat" is on (the game can

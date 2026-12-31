@@ -1,6 +1,6 @@
 # My Forever Suite
 
-**174 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
+**175 small modules for WoW Forever, in one addon. Turn on only the ones you want.**
 
 My Forever Suite adds to the game's own interface instead of replacing it. Each module does one
 thing: a quest pin on the map, a tidier minimap, a farm tracker, your spell rotation, junk sold at
@@ -116,7 +116,7 @@ in the source.
 
 Source code: https://github.com/ianflour/my-forever-suite
 
-## Every module (174)
+## Every module (175)
 
 Almost every module starts off. These are their names and descriptions as `/mfs` shows them.
 
@@ -210,7 +210,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Threat Meter**: A list of your group's threat on your target, as a share of the tank's, with a warning sound before you pull aggro (110% in melee range, 130% at range) while you play damage or healer: no warning while you tank. Place it in Layout Mode.
 - **Totem Timers**: Move and size the totem timers under the player frame in Edit Mode. Hunters' hawks show there too.
 
-### Items (32)
+### Items (33)
 
 - **Already Known**: Mark recipes, mounts, pets, toys, and other items you already know or have with a green check on their icon.
 - **Alt Items**: Remember what all your characters carry in bags, bank, mail and worn, name in item tooltips who has how many, find an item across them with /alts, and give each kind of item a banker: at the mailbox one button addresses a letter to the banker and attaches what's theirs.
@@ -220,6 +220,7 @@ Almost every module starts off. These are their names and descriptions as `/mfs`
 - **Bag Options**: Small and simple tweaks to bags
 - **Bag Slot Counter**: Show how many bag slots are free on the bag buttons, in orange when few are left and red when none are.
 - **Bulk Buy**: Shift+click an item at a merchant for a bigger buying popup: type how many, or pick a stack or the most you can afford and carry, and buy more than one stack at a time.
+- **Darkmoon Decks**: Beside the auction house: what each Darkmoon Card trinket (Blue Dragon, Heroism, Maelstrom, Twisting Nether) costs you now, the cheaper of the finished deck or the cards you're missing. Cards and decks on any of your characters count. Click one to put what to buy on an Auctionator shopping list.
 - **Disenchant Button**: For an Enchanter: a Disenchant button beside the bags' Clean Up Bags button, or at the top of a bag addon's window. Click it, then the item to disenchant.
 - **Disenchant Icons**: Mark the items you can disenchant with the Disenchant icon: green, blue, and purple weapons and armor, as the game decides, less any whose tooltip says it can't be disenchanted.
 - **Enchants**: A window of every enchant by gear slot (Enchanting, armor kits, scopes, spikes, arcanums, stones and oils), filtered by profession skill, character level and item level, with the materials, their auction and vendor prices and the total cost. /enchants opens it.

@@ -5,6 +5,7 @@ ControllerMode
 AutoOpen
 ItemTooltips
 WaylaidCrates
+DarkmoonDecks
 BagSlotCounter
 AlreadyKnown
 AppearanceIcons

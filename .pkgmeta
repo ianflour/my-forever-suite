@@ -54,6 +54,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_ControllerMode: MyForeverSuite_ControllerMode
   MyForeverSuite/MyForeverSuite_CurrencyBar: MyForeverSuite_CurrencyBar
   MyForeverSuite/MyForeverSuite_DangerAlerts: MyForeverSuite_DangerAlerts
+  MyForeverSuite/MyForeverSuite_DarkmoonDecks: MyForeverSuite_DarkmoonDecks
   MyForeverSuite/MyForeverSuite_DisenchantButton: MyForeverSuite_DisenchantButton
   MyForeverSuite/MyForeverSuite_DisenchantIcons: MyForeverSuite_DisenchantIcons
   MyForeverSuite/MyForeverSuite_DruidManaBar: MyForeverSuite_DruidManaBar
@@ -61,7 +62,6 @@ move-folders:
   MyForeverSuite/MyForeverSuite_DurabilityWarning: MyForeverSuite_DurabilityWarning
   MyForeverSuite/MyForeverSuite_EditModeGlow: MyForeverSuite_EditModeGlow
   MyForeverSuite/MyForeverSuite_Enchants: MyForeverSuite_Enchants
-  MyForeverSuite/MyForeverSuite_InstanceLimit: MyForeverSuite_InstanceLimit
   MyForeverSuite/MyForeverSuite_ExpandLFGWindow: MyForeverSuite_ExpandLFGWindow
   MyForeverSuite/MyForeverSuite_Farm: MyForeverSuite_Farm
   MyForeverSuite/MyForeverSuite_FeedPetButton: MyForeverSuite_FeedPetButton
@@ -87,6 +87,7 @@ move-folders:
   MyForeverSuite/MyForeverSuite_HideMenuBars: MyForeverSuite_HideMenuBars
   MyForeverSuite/MyForeverSuite_HideUnitFrames: MyForeverSuite_HideUnitFrames
   MyForeverSuite/MyForeverSuite_HideZoneText: MyForeverSuite_HideZoneText
+  MyForeverSuite/MyForeverSuite_InstanceLimit: MyForeverSuite_InstanceLimit
   MyForeverSuite/MyForeverSuite_ItemLevels: MyForeverSuite_ItemLevels
   MyForeverSuite/MyForeverSuite_ItemLock: MyForeverSuite_ItemLock
   MyForeverSuite/MyForeverSuite_ItemTooltips: MyForeverSuite_ItemTooltips

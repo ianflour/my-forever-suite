@@ -10,6 +10,7 @@ ns.Packs.Define({
 { "AutoOpen", "MyForeverSuite_AutoOpen", added = "1.5.0", category = "automation", description = "AUTOOPEN_DESC", quickToggle = "loot", title = "AUTOOPEN_TITLE" },
 { "ItemTooltips", "MyForeverSuite_ItemTooltips", category = "items", description = "ITEMTOOLTIPS_DESC", presets = { developer = { options = { hideJunk = true, questsDone = false } } }, title = "ITEMTOOLTIPS_TITLE" },
 { "WaylaidCrates", "MyForeverSuite_WaylaidCrates", added = "0.9.0", category = "items", description = "WAYLAIDCRATES_DESC", title = "WAYLAIDCRATES_CATEGORY" },
+{ "DarkmoonDecks", "MyForeverSuite_DarkmoonDecks", added = "1.52.0", category = "items", description = "DARKMOONDECKS_DESC", loadWhen = "auction", title = "DARKMOONDECKS_TITLE" },
 { "BagSlotCounter", "MyForeverSuite_BagSlotCounter", category = "items", description = "BAGSLOTCOUNTER_DESC", title = "BAGSLOTCOUNTER_TITLE" },
 { "AlreadyKnown", "MyForeverSuite_AlreadyKnown", category = "items", description = "ALREADYKNOWN_DESC", title = "ALREADYKNOWN_TITLE" },
 { "AppearanceIcons", "MyForeverSuite_AppearanceIcons", added = "1.2.0", category = "items", description = "APPEARANCEICONS_DESC", presets = { developer = { options = { hideLine = true } } }, title = "APPEARANCEICONS_TITLE" },
