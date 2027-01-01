@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.52.2
+
+- **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2027-01-01.
+
 ## 1.52.1
 
 - **Group Finder Filters:** no error when a frame next to the Group Finder has a position the game keeps hidden;
