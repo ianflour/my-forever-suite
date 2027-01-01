@@ -1,5 +1,12 @@
 # My Forever Suite
 
+## 1.53.0
+
+- **Instance Limit:** the panel has a close button. Closing it turns off the new "Show Panel" option (turn it back
+  on in the module's settings); the chat warning keeps working without the panel.
+- **Mail Characters and other panels beside the mailbox:** they now line up to the right of BankDistro's Send panel
+  while it's open, instead of drawing on top of it.
+
 ## 1.52.2
 
 - **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2027-01-01.

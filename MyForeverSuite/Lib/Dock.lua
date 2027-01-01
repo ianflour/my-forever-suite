@@ -8,6 +8,13 @@ local Dock = {}
 ns.Dock = Dock
 local GAP = 2
 local hosts = {}
+-- Other addons' panels that sit at a host's right edge by themselves: ours line up after them while they show.
+local FOREIGN = {
+	MailFrame = { "BankDistroMailPanel" },
+}
+Dock.FOREIGN = FOREIGN
+local hooked = {}
+local layout
 local function entry(host)
 	local list = hosts[host]
 	if not list then
@@ -16,12 +23,29 @@ local function entry(host)
 	end
 	return list
 end
-local function layout(host)
+function layout(host)
 	local list = hosts[host]
 	if not list then
 		return
 	end
 	local anchor = host
+	local name = host.GetName and host:GetName()
+	for _, other in ipairs(name and FOREIGN[name] or {}) do
+		local frame = _G[other]
+		if frame and frame.IsShown then
+			if not hooked[frame] then
+				hooked[frame] = true
+				local function moved()
+					layout(host)
+				end
+				frame:HookScript("OnShow", moved)
+				frame:HookScript("OnHide", moved)
+			end
+			if frame:IsShown() then
+				anchor = frame
+			end
+		end
+	end
 	for _, frame in ipairs(list.side) do
 		if frame:IsShown() then
 			frame:ClearAllPoints()

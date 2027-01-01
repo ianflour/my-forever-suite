@@ -4,6 +4,9 @@ local L = ns.NewLocale("enUS")
 if not L then
 return
 end
+L.INSTANCELIMIT_PANEL = "Show Panel"
+L.INSTANCELIMIT_PANEL_DESC = "The small panel with the count and your runs. Its close button turns this off; the chat warning still works without it."
+L.INSTANCELIMIT_CLOSED = "Instance Limit panel closed. Turn on \"Show Panel\" in its settings to bring it back."
 L.INSTANCELIMIT_HIDE_EMPTY = "Hide at 0"
 L.INSTANCELIMIT_HIDE_EMPTY_DESC = "Hide the panel while no instance counts against the limit."
 L.INSTANCELIMIT_LIST = "List Runs"

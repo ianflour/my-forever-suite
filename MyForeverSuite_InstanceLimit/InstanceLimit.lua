@@ -11,6 +11,7 @@ local CreateFrame, UIParent, InCombatLockdown = CreateFrame, UIParent, InCombatL
 local L = ns.L
 local module = ns.NewModule("InstanceLimit", L.INSTANCELIMIT_DESC, {
 enabled = false,
+panel = true,
 hideEmpty = true,
 list = true,
 announce = true,
@@ -23,6 +24,7 @@ module.title = L.INSTANCELIMIT_TITLE
 module.category = "items"
 module.added = "1.50.0"
 module.options = {
+{ key = "panel", name = L.INSTANCELIMIT_PANEL, description = L.INSTANCELIMIT_PANEL_DESC, added = "1.53.0" },
 { key = "hideEmpty", name = L.INSTANCELIMIT_HIDE_EMPTY, description = L.INSTANCELIMIT_HIDE_EMPTY_DESC },
 { key = "list", name = L.INSTANCELIMIT_LIST, description = L.INSTANCELIMIT_LIST_DESC },
 { key = "announce", name = L.INSTANCELIMIT_ANNOUNCE, description = L.INSTANCELIMIT_ANNOUNCE_DESC },
@@ -261,9 +263,11 @@ end
 for i = #out + 1, #lines do
 lines[i]:Hide()
 end
-frame:SetSize(max(110, ceil(width) + 14), max(24, 14 + (#out > 0 and 16 + (#out - 1) * 14 or 0)))
-frame.box:SetShown(#out > 0)
-frame.content:SetShown(#out > 0)
+-- room on the right for the close button
+frame:SetSize(max(110, ceil(width) + 30), max(24, 14 + (#out > 0 and 16 + (#out - 1) * 14 or 0)))
+local shown = #out > 0 and module.db.panel and true or false
+frame.box:SetShown(shown)
+frame.content:SetShown(shown)
 end
 internal.draw = draw
 local function layout()
@@ -283,6 +287,15 @@ ns.Frames.StyleBox(frame.box, true, 70)
 frame.content = CreateFrame("Frame", nil, frame.box)
 frame.content:SetFrameLevel(frame.box:GetFrameLevel() + 10)
 frame.content:SetAllPoints(frame)
+-- Closing turns the panel off (the chat warning goes on); the "Show Panel" option brings it back.
+frame.close = CreateFrame("Button", nil, frame.content, "UIPanelCloseButton")
+frame.close:SetSize(20, 20)
+frame.close:SetPoint("TOPRIGHT", 1, 1)
+frame.close:SetScript("OnClick", function()
+ns.SetOption("InstanceLimit", "panel", false)
+module:Print(L.INSTANCELIMIT_CLOSED)
+draw()
+end)
 -- The countdowns tick once a second; nothing runs while no instance counts.
 frame:SetScript("OnUpdate", ns.Frames.Throttled(1, function()
 if #runs() > 0 then

@@ -79,5 +79,10 @@ check(#lines == 3 and lines[1]:find("2/5") and lines[2]:find("inside"), "panel: 
 I.Left(11000)
 db.hideEmpty = true
 check(#I.Lines(30000) == 0, "nothing counts: nothing shown")
+check(m.defaults.panel == true, "panel shown by default")
+local hasOption = false
+for _, o in ipairs(m.options) do if o.key == "panel" then hasOption = true end end
+check(hasOption, "Show Panel option")
+check(ns.Dock.FOREIGN.MailFrame[1] == "BankDistroMailPanel", "suite panels line up after BankDistro's mail panel")
 print(format("%d checks, %d failed", checks, fails))
 os.exit(fails == 0 and 0 or 1)
