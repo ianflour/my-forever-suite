@@ -700,16 +700,17 @@ local REACH = 150
 local function edgeOffset(parent)
 local right = parent:GetRight()
 local scale = parent:GetEffectiveScale()
-if not (right and scale and scale > 0) then
+if not (ns.IsNumber(right) and ns.IsNumber(scale) and scale > 0) then
 return 0
 end
 local best = right
 local function scan(frame, depth)
 for _, child in ipairs({ frame:GetChildren() }) do
 if child ~= panel and child:IsShown() then
-local l, r = child:GetLeft(), child:GetRight()
-if l and r then
-local ratio = child:GetEffectiveScale() / scale
+-- a frame the game keeps secret (its position comes back hidden) can't be measured: skip it
+local l, r, own = child:GetLeft(), child:GetRight(), child:GetEffectiveScale()
+if ns.IsNumber(l) and ns.IsNumber(r) and ns.IsNumber(own) then
+local ratio = own / scale
 l, r = l * ratio, r * ratio
 if r > best and r - right < REACH and l >= right - 80 then
 best = r

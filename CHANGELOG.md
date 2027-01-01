@@ -1,5 +1,10 @@
 # My Forever Suite
 
+## 1.52.1
+
+- **Group Finder Filters:** no error when a frame next to the Group Finder has a position the game keeps hidden;
+  the panel skips that frame when it looks for free space.
+
 ## 1.52.0
 
 - **Darkmoon Decks (new, off by default):** a panel beside the auction house showing what each Darkmoon Card
