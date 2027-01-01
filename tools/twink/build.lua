@@ -451,10 +451,17 @@ local function clean(s) return (tostring(s or ""):gsub("[\t\n]", " ")) end
 -- How you can get an item, for the marks on each gear row: Q = a quest reward, D = drops in a dungeon,
 -- A = can be bought on the Auction House (it doesn't bind on pickup and isn't a quest item).
 -- Binding: ForeverDB's iinfo covers only some items, so fall back to the client's own item data, datamined
--- for atlas1000 (ItemSparse.csv, Bonding: 0 none, 1 on pickup, 2 on equip, 3 on use, 4 quest item).
+-- by forever-datamine (ItemSparse.csv in its newest dump, written by `fdm.py csv ItemSparse`; Bonding: 0 none,
+-- 1 on pickup, 2 on equip, 3 on use, 4 quest item). ITEMSPARSE names another file.
 local BONDING = {}
 do
-	local path = os.getenv("ITEMSPARSE") or (HERE .. "../../../atlas1000/build/db2/ItemSparse.csv")
+	local path = os.getenv("ITEMSPARSE")
+	if not path then
+		local latest = io.open(HERE .. "../../../forever-datamine/dumps/LATEST")
+		local dir = latest and latest:read("*a"):gsub("%s+$", "")
+		if latest then latest:close() end
+		path = dir and dir ~= "" and (dir .. "/ItemSparse.csv") or ""
+	end
 	local fh = io.open(path)
 	if fh then
 		local function fields(line)

@@ -1,12 +1,12 @@
 # Second half of the Profession Leveling data: joins dump_skilling.lua's recipes with the client's
 # reagents (SpellReagents), yields (SpellEffect) and vendor prices (ItemSparse), and writes
 # MyForeverSuite_ProfessionLeveling/Data.lua.
-# usage: python -I tools/gen_skilling.py <skilling.tsv> <db2 folder with SpellReagents.csv and ItemSparse.csv>
-#        <datamine dump folder with SpellEffect.json>
-# The db2 folder is atlas1000's build/db2; the dump is what iemon-crew/tools/datamine.py writes.
-import csv, json, os, sys
+# usage: python -I tools/gen_skilling.py <skilling.tsv> <datamine dump folder>
+# The dump folder (forever-datamine: `python -I fdm.py latest`) needs SpellReagents, ItemSparse and SpellEffect.
+# An older call with a db2 folder in the middle still works: the last argument is the dump.
+import json, os, sys
 
-TSV, DB2, DM = sys.argv[1:4]
+TSV, DM = sys.argv[1], sys.argv[-1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "MyForeverSuite_ProfessionLeveling", "Data.lua")
 
@@ -19,17 +19,15 @@ for line in open(TSV, encoding="utf8"):
     recipes.append(f)
 
 reagents = {}
-for r in csv.DictReader(open(os.path.join(DB2, "SpellReagents.csv"), encoding="utf8")):
-    pairs = []
-    for i in range(8):
-        item, count = int(r[f"Reagent_{i}"] or 0), int(r[f"ReagentCount_{i}"] or 0)
-        if item > 0 and count > 0:
-            pairs.append((item, count))
+def table(name):
+    return json.load(open(os.path.join(DM, name + ".json"), encoding="utf8")).values()
+for r in table("SpellReagents"):
+    pairs = [(item, count) for item, count in zip(r["Reagent"], r["ReagentCount"]) if item > 0 and count > 0]
     reagents[int(r["SpellID"])] = pairs
 
 sparse = {}
-for r in csv.DictReader(open(os.path.join(DB2, "ItemSparse.csv"), encoding="utf8")):
-    sparse[int(r["ID"])] = (int(r["BuyPrice"] or 0), max(1, int(r["VendorStackCount"] or 1)), r["Display_lang"])
+for r in table("ItemSparse"):
+    sparse[int(r["ID"])] = (int(r.get("BuyPrice") or 0), max(1, int(r.get("VendorStackCount") or 1)), r.get("Display_lang") or "")
 
 yields = {}
 for v in json.load(open(os.path.join(DM, "SpellEffect.json"), encoding="utf8")).values():
