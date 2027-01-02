@@ -1,5 +1,9 @@
 # My Forever Suite
 
+## 1.53.1
+
+- **Data:** refreshed from WoW Forever client build 1.60.1.71619 and ForeverDB 2027-01-01.
+
 ## 1.53.0
 
 - **Instance Limit:** the panel has a close button. Closing it turns off the new "Show Panel" option (turn it back
